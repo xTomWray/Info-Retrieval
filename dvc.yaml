@@ -1,0 +1,59 @@
+# One fetch stage per entry under `sources`, and one manifest -> retrieve -> evaluate
+# chain per entry under `runs`, both in params.yaml.
+# Run everything with `dvc repro`, or one experiment with `dvc repro evaluate@<id>`.
+stages:
+  fetch:
+    foreach: ${sources}
+    do:
+      cmd: ir fetch ${key}
+      deps:
+        - src/info_retrieval/sources.py
+      params:
+        - sources.${key}
+      outs:
+        - data/${key}
+
+  manifest:
+    foreach: ${runs}
+    do:
+      cmd: ir manifest ${key}
+      deps:
+        - ${item.data}
+        - src/info_retrieval/hashing.py
+      outs:
+        - results/${key}/manifest.json:
+            cache: false
+
+  retrieve:
+    foreach: ${runs}
+    do:
+      cmd: ir retrieve ${key}
+      deps:
+        - ${item.data}/corpus.jsonl
+        - ${item.data}/queries.jsonl
+        - src/info_retrieval/bm25.py
+        - src/info_retrieval/collection.py
+      params:
+        - runs.${key}.data
+        - runs.${key}.k
+        - runs.${key}.bm25
+      outs:
+        - results/${key}/run.trec
+        - results/${key}/metadata.yaml:
+            cache: false
+
+  evaluate:
+    foreach: ${runs}
+    do:
+      cmd: ir evaluate ${key}
+      deps:
+        - results/${key}/run.trec
+        - ${item.data}/qrels.tsv
+        - src/info_retrieval/evaluate.py
+      params:
+        - runs.${key}.measures
+      outs:
+        - results/${key}/per_query.jsonl
+      metrics:
+        - results/${key}/metrics.json:
+            cache: false

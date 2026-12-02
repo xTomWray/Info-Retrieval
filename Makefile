@@ -9,46 +9,33 @@ help:  ## Show this help message
 
 # ── Setup ─────────────────────────────────────────────────────────────────────
 
-.PHONY: setup
-setup:  ## Install package in editable mode (production deps)
-	pip install -e .
-
 .PHONY: dev
-dev:  ## Install package with dev deps and set up pre-commit hooks
-	pip install -e ".[dev]" && pre-commit install
+dev:  ## Install the locked environment and pre-commit hooks (needs uv)
+	uv sync --locked --extra dev && uv run pre-commit install
 
 # ── Code quality ──────────────────────────────────────────────────────────────
 
-.PHONY: lint
-lint:  ## Lint with ruff
-	ruff check .
-
-.PHONY: format
-format:  ## Format with ruff
-	ruff format .
-
-.PHONY: type-check
-type-check:  ## Type-check with mypy
-	mypy src/
-
 .PHONY: check
-check: lint type-check  ## Run lint + type-check
-
-# ── Tests ─────────────────────────────────────────────────────────────────────
+check:  ## Lint, format check and type-check
+	uv run ruff check . && uv run ruff format --check . && uv run mypy src/
 
 .PHONY: test
 test:  ## Run tests
-	pytest tests/ -q
+	uv run pytest tests/ -q
 
-# ── Notebooks ─────────────────────────────────────────────────────────────────
+# ── Experiments ───────────────────────────────────────────────────────────────
+
+.PHONY: repro
+repro:  ## Run every pipeline stage that is out of date
+	uv run dvc repro
+
+.PHONY: status
+status:  ## One line per experiment: state and headline numbers
+	uv run ir status
 
 .PHONY: nb
-nb:  ## Launch JupyterLab in notebooks/
-	jupyter lab notebooks/
-
-.PHONY: nb-clean
-nb-clean:  ## Strip outputs from all notebooks (run before committing)
-	find notebooks/ -name "*.ipynb" -exec nbstripout {} +
+nb:  ## Open the marimo notebook editor
+	uv run marimo edit notebooks/
 
 # ── Clean ─────────────────────────────────────────────────────────────────────
 

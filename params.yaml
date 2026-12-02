@@ -1,0 +1,29 @@
+# Parameters for every dataset source and runnable experiment. DVC tracks this file:
+# changing a value marks the stages that read it as out of date.
+
+# Datasets fetched from Hugging Face. Pin `revision` to the commit that `ir fetch`
+# records in data/<name>/source.json once a first run on `main` has resolved it.
+sources:
+  telco_dpr:
+    base_url: https://huggingface.co
+    repo: thainasaraiva/Telco-DPR
+    revision: main
+    converter: telco_dpr
+    files:
+      - corpus/corpus-00000-of-00001.parquet
+      - corpus/extended-00000-of-00001.parquet
+      - queries/queries-00000-of-00001.parquet
+      - relevant_docs/test-00000-of-00001.parquet
+
+# One key per experiment id; experiments/<id>.yaml holds the hypothesis and decision rule.
+runs:
+  smoke:
+    data: tests/fixtures/toy
+    k: 10
+    bm25: {k1: 1.5, b: 0.75, method: lucene, stopwords: en}
+    measures: [nDCG@10, RR@10, Success@1, Success@10, R@10]
+  e0_telco_dpr_bm25:
+    data: data/telco_dpr
+    k: 10
+    bm25: {k1: 1.5, b: 0.75, method: lucene, stopwords: en}
+    measures: [Success@1, Success@5, Success@10, RR@10, nDCG@10]

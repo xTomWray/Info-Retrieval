@@ -1,0 +1,6 @@
+id: e1_collision_census
+title: Census of near-identical clauses that differ by release, specification or scope
+status: planned
+hypothesis: A material share of clauses in 3GPP protocol specifications have a near-identical twin with a different address.
+decision_rule: If fewer than about 5 percent of clauses have a harmful collision, drop this direction.
+blocked_by: Specification ingest to a clause tree with canonical addresses.

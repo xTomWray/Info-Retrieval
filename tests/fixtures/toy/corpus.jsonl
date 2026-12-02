@@ -1,0 +1,5 @@
+{"_id": "d1", "title": "Registration", "text": "The UE initiates the registration procedure by sending a registration request message."}
+{"_id": "d2", "title": "Service request", "text": "The UE initiates the service request procedure to change from idle mode to connected mode."}
+{"_id": "d3", "title": "Timers", "text": "Timer T3510 is started when the registration request message is sent and stopped on accept."}
+{"_id": "d4", "title": "Paging", "text": "The network pages the UE to deliver downlink signalling when the UE is in idle mode."}
+{"_id": "d5", "title": "Security", "text": "Integrity protection is applied to signalling messages after security mode control completes."}

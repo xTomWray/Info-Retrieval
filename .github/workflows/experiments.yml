@@ -1,0 +1,37 @@
+name: Experiments
+
+# Runs the DVC pipeline on a clean runner and keeps the outputs as an artifact.
+# Start it from the Actions tab, or by pushing a tag named run/<anything>.
+on:
+  workflow_dispatch:
+    inputs:
+      target:
+        description: "DVC target, e.g. evaluate@e0_telco_dpr_bm25 (empty = everything)"
+        required: false
+        default: ""
+  push:
+    tags: ["run/**"]
+
+jobs:
+  repro:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: pip install uv && uv sync --locked
+      - name: Run pipeline
+        run: uv run dvc repro ${{ inputs.target }}
+      - name: Status
+        run: |
+          uv run ir status
+          cat data/*/source.json
+          git diff --stat
+      - uses: actions/upload-artifact@v6
+        with:
+          name: results-${{ github.sha }}
+          path: |
+            results/
+            dvc.lock
+            data/*/source.json

@@ -9,32 +9,25 @@
 Research code for studying retrieval over complex technical specifications, starting with 3GPP.
 Developed at the MACC Lab, Stevens Institute of Technology.
 
-**Status:** skeleton only. The repository holds the package stub, tooling, and CI; no pipeline
-stages or experiments have been added yet.
+**Status:** the audit pipeline is in place (fetch, manifest, retrieve, evaluate) with a BM25
+baseline. `ir status` lists every experiment and its state.
 
 ## Quickstart
 
 ```bash
-make dev     # install the package, dev dependencies, and pre-commit hooks
-make check   # ruff + mypy --strict
-make test    # pytest
-```
-
-## Layout
-
-```
-configs/      # experiment configuration
-docs/         # project documentation
-notebooks/    # analysis notebooks
-src/info_retrieval/   # importable package
-tests/unit/   # tests
+make dev      # locked environment (uv) and pre-commit hooks
+make repro    # run every pipeline stage that is out of date
+make status   # one line per experiment
+make check && make test
 ```
 
 ## Documentation
 
 | Document | Description |
 |---|---|
-| [docs/REPRODUCIBILITY.md](docs/REPRODUCIBILITY.md) | What must be recorded before a result is reported |
+| [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | Components, data flow, and where new work goes |
+| [docs/REPRODUCIBILITY.md](docs/REPRODUCIBILITY.md) | What is recorded for each run and how to rerun it |
+| [AGENTS.md](AGENTS.md) | Commands and rules for coding agents |
 | [CONTRIBUTING.md](CONTRIBUTING.md) | Branch, commit, and pull-request conventions |
 
 ## License
