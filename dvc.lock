@@ -1,0 +1,88 @@
+schema: '2.0'
+stages:
+  retrieve@smoke:
+    cmd: ir retrieve smoke
+    deps:
+    - path: src/info_retrieval/bm25.py
+      hash: md5
+      md5: 64136b83516a4fb0d2ac6c1f6d1a9959
+      size: 948
+    - path: src/info_retrieval/collection.py
+      hash: md5
+      md5: a5f75784155133753c3c9bb64e2c01ef
+      size: 1878
+    - path: tests/fixtures/toy/corpus.jsonl
+      hash: md5
+      md5: f3dbf34d317b2b186a9e34729c37dbec
+      size: 686
+    - path: tests/fixtures/toy/queries.jsonl
+      hash: md5
+      md5: 30e0d20373e1907d65a3d6cf0cb565e9
+      size: 255
+    params:
+      params.yaml:
+        runs.smoke.bm25:
+          k1: 1.5
+          b: 0.75
+          method: lucene
+          stopwords: en
+        runs.smoke.data: tests/fixtures/toy
+        runs.smoke.k: 10
+    outs:
+    - path: results/smoke/metadata.yaml
+      hash: md5
+      md5: 2c5c6d61fff98b82539cfae5438f3343
+      size: 856
+    - path: results/smoke/run.trec
+      hash: md5
+      md5: 1903e4dcc68bce76c42494a1dc1661cc
+      size: 390
+  evaluate@smoke:
+    cmd: ir evaluate smoke
+    deps:
+    - path: results/smoke/run.trec
+      hash: md5
+      md5: 1903e4dcc68bce76c42494a1dc1661cc
+      size: 390
+    - path: src/info_retrieval/evaluate.py
+      hash: md5
+      md5: f90173d89386086f3a5827e2d511eb62
+      size: 814
+    - path: tests/fixtures/toy/qrels.tsv
+      hash: md5
+      md5: 370ec5dcef0fafcd7b444dab3134c441
+      size: 24
+    params:
+      params.yaml:
+        runs.smoke.measures:
+        - nDCG@10
+        - RR@10
+        - Success@1
+        - Success@10
+        - R@10
+    outs:
+    - path: results/smoke/metrics.json
+      hash: md5
+      md5: aaf5e9bd581c060a6aa857759ce9f7cf
+      size: 93
+    - path: results/smoke/per_query.jsonl
+      hash: md5
+      md5: c1b850dcf845fbaf4f9809f870b7eab9
+      size: 825
+  manifest@smoke:
+    cmd: ir manifest smoke
+    deps:
+    - path: src/info_retrieval/hashing.py
+      hash: md5
+      md5: ac2cd9ace9762dfd83c4331123cd4ac3
+      size: 1424
+    - path: tests/fixtures/toy
+      hash: md5
+      md5: e781927a422b0e12c51feb5875d0bdab.dir
+      size: 965
+      nfiles: 3
+    outs:
+    - path: results/smoke/manifest.json
+      hash: md5
+      md5: 5c22c3edb32af89c6daeeade319dc7b0
+      size: 372
