@@ -4,6 +4,8 @@ import bm25s
 
 from info_retrieval.collection import Run
 
+TIE_MARGIN = 100
+
 
 def retrieve(
     corpus: dict[str, str],
@@ -22,12 +24,17 @@ def retrieve(
         show_progress=False,
     )
     query_ids = list(queries)
+    # Over-fetch, then cut after a total ordering: equal scores at the cut-off would
+    # otherwise let the library decide which of several tied passages is returned.
     indices, scores = retriever.retrieve(
         bm25s.tokenize([queries[q] for q in query_ids], stopwords=stopwords, show_progress=False),
-        k=min(k, len(doc_ids)),
+        k=min(k + TIE_MARGIN, len(doc_ids)),
         show_progress=False,
     )
-    return {
-        qid: {doc_ids[int(i)]: float(s) for i, s in zip(indices[row], scores[row], strict=True)}
-        for row, qid in enumerate(query_ids)
-    }
+    run: Run = {}
+    for row, qid in enumerate(query_ids):
+        scored = [
+            (doc_ids[int(i)], float(s)) for i, s in zip(indices[row], scores[row], strict=True)
+        ]
+        run[qid] = dict(sorted(scored, key=lambda item: (-item[1], item[0]))[:k])
+    return run

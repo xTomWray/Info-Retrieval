@@ -123,3 +123,13 @@ def test_fetch_and_convert_telco_dpr(tmp_path: Path, monkeypatch: pytest.MonkeyP
     assert collection.read_jsonl_texts(out / "corpus.jsonl") == {"d1": "alpha", "d2": "sum"}
     assert collection.read_qrels(out / "qrels.tsv") == {"q1": {"d1": 1}}
     assert sources.CONVERTERS.keys() == {"telco_dpr"}
+
+
+def test_bm25_breaks_ties_at_the_cutoff_by_document_id() -> None:
+    from info_retrieval import bm25
+
+    corpus = {f"d{i}": "timer expiry handling" for i in (5, 3, 9, 1, 7)} | {"d0": "unrelated"}
+    run = bm25.retrieve(
+        corpus, {"q": "timer expiry"}, k=2, k1=1.5, b=0.75, method="lucene", stopwords="en"
+    )
+    assert list(run["q"]) == ["d1", "d3"]
