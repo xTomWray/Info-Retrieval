@@ -1,0 +1,74 @@
+name: Reproduction Failure
+description: Report that a paper result, repository result, or prior experiment run cannot be reproduced.
+title: "[Repro] "
+labels: ["reproducibility", "needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this template when you cannot reproduce a claimed or prior result. Please work through the checklist below before submitting.
+  - type: dropdown
+    id: type
+    attributes:
+      label: What are you trying to reproduce?
+      options:
+        - Paper result
+        - Result from this repository
+        - Prior experiment run
+    validations:
+      required: true
+  - type: input
+    id: reference
+    attributes:
+      label: Reference
+      description: Paper title + arXiv ID, commit SHA, or experiment ID.
+      placeholder: "e.g. arXiv:2301.00001 Table 2 Row 3 / commit abc1234 / run exp-042"
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Claimed / expected result
+      description: The exact value or outcome being targeted, with its source.
+      placeholder: "Val accuracy 92.3% — Table 2, Row 3 of arXiv:2301.00001"
+    validations:
+      required: true
+  - type: textarea
+    id: observed
+    attributes:
+      label: Observed result
+      description: What you actually obtained.
+      placeholder: "Val accuracy 87.1% after 100 epochs using the provided config."
+    validations:
+      required: true
+  - type: textarea
+    id: script
+    attributes:
+      label: Reproduction script / command
+      render: shell
+    validations:
+      required: false
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      value: |
+        - OS:
+        - Python version:
+        - Framework + version:
+        - CUDA version:
+    validations:
+      required: false
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: Checklist
+      options:
+        - label: I am using the correct checkpoint / dataset version specified in the reference.
+          required: true
+        - label: I have verified random seeds are set as documented.
+          required: true
+        - label: I have checked for known errata or open issues on this result.
+          required: true
+        - label: My environment matches the documented requirements.
+          required: false

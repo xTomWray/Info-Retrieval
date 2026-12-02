@@ -1,0 +1,65 @@
+name: Experiment
+description: Propose or track an experiment.
+title: "[Experiment] "
+labels: ["experiment", "research"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this template to propose a new experiment or track an ongoing one.
+  - type: textarea
+    id: hypothesis
+    attributes:
+      label: Hypothesis
+      description: "State your hypothesis clearly. E.g. \"We expect X to improve Y because Z.\""
+      placeholder: "We expect that replacing batch norm with layer norm will improve stability on small batch sizes because..."
+    validations:
+      required: true
+  - type: textarea
+    id: criteria
+    attributes:
+      label: Success criteria / metrics
+      description: How will you evaluate whether this experiment succeeded or failed?
+      placeholder: |
+        - Val accuracy ≥ 85% on CIFAR-10
+        - Training loss converges within 50 epochs
+    validations:
+      required: true
+  - type: textarea
+    id: background
+    attributes:
+      label: Motivation / background
+      description: Links to papers, prior runs, or observations that motivated this.
+    validations:
+      required: false
+  - type: textarea
+    id: approach
+    attributes:
+      label: Proposed approach
+      description: Model changes, dataset choices, training recipe, hyperparameters etc.
+    validations:
+      required: false
+  - type: dropdown
+    id: compute
+    attributes:
+      label: Estimated compute
+      options:
+        - "< 1 GPU-hour"
+        - "1–8 GPU-hours"
+        - "8–24 GPU-hours"
+        - "> 1 GPU-day"
+        - Unknown
+    validations:
+      required: false
+  - type: dropdown
+    id: status
+    attributes:
+      label: Status
+      options:
+        - Proposed
+        - In Progress
+        - Completed
+        - Abandoned
+      default: 0
+    validations:
+      required: false

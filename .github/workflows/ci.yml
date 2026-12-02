@@ -1,0 +1,77 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+# Cancel in-flight runs for the same branch/PR.
+# head_ref is set on PRs; ref is used for push events.
+concurrency:
+  group: ci-${{ github.head_ref || github.ref }}
+  cancel-in-progress: true
+
+# ── HOW TO CONFIGURE ──────────────────────────────────────────────────────────
+#
+# Copy one of the patterns below into the `with:` block of the `ci` job.
+# Unused language jobs appear grey (skipped) in the GitHub UI — this is expected.
+#
+# Pattern 1 — Python only (default, fastest)
+# with:
+#   enable-python: true
+#   python-version: "3.12"
+#   os-matrix: '["ubuntu-latest"]'
+#
+# Pattern 2 — Python only, cross-platform
+# with:
+#   enable-python: true
+#   python-version: "3.12"
+#   os-matrix: '["ubuntu-latest","macos-latest","windows-latest"]'
+#
+# Pattern 3 — TypeScript / Node.js only
+# with:
+#   enable-python: false
+#   enable-typescript: true
+#   node-version: "20"
+#   os-matrix: '["ubuntu-latest"]'
+#   # Requires: package.json with a `test` script, eslint, prettier as dev deps
+#
+# Pattern 4 — Python + TypeScript (full-stack)
+# with:
+#   enable-python: true
+#   enable-typescript: true
+#   python-version: "3.12"
+#   node-version: "20"
+#   os-matrix: '["ubuntu-latest","windows-latest"]'
+#
+# Pattern 5 — Python + C++ (research project with native extensions)
+# with:
+#   enable-python: true
+#   enable-cpp: true
+#   python-version: "3.12"
+#   cpp-standard: "17"
+#   os-matrix: '["ubuntu-latest","macos-latest","windows-latest"]'
+#   # Requires: CMakeLists.txt at project root and a src/ directory
+#
+# ── DISABLING INDIVIDUAL CHECKS ───────────────────────────────────────────────
+#
+# Individual jobs can't be toggled — the inputs control entire language families.
+# To work around specific failures:
+#   mypy:       add `# type: ignore` with a comment in the affected file
+#   bandit:     already uses --exit-zero (informational only, never blocks)
+#   pip-audit:  pin or upgrade the vulnerable dep; run `pip-audit --fix` locally
+#   coverage:   lower `coverage-threshold` (e.g. 60) while writing tests, raise later
+#
+# ─────────────────────────────────────────────────────────────────────────────
+
+jobs:
+  ci:
+    uses: ./.github/workflows/reusable-ci.yml
+    with:
+      # ── Active configuration (Pattern 1 — Python only) ────────────────────
+      enable-python: true
+      python-version: "3.12"
+      os-matrix: '["ubuntu-latest"]'
+      # Integration tests run on merges to main; PRs use unit tests only (faster)
+      run-integration-tests: ${{ github.ref == 'refs/heads/main' }}

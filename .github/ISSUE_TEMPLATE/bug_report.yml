@@ -1,0 +1,76 @@
+name: Bug Report
+description: Report a reproducible bug in the code or pipeline.
+title: "[Bug] "
+labels: ["bug", "needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to report a bug. Please fill in as much detail as you can.
+  - type: textarea
+    id: description
+    attributes:
+      label: Describe the bug
+      description: A clear description of what went wrong.
+      placeholder: "When I run train.py with config X, it crashes with..."
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Minimal steps or code snippet to reproduce the issue.
+      placeholder: |
+        1. python train.py --config configs/baseline.yaml
+        2. ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected vs actual behaviour
+      description: What did you expect to happen, and what actually happened?
+      placeholder: |
+        Expected: Training completes and saves checkpoint.
+        Actual: RuntimeError on epoch 2.
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: Fill in your environment details.
+      value: |
+        - OS:
+        - Python version:
+        - Framework + version (e.g. PyTorch 2.2.0):
+        - CUDA version (if applicable):
+        - Environment manager (venv / conda / Docker):
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant logs or error output
+      description: Paste the full traceback or relevant output here.
+      render: shell
+    validations:
+      required: false
+  - type: textarea
+    id: context
+    attributes:
+      label: Additional context
+      description: Any other context — config files, screenshots, links.
+    validations:
+      required: false
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: Checklist
+      options:
+        - label: I have searched existing issues for this bug.
+          required: true
+        - label: I can reproduce this on the latest version of the codebase.
+          required: true
+        - label: I have included the full error traceback where applicable.
+          required: false

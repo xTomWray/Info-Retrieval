@@ -1,0 +1,451 @@
+# Reusable CI workflow — call from any workflow via `uses: ./.github/workflows/reusable-ci.yml`
+#
+# Supports Python, TypeScript, and C++ via boolean toggle inputs.
+# All language families are opt-in; only Python is enabled by default.
+#
+# Job dependency graph:
+#   Python:     python-lint ─┬─→ python-test (matrix OS)
+#               python-typecheck ─┘
+#               python-security (parallel, informational)
+#
+#   TypeScript: ts-lint ─┬─→ ts-test (matrix OS)
+#               ts-typecheck ─┘
+#               ts-security (parallel, informational)
+#
+#   C++:        cpp-build-test (matrix OS)
+#               cpp-static-analysis (ubuntu-latest only, parallel)
+
+name: Reusable CI
+
+on:
+  workflow_call:
+    inputs:
+      # ── Language toggles ──────────────────────────────────────────────────
+      enable-python:
+        description: "Run all Python jobs (lint, typecheck, security, test)"
+        type: boolean
+        default: true
+      enable-typescript:
+        description: "Run all TypeScript/JavaScript jobs (lint, typecheck, security, test)"
+        type: boolean
+        default: false
+      enable-cpp:
+        description: "Run all C++ jobs (build+test, static analysis)"
+        type: boolean
+        default: false
+
+      # ── Language versions ─────────────────────────────────────────────────
+      python-version:
+        description: "Python version to pass to actions/setup-python"
+        type: string
+        default: "3.12"
+      node-version:
+        description: "Node.js version to pass to actions/setup-node"
+        type: string
+        default: "20"
+      cpp-standard:
+        description: "C++ standard to pass to CMake (-DCMAKE_CXX_STANDARD)"
+        type: string
+        default: "17"
+
+      # ── Matrix & directories ──────────────────────────────────────────────
+      os-matrix:
+        description: "JSON array of runner OS labels, e.g. '[\"ubuntu-latest\",\"windows-latest\"]'"
+        type: string
+        default: '["ubuntu-latest"]'
+      working-directory:
+        description: "Root directory containing pyproject.toml / package.json / CMakeLists.txt"
+        type: string
+        default: "."
+
+      # ── Test configuration ────────────────────────────────────────────────
+      run-integration-tests:
+        description: "Also run tests/integration/ in the pytest suite (slower)"
+        type: boolean
+        default: false
+      coverage-threshold:
+        description: "Minimum coverage percentage (pytest --cov-fail-under; c8 --lines)"
+        type: number
+        default: 80
+
+# ═══════════════════════════════════════════════════════════════════════════════
+# PYTHON JOBS
+# ═══════════════════════════════════════════════════════════════════════════════
+
+jobs:
+  # ── TypeScript: Prerequisite guard ────────────────────────────────────────
+  ts-guard:
+    name: "TypeScript · Check prerequisites"
+    if: ${{ inputs.enable-typescript }}
+    runs-on: ubuntu-latest
+    outputs:
+      enabled: ${{ steps.check.outputs.enabled }}
+    steps:
+      - uses: actions/checkout@v6
+      - id: check
+        run: |
+          if [ -f package.json ]; then
+            echo "enabled=true" >> $GITHUB_OUTPUT
+          else
+            echo "No package.json found — TypeScript jobs will be skipped"
+            echo "enabled=false" >> $GITHUB_OUTPUT
+          fi
+
+  # ── C++: Prerequisite guard ───────────────────────────────────────────────
+  cpp-guard:
+    name: "C++ · Check prerequisites"
+    if: ${{ inputs.enable-cpp }}
+    runs-on: ubuntu-latest
+    outputs:
+      enabled: ${{ steps.check.outputs.enabled }}
+    steps:
+      - uses: actions/checkout@v6
+      - id: check
+        run: |
+          if [ -f CMakeLists.txt ]; then
+            echo "enabled=true" >> $GITHUB_OUTPUT
+          else
+            echo "No CMakeLists.txt found — C++ jobs will be skipped"
+            echo "enabled=false" >> $GITHUB_OUTPUT
+          fi
+
+  # ── Python: Lint & Format ─────────────────────────────────────────────────
+  python-lint:
+    name: "Python · Lint & Format (ruff)"
+    if: ${{ inputs.enable-python }}
+    runs-on: ubuntu-latest
+    concurrency:
+      group: ${{ github.workflow }}-${{ github.ref }}-python-lint
+      cancel-in-progress: true
+    defaults:
+      run:
+        working-directory: ${{ inputs.working-directory }}
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ inputs.python-version }}
+          cache: pip
+
+      - name: Install ruff
+        run: pip install ruff
+
+      - name: Lint (ruff check)
+        run: ruff check --no-fix .
+
+      - name: Format check (ruff format)
+        run: ruff format --check .
+
+  # ── Python: Type-check ────────────────────────────────────────────────────
+  python-typecheck:
+    name: "Python · Type-check (mypy)"
+    if: ${{ inputs.enable-python }}
+    runs-on: ubuntu-latest
+    concurrency:
+      group: ${{ github.workflow }}-${{ github.ref }}-python-typecheck
+      cancel-in-progress: true
+    defaults:
+      run:
+        working-directory: ${{ inputs.working-directory }}
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ inputs.python-version }}
+          cache: pip
+
+      - name: Install package + dev deps
+        run: pip install -e ".[dev]"
+
+      - name: Type-check (mypy strict)
+        run: mypy src/
+
+  # ── Python: Security ──────────────────────────────────────────────────────
+  python-security:
+    name: "Python · Security scan (pip-audit + bandit)"
+    if: ${{ inputs.enable-python }}
+    runs-on: ubuntu-latest
+    concurrency:
+      group: ${{ github.workflow }}-${{ github.ref }}-python-security
+      cancel-in-progress: true
+    defaults:
+      run:
+        working-directory: ${{ inputs.working-directory }}
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ inputs.python-version }}
+          cache: pip
+
+      - name: Install package + security tools
+        run: pip install -e ".[dev]" pip-audit "bandit[toml]"
+
+      - name: Dependency vulnerability scan (pip-audit)
+        # --strict is intentionally omitted: it would fail when the local project
+        # package cannot be looked up on PyPI (editable install). Real vulnerability
+        # findings still produce a non-zero exit code without --strict.
+        run: pip-audit
+
+      - name: Static security analysis (bandit)
+        # --exit-zero: findings are reported but never block the build.
+        # New projects often have bandit warnings in boilerplate; this lets you
+        # see them without being blocked. Remove --exit-zero once findings are
+        # reviewed and resolved.
+        run: bandit -r src/ -ll -ii --exit-zero
+
+  # ── Python: Tests ─────────────────────────────────────────────────────────
+  python-test:
+    name: "Python · Tests (${{ matrix.os }})"
+    if: ${{ inputs.enable-python }}
+    needs: [python-lint, python-typecheck]
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false   # show all OS failures at once
+      matrix:
+        os: ${{ fromJSON(inputs.os-matrix) }}
+    concurrency:
+      group: ${{ github.workflow }}-${{ github.ref }}-python-test-${{ matrix.os }}
+      cancel-in-progress: true
+    defaults:
+      run:
+        working-directory: ${{ inputs.working-directory }}
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ inputs.python-version }}
+          cache: pip
+
+      - name: Install package + dev deps
+        run: pip install -e ".[dev]"
+
+      - name: Unit tests
+        run: |
+          pytest tests/unit/ \
+            --tb=short \
+            --cov=src \
+            --cov-report=term-missing \
+            --cov-report=xml \
+            --cov-fail-under=${{ inputs.coverage-threshold }} \
+            -q
+
+      - name: Integration tests
+        if: ${{ inputs.run-integration-tests }}
+        run: pytest tests/integration/ --tb=short -q
+
+      - name: Upload coverage report
+        uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: coverage-xml-python-${{ matrix.os }}
+          # working-directory does NOT affect upload-artifact path; must be explicit
+          path: ${{ inputs.working-directory }}/coverage.xml
+          retention-days: 7
+
+# ═══════════════════════════════════════════════════════════════════════════════
+# TYPESCRIPT JOBS
+# ═══════════════════════════════════════════════════════════════════════════════
+
+  # ── TypeScript: Lint & Format ─────────────────────────────────────────────
+  ts-lint:
+    name: "TypeScript · Lint & Format (eslint + prettier)"
+    needs: [ts-guard]
+    if: ${{ inputs.enable-typescript && needs.ts-guard.outputs.enabled == 'true' }}
+    runs-on: ubuntu-latest
+    concurrency:
+      group: ${{ github.workflow }}-${{ github.ref }}-ts-lint
+      cancel-in-progress: true
+    defaults:
+      run:
+        working-directory: ${{ inputs.working-directory }}
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version: ${{ inputs.node-version }}
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Lint (eslint)
+        run: npx eslint .
+
+      - name: Format check (prettier)
+        run: npx prettier --check .
+
+  # ── TypeScript: Type-check ────────────────────────────────────────────────
+  ts-typecheck:
+    name: "TypeScript · Type-check (tsc)"
+    needs: [ts-guard]
+    if: ${{ inputs.enable-typescript && needs.ts-guard.outputs.enabled == 'true' }}
+    runs-on: ubuntu-latest
+    concurrency:
+      group: ${{ github.workflow }}-${{ github.ref }}-ts-typecheck
+      cancel-in-progress: true
+    defaults:
+      run:
+        working-directory: ${{ inputs.working-directory }}
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version: ${{ inputs.node-version }}
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Type-check (tsc --noEmit)
+        run: npx tsc --noEmit
+
+  # ── TypeScript: Security ──────────────────────────────────────────────────
+  ts-security:
+    name: "TypeScript · Security scan (npm audit)"
+    needs: [ts-guard]
+    if: ${{ inputs.enable-typescript && needs.ts-guard.outputs.enabled == 'true' }}
+    runs-on: ubuntu-latest
+    concurrency:
+      group: ${{ github.workflow }}-${{ github.ref }}-ts-security
+      cancel-in-progress: true
+    defaults:
+      run:
+        working-directory: ${{ inputs.working-directory }}
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version: ${{ inputs.node-version }}
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Dependency vulnerability scan (npm audit)
+        # continue-on-error: findings are surfaced but don't block the build.
+        # Resolve by upgrading packages or adding an .npmrc audit exception.
+        run: npm audit --audit-level=high
+        continue-on-error: true
+
+  # ── TypeScript: Tests ─────────────────────────────────────────────────────
+  ts-test:
+    name: "TypeScript · Tests (${{ matrix.os }})"
+    if: ${{ inputs.enable-typescript && needs.ts-guard.outputs.enabled == 'true' }}
+    needs: [ts-guard, ts-lint, ts-typecheck]
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: ${{ fromJSON(inputs.os-matrix) }}
+    concurrency:
+      group: ${{ github.workflow }}-${{ github.ref }}-ts-test-${{ matrix.os }}
+      cancel-in-progress: true
+    defaults:
+      run:
+        working-directory: ${{ inputs.working-directory }}
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version: ${{ inputs.node-version }}
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run tests
+        # Delegates to the `test` script in package.json.
+        # If the project uses c8/nyc for coverage, add:
+        #   npx c8 --lines ${{ inputs.coverage-threshold }} npm test
+        # or configure coverage thresholds in vitest.config.ts / jest.config.ts.
+        run: npm test
+
+      - name: Upload coverage report
+        uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: coverage-xml-ts-${{ matrix.os }}
+          path: ${{ inputs.working-directory }}/coverage/
+          retention-days: 7
+
+# ═══════════════════════════════════════════════════════════════════════════════
+# C++ JOBS
+# ═══════════════════════════════════════════════════════════════════════════════
+
+  # ── C++: Build & Test ─────────────────────────────────────────────────────
+  cpp-build-test:
+    name: "C++ · Build & Test (${{ matrix.os }})"
+    needs: [cpp-guard]
+    if: ${{ inputs.enable-cpp && needs.cpp-guard.outputs.enabled == 'true' }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: ${{ fromJSON(inputs.os-matrix) }}
+        include:
+          # Select the appropriate CMake generator per OS.
+          # gcc (Linux), clang/Xcode (macOS), MSVC (Windows) are picked up
+          # automatically by the runner environment.
+          - os: ubuntu-latest
+            cmake-generator: "Unix Makefiles"
+          - os: macos-latest
+            cmake-generator: "Unix Makefiles"
+          - os: windows-latest
+            cmake-generator: "Visual Studio 17 2022"
+    concurrency:
+      group: ${{ github.workflow }}-${{ github.ref }}-cpp-build-test-${{ matrix.os }}
+      cancel-in-progress: true
+    defaults:
+      run:
+        working-directory: ${{ inputs.working-directory }}
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Configure (cmake)
+        run: |
+          cmake -B build \
+            -G "${{ matrix.cmake-generator }}" \
+            -DCMAKE_CXX_STANDARD=${{ inputs.cpp-standard }} \
+            -DCMAKE_BUILD_TYPE=Release
+
+      - name: Build
+        run: cmake --build build --config Release
+
+      - name: Test (ctest)
+        run: ctest --test-dir build --output-on-failure --build-config Release
+
+  # ── C++: Static Analysis ──────────────────────────────────────────────────
+  cpp-static-analysis:
+    name: "C++ · Static analysis (cppcheck)"
+    needs: [cpp-guard]
+    if: ${{ inputs.enable-cpp && needs.cpp-guard.outputs.enabled == 'true' }}
+    runs-on: ubuntu-latest   # cppcheck is Linux-only in this workflow
+    concurrency:
+      group: ${{ github.workflow }}-${{ github.ref }}-cpp-static-analysis
+      cancel-in-progress: true
+    defaults:
+      run:
+        working-directory: ${{ inputs.working-directory }}
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Install cppcheck
+        run: sudo apt-get install -y cppcheck
+
+      - name: Static analysis (cppcheck)
+        run: |
+          cppcheck src/ \
+            --std=c++${{ inputs.cpp-standard }} \
+            --enable=warning,style,performance,portability \
+            --error-exitcode=1 \
+            --suppress=missingIncludeSystem \
+            -q
