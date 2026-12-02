@@ -1,10 +1,11 @@
 # Parameters for every dataset source and runnable experiment. DVC tracks this file:
 # changing a value marks the stages that read it as out of date.
 
-# Datasets fetched from Hugging Face. Pin `revision` to the commit that `ir fetch`
-# records in data/<name>/source.json once a first run on `main` has resolved it.
+# kind huggingface: `revision` is a dataset commit hash.
+# kind tgpp: 3GPP specifications at explicit versions, parsed into clauses.
 sources:
   telco_dpr:
+    kind: huggingface
     base_url: https://huggingface.co
     repo: thainasaraiva/Telco-DPR
     revision: 487c88f90b769efc189caf6ae50886e38eef9f7e
@@ -14,6 +15,13 @@ sources:
       - corpus/extended-00000-of-00001.parquet
       - queries/queries-00000-of-00001.parquet
       - relevant_docs/test-00000-of-00001.parquet
+  nas_specs:
+    kind: tgpp
+    base_url: https://www.3gpp.org/ftp/Specs/archive
+    specs:
+      # Last version of Releases 15-18 listed in the archive on 2 Dec 2026 (24.301: among those checked).
+      "24.501": ["15.7.0", "16.15.0", "17.18.1", "18.14.0"]
+      "24.301": ["15.8.0", "16.9.0", "17.12.0", "18.9.0"]
 
 # One key per experiment id; experiments/<id>.yaml holds the hypothesis and decision rule.
 runs:

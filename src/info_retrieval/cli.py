@@ -40,7 +40,16 @@ def _write_json(path: Path, obj: object) -> None:
 def cmd_fetch(name: str) -> None:
     spec = yaml.safe_load(PARAMS.read_text(encoding="utf-8"))["sources"][name]
     record = sources.fetch(name, spec, Path("data"))
-    print(f"{name}: " + "  ".join(f"{k}={v}" for k, v in record.items()))
+    record["manifest sha256"] = hashing.sha256_json(hashing.build_manifest(Path("data") / name))
+    _write_json(RESULTS / "sources" / f"{name}.json", record)
+    print(f"{name}: {_source_line(record)}")
+
+
+def _source_line(record: dict[str, Any]) -> str:
+    if record["kind"] == "tgpp":
+        return f"{len(record['documents'])} documents, {record['clauses']} clauses"
+    commit = record["commit"][:12]
+    return f"{record['documents']} documents, {record['queries']} queries, commit {commit}"
 
 
 def cmd_manifest(run_id: str) -> None:
@@ -121,6 +130,8 @@ def status_rows() -> list[tuple[str, str, str, str]]:
 
 
 def cmd_status() -> None:
+    for path in sorted((RESULTS / "sources").glob("*.json")):
+        print(f"source {path.stem}: {_source_line(json.loads(path.read_text(encoding='utf-8')))}")
     rows = [("experiment", "status", "pipeline", "result or decision rule"), *status_rows()]
     widths = [max(len(r[i]) for r in rows) for i in range(3)]
     for row in rows:

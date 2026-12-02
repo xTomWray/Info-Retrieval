@@ -13,6 +13,7 @@ dependencies = [
     "dvc>=3.60",
     "ir-measures>=0.4",
     "pyarrow>=15",
+    "python-docx>=1.2",
     "pyyaml>=6.0",
 ]
 
@@ -60,7 +61,7 @@ python_version = "3.12"
 mypy_path = ["src"]
 
 [[tool.mypy.overrides]]
-module = ["bm25s.*", "ir_measures.*", "pyarrow.*"]
+module = ["bm25s.*", "docx.*", "ir_measures.*", "pyarrow.*"]
 ignore_missing_imports = true
 
 # ── Pytest ────────────────────────────────────────────────────────────────────

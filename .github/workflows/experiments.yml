@@ -36,7 +36,6 @@ jobs:
       - name: Status
         run: |
           uv run ir status
-          cat data/*/source.json
       - name: Commit the record
         run: |
           git add dvc.lock results
