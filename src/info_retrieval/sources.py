@@ -21,12 +21,22 @@ from info_retrieval import specdoc
 Rows = list[dict[str, Any]]
 
 
+USER_AGENT = "info-retrieval/0.1 (research; https://github.com/xTomWray/Info-Retrieval)"
+
+
+def _get(url: str) -> bytes:
+    """Read a URL built from tracked parameters. Some servers refuse the default agent."""
+    request = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})  # noqa: S310
+    with urllib.request.urlopen(request) as response:  # noqa: S310
+        payload: bytes = response.read()
+    return payload
+
+
 def resolve_commit(base_url: str, repo: str, revision: str) -> str:
     """Ask the hub which commit a revision points to; fall back to the revision itself."""
     url = f"{base_url}/api/datasets/{repo}/revision/{revision}"
     try:
-        with urllib.request.urlopen(url) as response:  # noqa: S310 - URL built from tracked params
-            return str(json.load(response)["sha"])
+        return str(json.loads(_get(url))["sha"])
     except (OSError, KeyError, ValueError):
         return revision
 
@@ -37,8 +47,7 @@ def download(base_url: str, repo: str, revision: str, files: list[str], dest: Pa
     commit = resolve_commit(base_url, repo, revision)
     for name in files:
         url = f"{base_url}/datasets/{repo}/resolve/{commit}/{name}"
-        with urllib.request.urlopen(url) as response:  # noqa: S310 - URL built from tracked params
-            (dest / Path(name).name).write_bytes(response.read())
+        (dest / Path(name).name).write_bytes(_get(url))
     return commit
 
 
@@ -123,8 +132,7 @@ def _fetch_tgpp(spec: dict[str, Any], out: Path) -> dict[str, Any]:
     for number, versions in spec["specs"].items():
         for version in versions:
             url = tgpp_url(spec["base_url"], number, version)
-            with urllib.request.urlopen(url) as response:  # noqa: S310 - URL built from tracked params
-                payload = response.read()
+            payload = _get(url)
             (out / "raw" / url.rsplit("/", 1)[1]).write_bytes(payload)
             archive = zipfile.ZipFile(io.BytesIO(payload))
             members = sorted(n for n in archive.namelist() if n.lower().endswith(".docx"))
