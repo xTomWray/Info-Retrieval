@@ -14,8 +14,8 @@ research goal:
   experiment: smoke
   description: The manifest, retrieve and evaluate stages run end to end and are deterministic.
 implementation:
-  commit: c563a283dcce615c58d613eca672e5144ea75873
-  uncommitted changes: true
+  commit: f8b9e9788776aa3634b355ed483935f966e0892c
+  uncommitted code changes: false
 method:
   retrieval:
     name: bm25s

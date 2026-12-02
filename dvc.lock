@@ -31,8 +31,8 @@ stages:
     outs:
     - path: results/smoke/metadata.yaml
       hash: md5
-      md5: 2c5c6d61fff98b82539cfae5438f3343
-      size: 856
+      md5: 9b6638e8e4a4bdf7400a44d8324e5c8c
+      size: 862
     - path: results/smoke/run.trec
       hash: md5
       md5: 1903e4dcc68bce76c42494a1dc1661cc
