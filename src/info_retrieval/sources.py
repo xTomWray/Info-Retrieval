@@ -16,14 +16,23 @@ import pyarrow.parquet as pq
 Rows = list[dict[str, Any]]
 
 
-def download(base_url: str, repo: str, revision: str, files: list[str], dest: Path) -> str:
-    """Fetch ``files`` into ``dest`` and return the commit the revision resolved to."""
-    dest.mkdir(parents=True, exist_ok=True)
-    commit = "unknown"
-    for name in files:
-        url = f"{base_url}/datasets/{repo}/resolve/{revision}/{name}"
+def resolve_commit(base_url: str, repo: str, revision: str) -> str:
+    """Ask the hub which commit a revision points to; fall back to the revision itself."""
+    url = f"{base_url}/api/datasets/{repo}/revision/{revision}"
+    try:
         with urllib.request.urlopen(url) as response:  # noqa: S310 - URL built from tracked params
-            commit = response.headers.get("X-Repo-Commit") or commit
+            return str(json.load(response)["sha"])
+    except (OSError, KeyError, ValueError):
+        return revision
+
+
+def download(base_url: str, repo: str, revision: str, files: list[str], dest: Path) -> str:
+    """Fetch ``files`` into ``dest`` at one resolved commit and return that commit."""
+    dest.mkdir(parents=True, exist_ok=True)
+    commit = resolve_commit(base_url, repo, revision)
+    for name in files:
+        url = f"{base_url}/datasets/{repo}/resolve/{commit}/{name}"
+        with urllib.request.urlopen(url) as response:  # noqa: S310 - URL built from tracked params
             (dest / Path(name).name).write_bytes(response.read())
     return commit
 

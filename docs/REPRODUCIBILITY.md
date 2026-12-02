@@ -24,6 +24,12 @@ ir status
 
 `dvc status` reports nothing when the working tree matches `dvc.lock`.
 
+## Independent rerun
+
+The Experiments workflow runs `dvc repro` on a clean GitHub runner for every pull request that
+touches the pipeline, then commits `dvc.lock` and `results/` to the branch as `github-actions[bot]`.
+A result committed that way was produced from the lockfile alone, not on a developer machine.
+
 ## Before reporting a number
 
 - [ ] The commit is pushed and `metadata.yaml` shows no uncommitted code changes

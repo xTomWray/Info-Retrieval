@@ -85,7 +85,10 @@ def test_fetch_and_convert_telco_dpr(tmp_path: Path, monkeypatch: pytest.MonkeyP
 
     from info_retrieval import sources
 
-    remote = tmp_path / "remote" / "datasets" / "org" / "repo" / "resolve" / "main"
+    api = tmp_path / "remote" / "api" / "datasets" / "org" / "repo" / "revision"
+    api.mkdir(parents=True)
+    (api / "main").write_text('{"sha": "abc123"}')
+    remote = tmp_path / "remote" / "datasets" / "org" / "repo" / "resolve" / "abc123"
     tables = {
         "corpus/corpus-00000-of-00001.parquet": [
             {"id": "d1", "text": "alpha", "Section_name": "1", "Table": None, "Table_summary": None}
@@ -114,6 +117,8 @@ def test_fetch_and_convert_telco_dpr(tmp_path: Path, monkeypatch: pytest.MonkeyP
     cli.main(["fetch", "src"])
     out = tmp_path / "data" / "src"
     record = json.loads((out / "source.json").read_text())
+    assert record["commit"] == "abc123"
+    assert sources.resolve_commit(spec["base_url"], "org/repo", "gone") == "gone"
     assert record["documents"] == 2 and record["queries"] == 1 and record["text_fallbacks"] == 1
     assert collection.read_jsonl_texts(out / "corpus.jsonl") == {"d1": "alpha", "d2": "sum"}
     assert collection.read_qrels(out / "qrels.tsv") == {"q1": {"d1": 1}}
