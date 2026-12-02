@@ -1,7 +1,8 @@
 name: Experiments
 
 # Runs the DVC pipeline on a clean runner and keeps the outputs as an artifact.
-# Start it from the Actions tab, or by pushing a tag named run/<anything>.
+# Runs on every pull request that touches the pipeline, and on demand from the Actions tab.
+# All stages are CPU-only today; restrict the targets here once GPU stages are added.
 on:
   workflow_dispatch:
     inputs:
@@ -9,8 +10,8 @@ on:
         description: "DVC target, e.g. evaluate@e0_telco_dpr_bm25 (empty = everything)"
         required: false
         default: ""
-  push:
-    tags: ["run/**"]
+  pull_request:
+    paths: ["params.yaml", "dvc.yaml", "src/**", "experiments/**", "uv.lock", ".github/workflows/experiments.yml"]
 
 jobs:
   repro:

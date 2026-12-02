@@ -4,7 +4,7 @@
 
 | Item | Where |
 |---|---|
-| Code version | git commit; also written to `results/<id>/metadata.yaml` with an uncommitted-changes flag |
+| Code version | git commit; also written to `results/<id>/metadata.yaml` with a flag for uncommitted code changes |
 | Parameters | `params.yaml` (git); the values each stage read are copied into `dvc.lock` |
 | Input and output hashes of every stage | `dvc.lock` (git) |
 | Per-file hashes of the dataset | `results/<id>/manifest.json` (git) |
@@ -26,7 +26,7 @@ ir status
 
 ## Before reporting a number
 
-- [ ] The commit is pushed and `metadata.yaml` shows no uncommitted changes
+- [ ] The commit is pushed and `metadata.yaml` shows no uncommitted code changes
 - [ ] `dvc status` is clean at that commit
 - [ ] The dataset revision in `params.yaml` is a commit hash, not `main`
 - [ ] `experiments/<id>.yaml` states the decision rule written before the run
