@@ -7,7 +7,7 @@ sources:
   telco_dpr:
     base_url: https://huggingface.co
     repo: thainasaraiva/Telco-DPR
-    revision: main
+    revision: 487c88f90b769efc189caf6ae50886e38eef9f7e
     converter: telco_dpr
     files:
       - corpus/corpus-00000-of-00001.parquet
