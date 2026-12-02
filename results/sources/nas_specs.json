@@ -1,0 +1,111 @@
+{
+  "clauses": 6613,
+  "documents": [
+    {
+      "characters": 1354037,
+      "clauses": 862,
+      "empty_clauses": 170,
+      "files": [
+        "24501-f70.docx"
+      ],
+      "other_files": [],
+      "repeated_numbers": 0,
+      "spec": "24.501",
+      "tables": 264,
+      "version": "15.7.0"
+    },
+    {
+      "characters": 2281209,
+      "clauses": 1087,
+      "empty_clauses": 214,
+      "files": [
+        "24501-gf0.docx"
+      ],
+      "other_files": [],
+      "repeated_numbers": 0,
+      "spec": "24.501",
+      "tables": 323,
+      "version": "16.15.0"
+    },
+    {
+      "characters": 3136890,
+      "clauses": 1242,
+      "empty_clauses": 234,
+      "files": [
+        "24501-hi1.docx"
+      ],
+      "other_files": [],
+      "repeated_numbers": 1,
+      "spec": "24.501",
+      "tables": 440,
+      "version": "17.18.1"
+    },
+    {
+      "characters": 3835386,
+      "clauses": 1345,
+      "empty_clauses": 238,
+      "files": [
+        "24501-ie0.docx"
+      ],
+      "other_files": [],
+      "repeated_numbers": 1,
+      "spec": "24.501",
+      "tables": 542,
+      "version": "18.14.0"
+    },
+    {
+      "characters": 0,
+      "clauses": 0,
+      "empty_clauses": 0,
+      "files": [],
+      "other_files": [
+        "24301-f80.doc"
+      ],
+      "repeated_numbers": 0,
+      "spec": "24.301",
+      "tables": 0,
+      "version": "15.8.0"
+    },
+    {
+      "characters": 0,
+      "clauses": 0,
+      "empty_clauses": 0,
+      "files": [],
+      "other_files": [
+        "24301-g90.doc"
+      ],
+      "repeated_numbers": 0,
+      "spec": "24.301",
+      "tables": 0,
+      "version": "16.9.0"
+    },
+    {
+      "characters": 1854881,
+      "clauses": 1032,
+      "empty_clauses": 148,
+      "files": [
+        "24301-hc0.docx"
+      ],
+      "other_files": [],
+      "repeated_numbers": 0,
+      "spec": "24.301",
+      "tables": 241,
+      "version": "17.12.0"
+    },
+    {
+      "characters": 1945737,
+      "clauses": 1045,
+      "empty_clauses": 147,
+      "files": [
+        "24301-i90.docx"
+      ],
+      "other_files": [],
+      "repeated_numbers": 0,
+      "spec": "24.301",
+      "tables": 251,
+      "version": "18.9.0"
+    }
+  ],
+  "kind": "tgpp",
+  "manifest sha256": "089758d0700fb7e59fe9843cdbe9b636609ec9ada4d22e68fbb9e37f458cccd7"
+}
