@@ -31,7 +31,7 @@ stages:
     outs:
     - path: results/smoke/metadata.yaml
       hash: md5
-      md5: 133087381350e08bcb5bb5e368c0b088
+      md5: f9c2625f602593f397b09ecdff661850
       size: 875
     - path: results/smoke/run.trec
       hash: md5
@@ -98,7 +98,7 @@ stages:
         sources.telco_dpr:
           base_url: https://huggingface.co
           repo: thainasaraiva/Telco-DPR
-          revision: main
+          revision: 487c88f90b769efc189caf6ae50886e38eef9f7e
           converter: telco_dpr
           files:
           - corpus/corpus-00000-of-00001.parquet
@@ -108,16 +108,16 @@ stages:
     outs:
     - path: data/telco_dpr
       hash: md5
-      md5: 1adec3e104633da0c74e0e92aa0ee8c9.dir
-      size: 19047706
+      md5: 0dc0e96d6b526872f8ca91c5c92a7392.dir
+      size: 19047742
       nfiles: 8
   manifest@e0_telco_dpr_bm25:
     cmd: ir manifest e0_telco_dpr_bm25
     deps:
     - path: data/telco_dpr
       hash: md5
-      md5: 1adec3e104633da0c74e0e92aa0ee8c9.dir
-      size: 19047706
+      md5: 0dc0e96d6b526872f8ca91c5c92a7392.dir
+      size: 19047742
       nfiles: 8
     - path: src/info_retrieval/hashing.py
       hash: md5
@@ -126,7 +126,7 @@ stages:
     outs:
     - path: results/e0_telco_dpr_bm25/manifest.json
       hash: md5
-      md5: 9fa315b5810df68dd1dc3a55978862d5
+      md5: 465a51fc959627ca84b0a2291c1e1d97
       size: 1098
   retrieve@e0_telco_dpr_bm25:
     cmd: ir retrieve e0_telco_dpr_bm25
@@ -159,8 +159,8 @@ stages:
     outs:
     - path: results/e0_telco_dpr_bm25/metadata.yaml
       hash: md5
-      md5: 41a1b6dccadacd59675c902078849c9c
-      size: 1053
+      md5: 2142d6cebe956296e5c739e1fca61104
+      size: 1089
     - path: results/e0_telco_dpr_bm25/run.trec
       hash: md5
       md5: be9d00852b6b752e0994c3d92ef0380a
