@@ -5,8 +5,8 @@ stages:
     deps:
     - path: src/info_retrieval/bm25.py
       hash: md5
-      md5: 64136b83516a4fb0d2ac6c1f6d1a9959
-      size: 948
+      md5: 588f173de80d3cb840057fe7c63b9459
+      size: 1268
     - path: src/info_retrieval/collection.py
       hash: md5
       md5: a5f75784155133753c3c9bb64e2c01ef
@@ -31,7 +31,7 @@ stages:
     outs:
     - path: results/smoke/metadata.yaml
       hash: md5
-      md5: 36ed8382b3c083ccab63b7d3472b5fd2
+      md5: 133087381350e08bcb5bb5e368c0b088
       size: 875
     - path: results/smoke/run.trec
       hash: md5
@@ -141,8 +141,8 @@ stages:
       size: 95657
     - path: src/info_retrieval/bm25.py
       hash: md5
-      md5: 64136b83516a4fb0d2ac6c1f6d1a9959
-      size: 948
+      md5: 588f173de80d3cb840057fe7c63b9459
+      size: 1268
     - path: src/info_retrieval/collection.py
       hash: md5
       md5: a5f75784155133753c3c9bb64e2c01ef
@@ -159,11 +159,11 @@ stages:
     outs:
     - path: results/e0_telco_dpr_bm25/metadata.yaml
       hash: md5
-      md5: cfc1d4f217c46c3868daf28c715625fb
+      md5: 41a1b6dccadacd59675c902078849c9c
       size: 1053
     - path: results/e0_telco_dpr_bm25/run.trec
       hash: md5
-      md5: 04353383398446f889e8baaf6c4b2ea0
+      md5: be9d00852b6b752e0994c3d92ef0380a
       size: 557250
   evaluate@e0_telco_dpr_bm25:
     cmd: ir evaluate e0_telco_dpr_bm25
@@ -174,7 +174,7 @@ stages:
       size: 39748
     - path: results/e0_telco_dpr_bm25/run.trec
       hash: md5
-      md5: 04353383398446f889e8baaf6c4b2ea0
+      md5: be9d00852b6b752e0994c3d92ef0380a
       size: 557250
     - path: src/info_retrieval/evaluate.py
       hash: md5
@@ -191,9 +191,9 @@ stages:
     outs:
     - path: results/e0_telco_dpr_bm25/metrics.json
       hash: md5
-      md5: bdc7eeee3ad7d1f3b9a5f07b6f54d811
+      md5: 7d7c83d6512889c88313fdfa0c35e004
       size: 123
     - path: results/e0_telco_dpr_bm25/per_query.jsonl
       hash: md5
-      md5: d383342e6c938e78b100eb79a6356e0b
-      size: 236180
+      md5: 1b762bc2ead3b907c0bc345dabcdb580
+      size: 236172
