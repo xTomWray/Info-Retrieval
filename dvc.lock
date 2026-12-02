@@ -31,8 +31,8 @@ stages:
     outs:
     - path: results/smoke/metadata.yaml
       hash: md5
-      md5: 9b6638e8e4a4bdf7400a44d8324e5c8c
-      size: 862
+      md5: 36ed8382b3c083ccab63b7d3472b5fd2
+      size: 875
     - path: results/smoke/run.trec
       hash: md5
       md5: 1903e4dcc68bce76c42494a1dc1661cc
@@ -86,3 +86,114 @@ stages:
       hash: md5
       md5: 5c22c3edb32af89c6daeeade319dc7b0
       size: 372
+  fetch@telco_dpr:
+    cmd: ir fetch telco_dpr
+    deps:
+    - path: src/info_retrieval/sources.py
+      hash: md5
+      md5: 8b724b8ff1888f00c26b9fd9ce4d4d32
+      size: 4078
+    params:
+      params.yaml:
+        sources.telco_dpr:
+          base_url: https://huggingface.co
+          repo: thainasaraiva/Telco-DPR
+          revision: main
+          converter: telco_dpr
+          files:
+          - corpus/corpus-00000-of-00001.parquet
+          - corpus/extended-00000-of-00001.parquet
+          - queries/queries-00000-of-00001.parquet
+          - relevant_docs/test-00000-of-00001.parquet
+    outs:
+    - path: data/telco_dpr
+      hash: md5
+      md5: 1adec3e104633da0c74e0e92aa0ee8c9.dir
+      size: 19047706
+      nfiles: 8
+  manifest@e0_telco_dpr_bm25:
+    cmd: ir manifest e0_telco_dpr_bm25
+    deps:
+    - path: data/telco_dpr
+      hash: md5
+      md5: 1adec3e104633da0c74e0e92aa0ee8c9.dir
+      size: 19047706
+      nfiles: 8
+    - path: src/info_retrieval/hashing.py
+      hash: md5
+      md5: ac2cd9ace9762dfd83c4331123cd4ac3
+      size: 1424
+    outs:
+    - path: results/e0_telco_dpr_bm25/manifest.json
+      hash: md5
+      md5: 9fa315b5810df68dd1dc3a55978862d5
+      size: 1098
+  retrieve@e0_telco_dpr_bm25:
+    cmd: ir retrieve e0_telco_dpr_bm25
+    deps:
+    - path: data/telco_dpr/corpus.jsonl
+      hash: md5
+      md5: 4b71a27861d5a867a3e5a66a7f5e4b9a
+      size: 13486441
+    - path: data/telco_dpr/queries.jsonl
+      hash: md5
+      md5: 3cb3d5199c6aab3e62d1dc02b6bd0d3c
+      size: 95657
+    - path: src/info_retrieval/bm25.py
+      hash: md5
+      md5: 64136b83516a4fb0d2ac6c1f6d1a9959
+      size: 948
+    - path: src/info_retrieval/collection.py
+      hash: md5
+      md5: a5f75784155133753c3c9bb64e2c01ef
+      size: 1878
+    params:
+      params.yaml:
+        runs.e0_telco_dpr_bm25.bm25:
+          k1: 1.5
+          b: 0.75
+          method: lucene
+          stopwords: en
+        runs.e0_telco_dpr_bm25.data: data/telco_dpr
+        runs.e0_telco_dpr_bm25.k: 10
+    outs:
+    - path: results/e0_telco_dpr_bm25/metadata.yaml
+      hash: md5
+      md5: cfc1d4f217c46c3868daf28c715625fb
+      size: 1053
+    - path: results/e0_telco_dpr_bm25/run.trec
+      hash: md5
+      md5: 04353383398446f889e8baaf6c4b2ea0
+      size: 557250
+  evaluate@e0_telco_dpr_bm25:
+    cmd: ir evaluate e0_telco_dpr_bm25
+    deps:
+    - path: data/telco_dpr/qrels.tsv
+      hash: md5
+      md5: 6166993853b5c0af50784fd23d600b97
+      size: 39748
+    - path: results/e0_telco_dpr_bm25/run.trec
+      hash: md5
+      md5: 04353383398446f889e8baaf6c4b2ea0
+      size: 557250
+    - path: src/info_retrieval/evaluate.py
+      hash: md5
+      md5: f90173d89386086f3a5827e2d511eb62
+      size: 814
+    params:
+      params.yaml:
+        runs.e0_telco_dpr_bm25.measures:
+        - Success@1
+        - Success@5
+        - Success@10
+        - RR@10
+        - nDCG@10
+    outs:
+    - path: results/e0_telco_dpr_bm25/metrics.json
+      hash: md5
+      md5: bdc7eeee3ad7d1f3b9a5f07b6f54d811
+      size: 123
+    - path: results/e0_telco_dpr_bm25/per_query.jsonl
+      hash: md5
+      md5: d383342e6c938e78b100eb79a6356e0b
+      size: 236180

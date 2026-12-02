@@ -1,7 +1,7 @@
 tag: smoke
 platform:
-  operating system: Linux-6.18.44-fc-v1098-x86_64-with-glibc2.39
-  python: 3.13.18
+  operating system: Linux-7.0.0-1020-azure-x86_64-with-glibc2.43
+  python: 3.12.16
   libraries:
     info-retrieval: 0.1.0
     bm25s: 0.3.17
@@ -14,7 +14,7 @@ research goal:
   experiment: smoke
   description: The manifest, retrieve and evaluate stages run end to end and are deterministic.
 implementation:
-  commit: f8b9e9788776aa3634b355ed483935f966e0892c
+  commit: 921ca29b7d8385ca096259e31dbc7b923361e5f4
   uncommitted code changes: false
 method:
   retrieval:
@@ -25,7 +25,7 @@ method:
     method: lucene
     stopwords: en
 actor:
-  name: Claude
+  name: github-actions[bot]
 data:
   collection: tests/fixtures/toy
   source: committed fixture
