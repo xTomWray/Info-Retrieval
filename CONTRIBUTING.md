@@ -6,8 +6,8 @@ Thank you for contributing to this project. Please read this document before ope
 
 ## Before You Start
 
-Read [docs/ONBOARDING.md](docs/ONBOARDING.md) first — it covers environment setup, the CI pipeline,
-and lab communication conventions. Come back here once you can run `make test` successfully.
+Run `make dev` to install the package, dev dependencies, and pre-commit hooks, then confirm that
+`make check` and `make test` pass.
 
 ---
 
@@ -62,8 +62,6 @@ Style is enforced automatically by pre-commit hooks (run `make dev` to install t
 | Language | Formatter | Linter | Type checker |
 |---|---|---|---|
 | Python | `ruff format` | `ruff check` | `mypy --strict` |
-| TypeScript | `prettier` | `eslint` | `tsc --noEmit` |
-| C++ | `clang-format` | — | — |
 
 Run all checks locally before pushing:
 
@@ -87,7 +85,6 @@ approval. Rules:
 
 ## Getting Help
 
-- Check [docs/ONBOARDING.md](docs/ONBOARDING.md) for common first-week problems
 - Search existing GitHub issues before opening a new one
-- Ask in the lab Slack/Teams channel (see ONBOARDING.md for the link)
+- Ask in the lab Slack/Teams channel
 - Tag your supervisor on the issue if it's blocking research progress

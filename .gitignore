@@ -8,6 +8,11 @@ venv/
 dist/
 build/
 *.egg
+.coverage
+coverage.xml
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
 
 # ── ML artifacts ──────────────────────────────────────────────────────────────
 outputs/
@@ -24,25 +29,6 @@ data/raw/*
 data/processed/*
 !data/raw/.gitkeep
 !data/processed/.gitkeep
-
-# ── TypeScript / Node ─────────────────────────────────────────────────────────
-node_modules/
-dist/
-.next/
-coverage/
-*.tsbuildinfo
-.npm/
-
-# ── C++ / CMake ───────────────────────────────────────────────────────────────
-build/
-cmake-build-*/
-*.o
-*.a
-*.so
-CMakeFiles/
-CMakeCache.txt
-CTestTestfile.cmake
-_deps/
 
 # ── Notebooks ─────────────────────────────────────────────────────────────────
 .ipynb_checkpoints/

@@ -33,22 +33,3 @@ repos:
     rev: 0.7.1
     hooks:
       - id: nbstripout
-
-  # ── TypeScript (uncomment if package.json is active) ────────────────────────
-  # - repo: https://github.com/pre-commit/mirrors-eslint
-  #   rev: v8.57.0
-  #   hooks:
-  #     - id: eslint
-  #       files: \.[jt]sx?$
-  #       types: [file]
-  #       additional_dependencies:
-  #         - eslint
-  #         - "@typescript-eslint/eslint-plugin"
-  #         - "@typescript-eslint/parser"
-
-  # ── C++ (uncomment if CMakeLists.txt is active) ──────────────────────────────
-  # - repo: https://github.com/pre-commit/mirrors-clang-format
-  #   rev: v18.1.6
-  #   hooks:
-  #     - id: clang-format
-  #       types_or: [c, c++]
