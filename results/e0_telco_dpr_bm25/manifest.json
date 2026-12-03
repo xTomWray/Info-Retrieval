@@ -1,15 +1,19 @@
 {
   "corpus.jsonl": {
-    "bytes": 13486441,
-    "sha256": "52f6f977032aa564cb3281887effa9344105133475d54d39f4b3489b3343ffcf"
+    "bytes": 25485804,
+    "sha256": "af7ebd594f80b0e308011724eb144cc9cdac2b430858e8fc7a50919041b4c01c"
   },
   "qrels.tsv": {
     "bytes": 39748,
     "sha256": "c4beed0ee82c1c67457126efea66f64dde3f9532d3bea75b63a82cc84e8f28d6"
   },
+  "qrels_train.tsv": {
+    "bytes": 92568,
+    "sha256": "25abc84d935a1582169bbea433ab709dd0c03eb3a3b7409b5b35b316b47b97d3"
+  },
   "queries.jsonl": {
-    "bytes": 95657,
-    "sha256": "5caa0f729b61f591ff93bd7601da2af9d0a6a285945b2b29d6cbff9e374a3c53"
+    "bytes": 317019,
+    "sha256": "50e44019f4e533e283dd1ab0a1af7d29ea36eee1a2987b15c5791cdb6b88ac40"
   },
   "raw/corpus-00000-of-00001.parquet": {
     "bytes": 585199,
@@ -27,8 +31,12 @@
     "bytes": 31345,
     "sha256": "7c267e79a9346c5f42088886dc36d9c5ec653adbd8be7f030b9bfdeb1d909469"
   },
+  "raw/train-00000-of-00001.parquet": {
+    "bytes": 65872,
+    "sha256": "85f7d52f4251fa1dbb11fdc8a1d20de7d373d7f98061183e9aab1b77c9704b2d"
+  },
   "source.json": {
-    "bytes": 259,
-    "sha256": "fb9535715bca1fd324000f10084656fb577ab7dda69b1e6164520bf77209f768"
+    "bytes": 358,
+    "sha256": "b6678fe5433b06e12d20749980dbec8d54e0dea4944c9b50eab1aecb99b3a7bb"
   }
 }

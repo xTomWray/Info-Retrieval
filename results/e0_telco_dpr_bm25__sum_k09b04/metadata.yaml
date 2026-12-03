@@ -1,0 +1,49 @@
+tag: e0_telco_dpr_bm25__sum_k09b04
+platform:
+  operating system: Linux-7.0.0-1020-azure-x86_64-with-glibc2.43
+  python: 3.12.16
+  libraries:
+    info-retrieval: 0.1.0
+    bm25s: 0.3.17
+    ir-measures: 0.4.3
+    pytrec-eval-terrier: 0.5.11
+    numpy: 2.5.5
+    scipy: 1.18.1
+    dvc: 3.67.1
+research goal:
+  experiment: e0_telco_dpr_bm25__sum_k09b04
+  description: This harness reproduces the BM25 retrieval numbers reported for Telco-DPR.
+implementation:
+  commit: 25aa4bccb1d1f31be3277119ab9359e3f4aba42b
+  uncommitted code changes: false
+method:
+  retrieval:
+    name: bm25s
+    k: 10
+    fields:
+    - text
+    - table_summary
+    k1: 0.9
+    b: 0.4
+    method: lucene
+    stopwords: en
+    stemmer: null
+actor:
+  name: github-actions[bot]
+data:
+  collection: data/telco_dpr
+  source:
+    commit: 487c88f90b769efc189caf6ae50886e38eef9f7e
+    documents: 14654
+    empty_text: 11
+    kind: huggingface
+    queries: 1741
+    repo: thainasaraiva/Telco-DPR
+    revision: 487c88f90b769efc189caf6ae50886e38eef9f7e
+    table_summaries: 283
+    test_qrels: 523
+    test_queries: 523
+    train_qrels: 1218
+    train_queries: 1218
+  manifest sha256: df2629ac5002d76834d5f1f3443f2c5106db4c1404a7b1d07da5ccca8e6e2cdb
+  params sha256: 766fcc5a492e31038df72e0ed4180af74cd3d39bc3d627366f628762887df9ba
