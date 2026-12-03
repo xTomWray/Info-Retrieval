@@ -30,6 +30,14 @@ The Experiments workflow runs `dvc repro` on a clean GitHub runner for every pul
 touches the pipeline, then commits `dvc.lock` and `results/` to the branch as `github-actions[bot]`.
 A result committed that way was produced from the lockfile alone, not on a developer machine.
 
+The runner is fresh but its DVC cache is not: the workflow restores `.dvc/cache` from earlier
+runs (GitHub Actions cache, keyed on `dvc.lock`) and runs `dvc checkout` before `dvc repro`.
+A stage whose dependencies and parameters still match `dvc.lock` and whose outputs are in that
+cache is therefore not rerun; its outputs are checked out by hash. In particular the `fetch`
+stages do not download again unless their parameters or code change. Only stages that DVC
+reports as changed are recomputed on the runner. To recompute everything, delete the
+`dvc-cache-*` entries under the repository's Actions caches before the run.
+
 ## Before reporting a number
 
 - [ ] The commit is pushed and `metadata.yaml` shows no uncommitted code changes

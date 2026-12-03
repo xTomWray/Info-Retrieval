@@ -20,8 +20,8 @@ def workdir(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
         "id: later\nstatus: planned\ndecision_rule: beat the baseline\n"
     )
     (tmp_path / "params.yaml").write_text(
-        "runs:\n  toy:\n    data: data\n    k: 3\n"
-        "    bm25: {k1: 1.5, b: 0.75, method: lucene, stopwords: en}\n"
+        "runs:\n  toy:\n    data: data\n    k: 3\n    fields: [title, text]\n"
+        "    bm25: {k1: 1.5, b: 0.75, method: lucene, stopwords: en, stemmer: null}\n"
         "    measures: [RR@10, Success@1]\n"
     )
     monkeypatch.chdir(tmp_path)
@@ -54,8 +54,9 @@ def test_pipeline_end_to_end(workdir: Path, capsys: pytest.CaptureFixture[str]) 
         cli.main([command, "toy"])
     out = workdir / "results" / "toy"
     metrics = json.loads((out / "metrics.json").read_text())
-    assert metrics == {"RR@10": 1.0, "Success@1": 1.0}
-    assert len((out / "per_query.jsonl").read_text().splitlines()) == 6
+    assert metrics == {"test": {"RR@10": 1.0, "Success@1": 1.0}}
+    rows = [json.loads(line) for line in (out / "per_query.jsonl").read_text().splitlines()]
+    assert len(rows) == 6 and {row["split"] for row in rows} == {"test"}
     assert "manifest sha256" in (out / "metadata.yaml").read_text()
     first = (out / "run.trec").read_bytes()
     cli.main(["retrieve", "toy"])
@@ -63,10 +64,31 @@ def test_pipeline_end_to_end(workdir: Path, capsys: pytest.CaptureFixture[str]) 
     assert len(capsys.readouterr().out.splitlines()) == 4
 
 
-@pytest.mark.usefixtures("workdir")
-def test_status_lists_registered_and_runnable() -> None:
+def test_evaluate_scores_every_split(workdir: Path, capsys: pytest.CaptureFixture[str]) -> None:
+    (workdir / "data" / "qrels_train.tsv").write_text("q1\td1\t1\n")
+    for command in ("retrieve", "evaluate"):
+        cli.main([command, "toy"])
+    metrics = json.loads((workdir / "results" / "toy" / "metrics.json").read_text())
+    assert list(metrics) == ["test", "train"]
+    assert metrics["test"]["Success@1"] == 1.0 and metrics["train"]["Success@1"] == 0.0
+    per_query = (workdir / "results" / "toy" / "per_query.jsonl").read_text().splitlines()
+    assert sum('"split": "train"' in line for line in per_query) == 2
+    assert capsys.readouterr().out.splitlines()[-1].startswith("toy train: ")
+
+
+def test_read_jsonl_texts_joins_non_empty_fields_in_order(tmp_path: Path) -> None:
+    path = tmp_path / "c.jsonl"
+    path.write_text('{"_id": 1, "text": " body ", "section": "Head", "table": ""}\n\n')
+    assert collection.read_jsonl_texts(path, ["section", "text"]) == {"1": "Head\nbody"}
+    assert collection.read_jsonl_texts(path, ["table", "missing"]) == {"1": ""}
+
+
+def test_status_lists_registered_and_runnable(workdir: Path) -> None:
+    params = (workdir / "params.yaml").read_text()
+    (workdir / "params.yaml").write_text(params + params.split("\n", 1)[1].replace("toy", "toy__v"))
     rows = {row[0]: row for row in cli.status_rows()}
     assert rows["toy"][1:3] == ("ready", "not run")
+    assert rows["toy__v"][1:3] == ("ready", "not run")
     assert rows["later"][1:] == ("planned", "no pipeline", "beat the baseline")
     for command in ("manifest", "retrieve", "evaluate"):
         cli.main([command, "toy"])
@@ -91,16 +113,26 @@ def test_fetch_and_convert_telco_dpr(tmp_path: Path, monkeypatch: pytest.MonkeyP
     remote = tmp_path / "remote" / "datasets" / "org" / "repo" / "resolve" / "abc123"
     tables = {
         "corpus/corpus-00000-of-00001.parquet": [
-            {"id": "d1", "text": "alpha", "Section_name": "1", "Table": None, "Table_summary": None}
+            {
+                "id": "d1",
+                "text": "alpha ",
+                "Section_name": "1",
+                "Table": None,
+                "Table_summary": None,
+            }
         ],
         "corpus/extended-00000-of-00001.parquet": [
-            {"id": "d2", "text": "", "Section_name": "2", "Table": "|a|", "Table_summary": "sum"}
+            {"id": "d2", "text": None, "Section_name": "2", "Table": "|a|", "Table_summary": "sum"}
         ],
         "queries/queries-00000-of-00001.parquet": [
             {"id": "q1", "question": "what is alpha", "answer": "a"},
             {"id": "q2", "question": "train only", "answer": "b"},
         ],
         "relevant_docs/test-00000-of-00001.parquet": [{"query_id": "q1", "corpus_id": "d1"}],
+        "relevant_docs/train-00000-of-00001.parquet": [
+            {"query_id": "q2", "corpus_id": "d2"},
+            {"query_id": "q2", "corpus_id": "d1"},
+        ],
     }
     for name, rows in tables.items():
         (remote / name).parent.mkdir(parents=True, exist_ok=True)
@@ -120,9 +152,21 @@ def test_fetch_and_convert_telco_dpr(tmp_path: Path, monkeypatch: pytest.MonkeyP
     record = json.loads((out / "source.json").read_text())
     assert record["commit"] == "abc123"
     assert sources.resolve_commit(spec["base_url"], "org/repo", "gone") == "gone"
-    assert record["documents"] == 2 and record["queries"] == 1 and record["text_fallbacks"] == 1
-    assert collection.read_jsonl_texts(out / "corpus.jsonl") == {"d1": "alpha", "d2": "sum"}
+    assert {k: v for k, v in record.items() if isinstance(v, int)} == {
+        "documents": 2,
+        "empty_text": 1,
+        "table_summaries": 1,
+        "queries": 2,
+        "test_qrels": 1,
+        "test_queries": 1,
+        "train_qrels": 2,
+        "train_queries": 1,
+    }
+    texts = collection.read_jsonl_texts(out / "corpus.jsonl", ["section", "text", "table"])
+    assert texts == {"d1": "1\nalpha", "d2": "2\n|a|"}
+    assert collection.read_jsonl_texts(out / "queries.jsonl", ["text"])["q2"] == "train only"
     assert collection.read_qrels(out / "qrels.tsv") == {"q1": {"d1": 1}}
+    assert collection.read_qrels(out / "qrels_train.tsv") == {"q2": {"d1": 1, "d2": 1}}
     assert json.loads((tmp_path / "results/sources/src.json").read_text())["commit"] == "abc123"
 
 
@@ -134,6 +178,16 @@ def test_bm25_breaks_ties_at_the_cutoff_by_document_id() -> None:
         corpus, {"q": "timer expiry"}, k=2, k1=1.5, b=0.75, method="lucene", stopwords="en"
     )
     assert list(run["q"]) == ["d1", "d3"]
+
+
+def test_bm25_stemmer_matches_inflected_forms() -> None:
+    from info_retrieval import bm25
+
+    corpus = {"d1": "the timer expires", "d2": "an unrelated passage"}
+    args = {"k": 1, "k1": 1.5, "b": 0.75, "method": "lucene", "stopwords": "en"}
+    stemmed = bm25.retrieve(corpus, {"q": "expiring timers"}, stemmer="english", **args)
+    assert list(stemmed["q"]) == ["d1"] and stemmed["q"]["d1"] > 0
+    assert bm25.retrieve(corpus, {"q": "expiring timers"}, stemmer=None, **args)["q"]["d1"] == 0
 
 
 def _spec_docx(path: Path) -> None:
@@ -203,4 +257,5 @@ def test_fetch_tgpp_source(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> N
         "tables": 1,
         "characters": 131,
     }
-    assert "24.501@15.7.0#A.1" in collection.read_jsonl_texts(tmp_path / "data/nas/corpus.jsonl")
+    corpus = collection.read_jsonl_texts(tmp_path / "data/nas/corpus.jsonl", ["text"])
+    assert "24.501@15.7.0#A.1" in corpus

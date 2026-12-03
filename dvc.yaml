@@ -36,9 +36,11 @@ stages:
         - ${item.data}/queries.jsonl
         - src/info_retrieval/bm25.py
         - src/info_retrieval/collection.py
+        - src/info_retrieval/cli.py
       params:
         - runs.${key}.data
         - runs.${key}.k
+        - runs.${key}.fields
         - runs.${key}.bm25
       outs:
         - results/${key}/run.trec
@@ -51,8 +53,11 @@ stages:
       cmd: ir evaluate ${key}
       deps:
         - results/${key}/run.trec
-        - ${item.data}/qrels.tsv
+        # every qrels*.tsv in the collection is scored as one split
+        - ${item.data}
         - src/info_retrieval/evaluate.py
+        - src/info_retrieval/collection.py
+        - src/info_retrieval/cli.py
       params:
         - runs.${key}.measures
       outs:

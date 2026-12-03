@@ -27,7 +27,8 @@ def load_run_params(run_id: str) -> dict[str, Any]:
 
 
 def load_spec(run_id: str) -> dict[str, Any]:
-    path = EXPERIMENTS / f"{run_id}.yaml"
+    """The experiment record; a grid cell ``<id>__<variant>`` uses the record of ``<id>``."""
+    path = EXPERIMENTS / f"{run_id.split('__', 1)[0]}.yaml"
     spec: dict[str, Any] = yaml.safe_load(path.read_text(encoding="utf-8")) if path.exists() else {}
     return spec
 
@@ -62,15 +63,22 @@ def cmd_manifest(run_id: str) -> None:
 def cmd_retrieve(run_id: str) -> None:
     params = load_run_params(run_id)
     data = Path(params["data"])
-    corpus = collection.read_jsonl_texts(data / "corpus.jsonl")
-    queries = collection.read_jsonl_texts(data / "queries.jsonl")
+    corpus = collection.read_jsonl_texts(data / "corpus.jsonl", params["fields"])
+    queries = collection.read_jsonl_texts(data / "queries.jsonl", ["text"])
     run = bm25.retrieve(corpus, queries, k=params["k"], **params["bm25"])
     out = RESULTS / run_id
     collection.write_run(run, out / "run.trec", tag=run_id)
     record = provenance.collect(
         experiment=run_id,
         goal=str(load_spec(run_id).get("hypothesis", "")),
-        method={"retrieval": {"name": "bm25s", "k": params["k"], **params["bm25"]}},
+        method={
+            "retrieval": {
+                "name": "bm25s",
+                "k": params["k"],
+                "fields": params["fields"],
+                **params["bm25"],
+            }
+        },
         data={
             "collection": data.as_posix(),
             "source": json.loads((data / "source.json").read_text(encoding="utf-8"))
@@ -85,17 +93,22 @@ def cmd_retrieve(run_id: str) -> None:
 
 
 def cmd_evaluate(run_id: str) -> None:
+    """Score the run on every split: ``qrels.tsv`` is ``test``, ``qrels_<name>.tsv`` is <name>."""
     params = load_run_params(run_id)
     out = RESULTS / run_id
-    qrels = collection.read_qrels(Path(params["data"]) / "qrels.tsv")
-    aggregate, per_query = evaluate(
-        qrels, collection.read_run(out / "run.trec"), params["measures"]
-    )
-    _write_json(out / "metrics.json", aggregate)
+    run = collection.read_run(out / "run.trec")
+    metrics: dict[str, dict[str, float]] = {}
     with (out / "per_query.jsonl").open("w", encoding="utf-8", newline="\n") as handle:
-        for row in per_query:
-            handle.write(json.dumps(row, sort_keys=True) + "\n")
-    print(f"{run_id}: " + "  ".join(f"{m}={v:.4f}" for m, v in aggregate.items()))
+        for path in sorted(Path(params["data"]).glob("qrels*.tsv")):
+            split = path.stem.removeprefix("qrels").removeprefix("_") or "test"
+            metrics[split], per_query = evaluate(
+                collection.read_qrels(path), run, params["measures"]
+            )
+            for row in per_query:
+                handle.write(json.dumps({"split": split, **row}, sort_keys=True) + "\n")
+            scores = "  ".join(f"{m}={v:.4f}" for m, v in metrics[split].items())
+            print(f"{run_id} {split}: {scores}")
+    _write_json(out / "metrics.json", metrics)
 
 
 def _stale_stages() -> set[str] | None:
@@ -123,7 +136,7 @@ def status_rows() -> list[tuple[str, str, str, str]]:
             state, headline = "not run", str(spec.get("decision_rule", ""))
         else:
             state = "unknown" if stale is None else ("stale" if run_id in stale else "up to date")
-            metrics: dict[str, float] = json.loads(metrics_path.read_text(encoding="utf-8"))
+            metrics: dict[str, float] = json.loads(metrics_path.read_text(encoding="utf-8"))["test"]
             headline = "  ".join(f"{m}={v:.4f}" for m, v in metrics.items())
         rows.append((run_id, str(spec.get("status", "unregistered")), state, headline))
     return rows
