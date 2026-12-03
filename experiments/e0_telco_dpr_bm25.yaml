@@ -53,7 +53,14 @@ grid:
     adding the raw table field, adding the document title field, and (k1, b) in
     {(1.2, 0.75), (2.0, 0.75), (0.9, 0.75)}. No dense retrieval, re-ranking or query expansion.
 outcome: >-
-  First configuration (passage text only, no stemming, k1=1.5, b=0.75) gives top-10 accuracy
-  40.5 and MRR@10 0.216, outside the decision rule. The published setup is not yet matched;
-  indexed fields, stemming and BM25 parameters are the untested differences. Round 1 grid
-  pending.
+  Not reproduced after two rounds (26 cells). Closest to the published test numbers:
+  e0_telco_dpr_bm25__sec_stem (fields [section, text], english stemmer, lucene, k1 1.5,
+  b 0.75), test Success@10 0.4321 and RR@10 0.1862, against 0.592 and 0.36: 16.0 points and
+  0.174 outside the decision rule. Test scores fall in two groups: cells without the table
+  summary reach Success@10 0.2294-0.4321, cells with it 0.7706-0.8126; no cell lies between,
+  so no tested configuration is near the published BM25 row. Working baseline (highest train
+  RR@10, 0.5595): e0_telco_dpr_bm25__sum_stem_k09 (fields [text, table_summary], english
+  stemmer, lucene, k1 0.9, b 0.75, stopwords en); test Success@1 0.4474, Success@3 0.6482,
+  Success@5 0.7208, Success@10 0.7897, RR@10 0.5639. Round 3 was not run: in round 2
+  each allowed factor changed train RR@10 of sum_stem (0.5546) by -0.0081 to +0.0049, and
+  none moved a cell out of its group.
