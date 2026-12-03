@@ -15,6 +15,7 @@ sources:
       - corpus/extended-00000-of-00001.parquet
       - queries/queries-00000-of-00001.parquet
       - relevant_docs/test-00000-of-00001.parquet
+      - relevant_docs/train-00000-of-00001.parquet
   nas_specs:
     kind: tgpp
     base_url: https://www.3gpp.org/ftp/Specs/archive
@@ -24,14 +25,49 @@ sources:
       "24.301": ["15.8.0", "16.9.0", "17.12.0", "18.9.0"]
 
 # One key per experiment id; experiments/<id>.yaml holds the hypothesis and decision rule.
+# A grid cell of an experiment is `<id>__<variant>`; it uses experiments/<id>.yaml.
+# `fields`: corpus keys joined (non-empty, in order) into the indexed text. Queries use `text`.
+# `bm25.stemmer`: null, or a Snowball language (PyStemmer) applied to corpus and queries.
 runs:
   smoke:
     data: tests/fixtures/toy
     k: 10
-    bm25: {k1: 1.5, b: 0.75, method: lucene, stopwords: en}
+    fields: [title, text]
+    bm25: {k1: 1.5, b: 0.75, method: lucene, stopwords: en, stemmer: null}
     measures: [nDCG@10, RR@10, Success@1, Success@10, R@10]
-  e0_telco_dpr_bm25:
+
+  # e0 round 1: fields x stemmer x (k1, b). Variant names: sec = section title,
+  # sum = table summary, stem = english stemmer, k09b04 = k1 0.9, b 0.4.
+  e0_telco_dpr_bm25: &e0
     data: data/telco_dpr
     k: 10
-    bm25: {k1: 1.5, b: 0.75, method: lucene, stopwords: en}
-    measures: [Success@1, Success@5, Success@10, RR@10, nDCG@10]
+    fields: [text]
+    bm25: &e0_bm25 {k1: 1.5, b: 0.75, method: lucene, stopwords: en, stemmer: null}
+    measures: [Success@1, Success@3, Success@5, Success@10, RR@10]
+  e0_telco_dpr_bm25__stem: {<<: *e0, bm25: {<<: *e0_bm25, stemmer: english}}
+  e0_telco_dpr_bm25__k09b04: {<<: *e0, bm25: {<<: *e0_bm25, k1: 0.9, b: 0.4}}
+  e0_telco_dpr_bm25__stem_k09b04:
+    {<<: *e0, bm25: {<<: *e0_bm25, stemmer: english, k1: 0.9, b: 0.4}}
+  e0_telco_dpr_bm25__sec: {<<: *e0, fields: [section, text]}
+  e0_telco_dpr_bm25__sec_stem:
+    {<<: *e0, fields: [section, text], bm25: {<<: *e0_bm25, stemmer: english}}
+  e0_telco_dpr_bm25__sec_k09b04:
+    {<<: *e0, fields: [section, text], bm25: {<<: *e0_bm25, k1: 0.9, b: 0.4}}
+  e0_telco_dpr_bm25__sec_stem_k09b04:
+    {<<: *e0, fields: [section, text], bm25: {<<: *e0_bm25, stemmer: english, k1: 0.9, b: 0.4}}
+  e0_telco_dpr_bm25__sum: {<<: *e0, fields: [text, table_summary]}
+  e0_telco_dpr_bm25__sum_stem:
+    {<<: *e0, fields: [text, table_summary], bm25: {<<: *e0_bm25, stemmer: english}}
+  e0_telco_dpr_bm25__sum_k09b04:
+    {<<: *e0, fields: [text, table_summary], bm25: {<<: *e0_bm25, k1: 0.9, b: 0.4}}
+  e0_telco_dpr_bm25__sum_stem_k09b04:
+    {<<: *e0, fields: [text, table_summary], bm25: {<<: *e0_bm25, stemmer: english, k1: 0.9, b: 0.4}}
+  e0_telco_dpr_bm25__secsum: {<<: *e0, fields: [section, text, table_summary]}
+  e0_telco_dpr_bm25__secsum_stem:
+    {<<: *e0, fields: [section, text, table_summary], bm25: {<<: *e0_bm25, stemmer: english}}
+  e0_telco_dpr_bm25__secsum_k09b04:
+    {<<: *e0, fields: [section, text, table_summary], bm25: {<<: *e0_bm25, k1: 0.9, b: 0.4}}
+  e0_telco_dpr_bm25__secsum_stem_k09b04:
+    <<: *e0
+    fields: [section, text, table_summary]
+    bm25: {<<: *e0_bm25, stemmer: english, k1: 0.9, b: 0.4}

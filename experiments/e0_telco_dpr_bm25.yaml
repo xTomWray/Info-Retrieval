@@ -4,9 +4,44 @@ status: not reproduced
 hypothesis: This harness reproduces the BM25 retrieval numbers reported for Telco-DPR.
 decision_rule: Top-10 accuracy within 2 points of 59.2 and MRR within 0.02 of 0.36, or the harness is not trusted.
 reference:
-  source: Saraiva et al., Telco-DPR, IEEE WCNC 2025 (doi 10.1109/WCNC61545.2025.10978393)
-  note: Reference values are taken from the project literature review; confirm against the paper before reporting.
+  source: >-
+    Saraiva et al., Telco-DPR, IEEE WCNC 2025 (doi 10.1109/WCNC61545.2025.10978393;
+    arXiv 2410.19790), Table II, BM25 row
+  split: test, 523 queries over the 14,654-passage corpus
+  values: {"Acc@1": 26.3, "Acc@3": 43.0, "Acc@5": 49.9, "Acc@10": 59.2, "MRR@10": 0.36}
+  measures: Acc@k is Success@k here; MRR@10 is RR@10.
+  note: >-
+    Verified against the paper. It does not state the BM25 library, tokenisation, stemming,
+    parameters or indexed fields. It says table passages are indexed via caption plus an
+    LLM-written summary, and its dense retriever concatenates section titles with passage text.
+# Pre-registered before any grid results exist. Every cell: bm25s, k 10, queries indexed as
+# their text, measures Success@1/3/5/10 and RR@10 on both splits.
+grid:
+  run_ids: e0_telco_dpr_bm25__<variant>; the cell with no variant is the original configuration.
+  round_1:
+    fixed: {method: lucene, stopwords: en, k: 10}
+    fields: [[text], [section, text], [text, table_summary], [section, text, table_summary]]
+    stemmer: [null, english]
+    k1_b: [[1.5, 0.75], [0.9, 0.4]]
+    cells: 16 (full product; e0_telco_dpr_bm25 is fields [text], no stemmer, k1 1.5, b 0.75)
+  selection:
+    reproduction: >-
+      The cell whose TEST scores are closest to the published ones: smallest
+      |Success@10 - 0.592|, tie-break smallest |RR@10 - 0.36|. Judged against decision_rule.
+    working_baseline: >-
+      The cell with the highest RR@10 on the TRAIN split (1,218 queries). Its TEST scores are
+      reported, and it is the baseline later experiments compare against. TEST scores are
+      never used to choose it.
+  stop_rule: >-
+    At most three rounds. Stop adding rounds as soon as one cell meets decision_rule on TEST.
+  later_rounds: >-
+    Rounds 2 and 3, if run, add at most 12 cells each, chosen from the direction the previous
+    round's TRAIN results point to, and are declared here in the commit that adds them.
+    Allowed factors only: bm25s method (robertson, atire, bm25l, bm25+), stopwords null,
+    adding the raw table field, adding the document title field, and (k1, b) in
+    {(1.2, 0.75), (2.0, 0.75), (0.9, 0.75)}. No dense retrieval, re-ranking or query expansion.
 outcome: >-
   First configuration (passage text only, no stemming, k1=1.5, b=0.75) gives top-10 accuracy
   40.5 and MRR@10 0.216, outside the decision rule. The published setup is not yet matched;
-  indexed fields, stemming and BM25 parameters are the untested differences.
+  indexed fields, stemming and BM25 parameters are the untested differences. Round 1 grid
+  pending.
