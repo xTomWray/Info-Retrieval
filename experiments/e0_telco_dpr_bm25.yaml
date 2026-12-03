@@ -24,6 +24,18 @@ grid:
     stemmer: [null, english]
     k1_b: [[1.5, 0.75], [0.9, 0.4]]
     cells: 16 (full product; e0_telco_dpr_bm25 is fields [text], no stemmer, k1 1.5, b 0.75)
+  round_2:
+    reason: >-
+      Round 1: no cell met decision_rule on TEST. On TRAIN, adding table_summary raised RR@10
+      from 0.2161 to 0.5288 (text only -> text + table_summary), the stemmer added 0.0258
+      with the summary, section titles did not help with the summary (0.5468 vs 0.5546), and
+      (k1 0.9, b 0.4) was lower in every pair. Best TRAIN RR@10: sum_stem (0.5546).
+    base: sum_stem (fields [text, table_summary], stemmer english, lucene, k1 1.5, b 0.75, stopwords en)
+    cells: >-
+      10, one factor changed each: method robertson, atire, bm25l, bm25+ (variants
+      sum_stem_robertson/atire/bm25l/bm25plus); stopwords null (sum_stem_nostop); fields
+      [text, table_summary, table] (sumtab_stem); fields [document, text, table_summary]
+      (docsum_stem); k1 1.2, 2.0, 0.9 with b 0.75 (sum_stem_k12/k20/k09).
   selection:
     reproduction: >-
       The cell whose TEST scores are closest to the published ones: smallest
