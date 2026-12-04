@@ -57,7 +57,10 @@ jobs:
           git push
       - name: Copy the DVC cache to the Hugging Face bucket
         if: env.HF_TOKEN != ''
-        run: uvx --from huggingface_hub hf sync .dvc/cache "$HF_BUCKET/dvc-cache"
+        run: |
+          uvx --from huggingface_hub hf sync .dvc/cache "$HF_BUCKET/dvc-cache"
+          uvx --from huggingface_hub hf buckets info xTomWray/IR-RAG-researchdata
+          uvx --from huggingface_hub hf buckets list xTomWray/IR-RAG-researchdata --recursive | head -40
       - uses: actions/upload-artifact@v6
         with:
           name: results-${{ github.sha }}
