@@ -1,0 +1,147 @@
+"""Command-line entry point. Each pipeline stage in dvc.yaml calls one subcommand.
+
+Commands print a few lines at most; full records go to files under results/.
+"""
+
+import argparse
+import json
+import subprocess
+from pathlib import Path
+from typing import Any
+
+import yaml
+
+from info_retrieval import bm25, collection, hashing, provenance, sources
+from info_retrieval.evaluate import evaluate
+
+PARAMS = Path("params.yaml")
+EXPERIMENTS = Path("experiments")
+RESULTS = Path("results")
+
+
+def load_run_params(run_id: str) -> dict[str, Any]:
+    runs: dict[str, dict[str, Any]] = yaml.safe_load(PARAMS.read_text(encoding="utf-8"))["runs"]
+    if run_id not in runs:
+        raise SystemExit(f"unknown run '{run_id}'; defined in {PARAMS}: {', '.join(runs)}")
+    return runs[run_id]
+
+
+def load_spec(run_id: str) -> dict[str, Any]:
+    path = EXPERIMENTS / f"{run_id}.yaml"
+    spec: dict[str, Any] = yaml.safe_load(path.read_text(encoding="utf-8")) if path.exists() else {}
+    return spec
+
+
+def _write_json(path: Path, obj: object) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(obj, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+
+
+def cmd_fetch(name: str) -> None:
+    spec = yaml.safe_load(PARAMS.read_text(encoding="utf-8"))["sources"][name]
+    record = sources.fetch(name, spec, Path("data"))
+    print(f"{name}: " + "  ".join(f"{k}={v}" for k, v in record.items()))
+
+
+def cmd_manifest(run_id: str) -> None:
+    data = Path(load_run_params(run_id)["data"])
+    manifest = hashing.build_manifest(data)
+    _write_json(RESULTS / run_id / "manifest.json", manifest)
+    print(f"{run_id}: manifest of {len(manifest)} files, {hashing.sha256_json(manifest)[:12]}")
+
+
+def cmd_retrieve(run_id: str) -> None:
+    params = load_run_params(run_id)
+    data = Path(params["data"])
+    corpus = collection.read_jsonl_texts(data / "corpus.jsonl")
+    queries = collection.read_jsonl_texts(data / "queries.jsonl")
+    run = bm25.retrieve(corpus, queries, k=params["k"], **params["bm25"])
+    out = RESULTS / run_id
+    collection.write_run(run, out / "run.trec", tag=run_id)
+    record = provenance.collect(
+        experiment=run_id,
+        goal=str(load_spec(run_id).get("hypothesis", "")),
+        method={"retrieval": {"name": "bm25s", "k": params["k"], **params["bm25"]}},
+        data={
+            "collection": data.as_posix(),
+            "source": json.loads((data / "source.json").read_text(encoding="utf-8"))
+            if (data / "source.json").exists()
+            else "committed fixture",
+            "manifest sha256": hashing.sha256_json(hashing.build_manifest(data)),
+            "params sha256": hashing.sha256_json(params),
+        },
+    )
+    (out / "metadata.yaml").write_text(yaml.safe_dump(record, sort_keys=False), encoding="utf-8")
+    print(f"{run_id}: {len(queries)} queries over {len(corpus)} documents -> {out / 'run.trec'}")
+
+
+def cmd_evaluate(run_id: str) -> None:
+    params = load_run_params(run_id)
+    out = RESULTS / run_id
+    qrels = collection.read_qrels(Path(params["data"]) / "qrels.tsv")
+    aggregate, per_query = evaluate(
+        qrels, collection.read_run(out / "run.trec"), params["measures"]
+    )
+    _write_json(out / "metrics.json", aggregate)
+    with (out / "per_query.jsonl").open("w", encoding="utf-8", newline="\n") as handle:
+        for row in per_query:
+            handle.write(json.dumps(row, sort_keys=True) + "\n")
+    print(f"{run_id}: " + "  ".join(f"{m}={v:.4f}" for m, v in aggregate.items()))
+
+
+def _stale_stages() -> set[str] | None:
+    """Run ids with out-of-date stages according to DVC, or None if DVC cannot say."""
+    try:
+        out = subprocess.run(
+            ["dvc", "status", "--json"], capture_output=True, text=True, check=True
+        ).stdout
+        return {name.split("@", 1)[1] for name in json.loads(out or "{}") if "@" in name}
+    except (OSError, subprocess.CalledProcessError, json.JSONDecodeError):
+        return None
+
+
+def status_rows() -> list[tuple[str, str, str, str]]:
+    runnable: dict[str, Any] = yaml.safe_load(PARAMS.read_text(encoding="utf-8"))["runs"]
+    ids = sorted({p.stem for p in EXPERIMENTS.glob("*.yaml")} | set(runnable))
+    stale = _stale_stages()
+    rows = []
+    for run_id in ids:
+        spec = load_spec(run_id)
+        metrics_path = RESULTS / run_id / "metrics.json"
+        if run_id not in runnable:
+            state, headline = "no pipeline", str(spec.get("decision_rule", ""))
+        elif not metrics_path.exists():
+            state, headline = "not run", str(spec.get("decision_rule", ""))
+        else:
+            state = "unknown" if stale is None else ("stale" if run_id in stale else "up to date")
+            metrics: dict[str, float] = json.loads(metrics_path.read_text(encoding="utf-8"))
+            headline = "  ".join(f"{m}={v:.4f}" for m, v in metrics.items())
+        rows.append((run_id, str(spec.get("status", "unregistered")), state, headline))
+    return rows
+
+
+def cmd_status() -> None:
+    rows = [("experiment", "status", "pipeline", "result or decision rule"), *status_rows()]
+    widths = [max(len(r[i]) for r in rows) for i in range(3)]
+    for row in rows:
+        print(
+            "  ".join(cell.ljust(w) for cell, w in zip(row, widths, strict=False)) + "  " + row[3]
+        )
+
+
+def main(argv: list[str] | None = None) -> None:
+    parser = argparse.ArgumentParser(prog="ir", description=__doc__)
+    sub = parser.add_subparsers(dest="command", required=True)
+    for name in ("fetch", "manifest", "retrieve", "evaluate"):
+        sub.add_parser(name).add_argument("run_id")
+    sub.add_parser("status")
+    args = parser.parse_args(argv)
+    if args.command == "status":
+        cmd_status()
+    else:
+        {
+            "fetch": cmd_fetch,
+            "manifest": cmd_manifest,
+            "retrieve": cmd_retrieve,
+            "evaluate": cmd_evaluate,
+        }[args.command](args.run_id)

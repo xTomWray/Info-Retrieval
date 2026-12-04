@@ -1,0 +1,14 @@
+{
+  "corpus.jsonl": {
+    "bytes": 686,
+    "sha256": "ee9d22d62d1cd9e477adae959310904838600fcecc8f8be0aa1001bb02e763d7"
+  },
+  "qrels.tsv": {
+    "bytes": 24,
+    "sha256": "b43132736db8f39910ef640babb35340d246b1be5a1ab0eacf0b3b0a9dc6998b"
+  },
+  "queries.jsonl": {
+    "bytes": 255,
+    "sha256": "0834c01a38afa0dab9888112ad12cc3621efddebccd5387b65fb49a05b31c171"
+  }
+}

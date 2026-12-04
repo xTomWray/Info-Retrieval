@@ -1,0 +1,5 @@
+id: smoke
+title: Pipeline smoke test on a five-document fixture
+status: ready
+hypothesis: The manifest, retrieve and evaluate stages run end to end and are deterministic.
+decision_rule: Infrastructure check only. Its numbers are not a research result.

@@ -1,0 +1,12 @@
+id: e0_telco_dpr_bm25
+title: Reproduce the published BM25 baseline on Telco-DPR
+status: not reproduced
+hypothesis: This harness reproduces the BM25 retrieval numbers reported for Telco-DPR.
+decision_rule: Top-10 accuracy within 2 points of 59.2 and MRR within 0.02 of 0.36, or the harness is not trusted.
+reference:
+  source: Saraiva et al., Telco-DPR, IEEE WCNC 2025 (doi 10.1109/WCNC61545.2025.10978393)
+  note: Reference values are taken from the project literature review; confirm against the paper before reporting.
+outcome: >-
+  First configuration (passage text only, no stemming, k1=1.5, b=0.75) gives top-10 accuracy
+  40.5 and MRR@10 0.216, outside the decision rule. The published setup is not yet matched;
+  indexed fields, stemming and BM25 parameters are the untested differences.

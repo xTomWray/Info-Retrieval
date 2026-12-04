@@ -6,7 +6,7 @@ Thank you for contributing to this project. Please read this document before ope
 
 ## Before You Start
 
-Run `make dev` to install the package, dev dependencies, and pre-commit hooks, then confirm that
+Run `make dev` to install the locked environment and pre-commit hooks, then confirm that
 `make check` and `make test` pass.
 
 ---

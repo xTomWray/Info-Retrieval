@@ -1,0 +1,51 @@
+name: Experiments
+
+# Runs the DVC pipeline on a clean runner, commits dvc.lock and results/ back to the
+# branch, and keeps the full outputs (run files included) as an artifact.
+# Runs on every pull request that touches the pipeline, and on demand from the Actions tab.
+# All stages are CPU-only today; restrict the targets here once GPU stages are added.
+on:
+  workflow_dispatch:
+    inputs:
+      target:
+        description: "DVC target, e.g. evaluate@e0_telco_dpr_bm25 (empty = everything)"
+        required: false
+        default: ""
+  pull_request:
+    paths: ["params.yaml", "dvc.yaml", "src/**", "experiments/**", "uv.lock", ".github/workflows/experiments.yml"]
+
+permissions:
+  contents: write
+
+jobs:
+  repro:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ github.head_ref || github.ref_name }}
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: pip install uv && uv sync --locked
+      - name: Run pipeline
+        run: uv run dvc repro ${{ inputs.target }}
+      - name: Status
+        run: |
+          uv run ir status
+          cat data/*/source.json
+      - name: Commit the record
+        run: |
+          git add dvc.lock results
+          git diff --cached --quiet || git commit -m "data: record pipeline run ${{ github.run_id }} [skip ci]"
+          git push
+      - uses: actions/upload-artifact@v6
+        with:
+          name: results-${{ github.sha }}
+          path: |
+            results/
+            dvc.lock
+            data/*/source.json
