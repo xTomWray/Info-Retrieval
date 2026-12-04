@@ -26,14 +26,14 @@ the tuple: git commit, `dvc.lock`, and the files under `results/<experiment>/`.
 | `src/info_retrieval/cli.py` | The `ir` command. One subcommand per stage, plus `status`. All file layout decisions live here. | `dvc.yaml`, people, agents |
 | `src/info_retrieval/sources.py` | Download pinned source data and convert it to the collection layout. Two kinds: `huggingface` (one converter function per dataset) and `tgpp` (3GPP specifications at explicit versions). | `ir fetch` |
 | `src/info_retrieval/specdoc.py` | Parse one specification `.docx` into clauses with addresses `<spec>@<version>#<clause>`. | `sources.py` |
-| `src/info_retrieval/collection.py` | Read collections (BEIR layout) and read/write TREC run files. | every stage |
+| `src/info_retrieval/collection.py` | Read collections (BEIR layout; the indexed text is the run's `fields` joined) and read/write TREC run files. | every stage |
 | `src/info_retrieval/hashing.py` | SHA-256 of files and JSON objects; build and verify a data manifest. | `ir manifest`, `ir retrieve` |
-| `src/info_retrieval/bm25.py` | BM25 retrieval (bm25s). | `ir retrieve` |
+| `src/info_retrieval/bm25.py` | BM25 retrieval (bm25s), optional Snowball stemming (PyStemmer). | `ir retrieve` |
 | `src/info_retrieval/evaluate.py` | Aggregate and per-query measures (ir-measures, trec_eval underneath). | `ir evaluate` |
 | `src/info_retrieval/provenance.py` | Run metadata: platform, goal, commit, method, actor, data. | `ir retrieve` |
-| `params.yaml` | Every tunable value. `sources` for datasets, `runs` for experiments. | DVC, `ir` |
+| `params.yaml` | Every tunable value. `sources` for datasets, `runs` for experiments: `data`, `k`, `fields` (corpus keys to index), `bm25` (`k1`, `b`, `method`, `stopwords`, `stemmer`), `measures`. | DVC, `ir` |
 | `dvc.yaml` | Stage graph, templated over `sources` and `runs`. | DVC |
-| `experiments/<id>.yaml` | The record for one experiment: hypothesis, decision rule, status, reference numbers. | `ir status`, people |
+| `experiments/<id>.yaml` | The record for one experiment: hypothesis, decision rule, status, reference numbers, and the pre-registered `grid` when it has several runs. Run `<id>__<variant>` is a grid cell of `<id>` and uses this file. | `ir status`, people |
 | `tests/fixtures/toy/` | Five-document collection used by tests and the `smoke` run. | tests, `smoke` |
 | `notebooks/` | marimo notebooks for analysis. They read `results/`; they never produce it. | people |
 
@@ -44,7 +44,14 @@ the tuple: git commit, `dvc.lock`, and the files under `results/<experiment>/`.
   and tables are kept in the text as `| cell | cell |` lines. A repeated clause number gets a
   `~2` suffix.
 - **Collection:** a directory with `corpus.jsonl` and `queries.jsonl` (`_id`, `text`, optional
-  `title`, extra keys allowed) and `qrels.tsv` (query id, document id, grade).
+  `title`, extra keys allowed), `qrels.tsv` (query id, document id, grade) for the `test` split,
+  and optionally `qrels_<split>.tsv` for other splits. A run indexes the non-empty values of its
+  `fields`, in order, joined by newlines; queries always use `text`. `queries.jsonl` holds the
+  queries of every split.
+- **Telco-DPR corpus row:** `_id`, `text` (may be empty), `section`, `document`, `release`,
+  `table` (raw table or ""), `table_summary` (or ""). `qrels_train.tsv` is the train split.
+- **Scores:** `metrics.json` is `{split: {measure: value}}`; each `per_query.jsonl` row has
+  `split`, `query_id`, `measure`, `value`. `ir status` shows the `test` split.
 - **Run:** TREC format, `qid Q0 docid rank score tag`, ties broken by document id.
 - **Run metadata:** YAML laid out after the ir_metadata (PRIMAD) schema. It has not been
   validated against the official schema.
@@ -54,6 +61,8 @@ the tuple: git commit, `dvc.lock`, and the files under `results/<experiment>/`.
 | To add | Do this | Do not |
 |---|---|---|
 | A parameter value or a new run of an existing method | Add or edit a key under `runs` in `params.yaml` and add `experiments/<id>.yaml` | Write a script |
+| A grid cell of an existing experiment | Add `runs.<id>__<variant>` in `params.yaml` (YAML anchors keep it short) and declare it in the `grid` of `experiments/<id>.yaml` before it runs | Add an experiment file per cell |
+| A split | Write `qrels_<split>.tsv` in the converter; `ir evaluate` scores every qrels file | Filter queries per split |
 | A dataset | Add a converter in `sources.py`, register it in `CONVERTERS`, add a key under `sources` | Commit data or add a download script |
 | A specification or version | Add it under `specs` of a `tgpp` source in `params.yaml` | Download files by hand |
 | A retrieval method | Add one module beside `bm25.py` returning a `Run`, and select it in `cmd_retrieve` | Add a framework or a base class before there are two methods |

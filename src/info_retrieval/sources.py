@@ -63,47 +63,44 @@ def _write_jsonl(rows: Rows, path: Path) -> None:
 
 
 def convert_telco_dpr(raw: Path, out: Path) -> dict[str, int]:
-    """Telco-DPR: small + extended corpus, and the queries of the test split.
+    """Telco-DPR: small + extended corpus, all queries, and qrels per split.
 
-    A passage whose ``text`` is empty falls back to its table summary, then the table.
+    Passage fields are kept apart (``text`` may be empty); runs choose which to index.
+    ``qrels.tsv`` holds the test split, ``qrels_train.tsv`` the train split.
     """
-    fallbacks = 0
-    corpus: Rows = []
-    for row in _rows(raw / "corpus-00000-of-00001.parquet") + _rows(
-        raw / "extended-00000-of-00001.parquet"
-    ):
-        text = (row.get("text") or "").strip()
-        if not text:
-            text = (row.get("Table_summary") or row.get("Table") or "").strip()
-            fallbacks += 1
-        corpus.append(
-            {
-                "_id": row["id"],
-                "text": text,
-                "section": row.get("Section_name"),
-                "document": row.get("Document_title"),
-                "release": row.get("Document_release"),
-                "has_table": bool(row.get("Table")),
-            }
-        )
-    qrels = _rows(raw / "test-00000-of-00001.parquet")
-    wanted = {row["query_id"] for row in qrels}
+    corpus: Rows = [
+        {
+            "_id": row["id"],
+            "text": (row.get("text") or "").strip(),
+            "section": row.get("Section_name") or "",
+            "document": row.get("Document_title") or "",
+            "release": row.get("Document_release"),
+            "table": row.get("Table") or "",
+            "table_summary": row.get("Table_summary") or "",
+        }
+        for row in _rows(raw / "corpus-00000-of-00001.parquet")
+        + _rows(raw / "extended-00000-of-00001.parquet")
+    ]
     queries = [
         {"_id": row["id"], "text": row["question"], "answer": row.get("answer")}
         for row in _rows(raw / "queries-00000-of-00001.parquet")
-        if row["id"] in wanted
     ]
     _write_jsonl(corpus, out / "corpus.jsonl")
     _write_jsonl(queries, out / "queries.jsonl")
-    with (out / "qrels.tsv").open("w", encoding="utf-8", newline="\n") as handle:
-        for row in sorted(qrels, key=lambda r: (r["query_id"], r["corpus_id"])):
-            handle.write(f"{row['query_id']}\t{row['corpus_id']}\t1\n")
-    return {
+    counts = {
         "documents": len(corpus),
+        "empty_text": sum(1 for row in corpus if not row["text"]),
+        "table_summaries": sum(1 for row in corpus if row["table_summary"]),
         "queries": len(queries),
-        "qrels": len(qrels),
-        "text_fallbacks": fallbacks,
     }
+    for split, name in (("test", "qrels.tsv"), ("train", "qrels_train.tsv")):
+        qrels = _rows(raw / f"{split}-00000-of-00001.parquet")
+        with (out / name).open("w", encoding="utf-8", newline="\n") as handle:
+            for row in sorted(qrels, key=lambda r: (r["query_id"], r["corpus_id"])):
+                handle.write(f"{row['query_id']}\t{row['corpus_id']}\t1\n")
+        counts[f"{split}_qrels"] = len(qrels)
+        counts[f"{split}_queries"] = len({row["query_id"] for row in qrels})
+    return counts
 
 
 CONVERTERS: dict[str, Callable[[Path, Path], dict[str, int]]] = {"telco_dpr": convert_telco_dpr}

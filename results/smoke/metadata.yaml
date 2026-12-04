@@ -14,20 +14,24 @@ research goal:
   experiment: smoke
   description: The manifest, retrieve and evaluate stages run end to end and are deterministic.
 implementation:
-  commit: 7411653095e578052720e94ae0ac2aeb4eb846a1
+  commit: 25aa4bccb1d1f31be3277119ab9359e3f4aba42b
   uncommitted code changes: false
 method:
   retrieval:
     name: bm25s
     k: 10
+    fields:
+    - title
+    - text
     k1: 1.5
     b: 0.75
     method: lucene
     stopwords: en
+    stemmer: null
 actor:
   name: github-actions[bot]
 data:
   collection: tests/fixtures/toy
   source: committed fixture
   manifest sha256: 79b87a2fc94be0bfbc3df9b285851a06a3813ebe029f1fa16379ad3167e7d075
-  params sha256: a12c9d992e195ebb6e799f7550344bdd23c99c4aa851a4760f5627013d4e7ec9
+  params sha256: 47710897fd7f3b5f62c807bdcd82d4f04fe289f0676419e473f8fdaa6eeea282

@@ -14,16 +14,19 @@ research goal:
   experiment: e0_telco_dpr_bm25
   description: This harness reproduces the BM25 retrieval numbers reported for Telco-DPR.
 implementation:
-  commit: 7411653095e578052720e94ae0ac2aeb4eb846a1
+  commit: 25aa4bccb1d1f31be3277119ab9359e3f4aba42b
   uncommitted code changes: false
 method:
   retrieval:
     name: bm25s
     k: 10
+    fields:
+    - text
     k1: 1.5
     b: 0.75
     method: lucene
     stopwords: en
+    stemmer: null
 actor:
   name: github-actions[bot]
 data:
@@ -31,11 +34,15 @@ data:
   source:
     commit: 487c88f90b769efc189caf6ae50886e38eef9f7e
     documents: 14654
+    empty_text: 11
     kind: huggingface
-    qrels: 523
-    queries: 523
+    queries: 1741
     repo: thainasaraiva/Telco-DPR
     revision: 487c88f90b769efc189caf6ae50886e38eef9f7e
-    text_fallbacks: 11
-  manifest sha256: 46afcedbc82740316a3100b6ecd57548a917a8fae770d64e59c1a0eb17c22a51
-  params sha256: d47cbe729336b1db8edd1647a2160f2d0c50cfe09b15e45b3cc8e2f2a7718138
+    table_summaries: 283
+    test_qrels: 523
+    test_queries: 523
+    train_qrels: 1218
+    train_queries: 1218
+  manifest sha256: df2629ac5002d76834d5f1f3443f2c5106db4c1404a7b1d07da5ccca8e6e2cdb
+  params sha256: 2639aab6c7d2caff97151026bc93b804cf7c4162e5f2d221097238932a5f0a50

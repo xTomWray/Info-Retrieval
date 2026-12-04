@@ -1,6 +1,7 @@
 """BM25 retrieval with bm25s. The variant and parameters are part of the record."""
 
 import bm25s
+import Stemmer
 
 from info_retrieval.collection import Run
 
@@ -16,18 +17,25 @@ def retrieve(
     b: float,
     method: str,
     stopwords: str | None,
+    stemmer: str | None = None,
 ) -> Run:
+    """Rank ``corpus`` for each query; ``stemmer`` is a Snowball language such as english."""
+    stem = Stemmer.Stemmer(stemmer) if stemmer else None
     doc_ids = list(corpus)
     retriever = bm25s.BM25(k1=k1, b=b, method=method)
     retriever.index(
-        bm25s.tokenize([corpus[d] for d in doc_ids], stopwords=stopwords, show_progress=False),
+        bm25s.tokenize(
+            [corpus[d] for d in doc_ids], stopwords=stopwords, stemmer=stem, show_progress=False
+        ),
         show_progress=False,
     )
     query_ids = list(queries)
     # Over-fetch, then cut after a total ordering: equal scores at the cut-off would
     # otherwise let the library decide which of several tied passages is returned.
     indices, scores = retriever.retrieve(
-        bm25s.tokenize([queries[q] for q in query_ids], stopwords=stopwords, show_progress=False),
+        bm25s.tokenize(
+            [queries[q] for q in query_ids], stopwords=stopwords, stemmer=stem, show_progress=False
+        ),
         k=min(k + TIE_MARGIN, len(doc_ids)),
         show_progress=False,
     )

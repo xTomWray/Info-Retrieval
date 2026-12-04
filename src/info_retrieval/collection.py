@@ -1,8 +1,9 @@
 """Test collections in BEIR layout and runs in TREC format.
 
 A collection directory holds ``corpus.jsonl`` and ``queries.jsonl`` (one JSON
-object per line with ``_id`` and ``text``) and ``qrels.tsv`` (query id,
-document id, relevance grade, tab-separated, no header).
+object per line with ``_id``, ``text`` and other fields) and ``qrels.tsv`` (query id,
+document id, relevance grade, tab-separated, no header) for the test split, plus
+``qrels_<split>.tsv`` for any other split.
 """
 
 import json
@@ -12,14 +13,15 @@ Run = dict[str, dict[str, float]]
 Qrels = dict[str, dict[str, int]]
 
 
-def read_jsonl_texts(path: Path) -> dict[str, str]:
+def read_jsonl_texts(path: Path, fields: list[str]) -> dict[str, str]:
+    """One text per row: the non-empty values of ``fields``, in order, joined by newlines."""
     texts: dict[str, str] = {}
     with path.open(encoding="utf-8") as handle:
         for line in handle:
             if line.strip():
                 row = json.loads(line)
-                title = row.get("title") or ""
-                texts[str(row["_id"])] = f"{title}\n{row['text']}".strip()
+                values = (str(row.get(field) or "").strip() for field in fields)
+                texts[str(row["_id"])] = "\n".join(v for v in values if v)
     return texts
 
 

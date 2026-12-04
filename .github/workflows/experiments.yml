@@ -1,7 +1,8 @@
 name: Experiments
 
-# Runs the DVC pipeline on a clean runner, commits dvc.lock and results/ back to the
-# branch, and keeps the full outputs (run files included) as an artifact.
+# Runs the DVC pipeline on a fresh runner, commits dvc.lock and results/ back to the
+# branch, and keeps the full outputs (run files included) as an artifact. The DVC cache
+# is restored from earlier runs, so stages whose inputs match dvc.lock are not rerun.
 # Runs on every pull request that touches the pipeline, and on demand from the Actions tab.
 # All stages are CPU-only today; restrict the targets here once GPU stages are added.
 on:
@@ -20,6 +21,10 @@ permissions:
 jobs:
   repro:
     runs-on: ubuntu-latest
+    env:
+      # Optional. When this secret is set, the DVC cache is copied to the bucket after each run.
+      HF_TOKEN: ${{ secrets.HF_TOKEN }}
+      HF_BUCKET: hf://buckets/xTomWray/IR-RAG-researchdata
     steps:
       - uses: actions/checkout@v6
         with:
@@ -31,8 +36,17 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install uv && uv sync --locked
+      # Reuse the DVC cache of earlier runs so stages whose inputs are unchanged (the
+      # 3GPP and Hugging Face fetches above all) are checked out, not downloaded again.
+      - uses: actions/cache@v4
+        with:
+          path: .dvc/cache
+          key: dvc-cache-${{ hashFiles('dvc.lock') }}
+          restore-keys: dvc-cache-
       - name: Run pipeline
-        run: uv run dvc repro ${{ inputs.target }}
+        run: |
+          uv run dvc checkout || true
+          uv run dvc repro ${{ inputs.target }}
       - name: Status
         run: |
           uv run ir status
@@ -41,6 +55,9 @@ jobs:
           git add dvc.lock results
           git diff --cached --quiet || git commit -m "data: record pipeline run ${{ github.run_id }} [skip ci]"
           git push
+      - name: Copy the DVC cache to the Hugging Face bucket
+        if: env.HF_TOKEN != ''
+        run: uvx --from huggingface_hub hf sync .dvc/cache "$HF_BUCKET/dvc-cache"
       - uses: actions/upload-artifact@v6
         with:
           name: results-${{ github.sha }}

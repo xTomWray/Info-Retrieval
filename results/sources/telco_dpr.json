@@ -1,11 +1,15 @@
 {
   "commit": "487c88f90b769efc189caf6ae50886e38eef9f7e",
   "documents": 14654,
+  "empty_text": 11,
   "kind": "huggingface",
-  "manifest sha256": "46afcedbc82740316a3100b6ecd57548a917a8fae770d64e59c1a0eb17c22a51",
-  "qrels": 523,
-  "queries": 523,
+  "manifest sha256": "df2629ac5002d76834d5f1f3443f2c5106db4c1404a7b1d07da5ccca8e6e2cdb",
+  "queries": 1741,
   "repo": "thainasaraiva/Telco-DPR",
   "revision": "487c88f90b769efc189caf6ae50886e38eef9f7e",
-  "text_fallbacks": 11
+  "table_summaries": 283,
+  "test_qrels": 523,
+  "test_queries": 523,
+  "train_qrels": 1218,
+  "train_queries": 1218
 }

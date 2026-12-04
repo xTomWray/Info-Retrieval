@@ -30,6 +30,14 @@ The Experiments workflow runs `dvc repro` on a clean GitHub runner for every pul
 touches the pipeline, then commits `dvc.lock` and `results/` to the branch as `github-actions[bot]`.
 A result committed that way was produced from the lockfile alone, not on a developer machine.
 
+The runner is fresh but its DVC cache is not: the workflow restores `.dvc/cache` from earlier
+runs (GitHub Actions cache, keyed on `dvc.lock`) and runs `dvc checkout` before `dvc repro`.
+A stage whose dependencies and parameters still match `dvc.lock` and whose outputs are in that
+cache is therefore not rerun; its outputs are checked out by hash. In particular the `fetch`
+stages do not download again unless their parameters or code change. Only stages that DVC
+reports as changed are recomputed on the runner. To recompute everything, delete the
+`dvc-cache-*` entries under the repository's Actions caches before the run.
+
 ## Before reporting a number
 
 - [ ] The commit is pushed and `metadata.yaml` shows no uncommitted code changes
@@ -40,6 +48,10 @@ A result committed that way was produced from the lockfile alone, not on a devel
 
 ## Known gaps
 
-- No DVC remote is configured, so `run.trec`, `per_query.jsonl` and `data/` exist only in the
-  local DVC cache and in GitHub Actions artifacts.
+- The Experiments workflow copies the DVC cache (every version of `data/`, `run.trec` and
+  `per_query.jsonl`, stored by content hash) to the Hugging Face bucket
+  `xTomWray/IR-RAG-researchdata` under `dvc-cache/`, but only when the `HF_TOKEN` repository
+  secret is set. The bucket is not yet configured as a DVC remote, so `dvc pull` does not work.
+- The cache contains 3GPP specification files and text parsed from them. 3GPP restricts
+  reproduction, so the bucket must stay private; a public release needs a copy without them.
 - Runs so far use one deterministic method; seeds and repeated runs are not handled yet.
