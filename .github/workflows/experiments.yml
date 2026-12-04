@@ -36,17 +36,15 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install uv && uv sync --locked
-      # Reuse the DVC cache of earlier runs so stages whose inputs are unchanged (the
-      # 3GPP and Hugging Face fetches above all) are checked out, not downloaded again.
-      - uses: actions/cache@v4
-        with:
-          path: .dvc/cache
-          key: dvc-cache-${{ hashFiles('dvc.lock') }}
-          restore-keys: dvc-cache-
-      - name: Run pipeline
+      # Pull the outputs of earlier runs from the bucket so stages whose inputs are unchanged
+      # (the 3GPP and Hugging Face fetches above all) are checked out, not recomputed.
+      - name: Pull earlier outputs from the bucket
+        if: env.HF_TOKEN != ''
         run: |
-          uv run dvc checkout || true
-          uv run dvc repro ${{ inputs.target }}
+          uv run dvc remote modify --local hf password "Bearer $HF_TOKEN"
+          uv run dvc pull || true
+      - name: Run pipeline
+        run: uv run dvc repro ${{ inputs.target }}
       - name: Status
         run: |
           uv run ir status
@@ -59,11 +57,9 @@ jobs:
         if: env.HF_TOKEN != ''
         run: |
           uvx --from huggingface_hub hf sync .dvc/cache "$HF_BUCKET/dvc-cache"
-      - name: Check that DVC can read the bucket as a remote
+      - name: Check that the bucket holds every output of this run
         if: env.HF_TOKEN != ''
-        run: |
-          uv run dvc remote modify --local hf password "Bearer $HF_TOKEN"
-          uv run dvc status --cloud --remote hf || echo "::warning::DVC could not read the bucket remote"
+        run: uv run dvc status --cloud
       - uses: actions/upload-artifact@v6
         with:
           name: results-${{ github.sha }}
