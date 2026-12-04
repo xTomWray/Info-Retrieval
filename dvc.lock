@@ -31,7 +31,7 @@ stages:
     outs:
     - path: results/smoke/metadata.yaml
       hash: md5
-      md5: 260d9734b7d620e6ecd406217d1c92ed
+      md5: d6edbfefe5e241f6a33476233dad1e8b
       size: 875
     - path: results/smoke/run.trec
       hash: md5
@@ -168,7 +168,7 @@ stages:
     outs:
     - path: results/e0_telco_dpr_bm25/metadata.yaml
       hash: md5
-      md5: 35814909e2a8883976c4e288b07c2672
+      md5: 7993c70f05c819b2a6239dde64e6f5aa
       size: 1111
     - path: results/e0_telco_dpr_bm25/run.trec
       hash: md5
