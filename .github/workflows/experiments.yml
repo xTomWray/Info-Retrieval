@@ -56,7 +56,7 @@ jobs:
       - name: Copy the DVC cache to the Hugging Face bucket
         if: env.HF_TOKEN != ''
         run: |
-          uvx --from huggingface_hub hf sync .dvc/cache "$HF_BUCKET/dvc-cache"
+          uvx --from huggingface_hub hf sync --ignore-existing .dvc/cache "$HF_BUCKET/dvc-cache"
       - name: Check that the bucket holds every output of this run
         if: env.HF_TOKEN != ''
         run: uv run dvc status --cloud
