@@ -1,2 +1,7 @@
 [core]
     analytics = false
+    remote = hf
+['remote "hf"']
+    url = https://huggingface.co/buckets/xTomWray/IR-RAG-researchdata/resolve/dvc-cache
+    auth = custom
+    custom_auth_header = Authorization

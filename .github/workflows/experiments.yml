@@ -59,8 +59,11 @@ jobs:
         if: env.HF_TOKEN != ''
         run: |
           uvx --from huggingface_hub hf sync .dvc/cache "$HF_BUCKET/dvc-cache"
-          uvx --from huggingface_hub hf buckets info xTomWray/IR-RAG-researchdata
-          uvx --from huggingface_hub hf buckets list xTomWray/IR-RAG-researchdata --recursive | head -40
+      - name: Check that DVC can read the bucket as a remote
+        if: env.HF_TOKEN != ''
+        run: |
+          uv run dvc remote modify --local hf password "Bearer $HF_TOKEN"
+          uv run dvc status --cloud --remote hf || echo "::warning::DVC could not read the bucket remote"
       - uses: actions/upload-artifact@v6
         with:
           name: results-${{ github.sha }}
