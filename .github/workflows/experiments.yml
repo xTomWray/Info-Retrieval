@@ -21,6 +21,10 @@ permissions:
 jobs:
   repro:
     runs-on: ubuntu-latest
+    env:
+      # Optional. When this secret is set, the DVC cache is copied to the bucket after each run.
+      HF_TOKEN: ${{ secrets.HF_TOKEN }}
+      HF_BUCKET: hf://buckets/xTomWray/IR-RAG-researchdata
     steps:
       - uses: actions/checkout@v6
         with:
@@ -51,6 +55,9 @@ jobs:
           git add dvc.lock results
           git diff --cached --quiet || git commit -m "data: record pipeline run ${{ github.run_id }} [skip ci]"
           git push
+      - name: Copy the DVC cache to the Hugging Face bucket
+        if: env.HF_TOKEN != ''
+        run: uvx --from huggingface_hub hf sync .dvc/cache "$HF_BUCKET/dvc-cache"
       - uses: actions/upload-artifact@v6
         with:
           name: results-${{ github.sha }}
