@@ -8,10 +8,13 @@ stages:
       cmd: ir fetch ${key}
       deps:
         - src/info_retrieval/sources.py
+        - src/info_retrieval/specdoc.py
       params:
         - sources.${key}
       outs:
         - data/${key}
+        - results/sources/${key}.json:
+            cache: false
 
   manifest:
     foreach: ${runs}

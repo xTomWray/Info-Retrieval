@@ -106,6 +106,7 @@ def test_fetch_and_convert_telco_dpr(tmp_path: Path, monkeypatch: pytest.MonkeyP
         (remote / name).parent.mkdir(parents=True, exist_ok=True)
         pq.write_table(pa.Table.from_pylist(rows), remote / name)
     spec = {
+        "kind": "huggingface",
         "base_url": (tmp_path / "remote").as_uri(),
         "repo": "org/repo",
         "revision": "main",
@@ -122,7 +123,7 @@ def test_fetch_and_convert_telco_dpr(tmp_path: Path, monkeypatch: pytest.MonkeyP
     assert record["documents"] == 2 and record["queries"] == 1 and record["text_fallbacks"] == 1
     assert collection.read_jsonl_texts(out / "corpus.jsonl") == {"d1": "alpha", "d2": "sum"}
     assert collection.read_qrels(out / "qrels.tsv") == {"q1": {"d1": 1}}
-    assert sources.CONVERTERS.keys() == {"telco_dpr"}
+    assert json.loads((tmp_path / "results/sources/src.json").read_text())["commit"] == "abc123"
 
 
 def test_bm25_breaks_ties_at_the_cutoff_by_document_id() -> None:
@@ -133,3 +134,73 @@ def test_bm25_breaks_ties_at_the_cutoff_by_document_id() -> None:
         corpus, {"q": "timer expiry"}, k=2, k1=1.5, b=0.75, method="lucene", stopwords="en"
     )
     assert list(run["q"]) == ["d1", "d3"]
+
+
+def _spec_docx(path: Path) -> None:
+    from docx import Document
+
+    doc = Document()
+    doc.add_paragraph("Cover page text that belongs to no clause")
+    doc.add_heading("Foreword", level=1)
+    doc.add_paragraph("This Technical Specification has been produced by 3GPP.")
+    doc.add_heading("5\tProcedures", level=1)
+    doc.add_heading("5.1\tRegistration", level=2)
+    doc.add_paragraph("The UE shall start timer T3510.")
+    table = doc.add_table(rows=2, cols=2)
+    for cell, value in zip(table._cells, ["Timer", "Value", "T3510", "15s"], strict=True):
+        cell.text = value
+    doc.add_heading("5.1\tRegistration", level=2)
+    doc.add_heading("Annex A (informative):\nExamples", level=8)
+    doc.add_heading("A.1\tExample flow", level=1)
+    doc.add_paragraph("An example.")
+    doc.save(str(path))
+
+
+def test_specdoc_parses_clauses_tables_and_paths(tmp_path: Path) -> None:
+    from info_retrieval import specdoc
+
+    _spec_docx(tmp_path / "spec.docx")
+    clauses = {c["clause"]: c for c in specdoc.parse(tmp_path / "spec.docx", "24.501", "15.7.0")}
+    assert list(clauses) == ["foreword", "5", "5.1", "5.1~2", "A", "A.1"]
+    first = clauses["5.1"]
+    assert first["_id"] == "24.501@15.7.0#5.1" and first["release"] == 15
+    assert first["path"] == ["Procedures", "Registration"]
+    assert first["text"] == "The UE shall start timer T3510.\n| Timer | Value |\n| T3510 | 15s |"
+    assert first["tables"] == 1 and clauses["5"]["text"] == ""
+    assert clauses["A.1"]["path"] == ["Annex A (informative): Examples", "Example flow"]
+
+
+def test_fetch_tgpp_source(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    import zipfile
+
+    from info_retrieval import sources
+
+    assert sources.tgpp_url("b", "24.501", "17.18.1") == "b/24_series/24.501/24501-hi1.zip"
+    folder = tmp_path / "remote" / "24_series" / "24.501"
+    folder.mkdir(parents=True)
+    _spec_docx(tmp_path / "24501-f70.docx")
+    with zipfile.ZipFile(folder / "24501-f70.zip", "w") as archive:
+        archive.write(tmp_path / "24501-f70.docx", "24501-f70.docx")
+        archive.writestr("notes.txt", "x")
+    spec = {
+        "kind": "tgpp",
+        "base_url": (tmp_path / "remote").as_uri(),
+        "specs": {"24.501": ["15.7.0"]},
+    }
+    monkeypatch.chdir(tmp_path)
+    (tmp_path / "params.yaml").write_text(json.dumps({"sources": {"nas": spec}, "runs": {}}))
+    cli.main(["fetch", "nas"])
+    record = json.loads((tmp_path / "results/sources/nas.json").read_text())
+    assert record["clauses"] == 6 and len(record["manifest sha256"]) == 64
+    assert record["documents"][0] == {
+        "spec": "24.501",
+        "version": "15.7.0",
+        "files": ["24501-f70.docx"],
+        "other_files": ["notes.txt"],
+        "clauses": 6,
+        "empty_clauses": 3,
+        "repeated_numbers": 1,
+        "tables": 1,
+        "characters": 131,
+    }
+    assert "24.501@15.7.0#A.1" in collection.read_jsonl_texts(tmp_path / "data/nas/corpus.jsonl")

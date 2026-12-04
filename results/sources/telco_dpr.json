@@ -1,0 +1,11 @@
+{
+  "commit": "487c88f90b769efc189caf6ae50886e38eef9f7e",
+  "documents": 14654,
+  "kind": "huggingface",
+  "manifest sha256": "46afcedbc82740316a3100b6ecd57548a917a8fae770d64e59c1a0eb17c22a51",
+  "qrels": 523,
+  "queries": 523,
+  "repo": "thainasaraiva/Telco-DPR",
+  "revision": "487c88f90b769efc189caf6ae50886e38eef9f7e",
+  "text_fallbacks": 11
+}

@@ -31,7 +31,7 @@ stages:
     outs:
     - path: results/smoke/metadata.yaml
       hash: md5
-      md5: 864ce3b87e0c53a1e143f07523754cd6
+      md5: d6edbfefe5e241f6a33476233dad1e8b
       size: 875
     - path: results/smoke/run.trec
       hash: md5
@@ -91,11 +91,16 @@ stages:
     deps:
     - path: src/info_retrieval/sources.py
       hash: md5
-      md5: 8b724b8ff1888f00c26b9fd9ce4d4d32
-      size: 4078
+      md5: 9540680a0618bc49f88a71e35a83df71
+      size: 6592
+    - path: src/info_retrieval/specdoc.py
+      hash: md5
+      md5: 4239014793fcaf5e6a6d0cc1f77e6ec7
+      size: 3092
     params:
       params.yaml:
         sources.telco_dpr:
+          kind: huggingface
           base_url: https://huggingface.co
           repo: thainasaraiva/Telco-DPR
           revision: 487c88f90b769efc189caf6ae50886e38eef9f7e
@@ -108,16 +113,20 @@ stages:
     outs:
     - path: data/telco_dpr
       hash: md5
-      md5: 0dc0e96d6b526872f8ca91c5c92a7392.dir
-      size: 19047742
+      md5: 67aaf53a6dc3043e121d092a1358f690.dir
+      size: 19047767
       nfiles: 8
+    - path: results/sources/telco_dpr.json
+      hash: md5
+      md5: db6e30a7c817345784b11e1c115f1856
+      size: 348
   manifest@e0_telco_dpr_bm25:
     cmd: ir manifest e0_telco_dpr_bm25
     deps:
     - path: data/telco_dpr
       hash: md5
-      md5: 0dc0e96d6b526872f8ca91c5c92a7392.dir
-      size: 19047742
+      md5: 67aaf53a6dc3043e121d092a1358f690.dir
+      size: 19047767
       nfiles: 8
     - path: src/info_retrieval/hashing.py
       hash: md5
@@ -126,7 +135,7 @@ stages:
     outs:
     - path: results/e0_telco_dpr_bm25/manifest.json
       hash: md5
-      md5: 465a51fc959627ca84b0a2291c1e1d97
+      md5: f5f20271ec36a4970179b155cf4d91aa
       size: 1098
   retrieve@e0_telco_dpr_bm25:
     cmd: ir retrieve e0_telco_dpr_bm25
@@ -159,8 +168,8 @@ stages:
     outs:
     - path: results/e0_telco_dpr_bm25/metadata.yaml
       hash: md5
-      md5: 42a6ecfcc35546b8b2a7c356c77c9146
-      size: 1089
+      md5: 7993c70f05c819b2a6239dde64e6f5aa
+      size: 1111
     - path: results/e0_telco_dpr_bm25/run.trec
       hash: md5
       md5: be9d00852b6b752e0994c3d92ef0380a
@@ -197,3 +206,40 @@ stages:
       hash: md5
       md5: 1b762bc2ead3b907c0bc345dabcdb580
       size: 236172
+  fetch@nas_specs:
+    cmd: ir fetch nas_specs
+    deps:
+    - path: src/info_retrieval/sources.py
+      hash: md5
+      md5: 9540680a0618bc49f88a71e35a83df71
+      size: 6592
+    - path: src/info_retrieval/specdoc.py
+      hash: md5
+      md5: 4239014793fcaf5e6a6d0cc1f77e6ec7
+      size: 3092
+    params:
+      params.yaml:
+        sources.nas_specs:
+          kind: tgpp
+          base_url: https://www.3gpp.org/ftp/Specs/archive
+          specs:
+            '24.501':
+            - 15.7.0
+            - 16.15.0
+            - 17.18.1
+            - 18.14.0
+            '24.301':
+            - 15.8.0
+            - 16.9.0
+            - 17.12.0
+            - 18.9.0
+    outs:
+    - path: data/nas_specs
+      hash: md5
+      md5: 804f01d02dddedf8a9ff0480319494d0.dir
+      size: 40273017
+      nfiles: 10
+    - path: results/sources/nas_specs.json
+      hash: md5
+      md5: 8bc1b3772ba3fb51291104d186b07358
+      size: 2277
