@@ -302,13 +302,19 @@ def faults(record: Record) -> dict[str, int]:
     }
 
 
-def units(records: list[Record], options: Record) -> list[tuple[str, str, str]]:
+def units(
+    records: list[Record], options: Record, titles: dict[str, str] | None = None
+) -> list[tuple[str, str, str]]:
     """Retrieval units (unit id, table id, text). ``unit: table`` (default) is one unit per
     table, its rendering. ``unit: row`` is one unit per data row of a grid table: the caption
     line, the header rows and that row, so each row can be found and read on its own; a bit
-    layout or a table without data rows stays one unit."""
+    layout or a table without data rows stays one unit. Tables owned by a clause whose title
+    (``titles``: clause address -> title) is in ``skip_clause_titles`` give no unit."""
+    skip = {t.casefold() for t in options.get("skip_clause_titles", [])}
     found = []
     for record in records:
+        if (titles or {}).get(record["clause"], "").casefold() in skip:
+            continue
         text = render(record)
         lines = text.split("\n")
         head = lines[: 1 + record["header_rows"]]

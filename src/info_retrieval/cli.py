@@ -292,7 +292,8 @@ def cmd_eval_tables(name: str) -> None:
     def split(key: str) -> str:
         return split_of.get(key, "extra_held_out")
 
-    units = tables.units(records, config["render"])
+    titles = {c["_id"]: c["title"] for c in _jsonl(data / "corpus.jsonl")}
+    units = tables.units(records, config["render"], titles)
     owner = {unit: table for unit, table, _ in units}
     text = {unit: body for unit, _, body in units}
     found, skipped = tables.probes(records)

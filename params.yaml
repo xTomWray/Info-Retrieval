@@ -74,7 +74,7 @@ sources:
 # Table retrieval units and the fixed metrics of experiments/p2_table_extraction.yaml
 # (stage eval_tables). `split`: choose and compare ideas on dev only.
 tables:
-  render: {unit: row}
+  render: {unit: row, skip_clause_titles: ["Change history"]}
   split:
     dev: ["24.501@15.7.0", "24.501@17.18.1", "24.301@16.9.0", "24.301@17.12.0"]
     held_out: ["24.501@18.14.0", "24.301@18.9.0"]

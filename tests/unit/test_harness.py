@@ -733,4 +733,6 @@ def test_row_units_repeat_caption_and_header(tmp_path: Path) -> None:
         "| 0 0 0 | TA updated | TA updated |",
     ]
     assert len(tables.units(records, {})) == len(records)
+    history = {"24.301@18.9.0#9.9.3.13": "Change history"}
+    assert tables.units(records, {"skip_clause_titles": ["change history"]}, history) == []
     assert len(tables.units(records[2:3], {"unit": "row"})) == 1  # bit layout stays whole
