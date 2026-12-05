@@ -246,7 +246,11 @@ def test_fetch_tgpp_source(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> N
     cli.main(["fetch", "nas"])
     record = json.loads((tmp_path / "results/sources/nas.json").read_text())
     assert record["clauses"] == 6 and len(record["manifest sha256"]) == 64
-    assert record["documents"][0] == {
+    document = record["documents"][0]
+    assert document.pop("origin").endswith("24_series/24.501/24501-f70.zip")
+    styles = document.pop("audit")["24501-f70.docx"]["styles"]
+    assert styles["Heading 2 (outline 1)"] == 2
+    assert document == {
         "spec": "24.501",
         "version": "15.7.0",
         "files": ["24501-f70.docx"],
@@ -338,8 +342,24 @@ def test_specdoc_compare_and_sample() -> None:
     result = specdoc.compare(ours, theirs, (0.8, 1.25))
     assert result["clauses"] == {"ours": 5, "theirs": 5}
     assert result["matched"] == 3 and result["matched_share_of_ours"] == 0.75
-    assert result["only_ours"] == {"total": 1, "first": ["5.9"]}
-    assert result["only_theirs"] == {"total": 1, "first": ["5.2"]}
+    assert result["only_ours"]["first"] == [
+        {
+            "clause": "5.9",
+            "title": "Only ours",
+            "after": "5.10",
+            "other_next": {"clause": "5.2", "title": "Only theirs"},
+            "heading_in_other_text": None,
+        }
+    ]
+    assert result["only_theirs"]["first"][0]["after"] == "5.10"
+    folded = specdoc.compare(
+        [clause("1", "a", "x"), clause("1.1", "Sub", "y")],
+        [clause("1", "a", "x\n1.1\tSub\ny")],
+        (0.8, 1.25),
+    )
+    assert folded["only_ours"]["first"][0]["heading_in_other_text"] == "1"
+    first = specdoc.compare([clause("2", "b", "")], [clause("1", "a", "")], (0.8, 1.25))
+    assert first["only_ours"]["first"][0]["other_next"] == {"clause": "1", "title": "a"}
     assert result["unnumbered"]["ours"] == {"total": 1, "first": ["foreword"]}
     assert result["title_mismatches"]["first"] == [
         {"clause": "5.1", "ours": "Registration", "theirs": "Registration."}
@@ -383,7 +403,7 @@ def test_markdown_fallback_and_parse_check(
         "kind": "tgpp",
         "base_url": remote.as_uri(),
         "specs": {"24.501": ["15.7.0", "15.8.0"]},
-        "markdown": {**hub, "files": {"24.501@15.8.0": "Rel-16/raw.md"}},
+        "mirror": {**hub, "files": {"24.501@15.8.0": "Rel-16/raw.md"}},
     }
     check = {"against": "nas", "min_matched_share": 0.98, "min_within_band_share": 0.95}
     check |= {"ratio_band": [0.8, 1.25], "sample_size": 3, "sample_chars": 20}
@@ -402,7 +422,7 @@ def test_markdown_fallback_and_parse_check(
     report = json.loads((tmp_path / "results/sources/gsma_parse_check.json").read_text())
     assert report["not_compared"] == {"24.501@15.8.0": "no docx parse in nas"}
     result = report["documents"]["24.501@15.7.0"]
-    assert result["matched"] == 5 and result["only_theirs"]["first"] == ["5.2"]
+    assert result["matched"] == 5 and result["only_theirs"]["first"][0]["clause"] == "5.2"
     assert result["passes"] is False
     sample = (tmp_path / "results/sources/gsma_parse_sample.jsonl").read_text().splitlines()
     assert len(sample) == 3 and json.loads(sample[0])["_id"].startswith("24.501@15.7.0#")

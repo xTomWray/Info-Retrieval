@@ -10,6 +10,7 @@ import hashlib
 import html
 import re
 import statistics
+from collections import Counter
 from pathlib import Path
 from typing import IO, Any
 
@@ -19,7 +20,10 @@ from docx.table import Table
 Clause = dict[str, Any]
 
 ANNEX = re.compile(r"^Annex\s+([A-Z]+)\b[\s:(]*(.*)$", re.DOTALL)
-NUMBERED = re.compile(r"^(?:\d+[A-Za-z]*|[A-Z])(?:\.\d+[A-Za-z]*)*$")
+# A clause number: digits or one capital (annex), then dot-separated parts such as 2A or 5B1.
+NUMBERED = re.compile(r"^(?:\d+|[A-Z])(?:\.\d+[A-Za-z0-9]*)*$")
+W = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
+DEEP = re.compile(r"^\d+(?:\.\d+[A-Za-z0-9]*){5,}\s")  # used by audit only
 MD_HEADING = re.compile(r"^(#{1,6})\s+(.*?)\s*$")
 MD_SEPARATOR = re.compile(r"^\|?(\s*:?-+:?\s*\|)+\s*:?-*:?\s*$")
 MD_MARKUP = re.compile(r"<[^>]+>|\*\*|__|!\[[^\]]*\]\([^)]*\)")
@@ -167,6 +171,40 @@ def _capped(values: set[str], cap: int) -> dict[str, Any]:
     return {"total": len(values), "first": sorted(values, key=_clause_key)[:cap]}
 
 
+def _placed(
+    numbers: set[str], side: list[Clause], other: list[Clause], matched: set[str], cap: int
+) -> dict[str, Any]:
+    """Unmatched clauses of ``side`` with where they would sit in ``other``: the matched clause
+    before them (``after``), the next clause ``other`` has there, and which clause of ``other``
+    holds the text "<number> <title>" in its body, if any (a heading read as body text)."""
+    order = [c["clause"] for c in side]
+    other_order = [c["clause"] for c in other]
+    rows = []
+    for number in sorted(numbers, key=_clause_key)[:cap]:
+        clause = side[order.index(number)]
+        before = [n for n in order[: order.index(number)] if n in matched]
+        after = before[-1] if before else None
+        start = other_order.index(after) if after else -1
+        stretch = other[max(start, 0) : start + 1] if after else []
+        for record in other[start + 1 :]:
+            if record["clause"] in matched:
+                break
+            stretch.append(record)
+        nxt = other[start + 1] if start + 1 < len(other) else None
+        needle = _norm(f"{number} {clause['title']}")
+        holder = next((r["clause"] for r in stretch if needle in _norm(r["text"])), None)
+        rows.append(
+            {
+                "clause": number,
+                "title": clause["title"],
+                "after": after,
+                "other_next": {"clause": nxt["clause"], "title": nxt["title"]} if nxt else None,
+                "heading_in_other_text": holder,
+            }
+        )
+    return {"total": len(numbers), "first": rows}
+
+
 def _distribution(values: list[float]) -> dict[str, float]:
     if not values:
         return {}
@@ -217,8 +255,8 @@ def compare(
         "matched": len(matched),
         "matched_share_of_ours": round(len(matched) / max(len(numbered_mine), 1), 4),
         "matched_share_of_theirs": round(len(matched) / max(len(numbered_other), 1), 4),
-        "only_ours": _capped(numbered_mine - numbered_other, cap),
-        "only_theirs": _capped(numbered_other - numbered_mine, cap),
+        "only_ours": _placed(numbered_mine - numbered_other, ours, theirs, set(matched), cap),
+        "only_theirs": _placed(numbered_other - numbered_mine, theirs, ours, set(matched), cap),
         "title_mismatches": {"total": len(titles), "first": titles[:cap]},
         "length_ratio": {
             "band": list(band),
@@ -251,3 +289,41 @@ def sample(pairs: list[tuple[Clause, Clause]], size: int, chars: int) -> list[di
         }
         for a, b in chosen[:size]
     ]
+
+
+def _outline(paragraph: Any) -> int | None:
+    """Outline level of a paragraph: its own ``w:outlineLvl``, else its style chain's."""
+    levels = paragraph._p.xpath("./w:pPr/w:outlineLvl/@w:val")
+    style = paragraph.style
+    while not levels and style is not None:
+        levels = style.element.xpath("./w:pPr/w:outlineLvl/@w:val")
+        style = style.base_style
+    return int(levels[0]) if levels else None
+
+
+def audit(source: Path | IO[bytes]) -> dict[str, Any]:
+    """Facts about a ``.docx`` that bear on parsing: paragraph styles (with outline level),
+    styles of paragraphs that start with a clause number of depth 6 or more, and text that
+    ``paragraph.text`` leaves out, counted by the element that holds it."""
+    document = Document(str(source) if isinstance(source, Path) else source)
+    styles: Counter[str] = Counter()
+    deep: Counter[str] = Counter()
+    skipped: Counter[str] = Counter()
+    for paragraph in document.paragraphs:
+        full = "".join(t.text or "" for t in paragraph._p.iter(f"{W}t"))
+        if not full.strip():
+            continue
+        name = paragraph.style.name if paragraph.style is not None else ""
+        label = f"{name} (outline {_outline(paragraph)})"
+        styles[label] += 1
+        if DEEP.match(full):
+            deep[label] += 1
+        for child in paragraph._p:
+            tag = child.tag.removeprefix(W)
+            if tag not in {"r", "hyperlink", "pPr"} and any(child.iter(f"{W}t")):
+                skipped[tag] += 1
+    return {
+        "styles": dict(styles),
+        "deep_numbered_styles": dict(deep),
+        "skipped_text": dict(skipped),
+    }
