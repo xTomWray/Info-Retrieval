@@ -1,6 +1,6 @@
 tag: e0_telco_dpr_bm25__stem
 platform:
-  operating system: Linux-7.0.0-1018-aws-x86_64-with-glibc2.43
+  operating system: Linux-7.0.0-1020-azure-x86_64-with-glibc2.43
   python: 3.12.16
   libraries:
     info-retrieval: 0.1.0
@@ -14,7 +14,7 @@ research goal:
   experiment: e0_telco_dpr_bm25__stem
   description: This harness reproduces the BM25 retrieval numbers reported for Telco-DPR.
 implementation:
-  commit: 603166233982e4f2beeb32e7faee41d255113782
+  commit: bac5543516bbb676746432766850548ce09d77e7
   uncommitted code changes: false
 method:
   retrieval:
