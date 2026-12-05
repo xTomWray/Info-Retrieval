@@ -1,13 +1,55 @@
 {
-  "clauses": 9469,
+  "clauses": 9891,
   "documents": [
     {
+      "audit": {
+        "24501-f70.docx": {
+          "deep_numbered_styles": {
+            "Heading 6 (outline 5)": 28,
+            "toc 6 (outline None)": 28
+          },
+          "skipped_text": {},
+          "styles": {
+            "B1 (outline None)": 2297,
+            "B2 (outline None)": 608,
+            "B3 (outline None)": 131,
+            "B4 (outline None)": 27,
+            "B5 (outline None)": 17,
+            "EW (outline None)": 125,
+            "EX (outline None)": 75,
+            "Heading 1 (outline 0)": 11,
+            "Heading 2 (outline 1)": 64,
+            "Heading 3 (outline 2)": 168,
+            "Heading 4 (outline 3)": 454,
+            "Heading 5 (outline 4)": 96,
+            "Heading 6 (outline 5)": 41,
+            "Heading 7 (outline 6)": 23,
+            "Heading 8 (outline 7)": 5,
+            "NF (outline None)": 4,
+            "NO (outline None)": 208,
+            "Normal (outline None)": 2301,
+            "PL (outline None)": 10,
+            "TF (outline None)": 162,
+            "TH (outline None)": 138,
+            "TT (outline 9)": 1,
+            "toc 1 (outline None)": 11,
+            "toc 2 (outline None)": 64,
+            "toc 3 (outline None)": 168,
+            "toc 4 (outline None)": 454,
+            "toc 5 (outline None)": 96,
+            "toc 6 (outline None)": 41,
+            "toc 7 (outline None)": 23,
+            "toc 8 (outline None)": 5
+          }
+        }
+      },
       "characters": 1354037,
       "clauses": 862,
       "empty_clauses": 170,
       "files": [
         "24501-f70.docx"
       ],
+      "origin": "https://www.3gpp.org/ftp/Specs/archive/24_series/24.501/24501-f70.zip",
       "other_files": [],
       "parser": "docx",
       "repeated_numbers": 0,
@@ -16,12 +58,54 @@
       "version": "15.7.0"
     },
     {
+      "audit": {
+        "24501-gf0.docx": {
+          "deep_numbered_styles": {
+            "Heading 6 (outline 5)": 28,
+            "toc 6 (outline None)": 28
+          },
+          "skipped_text": {},
+          "styles": {
+            "B1 (outline None)": 3568,
+            "B2 (outline None)": 1149,
+            "B3 (outline None)": 365,
+            "B4 (outline None)": 151,
+            "B5 (outline None)": 32,
+            "EW (outline None)": 201,
+            "EX (outline None)": 123,
+            "Heading 1 (outline 0)": 11,
+            "Heading 2 (outline 1)": 77,
+            "Heading 3 (outline 2)": 207,
+            "Heading 4 (outline 3)": 604,
+            "Heading 5 (outline 4)": 116,
+            "Heading 6 (outline 5)": 43,
+            "Heading 7 (outline 6)": 23,
+            "Heading 8 (outline 7)": 6,
+            "NF (outline None)": 4,
+            "NO (outline None)": 402,
+            "Normal (outline None)": 3325,
+            "PL (outline None)": 13,
+            "TF (outline None)": 198,
+            "TH (outline None)": 166,
+            "TT (outline 9)": 1,
+            "toc 1 (outline None)": 11,
+            "toc 2 (outline None)": 77,
+            "toc 3 (outline None)": 207,
+            "toc 4 (outline None)": 604,
+            "toc 5 (outline None)": 116,
+            "toc 6 (outline None)": 43,
+            "toc 7 (outline None)": 23,
+            "toc 8 (outline None)": 6
+          }
+        }
+      },
       "characters": 2281209,
       "clauses": 1087,
       "empty_clauses": 214,
       "files": [
         "24501-gf0.docx"
       ],
+      "origin": "https://www.3gpp.org/ftp/Specs/archive/24_series/24.501/24501-gf0.zip",
       "other_files": [],
       "parser": "docx",
       "repeated_numbers": 0,
@@ -30,12 +114,57 @@
       "version": "16.15.0"
     },
     {
+      "audit": {
+        "24501-hi1.docx": {
+          "deep_numbered_styles": {
+            "H6 (outline 9)": 16,
+            "Heading 6 (outline 5)": 12,
+            "toc 6 (outline None)": 12
+          },
+          "skipped_text": {},
+          "styles": {
+            "B1 (outline None)": 4414,
+            "B2 (outline None)": 1472,
+            "B3 (outline None)": 436,
+            "B4 (outline None)": 205,
+            "B5 (outline None)": 39,
+            "EW (outline None)": 292,
+            "EX (outline None)": 136,
+            "H2 (outline 1)": 2,
+            "H6 (outline 9)": 24,
+            "Heading 1 (outline 0)": 27,
+            "Heading 2 (outline 1)": 86,
+            "Heading 3 (outline 2)": 237,
+            "Heading 4 (outline 3)": 725,
+            "Heading 5 (outline 4)": 118,
+            "Heading 6 (outline 5)": 20,
+            "Heading 7 (outline 6)": 23,
+            "Heading 8 (outline 7)": 6,
+            "NF (outline None)": 6,
+            "NO (outline None)": 616,
+            "Normal (outline None)": 4154,
+            "PL (outline None)": 13,
+            "TF (outline None)": 274,
+            "TH (outline None)": 209,
+            "TT (outline 9)": 1,
+            "toc 1 (outline None)": 27,
+            "toc 2 (outline None)": 89,
+            "toc 3 (outline None)": 237,
+            "toc 4 (outline None)": 725,
+            "toc 5 (outline None)": 118,
+            "toc 6 (outline None)": 20,
+            "toc 7 (outline None)": 23,
+            "toc 8 (outline None)": 6
+          }
+        }
+      },
       "characters": 3136890,
       "clauses": 1242,
       "empty_clauses": 234,
       "files": [
         "24501-hi1.docx"
       ],
+      "origin": "https://www.3gpp.org/ftp/Specs/archive/24_series/24.501/24501-hi1.zip",
       "other_files": [],
       "parser": "docx",
       "repeated_numbers": 1,
@@ -44,12 +173,57 @@
       "version": "17.18.1"
     },
     {
+      "audit": {
+        "24501-id0.docx": {
+          "deep_numbered_styles": {
+            "H6 (outline 9)": 17,
+            "Heading 6 (outline 5)": 11,
+            "toc 6 (outline None)": 11
+          },
+          "skipped_text": {},
+          "styles": {
+            "B1 (outline None)": 5061,
+            "B2 (outline None)": 1935,
+            "B3 (outline None)": 773,
+            "B4 (outline None)": 382,
+            "B5 (outline None)": 43,
+            "EW (outline None)": 343,
+            "EX (outline None)": 161,
+            "H2 (outline 1)": 2,
+            "H6 (outline 9)": 26,
+            "Heading 1 (outline 0)": 27,
+            "Heading 2 (outline 1)": 90,
+            "Heading 3 (outline 2)": 245,
+            "Heading 4 (outline 3)": 806,
+            "Heading 5 (outline 4)": 129,
+            "Heading 6 (outline 5)": 19,
+            "Heading 7 (outline 6)": 23,
+            "Heading 8 (outline 7)": 6,
+            "NF (outline None)": 8,
+            "NO (outline None)": 760,
+            "Normal (outline None)": 4781,
+            "PL (outline None)": 13,
+            "TF (outline None)": 339,
+            "TH (outline None)": 233,
+            "TT (outline 9)": 1,
+            "toc 1 (outline None)": 27,
+            "toc 2 (outline None)": 92,
+            "toc 3 (outline None)": 245,
+            "toc 4 (outline None)": 806,
+            "toc 5 (outline None)": 129,
+            "toc 6 (outline None)": 19,
+            "toc 7 (outline None)": 23,
+            "toc 8 (outline None)": 6
+          }
+        }
+      },
       "characters": 3841310,
       "clauses": 1345,
       "empty_clauses": 238,
       "files": [
         "24501-id0.docx"
       ],
+      "origin": "https://www.3gpp.org/ftp/Specs/archive/24_series/24.501/24501-id0.zip",
       "other_files": [],
       "parser": "docx",
       "repeated_numbers": 1,
@@ -58,12 +232,57 @@
       "version": "18.13.0"
     },
     {
+      "audit": {
+        "24501-ie0.docx": {
+          "deep_numbered_styles": {
+            "H6 (outline 9)": 17,
+            "Heading 6 (outline 5)": 11,
+            "toc 6 (outline None)": 11
+          },
+          "skipped_text": {},
+          "styles": {
+            "B1 (outline None)": 5087,
+            "B2 (outline None)": 1935,
+            "B3 (outline None)": 773,
+            "B4 (outline None)": 382,
+            "B5 (outline None)": 43,
+            "EW (outline None)": 343,
+            "EX (outline None)": 161,
+            "H2 (outline 1)": 2,
+            "H6 (outline 9)": 26,
+            "Heading 1 (outline 0)": 27,
+            "Heading 2 (outline 1)": 90,
+            "Heading 3 (outline 2)": 245,
+            "Heading 4 (outline 3)": 807,
+            "Heading 5 (outline 4)": 128,
+            "Heading 6 (outline 5)": 19,
+            "Heading 7 (outline 6)": 23,
+            "Heading 8 (outline 7)": 6,
+            "NF (outline None)": 8,
+            "NO (outline None)": 762,
+            "Normal (outline None)": 4737,
+            "PL (outline None)": 13,
+            "TF (outline None)": 345,
+            "TH (outline None)": 242,
+            "TT (outline 9)": 1,
+            "toc 1 (outline None)": 27,
+            "toc 2 (outline None)": 92,
+            "toc 3 (outline None)": 245,
+            "toc 4 (outline None)": 807,
+            "toc 5 (outline None)": 128,
+            "toc 6 (outline None)": 19,
+            "toc 7 (outline None)": 23,
+            "toc 8 (outline None)": 6
+          }
+        }
+      },
       "characters": 3835386,
       "clauses": 1345,
       "empty_clauses": 238,
       "files": [
         "24501-ie0.docx"
       ],
+      "origin": "https://www.3gpp.org/ftp/Specs/archive/24_series/24.501/24501-ie0.zip",
       "other_files": [],
       "parser": "docx",
       "repeated_numbers": 1,
@@ -72,44 +291,147 @@
       "version": "18.14.0"
     },
     {
-      "characters": 764475,
-      "clauses": 295,
-      "empty_clauses": 53,
+      "audit": {
+        "original/Rel-15/24_series/24301-f80.docx": {
+          "deep_numbered_styles": {
+            "Heading 5 (outline 4)": 1,
+            "Heading 6 (outline 5)": 4
+          },
+          "skipped_text": {},
+          "styles": {
+            "B1 (outline 0)": 1,
+            "B1 (outline None)": 2436,
+            "B2 (outline None)": 492,
+            "B3 (outline None)": 118,
+            "B4 (outline None)": 32,
+            "EW (outline None)": 120,
+            "EX (outline None)": 84,
+            "Heading 1 (outline 0)": 19,
+            "Heading 2 (outline 1)": 50,
+            "Heading 3 (outline 2)": 161,
+            "Heading 4 (outline 3)": 567,
+            "Heading 5 (outline 4)": 111,
+            "Heading 6 (outline 5)": 31,
+            "Heading 8 (outline 7)": 7,
+            "NF (outline None)": 13,
+            "NO (outline None)": 242,
+            "Normal (outline None)": 2264,
+            "TF (outline None)": 120,
+            "TH (outline None)": 146,
+            "TT (outline 0)": 2
+          }
+        }
+      },
+      "characters": 1522784,
+      "clauses": 946,
+      "empty_clauses": 143,
       "files": [
-        "marked/Rel-15/24_series/24301/raw.md"
+        "original/Rel-15/24_series/24301-f80.docx"
       ],
+      "origin": "GSMA/3GPP@a056f6018a7e8e67052aa68a702e272d0ae95d75",
       "other_files": [
         "24301-f80.doc"
       ],
-      "parser": "gsma_md",
-      "repeated_numbers": 13,
+      "parser": "docx",
+      "repeated_numbers": 0,
       "spec": "24.301",
-      "tables": 28,
+      "tables": 221,
       "version": "15.8.0"
     },
     {
-      "characters": 1768133,
-      "clauses": 1216,
-      "empty_clauses": 161,
+      "audit": {
+        "original/Rel-16/24_series/24301-g90.docx": {
+          "deep_numbered_styles": {
+            "Heading 5 (outline 4)": 2,
+            "Heading 6 (outline 5)": 4
+          },
+          "skipped_text": {},
+          "styles": {
+            "B1 (outline None)": 2699,
+            "B2 (outline None)": 547,
+            "B3 (outline None)": 131,
+            "B4 (outline None)": 35,
+            "EW (outline None)": 125,
+            "EX (outline None)": 101,
+            "Heading 1 (outline 0)": 19,
+            "Heading 2 (outline 1)": 50,
+            "Heading 3 (outline 2)": 167,
+            "Heading 4 (outline 3)": 598,
+            "Heading 5 (outline 4)": 115,
+            "Heading 6 (outline 5)": 31,
+            "Heading 8 (outline 7)": 7,
+            "NF (outline None)": 13,
+            "NO (outline None)": 273,
+            "Normal (outline None)": 2469,
+            "TF (outline None)": 127,
+            "TH (outline None)": 150,
+            "TT (outline 0)": 2
+          }
+        }
+      },
+      "characters": 1691379,
+      "clauses": 987,
+      "empty_clauses": 144,
       "files": [
-        "marked/Rel-16/24_series/24301/raw.md"
+        "original/Rel-16/24_series/24301-g90.docx"
       ],
+      "origin": "GSMA/3GPP@a056f6018a7e8e67052aa68a702e272d0ae95d75",
       "other_files": [
         "24301-g90.doc"
       ],
-      "parser": "gsma_md",
-      "repeated_numbers": 40,
+      "parser": "docx",
+      "repeated_numbers": 0,
       "spec": "24.301",
-      "tables": 342,
+      "tables": 232,
       "version": "16.9.0"
     },
     {
+      "audit": {
+        "24301-hc0.docx": {
+          "deep_numbered_styles": {
+            "H6 (outline 9)": 2,
+            "Heading 6 (outline 5)": 4,
+            "toc 6 (outline None)": 4
+          },
+          "skipped_text": {},
+          "styles": {
+            "B1 (outline None)": 2929,
+            "B2 (outline None)": 614,
+            "B3 (outline None)": 126,
+            "B4 (outline None)": 40,
+            "EW (outline None)": 150,
+            "EX (outline None)": 121,
+            "H6 (outline 9)": 3,
+            "Heading 1 (outline 0)": 19,
+            "Heading 2 (outline 1)": 52,
+            "Heading 3 (outline 2)": 175,
+            "Heading 4 (outline 3)": 633,
+            "Heading 5 (outline 4)": 115,
+            "Heading 6 (outline 5)": 31,
+            "Heading 8 (outline 7)": 7,
+            "NF (outline None)": 13,
+            "NO (outline None)": 326,
+            "Normal (outline None)": 2681,
+            "TF (outline None)": 133,
+            "TH (outline None)": 153,
+            "TT (outline 9)": 1,
+            "toc 1 (outline None)": 19,
+            "toc 2 (outline None)": 52,
+            "toc 3 (outline None)": 175,
+            "toc 4 (outline None)": 633,
+            "toc 5 (outline None)": 115,
+            "toc 6 (outline None)": 31,
+            "toc 8 (outline None)": 7
+          }
+        }
+      },
       "characters": 1854881,
       "clauses": 1032,
       "empty_clauses": 148,
       "files": [
         "24301-hc0.docx"
       ],
+      "origin": "https://www.3gpp.org/ftp/Specs/archive/24_series/24.301/24301-hc0.zip",
       "other_files": [],
       "parser": "docx",
       "repeated_numbers": 0,
@@ -118,12 +440,52 @@
       "version": "17.12.0"
     },
     {
+      "audit": {
+        "24301-i90.docx": {
+          "deep_numbered_styles": {
+            "H6 (outline 9)": 2,
+            "Heading 6 (outline 5)": 4,
+            "toc 6 (outline None)": 4
+          },
+          "skipped_text": {},
+          "styles": {
+            "B1 (outline None)": 3092,
+            "B2 (outline None)": 559,
+            "B3 (outline None)": 117,
+            "B4 (outline None)": 35,
+            "EW (outline None)": 159,
+            "EX (outline None)": 121,
+            "H6 (outline 9)": 3,
+            "Heading 1 (outline 0)": 19,
+            "Heading 2 (outline 1)": 52,
+            "Heading 3 (outline 2)": 177,
+            "Heading 4 (outline 3)": 644,
+            "Heading 5 (outline 4)": 115,
+            "Heading 6 (outline 5)": 31,
+            "Heading 8 (outline 7)": 7,
+            "NF (outline None)": 13,
+            "NO (outline None)": 346,
+            "Normal (outline None)": 2764,
+            "TF (outline None)": 138,
+            "TH (outline None)": 158,
+            "TT (outline 9)": 1,
+            "toc 1 (outline None)": 19,
+            "toc 2 (outline None)": 52,
+            "toc 3 (outline None)": 177,
+            "toc 4 (outline None)": 644,
+            "toc 5 (outline None)": 115,
+            "toc 6 (outline None)": 31,
+            "toc 8 (outline None)": 7
+          }
+        }
+      },
       "characters": 1945737,
       "clauses": 1045,
       "empty_clauses": 147,
       "files": [
         "24301-i90.docx"
       ],
+      "origin": "https://www.3gpp.org/ftp/Specs/archive/24_series/24.301/24301-i90.zip",
       "other_files": [],
       "parser": "docx",
       "repeated_numbers": 0,
@@ -133,5 +495,5 @@
     }
   ],
   "kind": "tgpp",
-  "manifest sha256": "31d1ad480300fb186d6b4c27f0b93989dbb83b36f59998f15bb18a28dc5de114"
+  "manifest sha256": "b066adf38bfb749bb85879d4a21fb0a2cad04f6b2aec7e6ce69905388cea3677"
 }
