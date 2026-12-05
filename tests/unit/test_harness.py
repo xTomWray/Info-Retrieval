@@ -603,12 +603,13 @@ def test_tables_are_structured_bound_addressed_and_located(tmp_path: Path) -> No
         "Figure 9.9.3.13.1: EPS update result IE\noctet", ""
     )
     assert tables.references(clause["text"]) == ["9.9.3.13.1"]
-    for record in parsed.tables:  # every cell reads back from the file through its locator
-        for cell in record["cells"]:
-            got = specdoc.read_cell(
-                tmp_path / "t.docx", record["locator"]["table_index"], cell["row"], cell["col"]
-            )
-            assert got == cell["text"]
+    wanted = [
+        (r["locator"]["table_index"], c["row"], c["col"], c["text"])
+        for r in parsed.tables
+        for c in r["cells"]
+    ]  # every cell reads back from the file through its locator
+    got = specdoc.read_cells(tmp_path / "t.docx", [w[:3] for w in wanted])
+    assert got == [w[3] for w in wanted]
 
 
 def test_table_sample_types() -> None:
@@ -627,3 +628,75 @@ def test_table_sample_types() -> None:
     assert cli._table_type(record(cells=wide)) == "merged_header"
     assert cli._table_type(record(kind="uncaptioned")) == "uncaptioned"
     assert cli._table_type(record()) == "other"
+
+
+def test_table_check_and_eval_end_to_end(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    import zipfile
+
+    folder = tmp_path / "remote" / "24_series" / "24.301"
+    folder.mkdir(parents=True)
+    _tables_docx(tmp_path / "24301-i90.docx")
+    with zipfile.ZipFile(folder / "24301-i90.zip", "w") as archive:
+        archive.write(tmp_path / "24301-i90.docx", "24301-i90.docx")
+    sample = {"per_type": 2, "rows": 3, "chars": 80, "include": []}
+    nas = {
+        "kind": "tgpp",
+        "base_url": (tmp_path / "remote").as_uri(),
+        "specs": {"24.301": ["18.9.0"]},
+        "table_check": {"rule": {"min_reference_share": 0.99}, "sample": sample},
+    }
+    bm25 = {"k1": 1.5, "b": 0.75, "method": "lucene", "stopwords": "en", "stemmer": None}
+    config = {
+        "render": {},
+        "split": {"dev": ["24.301@18.9.0"], "held_out": []},
+        "probes_per_document": 10,
+        "near_duplicate_share": 0.8,
+        "roundtrip_cells": 50,
+        "bm25": bm25,
+    }
+    monkeypatch.chdir(tmp_path)
+    params = {"sources": {"nas": nas}, "tables": config, "runs": {}}
+    (tmp_path / "params.yaml").write_text(json.dumps(params))
+    for command in ("fetch", "check-tables", "eval-tables"):
+        cli.main([command, "nas"])
+    check = json.loads((tmp_path / "results/sources/nas_table_check.json").read_text())
+    doc = check["documents"]["24.301@18.9.0"]
+    assert doc["tables_by_kind"] == {"figure": 1, "nested": 1, "table": 1, "uncaptioned": 1}
+    assert doc["unbound_table_captions"]["first"][0]["label"] == "9.9.3.99"
+    assert doc["passes"] == {
+        "captions_bound": False,
+        "labels_unique": True,
+        "references_resolve": True,
+    }
+    report = json.loads((tmp_path / "results/sources/nas_table_eval.json").read_text())
+    dev = report["splits"]["dev"]
+    assert dev["structure"]["tiles"] == 1.0 and dev["roundtrip"] == 1.0
+    assert dev["probes"]["probes"] == 1 and dev["probes"]["Success@1"] == 1.0
+    assert report["skipped_probe_candidates"] == {"repeated key": 4, "spanned position": 1}
+    capsys.readouterr()
+    cli.cmd_status()
+    assert "table eval nas_table_eval: dev MRR@10 1.0, answerable 1.0" in capsys.readouterr().out
+
+
+def test_table_faults_and_near_duplicates() -> None:
+    from info_retrieval import tables
+
+    def record(_id: str, clause: str, version: str, value: str) -> dict[str, object]:
+        cells = [
+            {"row": 1, "col": 1, "rowspan": 1, "colspan": 1, "header": True, "text": "Timer"},
+            {"row": 1, "col": 2, "rowspan": 1, "colspan": 1, "header": True, "text": "Value"},
+            {"row": 2, "col": 1, "rowspan": 1, "colspan": 2, "header": False, "text": value},
+        ]
+        base = {"spec": "24.301", "version": version, "clause": f"24.301@{version}#{clause}"}
+        return {**base, "_id": _id, "header_rows": 1, "n_rows": 2, "n_cols": 2, "cells": cells}
+
+    a, b, c = (
+        record("a", "10.2", "17.12.0", "T3402"),
+        record("b", "10.2", "18.9.0", "T3402"),
+        record("c", "10.3", "18.9.0", "x"),
+    )
+    assert tables.near_duplicates([a, b, c], 0.8) == {"a": {"b"}, "b": {"a"}}
+    broken = {**a, "n_cols": 3}
+    assert tables.faults(broken) == {"gaps": 2, "overlaps": 0, "outside": 0}

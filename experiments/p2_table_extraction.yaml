@@ -1,0 +1,53 @@
+id: p2_table_extraction
+title: Table extraction and rendering for cell-accurate retrieval (loop ledger)
+status: running
+# Append-only. One entry per loop, written in two steps (before / after the run). Earlier
+# entries are never edited; corrections are new entries. Reverted code stays in git history.
+metrics:
+  source: >-
+    results/sources/nas_specs_table_eval.json (stage eval_tables, ir eval-tables nas_specs)
+    and results/sources/nas_specs_table_check.json; all mechanical, no model writes a label.
+  structure: >-
+    tiles: share of table records whose cells cover the n_rows x n_cols grid exactly once
+    (grid from w:tblGrid / the row's grid positions); header_found: share with header rows;
+    nested: nested records kept; captions_bound and references_resolve: the p1 rule.
+  probe: >-
+    For each grid table with a header row, data rows keyed by column 1: question
+    "<row key> <column header>", gold the cell address <table>/r<row>c<col>. Skipped and
+    counted: empty or repeated key, empty header, spanned position, empty value. At most
+    probes_per_document per document, lowest sha256 of the cell address. BM25 (params
+    tables.bm25) over the retrieval units of all nine documents. Table-level Success@1,
+    Success@5, MRR@10 (rank of the first unit of the gold table), and answerable: the top-1
+    unit's text holds the value, the column header and the row key (case and whitespace
+    normalised).
+  near_identical: >-
+    Probes whose gold table has a near-duplicate: same spec, other clause or version, same
+    header row text, >= 80% of grid positions with identical text. Same scores, plus
+    twin_on_top (top-1 is a near-duplicate) and gold_above_twin (gold ranked above every
+    near-duplicate).
+  cost: "rendered characters per table (all its units): median, p95, total."
+  roundtrip: >-
+    For 40 cells per document (lowest sha256 of the cell address), the cell read from the
+    original file at (sha256, table_index, row, col) equals the stored text.
+split:
+  dev: [24.501@15.7.0, 24.501@17.18.1, 24.301@16.9.0, 24.301@17.12.0]
+  held_out: [24.501@18.14.0, 24.301@18.9.0]
+  extra_held_out: the other three versions
+  use: Ideas are chosen and compared on dev only. Held-out is reported once at the end.
+stopping_rule: >-
+  Stop at 10 loops; or after 3 consecutive loops with no dev improvement above 1 percentage
+  point in table-level MRR@10 or answerable; or if a loop would need something the rules
+  forbid. Metrics and split are not relaxed mid-way; a flawed metric gets a correction entry,
+  a fix, and a re-run of the baseline before continuing.
+success_condition: >-
+  On dev: tiles >= 99%; captions_bound and references_resolve pass the p1 rule; answerable
+  >= 95%; on the near-identical subset gold_above_twin >= 90%. If met, one confirmation loop
+  without code change, held-out reported once, then stop. A target shown unreachable by
+  construction gets a correction entry with the evidence and a restated target.
+loops:
+  - id: loop0
+    before:
+      idea: "Baseline: the table records of PR #9 (commit 7b59b4e) with the single rendering."
+      why: Reference point for every later loop.
+      change: "none to extraction; adds the eval_tables stage and these metrics."
+      expected: "none."

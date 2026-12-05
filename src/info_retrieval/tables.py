@@ -266,3 +266,130 @@ def references(text: str) -> list[str]:
 
 def sha256(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()
+
+
+def faults(record: Record) -> dict[str, int]:
+    """Grid positions covered by no cell (gaps) and by more than one (overlaps)."""
+    seen: Counter[tuple[int, int]] = Counter()
+    for c in record["cells"]:
+        for r in range(c["row"], c["row"] + c["rowspan"]):
+            for k in range(c["col"], c["col"] + c["colspan"]):
+                seen[(r, k)] += 1
+    inside = {
+        (r, k) for r in range(1, record["n_rows"] + 1) for k in range(1, record["n_cols"] + 1)
+    }
+    return {
+        "gaps": len(inside - set(seen)),
+        "overlaps": sum(1 for n in seen.values() if n > 1),
+        "outside": len(set(seen) - inside),
+    }
+
+
+def units(records: list[Record], options: Record) -> list[tuple[str, str, str]]:
+    """Retrieval units (unit id, table id, text): one per table, its rendering."""
+    del options  # no unit options yet; loops add them here
+    return [(r["_id"], r["_id"], render(r)) for r in records]
+
+
+def _norm(text: str) -> str:
+    return " ".join(text.split()).casefold()
+
+
+def _header(record: Record, col: int) -> str:
+    """Text of the header cells above grid column ``col``, top to bottom, repeats dropped."""
+    parts: list[str] = []
+    for c in sorted(record["cells"], key=lambda c: c["row"]):
+        if c["header"] and c["col"] <= col < c["col"] + c["colspan"]:
+            text = " ".join(c["text"].split())
+            if text and text not in parts:
+                parts.append(text)
+    return " ".join(parts)
+
+
+def probes(records: list[Record]) -> tuple[list[Record], Counter[str]]:
+    """Cell-lookup questions "<row key> <column header>" with gold (table, cell address).
+
+    A table qualifies if it has a header row, a grid layout and data rows; the key is the text
+    of column 1. A candidate is skipped (and counted) if its key is empty or repeated in the
+    table, its header is empty, the value is empty, or the grid position is covered by a span
+    starting elsewhere."""
+    found: list[Record] = []
+    skipped: Counter[str] = Counter()
+    for record in records:
+        if not record["header_rows"] or record["layout"] != "grid" or record["n_cols"] < 2:
+            continue
+        origin = {(c["row"], c["col"]): c for c in record["cells"]}
+        cover = {}
+        for c in record["cells"]:
+            for r in range(c["row"], c["row"] + c["rowspan"]):
+                for k in range(c["col"], c["col"] + c["colspan"]):
+                    cover[(r, k)] = c
+        rows = range(record["header_rows"] + 1, record["n_rows"] + 1)
+        keys = Counter(_norm(cover[(r, 1)]["text"]) for r in rows if (r, 1) in cover)
+        for r in rows:
+            key = " ".join(cover[(r, 1)]["text"].split()) if (r, 1) in cover else ""
+            for k in range(2, record["n_cols"] + 1):
+                cell, header = origin.get((r, k)), _header(record, k)
+                reason = (
+                    "empty key"
+                    if not key
+                    else "repeated key"
+                    if keys[_norm(key)] > 1
+                    else "empty header"
+                    if not header
+                    else "spanned position"
+                    if cell is None
+                    else "empty value"
+                    if not cell["text"].strip()
+                    else ""
+                )
+                if reason:
+                    skipped[reason] += 1
+                    continue
+                assert cell is not None
+                found.append(
+                    {
+                        "qid": f"{record['_id']}/r{r}c{k}",
+                        "text": f"{key} {header}",
+                        "table": record["_id"],
+                        "document": f"{record['spec']}@{record['version']}",
+                        "key": key,
+                        "header": header,
+                        "value": " ".join(cell["text"].split()),
+                    }
+                )
+    return found, skipped
+
+
+def near_duplicates(records: list[Record], threshold: float) -> dict[str, set[str]]:
+    """Tables of the same spec, in another clause or version, with the same header row text and
+    at least ``threshold`` of grid positions holding identical cell text."""
+    groups: dict[tuple[str, str], list[Record]] = {}
+    for r in records:
+        if r["header_rows"]:
+            heads = "|".join(_header(r, k) for k in range(1, r["n_cols"] + 1))
+            groups.setdefault((r["spec"], heads), []).append(r)
+    cells = {
+        r["_id"]: {(c["row"], c["col"]): _norm(c["text"]) for c in r["cells"]} for r in records
+    }
+    found: dict[str, set[str]] = {}
+    for group in groups.values():
+        for i, a in enumerate(group):
+            for b in group[i + 1 :]:
+                if (a["clause"].split("#")[1], a["version"]) == (
+                    b["clause"].split("#")[1],
+                    b["version"],
+                ):
+                    continue
+                x, y = cells[a["_id"]], cells[b["_id"]]
+                same = sum(1 for p, t in x.items() if y.get(p) == t)
+                if same / max(len(x), len(y), 1) >= threshold:
+                    found.setdefault(a["_id"], set()).add(b["_id"])
+                    found.setdefault(b["_id"], set()).add(a["_id"])
+    return found
+
+
+def answerable(probe: Record, text: str) -> bool:
+    """True if the unit text holds the probe's value, column header and row key."""
+    unit = _norm(text)
+    return all(_norm(probe[k]) in unit for k in ("value", "header", "key"))

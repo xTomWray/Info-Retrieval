@@ -51,6 +51,22 @@ stages:
       - results/sources/nas_specs_table_sample.jsonl:
           cache: false
 
+  # Fixed table metrics (experiments/p2_table_extraction.yaml) for the configuration in params.
+  eval_tables:
+    cmd: ir eval-tables nas_specs
+    deps:
+      - data/nas_specs
+      - results/sources/nas_specs_table_check.json
+      - src/info_retrieval/tables.py
+      - src/info_retrieval/specdoc.py
+      - src/info_retrieval/bm25.py
+      - src/info_retrieval/cli.py
+    params:
+      - tables
+    outs:
+      - results/sources/nas_specs_table_eval.json:
+          cache: false
+
   manifest:
     foreach: ${runs}
     do:
