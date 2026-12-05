@@ -190,6 +190,8 @@ loops:
   - id: loop3
     before:
       idea: Loop 2's idea done correctly - drop change-history tables from the units, matching the end of the clause title.
-      why: Loop 2 changed nothing because annex titles are "Annex G (informative): Change history".
+      why: >-
+        Loop 2 changed nothing because annex titles read "Annex G (informative) - Change
+        history" (with a colon), which the whole-title match missed.
       change: tables.units matches skip_clause_titles as a title suffix. Row units kept.
       expected: answerable back above loop 0 and MRR@10 above loop 1 on dev; cost total down.
