@@ -10,9 +10,7 @@
             "toc 6 (outline None)": 41,
             "toc 7 (outline None)": 23
           },
-          "skipped_text": {
-            "smartTag": 1
-          },
+          "skipped_text": {},
           "styles": {
             "B1 (outline None)": 2297,
             "B2 (outline None)": 608,
@@ -47,7 +45,7 @@
           }
         }
       },
-      "characters": 1354037,
+      "characters": 1354049,
       "clauses": 862,
       "empty_clauses": 170,
       "files": [
@@ -70,9 +68,7 @@
             "toc 6 (outline None)": 43,
             "toc 7 (outline None)": 23
           },
-          "skipped_text": {
-            "smartTag": 1
-          },
+          "skipped_text": {},
           "styles": {
             "B1 (outline None)": 3568,
             "B2 (outline None)": 1149,
@@ -107,7 +103,7 @@
           }
         }
       },
-      "characters": 2281209,
+      "characters": 2281214,
       "clauses": 1087,
       "empty_clauses": 214,
       "files": [
@@ -131,9 +127,7 @@
             "toc 6 (outline None)": 20,
             "toc 7 (outline None)": 23
           },
-          "skipped_text": {
-            "smartTag": 1
-          },
+          "skipped_text": {},
           "styles": {
             "B1 (outline None)": 4414,
             "B2 (outline None)": 1472,
@@ -170,7 +164,7 @@
           }
         }
       },
-      "characters": 3135667,
+      "characters": 3135672,
       "clauses": 1268,
       "empty_clauses": 241,
       "files": [
@@ -194,10 +188,7 @@
             "toc 6 (outline None)": 19,
             "toc 7 (outline None)": 23
           },
-          "skipped_text": {
-            "sdt": 7,
-            "smartTag": 1
-          },
+          "skipped_text": {},
           "styles": {
             "B1 (outline None)": 5061,
             "B2 (outline None)": 1935,
@@ -234,7 +225,7 @@
           }
         }
       },
-      "characters": 3839993,
+      "characters": 3840445,
       "clauses": 1373,
       "empty_clauses": 246,
       "files": [
@@ -258,10 +249,7 @@
             "toc 6 (outline None)": 19,
             "toc 7 (outline None)": 23
           },
-          "skipped_text": {
-            "sdt": 7,
-            "smartTag": 1
-          },
+          "skipped_text": {},
           "styles": {
             "B1 (outline None)": 5087,
             "B2 (outline None)": 1935,
@@ -298,7 +286,7 @@
           }
         }
       },
-      "characters": 3834069,
+      "characters": 3834521,
       "clauses": 1373,
       "empty_clauses": 246,
       "files": [
@@ -415,10 +403,7 @@
             "Heading 6 (outline 5)": 31,
             "toc 6 (outline None)": 31
           },
-          "skipped_text": {
-            "smartTag": 45,
-            "smartTag in heading": 5
-          },
+          "skipped_text": {},
           "styles": {
             "B1 (outline None)": 2929,
             "B2 (outline None)": 614,
@@ -450,7 +435,7 @@
           }
         }
       },
-      "characters": 1854775,
+      "characters": 1855011,
       "clauses": 1035,
       "empty_clauses": 149,
       "files": [
@@ -472,10 +457,7 @@
             "Heading 6 (outline 5)": 31,
             "toc 6 (outline None)": 31
           },
-          "skipped_text": {
-            "smartTag": 45,
-            "smartTag in heading": 5
-          },
+          "skipped_text": {},
           "styles": {
             "B1 (outline None)": 3092,
             "B2 (outline None)": 559,
@@ -507,7 +489,7 @@
           }
         }
       },
-      "characters": 1945631,
+      "characters": 1945867,
       "clauses": 1048,
       "empty_clauses": 148,
       "files": [
@@ -523,5 +505,5 @@
     }
   ],
   "kind": "tgpp",
-  "manifest sha256": "da6396391205d2ed80f78fb7daaf85971755719f1236ce56e95171fa58759891"
+  "manifest sha256": "0aef2127edd3709e7a22cd2647c7e460e505815ee75a8603bf4feb56d60e80ff"
 }

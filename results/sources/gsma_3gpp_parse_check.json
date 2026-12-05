@@ -607,18 +607,18 @@
           "max": 108.6596,
           "median": 1.0,
           "min": 0.1004,
-          "p5": 0.9662,
+          "p5": 0.9694,
           "p95": 1.05
         },
         "one_side_empty": 4,
         "outside_band": 45,
-        "within_share": 0.9564
+        "within_share": 0.9566
       },
-      "matched": 1033,
+      "matched": 1037,
       "matched_share_of_ours": 0.9904,
-      "matched_share_of_theirs": 0.9961,
+      "matched_share_of_theirs": 1.0,
       "numbered": {
-        "ours": 1043,
+        "ours": 1047,
         "theirs": 1037
       },
       "only_ours": {
@@ -727,49 +727,8 @@
         "total": 10
       },
       "only_theirs": {
-        "first": [
-          {
-            "after": "5.2.3.2.7",
-            "clause": "5.2.3.2.8",
-            "heading_in_other_text": null,
-            "other_next": {
-              "clause": ".2.8",
-              "title": "IMSI-DETACH-INITIATED"
-            },
-            "title": "IMSI-DETACH-INITIATED"
-          },
-          {
-            "after": "8.2.4.13",
-            "clause": "8.2.4.14",
-            "heading_in_other_text": null,
-            "other_next": {
-              "clause": ".14",
-              "title": "Device properties"
-            },
-            "title": "Device properties"
-          },
-          {
-            "after": "8.2.24.2",
-            "clause": "8.2.24.3",
-            "heading_in_other_text": null,
-            "other_next": {
-              "clause": ".3",
-              "title": "T3346 value"
-            },
-            "title": "T3346 value"
-          },
-          {
-            "after": "9.9.3.38",
-            "clause": "9.9.3.39",
-            "heading_in_other_text": null,
-            "other_next": {
-              "clause": ".39",
-              "title": "SS Code"
-            },
-            "title": "SS Code"
-          }
-        ],
-        "total": 4
+        "first": [],
+        "total": 0
       },
       "passes": true,
       "tables": {
@@ -785,28 +744,19 @@
             "theirs": "Core Network selection and redirection for UEs using C IoT optimizations"
           },
           {
-            "clause": "6.3.6",
-            "ours": "Handling of network rejection not due to based congestion control",
-            "theirs": "Handling of network rejection not due to APN based congestion control"
-          },
-          {
             "clause": "7.6.1",
             "ours": "IEIs unknown in the message",
             "theirs": "IEs unknown in the message"
           }
         ],
-        "total": 3
+        "total": 2
       },
       "unnumbered": {
         "ours": {
           "first": [
-            ".2.8",
-            ".3",
-            ".14",
-            ".39",
             "foreword"
           ],
-          "total": 5
+          "total": 1
         },
         "theirs": {
           "first": [
@@ -1140,7 +1090,7 @@
           "median": 1.0,
           "min": 0.0918,
           "p5": 0.9396,
-          "p95": 1.0979
+          "p95": 1.1008
         },
         "one_side_empty": 4,
         "outside_band": 66,
