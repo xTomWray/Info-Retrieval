@@ -11,7 +11,7 @@ from typing import Any
 
 import yaml
 
-from info_retrieval import bm25, collection, hashing, provenance, sources
+from info_retrieval import bm25, collection, hashing, provenance, sources, specdoc
 from info_retrieval.evaluate import evaluate
 
 PARAMS = Path("params.yaml")
@@ -47,10 +47,56 @@ def cmd_fetch(name: str) -> None:
 
 
 def _source_line(record: dict[str, Any]) -> str:
-    if record["kind"] == "tgpp":
+    if isinstance(record["documents"], list):
         return f"{len(record['documents'])} documents, {record['clauses']} clauses"
     commit = record["commit"][:12]
     return f"{record['documents']} documents, {record['queries']} queries, commit {commit}"
+
+
+def _by_document(path: Path) -> dict[str, list[dict[str, Any]]]:
+    documents: dict[str, list[dict[str, Any]]] = {}
+    with path.open(encoding="utf-8") as handle:
+        for line in handle:
+            row = json.loads(line)
+            documents.setdefault(f"{row['spec']}@{row['version']}", []).append(row)
+    return documents
+
+
+def cmd_check_parse(name: str) -> None:
+    """Compare the clauses of source ``name`` with our .docx parse of the same spec@version."""
+    check = yaml.safe_load(PARAMS.read_text(encoding="utf-8"))["sources"][name]["check"]
+    theirs = _by_document(Path("data") / name / "corpus.jsonl")
+    ours = {
+        key: docx
+        for key, rows in _by_document(Path("data") / check["against"] / "corpus.jsonl").items()
+        if (docx := [row for row in rows if row["parser"] == "docx"])
+    }
+    band = (check["ratio_band"][0], check["ratio_band"][1])
+    report: dict[str, Any] = {"against": check["against"], "rule": check, "documents": {}}
+    report["not_compared"] = {
+        key: f"no docx parse in {check['against']}" if key in theirs else f"not in {name}"
+        for key in sorted(set(theirs) ^ set(ours))
+    }
+    pairs = []
+    for key in sorted(set(theirs) & set(ours)):
+        result = specdoc.compare(ours[key], theirs[key], band)
+        result["passes"] = (
+            result["matched_share_of_theirs"] >= check["min_matched_share"]
+            and result["matched_share_of_ours"] >= check["min_matched_share"]
+            and result["length_ratio"]["within_share"] >= check["min_within_band_share"]
+        )
+        report["documents"][key] = result
+        mine = {row["clause"]: row for row in ours[key]}
+        pairs += [(mine[row["clause"]], row) for row in theirs[key] if row["clause"] in mine]
+        print(
+            f"{key}: matched {result['matched']} of {result['numbered']['ours']} ours /"
+            f" {result['numbered']['theirs']} theirs, within band"
+            f" {result['length_ratio']['within_share']:.4f}, passes {result['passes']}"
+        )
+    _write_json(RESULTS / "sources" / f"{name}_parse_check.json", report)
+    rows = specdoc.sample(pairs, check["sample_size"], check["sample_chars"])
+    with (RESULTS / "sources" / f"{name}_parse_sample.jsonl").open("w", encoding="utf-8") as out:
+        out.writelines(json.dumps(row, ensure_ascii=False, sort_keys=True) + "\n" for row in rows)
 
 
 def cmd_manifest(run_id: str) -> None:
@@ -144,7 +190,12 @@ def status_rows() -> list[tuple[str, str, str, str]]:
 
 def cmd_status() -> None:
     for path in sorted((RESULTS / "sources").glob("*.json")):
-        print(f"source {path.stem}: {_source_line(json.loads(path.read_text(encoding='utf-8')))}")
+        record = json.loads(path.read_text(encoding="utf-8"))
+        if path.stem.endswith("_parse_check"):
+            passed = sum(doc["passes"] for doc in record["documents"].values())
+            print(f"parse check {path.stem}: {passed} of {len(record['documents'])} documents pass")
+        else:
+            print(f"source {path.stem}: {_source_line(record)}")
     rows = [("experiment", "status", "pipeline", "result or decision rule"), *status_rows()]
     widths = [max(len(r[i]) for r in rows) for i in range(3)]
     for row in rows:
@@ -156,7 +207,7 @@ def cmd_status() -> None:
 def main(argv: list[str] | None = None) -> None:
     parser = argparse.ArgumentParser(prog="ir", description=__doc__)
     sub = parser.add_subparsers(dest="command", required=True)
-    for name in ("fetch", "manifest", "retrieve", "evaluate"):
+    for name in ("fetch", "check-parse", "manifest", "retrieve", "evaluate"):
         sub.add_parser(name).add_argument("run_id")
     sub.add_parser("status")
     args = parser.parse_args(argv)
@@ -165,6 +216,7 @@ def main(argv: list[str] | None = None) -> None:
     else:
         {
             "fetch": cmd_fetch,
+            "check-parse": cmd_check_parse,
             "manifest": cmd_manifest,
             "retrieve": cmd_retrieve,
             "evaluate": cmd_evaluate,

@@ -1,0 +1,75 @@
+{
+  "clauses": 5080,
+  "commit": "a056f6018a7e8e67052aa68a702e272d0ae95d75",
+  "documents": [
+    {
+      "characters": 1434447,
+      "clauses": 927,
+      "empty_clauses": 178,
+      "files": [
+        "marked/Rel-15/24_series/24501/raw.md"
+      ],
+      "parser": "gsma_md",
+      "repeated_numbers": 6,
+      "spec": "24.501",
+      "tables": 319,
+      "version": "15.7.0"
+    },
+    {
+      "characters": 3835303,
+      "clauses": 1517,
+      "empty_clauses": 245,
+      "files": [
+        "marked/Rel-18/24_series/24501/raw.md"
+      ],
+      "parser": "gsma_md",
+      "repeated_numbers": 19,
+      "spec": "24.501",
+      "tables": 732,
+      "version": "18.13.0"
+    },
+    {
+      "characters": 764475,
+      "clauses": 295,
+      "empty_clauses": 53,
+      "files": [
+        "marked/Rel-15/24_series/24301/raw.md"
+      ],
+      "parser": "gsma_md",
+      "repeated_numbers": 13,
+      "spec": "24.301",
+      "tables": 28,
+      "version": "15.8.0"
+    },
+    {
+      "characters": 1768133,
+      "clauses": 1216,
+      "empty_clauses": 161,
+      "files": [
+        "marked/Rel-16/24_series/24301/raw.md"
+      ],
+      "parser": "gsma_md",
+      "repeated_numbers": 40,
+      "spec": "24.301",
+      "tables": 342,
+      "version": "16.9.0"
+    },
+    {
+      "characters": 1998158,
+      "clauses": 1125,
+      "empty_clauses": 155,
+      "files": [
+        "marked/Rel-18/24_series/24301/raw.md"
+      ],
+      "parser": "gsma_md",
+      "repeated_numbers": 5,
+      "spec": "24.301",
+      "tables": 360,
+      "version": "18.9.0"
+    }
+  ],
+  "kind": "huggingface",
+  "manifest sha256": "f2404616087a353aea2659283ae1f4349f4d0bc261f06796796d4ed6781c1d2e",
+  "repo": "GSMA/3GPP",
+  "revision": "a056f6018a7e8e67052aa68a702e272d0ae95d75"
+}

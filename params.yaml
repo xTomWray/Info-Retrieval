@@ -1,7 +1,7 @@
 # Parameters for every dataset source and runnable experiment. DVC tracks this file:
 # changing a value marks the stages that read it as out of date.
 
-# kind huggingface: `revision` is a dataset commit hash.
+# kind huggingface: `revision` is a dataset commit hash; `files` a list, or a mapping label -> path.
 # kind tgpp: 3GPP specifications at explicit versions, parsed into clauses.
 sources:
   telco_dpr:
@@ -21,8 +21,42 @@ sources:
     base_url: https://www.3gpp.org/ftp/Specs/archive
     specs:
       # Last version of Releases 15-18 listed in the archive on 2 Dec 2026 (24.301: among those checked).
-      "24.501": ["15.7.0", "16.15.0", "17.18.1", "18.14.0"]
+      # 18.13.0 is the Rel-18 version the GSMA/3GPP mirror holds; kept so both parses exist.
+      "24.501": ["15.7.0", "16.15.0", "17.18.1", "18.13.0", "18.14.0"]
       "24.301": ["15.8.0", "16.9.0", "17.12.0", "18.9.0"]
+    # 3GPP publishes these two only as binary .doc, which the .docx parser cannot read. They are
+    # parsed from the Markdown of the GSMA/3GPP mirror instead (clauses get parser: gsma_md).
+    markdown:
+      base_url: https://huggingface.co
+      repo: GSMA/3GPP
+      revision: &gsma_revision a056f6018a7e8e67052aa68a702e272d0ae95d75
+      files:
+        "24.301@15.8.0": marked/Rel-15/24_series/24301/raw.md
+        "24.301@16.9.0": marked/Rel-16/24_series/24301/raw.md
+  # GSMA/3GPP mirror: an independent Markdown parse (raw.md) of the same documents, used to
+  # check our .docx parser (`ir check-parse gsma_3gpp`). Labels are <spec>@<version>; the version
+  # is that of the twin original/<release>/24_series/<spec>-<code>.docx at this revision. The
+  # mirror has no raw.md for 24.501 in Rel-16/17 or for 24.301 in Rel-17.
+  gsma_3gpp:
+    kind: huggingface
+    base_url: https://huggingface.co
+    repo: GSMA/3GPP
+    revision: *gsma_revision
+    converter: gsma_3gpp
+    files:
+      "24.501@15.7.0": marked/Rel-15/24_series/24501/raw.md
+      "24.501@18.13.0": marked/Rel-18/24_series/24501/raw.md
+      "24.301@15.8.0": marked/Rel-15/24_series/24301/raw.md
+      "24.301@16.9.0": marked/Rel-16/24_series/24301/raw.md
+      "24.301@18.9.0": marked/Rel-18/24_series/24301/raw.md
+    # Decision rule of experiments/p0_parser_check.yaml, registered before the first run.
+    check:
+      against: nas_specs
+      min_matched_share: 0.98
+      min_within_band_share: 0.95
+      ratio_band: [0.8, 1.25]
+      sample_size: 12
+      sample_chars: 400
 
 # One key per experiment id; experiments/<id>.yaml holds the hypothesis and decision rule.
 # A grid cell of an experiment is `<id>__<variant>`; it uses experiments/<id>.yaml.
