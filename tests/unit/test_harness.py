@@ -517,6 +517,7 @@ def _tables_docx(path: Path) -> None:
     caption after it, and an uncaptioned table."""
     from docx import Document
     from docx.enum.style import WD_STYLE_TYPE
+    from docx.oxml import parse_xml
 
     doc = Document()
     for name in ("TH", "TF", "TAH", "TAL", "TAN"):
@@ -546,7 +547,12 @@ def _tables_docx(path: Path) -> None:
     doc.add_paragraph("Table 9.9.3.99: caption of a figure drawn as an image", style="TH")
     doc.add_paragraph("")
     doc.add_paragraph("text between")
-    doc.add_table(rows=1, cols=1).cell(0, 0).text = "loose"
+    loose = doc.add_table(rows=1, cols=1)
+    loose.cell(0, 0).text = "loose"
+    namespace = 'xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"'
+    loose._tbl.tblGrid.append(parse_xml(f'<w:gridCol {namespace} w:w="100"/>'))
+    row = loose.rows[0]._tr
+    row.insert(0, parse_xml(f'<w:trPr {namespace}><w:gridAfter w:val="1"/></w:trPr>'))
     doc.save(str(path))
 
 
@@ -592,7 +598,8 @@ def test_tables_are_structured_bound_addressed_and_located(tmp_path: Path) -> No
     assert tables.render(figure).splitlines()[1] == (
         "octet 1: bits 8–5: IEI; bit 4: 0 spare; bits 3–1: EPS update result value"
     )
-    assert records[f"{prefix}9.9.3.13/table~1"]["kind"] == "uncaptioned"
+    loose = records[f"{prefix}9.9.3.13/table~1"]
+    assert loose["kind"] == "uncaptioned" and loose["absent"] == [[1, 2]] and loose["tiles"]
     assert parsed.unbound_captions == [
         {"label": "9.9.3.99", "block": 6, "clause": f"{prefix}9.9.3.13"}
     ]
@@ -697,6 +704,11 @@ def test_table_faults_and_near_duplicates() -> None:
         record("b", "10.2", "18.9.0", "T3402"),
         record("c", "10.3", "18.9.0", "x"),
     )
-    assert tables.near_duplicates([a, b, c], 0.8) == {"a": {"b"}, "b": {"a"}}
+    assert tables.near_duplicates([a, b, c], 0.8) == {"a": {"b": 1.0}, "b": {"a": 1.0}}
     broken = {**a, "n_cols": 3}
     assert tables.faults(broken) == {"gaps": 2, "overlaps": 0, "outside": 0}
+    assert tables.faults({**broken, "absent": [[1, 3], [2, 3]]}) == {
+        "gaps": 0,
+        "overlaps": 0,
+        "outside": 0,
+    }

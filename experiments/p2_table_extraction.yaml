@@ -51,3 +51,39 @@ loops:
       why: Reference point for every later loop.
       change: "none to extraction; adds the eval_tables stage and these metrics."
       expected: "none."
+    after:
+      run: 47549399062 (results at f414860)
+      dev: >-
+        tiles 0.8606 (167 of 1198 records do not tile), header_found 0.581, nested 15,
+        captions_bound false, references_resolve false (shares 0.9239-0.976); probes 800:
+        Success@1 0.0525, Success@5 0.1775, MRR@10 0.1099, answerable 0.51; near-identical
+        564 probes: MRR@10 0.0757, gold_above_twin 0.3351, twin_on_top 0.0319; cost median
+        587.5, p95 12428, total 4080930 characters; roundtrip 1.0.
+      examples: >-
+        24.301@16.9.0#table:10.2.1/r11c3 ("T3420 STATE"): the whole timer table is one unit
+        and is not in the top 50; a small table 24.501@16.15.0#table:D.5.4.1.1 wins.
+        24.501@15.7.0#table:9.11.3.4.1 does not tile (28 positions without a cell).
+      verdict: baseline.
+      next: >-
+        Two metric problems first (correction C1), then the unit granularity: whole tables are
+        long units that BM25 length normalisation pushes down.
+  - id: C1
+    kind: correction
+    before:
+      evidence: >-
+        (1) The not-tiling records have gaps but no overlaps (e.g. 9.11.3.4.1: 28 gaps): rows
+        that end early. Word declares such positions with w:gridBefore / w:gridAfter, which
+        the record did not keep, so the metric called a well-formed grid broken. (2) Probe
+        questions carry no document address, while 564 of 800 dev probes have a near-duplicate
+        table in another version; a byte-identical twin gets the same BM25 score as the gold
+        table, so gold_above_twin >= 90% cannot be reached by construction for those.
+      change: >-
+        (1) Table records keep `absent` (positions declared by gridBefore/gridAfter) and tiles
+        counts them as covered. (2) The eval also reports `identical_twin` (probes whose twin
+        has 100% identical cells) and an address-qualified copy of every probe
+        ("TS <spec> version <version> <row key> <column header>") with its own scores;
+        unqualified probes stay as they are.
+      restated_target: >-
+        The near-identical success target is read on the address-qualified probes:
+        addressed_near_identical.gold_above_twin >= 90% on dev. All other targets unchanged.
+      rerun: baseline (no extraction change) under the corrected metrics.

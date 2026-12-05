@@ -46,14 +46,19 @@ def _style(paragraph: Any) -> str:
     return str(found[0]) if found else ""
 
 
-def _cells(tbl: Any) -> tuple[list[Record], int, int]:
-    """Grid cells of one table (1-based, top-left of a span), rows and grid columns."""
+def _cells(tbl: Any) -> tuple[list[Record], int, int, list[list[int]]]:
+    """Grid cells of one table (1-based, top-left of a span), rows, grid columns, and the grid
+    positions a row declares absent with ``w:gridBefore`` / ``w:gridAfter``."""
     cells: list[Record] = []
+    absent: list[list[int]] = []
     above: dict[int, Record] = {}
     rows = tbl.findall(f"{W}tr")
     n_cols = len(tbl.findall(f"{W}tblGrid/{W}gridCol"))
     for r, tr in enumerate(rows, 1):
-        col = 1 + int((tr.xpath("./w:trPr/w:gridBefore/@w:val") or [0])[0])
+        before = int((tr.xpath("./w:trPr/w:gridBefore/@w:val") or [0])[0])
+        after = int((tr.xpath("./w:trPr/w:gridAfter/@w:val") or [0])[0])
+        absent += [[r, k] for k in range(1, before + 1)]
+        col = 1 + before
         for tc in tr.xpath("./w:tc | ./w:sdt/w:sdtContent/w:tc | ./w:customXml/w:tc"):
             span = int((tc.xpath("./w:tcPr/w:gridSpan/@w:val") or [1])[0])
             merge = tc.xpath("./w:tcPr/w:vMerge")
@@ -63,8 +68,9 @@ def _cells(tbl: Any) -> tuple[list[Record], int, int]:
                 above[col] = {"row": r, "col": col, "rowspan": 1, "colspan": span, "tc": tc}
                 cells.append(above[col])
             col += span
-        n_cols = max(n_cols, col - 1)
-    return cells, len(rows), n_cols
+        absent += [[r, k] for k in range(col, col + after)]
+        n_cols = max(n_cols, col - 1 + after)
+    return cells, len(rows), n_cols, absent
 
 
 def cell_text(tc: Any) -> str:
@@ -79,23 +85,16 @@ def cell_text(tc: Any) -> str:
     return "\n".join(line for line in lines if line)
 
 
-def tiles(cells: list[Record], n_rows: int, n_cols: int) -> bool:
-    """True if the cells cover the n_rows x n_cols grid once each: no gaps, no overlaps."""
-    seen: Counter[tuple[int, int]] = Counter()
-    for c in cells:
-        for r in range(c["row"], c["row"] + c["rowspan"]):
-            for k in range(c["col"], c["col"] + c["colspan"]):
-                seen[(r, k)] += 1
-    return (
-        len(seen) == n_rows * n_cols
-        and set(seen.values()) <= {1}
-        and all(1 <= r <= n_rows and 1 <= k <= n_cols for r, k in seen)
-    )
+def tiles(cells: list[Record], n_rows: int, n_cols: int, absent: list[list[int]]) -> bool:
+    """True if the cells and the declared-absent positions cover the n_rows x n_cols grid
+    once each: no gaps, no overlaps."""
+    found = faults({"cells": cells, "n_rows": n_rows, "n_cols": n_cols, "absent": absent})
+    return not any(found.values())
 
 
 def from_docx(tbl: Any, address: str, base: Record, index: dict[Any, int]) -> list[Record]:
     """The record of ``tbl`` (``address`` is its ``_id``) followed by its nested tables."""
-    cells, n_rows, n_cols = _cells(tbl)
+    cells, n_rows, n_cols, absent = _cells(tbl)
     children: list[Record] = []
     for cell in cells:
         for k, inner in enumerate(cell["tc"].findall(f"{W}tbl"), 1):
@@ -129,7 +128,8 @@ def from_docx(tbl: Any, address: str, base: Record, index: dict[Any, int]) -> li
         "n_cols": n_cols,
         "header_rows": header_rows,
         "layout": "bits" if bits else "grid",
-        "tiles": tiles(cells, n_rows, n_cols),
+        "tiles": tiles(cells, n_rows, n_cols, absent),
+        "absent": absent,
         "notes": notes,
         "cells": [
             {
@@ -251,7 +251,7 @@ def from_markdown(rows: list[list[str]], base: Record) -> Record:
         "n_cols": n_cols,
         "header_rows": 0 if continuation else 1,
         "layout": "grid",
-        "tiles": tiles(cells, len(body), n_cols),
+        "tiles": tiles(cells, len(body), n_cols, []),
         "spans_known": False,
         "continuation": continuation,
         "notes": [c["text"] for c in cells if c["col"] == 1 and c["text"].startswith("NOTE")],
@@ -269,8 +269,9 @@ def sha256(data: bytes) -> str:
 
 
 def faults(record: Record) -> dict[str, int]:
-    """Grid positions covered by no cell (gaps) and by more than one (overlaps)."""
-    seen: Counter[tuple[int, int]] = Counter()
+    """Grid positions covered by no cell and not declared absent (gaps), covered more than
+    once (overlaps), or covered outside the grid (outside)."""
+    seen: Counter[tuple[int, int]] = Counter((r, k) for r, k in record.get("absent", []))
     for c in record["cells"]:
         for r in range(c["row"], c["row"] + c["rowspan"]):
             for k in range(c["col"], c["col"] + c["colspan"]):
@@ -361,7 +362,7 @@ def probes(records: list[Record]) -> tuple[list[Record], Counter[str]]:
     return found, skipped
 
 
-def near_duplicates(records: list[Record], threshold: float) -> dict[str, set[str]]:
+def near_duplicates(records: list[Record], threshold: float) -> dict[str, dict[str, float]]:
     """Tables of the same spec, in another clause or version, with the same header row text and
     at least ``threshold`` of grid positions holding identical cell text."""
     groups: dict[tuple[str, str], list[Record]] = {}
@@ -372,7 +373,7 @@ def near_duplicates(records: list[Record], threshold: float) -> dict[str, set[st
     cells = {
         r["_id"]: {(c["row"], c["col"]): _norm(c["text"]) for c in r["cells"]} for r in records
     }
-    found: dict[str, set[str]] = {}
+    found: dict[str, dict[str, float]] = {}
     for group in groups.values():
         for i, a in enumerate(group):
             for b in group[i + 1 :]:
@@ -383,9 +384,10 @@ def near_duplicates(records: list[Record], threshold: float) -> dict[str, set[st
                     continue
                 x, y = cells[a["_id"]], cells[b["_id"]]
                 same = sum(1 for p, t in x.items() if y.get(p) == t)
-                if same / max(len(x), len(y), 1) >= threshold:
-                    found.setdefault(a["_id"], set()).add(b["_id"])
-                    found.setdefault(b["_id"], set()).add(a["_id"])
+                share = round(same / max(len(x), len(y), 1), 4)
+                if share >= threshold:
+                    found.setdefault(a["_id"], {})[b["_id"]] = share
+                    found.setdefault(b["_id"], {})[a["_id"]] = share
     return found
 
 

@@ -218,7 +218,7 @@ def read_cells(source: Path | IO[bytes], cells: list[tuple[int, int, int]]) -> l
     found = list(Document(io.BytesIO(data)).element.body.iter(f"{W}tbl"))
     texts = []
     for table_index, row, col in cells:
-        grid, _, _ = tables._cells(found[table_index])
+        grid = tables._cells(found[table_index])[0]
         texts.append(
             tables.cell_text(next(c["tc"] for c in grid if (c["row"], c["col"]) == (row, col)))
         )

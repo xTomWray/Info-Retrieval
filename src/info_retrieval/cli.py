@@ -11,6 +11,7 @@ import statistics
 import subprocess
 import zipfile
 from collections import Counter
+from collections.abc import Callable
 from pathlib import Path
 from typing import Any
 
@@ -297,34 +298,39 @@ def cmd_eval_tables(name: str) -> None:
     for key in sorted({p["document"] for p in found}):
         ours = [p for p in found if p["document"] == key]
         probes += sorted(ours, key=lambda p: hashlib.sha256(p["qid"].encode()).hexdigest())[:cap]
-    run = bm25.retrieve(
-        {u: body for u, _, body in units},
-        {p["qid"]: p["text"] for p in probes},
-        k=50,
-        **config["bm25"],
-    )
     twins = tables.near_duplicates(records, config["near_duplicate_share"])
-    rows = []
-    for probe in probes:
-        ranked = sorted(run.get(probe["qid"], {}).items(), key=lambda x: (-x[1], x[0]))
-        order: list[str] = []
-        for unit, _ in ranked:
-            if owner[unit] not in order:
-                order.append(owner[unit])
-        rank = order.index(probe["table"]) + 1 if probe["table"] in order else 10**6
-        dups = twins.get(probe["table"], set())
-        dup_rank = min((order.index(t) + 1 for t in dups if t in order), default=10**6)
-        rows.append(
-            {
-                **probe,
-                "rank": rank,
-                "top": order[0] if order else None,
-                "answerable": bool(ranked) and tables.answerable(probe, text[ranked[0][0]]),
-                "twin": bool(dups),
-                "twin_on_top": bool(order) and order[0] in dups,
-                "gold_above_twin": rank < dup_rank,
-            }
-        )
+    corpus = {u: body for u, _, body in units}
+
+    def score(question: Callable[[dict[str, Any]], str]) -> list[dict[str, Any]]:
+        run = bm25.retrieve(corpus, {p["qid"]: question(p) for p in probes}, k=50, **config["bm25"])
+        rows = []
+        for probe in probes:
+            ranked = sorted(run.get(probe["qid"], {}).items(), key=lambda x: (-x[1], x[0]))
+            order: list[str] = []
+            for unit, _ in ranked:
+                if owner[unit] not in order:
+                    order.append(owner[unit])
+            rank = order.index(probe["table"]) + 1 if probe["table"] in order else 10**6
+            dups: dict[str, float] = twins.get(probe["table"], {})
+            dup_rank = min((order.index(t) + 1 for t in dups if t in order), default=10**6)
+            rows.append(
+                {
+                    **probe,
+                    "rank": rank,
+                    "top": order[0] if order else None,
+                    "answerable": bool(ranked) and tables.answerable(probe, text[ranked[0][0]]),
+                    "twin": bool(dups),
+                    "identical_twin": 1.0 in dups.values(),
+                    "twin_on_top": bool(order) and order[0] in dups,
+                    "gold_above_twin": rank < dup_rank,
+                }
+            )
+        return rows
+
+    rows = score(lambda p: p["text"])
+    # Correction C1 of the ledger: the same questions qualified with the document's address.
+    addressed = score(lambda p: f"TS {p['document'].replace('@', ' version ')} {p['text']}")
+
     cost: dict[str, list[float]] = {}
     for unit, table in owner.items():
         cost.setdefault(table, []).append(len(text[unit]))
@@ -369,6 +375,8 @@ def cmd_eval_tables(name: str) -> None:
             continue
         probe_rows = [r for r in rows if split(r["document"]) == name_]
         twin_rows = [r for r in probe_rows if r["twin"]]
+        qualified = [r for r in addressed if split(r["document"]) == name_]
+        qualified_twins = [r for r in qualified if r["twin"]]
         trips = [t for d in docs for t in roundtrip.get(d, [])]
         report["splits"][name_] = {
             "documents": docs,
@@ -398,6 +406,16 @@ def cmd_eval_tables(name: str) -> None:
                 ),
                 "gold_above_twin": round(
                     sum(r["gold_above_twin"] for r in twin_rows) / max(len(twin_rows), 1), 4
+                ),
+                "identical_twin": sum(r["identical_twin"] for r in twin_rows),
+            },
+            "addressed_probes": _scores(qualified),
+            "addressed_near_identical": {
+                **_scores(qualified_twins),
+                "gold_above_twin": round(
+                    sum(r["gold_above_twin"] for r in qualified_twins)
+                    / max(len(qualified_twins), 1),
+                    4,
                 ),
             },
             "cost": _summary([sum(cost[r["_id"]]) for r in mine if r["_id"] in cost]),
