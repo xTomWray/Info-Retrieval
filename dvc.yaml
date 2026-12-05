@@ -16,6 +16,22 @@ stages:
         - results/sources/${key}.json:
             cache: false
 
+  # Our .docx parse against the mirror's Markdown parse, per spec@version present in both.
+  check_parse:
+    cmd: ir check-parse gsma_3gpp
+    deps:
+      - data/gsma_3gpp/corpus.jsonl
+      - data/nas_specs/corpus.jsonl
+      - src/info_retrieval/specdoc.py
+      - src/info_retrieval/cli.py
+    params:
+      - sources.gsma_3gpp.check
+    outs:
+      - results/sources/gsma_3gpp_parse_check.json:
+          cache: false
+      - results/sources/gsma_3gpp_parse_sample.jsonl:
+          cache: false
+
   manifest:
     foreach: ${runs}
     do:

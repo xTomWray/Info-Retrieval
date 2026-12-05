@@ -1,0 +1,31 @@
+id: p0_parser_check
+title: Check our .docx specification parser against the GSMA/3GPP Markdown mirror
+status: registered
+hypothesis: >-
+  Our .docx parser (specdoc.parse) finds the same numbered clauses, with the same titles and
+  about the same amount of text, as the independent Markdown rendering of the same document
+  in the GSMA/3GPP mirror.
+decision_rule: >-
+  Per spec@version: passes if at least 98% of the mirror's numbered clauses are matched by
+  ours, at least 98% of ours are matched by the mirror's, and at least 95% of matched clauses
+  have a text-length ratio ours/theirs within 0.8-1.25.
+# Registered before the first run of the check_parse stage.
+design:
+  pipeline: >-
+    Stage check_parse (ir check-parse gsma_3gpp) compares data/nas_specs (clauses with parser
+    docx) with data/gsma_3gpp (parser gsma_md) for every spec@version present in both, and
+    writes results/sources/gsma_3gpp_parse_check.json and gsma_3gpp_parse_sample.jsonl.
+  thresholds: params.yaml sources.gsma_3gpp.check (min_matched_share 0.98,
+    min_within_band_share 0.95, ratio_band [0.8, 1.25]).
+  matching: >-
+    By clause number. A clause is numbered if its number is digits or one capital letter
+    (annex), then dot-separated parts; slugs of unnumbered headings (foreword, contents) are
+    reported but do not count. Repeated numbers keep their ~n suffix. Both empty counts as
+    within the band; one side empty counts as outside.
+  documents: >-
+    Compared: 24.501@15.7.0, 24.501@18.13.0, 24.301@18.9.0. Not compared: 24.301@15.8.0 and
+    16.9.0 (3GPP publishes them only as .doc, so there is no .docx parse of ours).
+  caveat: >-
+    The mirror is not ground truth: a disagreement says one of the two parses is wrong, and the
+    sample file and the listed clause numbers are needed to say which.
+outcome: pending

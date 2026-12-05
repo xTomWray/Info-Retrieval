@@ -9,6 +9,7 @@
 | Input and output hashes of every stage | `dvc.lock` (git) |
 | Per-file hashes of the dataset | `results/<id>/manifest.json` (git) |
 | Dataset origin and resolved commit | `data/<source>/source.json`, copied into `metadata.yaml` |
+| Parser check against the GSMA/3GPP mirror | `results/sources/gsma_3gpp_parse_check.json` (git) |
 | Environment | `uv.lock` (git); library versions actually loaded are in `metadata.yaml` |
 | Ranked results | `results/<id>/run.trec` (DVC cache) |
 | Scores | `results/<id>/metrics.json` (git) and `per_query.jsonl` (DVC cache) |
@@ -59,7 +60,8 @@ dvc pull
 
 ## Known gaps
 
-- The bucket contains 3GPP specification files and text parsed from them. 3GPP restricts
+- The bucket contains 3GPP specification files and text parsed from them, including the
+  Markdown of the GSMA/3GPP mirror (sources `gsma_3gpp` and `nas_specs`), which stays 3GPP property. 3GPP restricts
   reproduction, so the bucket must stay private. A public release (Zenodo, at publication)
   needs a copy without them; those files are reproducible from the pinned URLs and hashes.
 - Uploads go through `hf sync`, not `dvc push`, so only the runner's workflow uploads today.
