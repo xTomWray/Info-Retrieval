@@ -1,6 +1,6 @@
 id: p3_table_fidelity
 title: Table records are lossless with respect to the source w:tbl
-status: registered
+status: run
 hypothesis: >-
   A table record (tables.jsonl) is lossless with respect to the source w:tbl: from the record
   alone an agent can recover the table's grid, every cell's full visible text with its
@@ -50,4 +50,27 @@ corrections_to_the_instrument:
       The reader counts w:tab / w:ptab / w:br / w:cr / w:noBreakHyphen / w:softHyphen only as
       children of a run (w:r), like the parser. Rule and inventory unchanged. A test cell now
       holds a tab-stop definition.
-outcome: pending
+outcome:
+  source: results/sources/nas_specs_table_fidelity.json at 67d6e57 (run 47577684039).
+  verdict: >-
+    PASS for all nine .docx-parsed documents: 3113 tables, round trip exact 1.0 and HTML round
+    trip exact 1.0 in every document, no mismatching table in any category. Per document:
+    24.301@15.8.0 221 tables, 16.9.0 232, 17.12.0 243, 18.9.0 253; 24.501@15.7.0 267,
+    16.15.0 331, 17.18.1 456, 18.13.0 555, 18.14.0 555.
+  inventory_totals: >-
+    Source = stored over all nine documents: 300538 cells, 327565 paragraphs, 1621 line breaks,
+    3450 tabs, 7488 non-breaking spaces, 212 non-breaking hyphens, 342 superscript and 851
+    subscript characters, 10 images and 4 embedded objects (placeholders), 7057 TAH and 1024 TAN
+    paragraphs; 0 symbols, equations, footnote or endnote references, strikethrough or hidden
+    characters, text-box paragraphs, insertions or deletions in table cells.
+  not_stored_by_design: >-
+    1168 bold and 67 italic runs (counted only); the w:tblHeader flag on 98 rows (its effect is
+    in header_rows); 1145 empty paragraphs of vertically merged continuation cells (0 characters
+    in them); image and object content (placeholders with name and position only).
+  header_missing: >-
+    1266 of 3113 tables have no header row: TAH only below the first row 447 (information
+    element value tables whose first row is a description line, e.g.
+    24.501@15.7.0#table:9.11.3.11.1); first row in TAL 324 (includes the change-history tables);
+    first row in TAC 260 (bit layouts whose 8..1 row starts after a gridBefore cell, e.g.
+    24.501@18.13.0#figure:9.11.3.12.1, so the 8..1 test fails); single row 136; two columns
+    without header style 58 (cover-page tables); other 41.
