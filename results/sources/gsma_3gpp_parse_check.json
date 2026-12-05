@@ -469,24 +469,24 @@
           0.8,
           1.25
         ],
-        "both_empty": 138,
+        "both_empty": 144,
         "distribution": {
           "max": 108.6809,
           "median": 1.0,
           "min": 0.0961,
-          "p5": 0.9522,
-          "p95": 1.0458
+          "p5": 0.9526,
+          "p95": 1.0457
         },
-        "one_side_empty": 2,
-        "outside_band": 57,
-        "within_share": 0.9412
+        "one_side_empty": 5,
+        "outside_band": 60,
+        "within_share": 0.9391
       },
-      "matched": 970,
-      "matched_share_of_ours": 0.9838,
+      "matched": 985,
+      "matched_share_of_ours": 0.999,
       "matched_share_of_theirs": 1.0,
       "numbered": {
         "ours": 986,
-        "theirs": 970
+        "theirs": 985
       },
       "only_ours": {
         "first": [
@@ -499,159 +499,9 @@
               "title": "Change of voice domain preference for E-UTRAN"
             },
             "title": "Change of UE's usage setting"
-          },
-          {
-            "after": "6.7",
-            "clause": "7",
-            "heading_in_other_text": null,
-            "other_next": {
-              "clause": "7-handling-of-unknown-unforeseen-and-erroneous-protocol-data",
-              "title": "--- 7 Handling of unknown, unforeseen, and erroneous protocol data"
-            },
-            "title": "Handling of unknown, unforeseen, and erroneous protocol data"
-          },
-          {
-            "after": "7.8",
-            "clause": "8",
-            "heading_in_other_text": null,
-            "other_next": {
-              "clause": "8-message-functional-definitions-and-contents",
-              "title": "--- 8 Message functional definitions and contents"
-            },
-            "title": "Message functional definitions and contents"
-          },
-          {
-            "after": "8.3.25.2",
-            "clause": "9",
-            "heading_in_other_text": null,
-            "other_next": {
-              "clause": "9-general-message-format-and-information-elements-coding",
-              "title": "--- 9 General message format and information elements coding"
-            },
-            "title": "General message format and information elements coding"
-          },
-          {
-            "after": "9.9.4.30",
-            "clause": "10",
-            "heading_in_other_text": null,
-            "other_next": {
-              "clause": "10-list-of-system-parameters",
-              "title": "--- 10 List of system parameters"
-            },
-            "title": "List of system parameters"
-          },
-          {
-            "after": "10.3",
-            "clause": "A",
-            "heading_in_other_text": null,
-            "other_next": {
-              "clause": "annex-a-informative-cause-values-for-eps-mobility-management",
-              "title": "--- Annex A (informative): Cause values for EPS mobility management"
-            },
-            "title": "Annex A (informative): Cause values for EPS mobility management"
-          },
-          {
-            "after": "A.1",
-            "clause": "A.2",
-            "heading_in_other_text": null,
-            "other_next": {
-              "clause": "cause-2-imsi-unknown-in-hss",
-              "title": "Cause #2 \u2013 IMSI unknown in HSS"
-            },
-            "title": "Cause related to subscription options"
-          },
-          {
-            "after": "A.1",
-            "clause": "A.3",
-            "heading_in_other_text": null,
-            "other_next": {
-              "clause": "cause-2-imsi-unknown-in-hss",
-              "title": "Cause #2 \u2013 IMSI unknown in HSS"
-            },
-            "title": "Causes related to PLMN specific network failures and congestion/authentication failures"
-          },
-          {
-            "after": "A.1",
-            "clause": "A.4",
-            "heading_in_other_text": null,
-            "other_next": {
-              "clause": "cause-2-imsi-unknown-in-hss",
-              "title": "Cause #2 \u2013 IMSI unknown in HSS"
-            },
-            "title": "Causes related to nature of request"
-          },
-          {
-            "after": "A.1",
-            "clause": "A.5",
-            "heading_in_other_text": null,
-            "other_next": {
-              "clause": "cause-2-imsi-unknown-in-hss",
-              "title": "Cause #2 \u2013 IMSI unknown in HSS"
-            },
-            "title": "Causes related to invalid messages"
-          },
-          {
-            "after": "A.1",
-            "clause": "B",
-            "heading_in_other_text": null,
-            "other_next": {
-              "clause": "cause-2-imsi-unknown-in-hss",
-              "title": "Cause #2 \u2013 IMSI unknown in HSS"
-            },
-            "title": "Annex B (informative): Cause values for EPS session management"
-          },
-          {
-            "after": "B.1",
-            "clause": "B.2",
-            "heading_in_other_text": null,
-            "other_next": {
-              "clause": "cause-8-operator-determined-barring",
-              "title": "Cause #8 \u2013 Operator Determined Barring"
-            },
-            "title": "Protocol errors (e.g., unknown message) class"
-          },
-          {
-            "after": "B.1",
-            "clause": "C",
-            "heading_in_other_text": null,
-            "other_next": {
-              "clause": "cause-8-operator-determined-barring",
-              "title": "Cause #8 \u2013 Operator Determined Barring"
-            },
-            "title": "Annex C (normative): Storage of EMM information"
-          },
-          {
-            "after": "D.1",
-            "clause": "E",
-            "heading_in_other_text": null,
-            "other_next": {
-              "clause": "annex-e-informative-guidelines-for-enhancements-to-ms-network-capability-ie-and-ue-network-capability-ie",
-              "title": "--- Annex E (informative): Guidelines for enhancements to MS network capability IE and UE network capability IE"
-            },
-            "title": "Annex E (informative): Guidelines for enhancements to MS network capability IE and UE network capability IE"
-          },
-          {
-            "after": "D.1",
-            "clause": "F",
-            "heading_in_other_text": null,
-            "other_next": {
-              "clause": "annex-e-informative-guidelines-for-enhancements-to-ms-network-capability-ie-and-ue-network-capability-ie",
-              "title": "--- Annex E (informative): Guidelines for enhancements to MS network capability IE and UE network capability IE"
-            },
-            "title": "Annex F (normative): Application specific Congestion control for Data Communication (ACDC)"
-          },
-          {
-            "after": "D.1",
-            "clause": "G",
-            "heading_in_other_text": null,
-            "other_next": {
-              "clause": "annex-e-informative-guidelines-for-enhancements-to-ms-network-capability-ie-and-ue-network-capability-ie",
-              "title": "--- Annex E (informative): Guidelines for enhancements to MS network capability IE and UE network capability IE"
-            },
-            "title": "Annex G (informative): Change history"
           }
         ],
-        "total": 16
+        "total": 1
       },
       "only_theirs": {
         "first": [],
@@ -659,7 +509,7 @@
       },
       "passes": false,
       "tables": {
-        "matched_clauses_with_different_count": 21,
+        "matched_clauses_with_different_count": 22,
         "ours": 232,
         "theirs": 342
       },
@@ -694,10 +544,6 @@
             "3-emm-connection-management-procedures-s1-mode-only",
             "5gs-encryption-algorithms-supported-octet-3-note-1",
             "5gs-encryption-algorithms-supported-octet-4",
-            "7-handling-of-unknown-unforeseen-and-erroneous-protocol-data",
-            "8-message-functional-definitions-and-contents",
-            "9-general-message-format-and-information-elements-coding",
-            "10-list-of-system-parameters",
             "12-tracking-area-not-allowed",
             "12-tracking-area-not-allowed~2",
             "13-roaming-not-allowed-in-this-tracking-area",
@@ -710,10 +556,6 @@
             "31-redirection-to-5gcn-required",
             "36-iab-node-operation-not-authorized",
             "36-iab-node-operation-not-authorized~2",
-            "a-2-cause-related-to-subscription-options",
-            "a-3-causes-related-to-plmn-specific-network-failures-and-congestion-authentication-failures",
-            "a-4-causes-related-to-nature-of-request",
-            "a-5-causes-related-to-invalid-messages",
             "a-dedicated-eps-bearer-context-activation-request-for-an-already-activated-default-eps-bearer-context",
             "a-expiry-of-timer-t3486",
             "a-expiry-of-timer-t3489",
@@ -726,19 +568,27 @@
             "a-t3422-time-out",
             "a-timer-t3346-is-running",
             "activate-dedicated-eps-bearer-context-request",
-            "annex-a-informative-cause-values-for-eps-mobility-management",
-            "annex-b-informative-cause-values-for-eps-session-management",
-            "annex-c-normative-storage-of-emm-information",
-            "annex-e-informative-guidelines-for-enhancements-to-ms-network-capability-ie-and-ue-network-capability-ie",
-            "annex-f-normative-application-specific-congestion-control-for-data-communication-acdc",
-            "annex-g-informative-change-history",
             "apn-rate-control-status",
-            "b-2-protocol-errors-e-g-unknown-message-class",
             "b-collision-of-ue-requested-pdn-disconnect-procedure-and-dedicated-eps-bearer-context-activation-procedure",
             "b-collision-of-ue-requested-pdn-disconnect-procedure-and-eps-bearer-context-modification",
-            "b-dedicated-eps-bearer-context-activation-request-for-an-already-activated-dedicated-eps-bearer-context"
+            "b-dedicated-eps-bearer-context-activation-request-for-an-already-activated-dedicated-eps-bearer-context",
+            "b-lower-layer-failure",
+            "b-syntactical-errors-in-tft-operations",
+            "b-syntactical-errors-in-tft-operations~2",
+            "b-syntactical-errors-in-tft-operations~3",
+            "b-syntactical-errors-in-tft-operations~4",
+            "b-timer-t3447-is-running",
+            "bit",
+            "bits",
+            "bit~2",
+            "bit~3",
+            "bit~4",
+            "bit~5",
+            "bit~6",
+            "bit~7",
+            "bit~8"
           ],
-          "total": 246
+          "total": 231
         }
       }
     },

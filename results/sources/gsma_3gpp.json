@@ -69,7 +69,7 @@
     }
   ],
   "kind": "huggingface",
-  "manifest sha256": "683dddb298f79b8bbd63647139f4d7098eaf53d7a6e82bcd03a7f33438955522",
+  "manifest sha256": "d6305685fd32742806998103ab4da98729002d3ebc3d6cd26dc3e511fabc3607",
   "repo": "GSMA/3GPP",
   "revision": "a056f6018a7e8e67052aa68a702e272d0ae95d75"
 }

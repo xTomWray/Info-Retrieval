@@ -10,15 +10,9 @@
             "toc 6 (outline None)": 41,
             "toc 7 (outline None)": 23
           },
-          "heading_deletions": [],
-          "heading_run_parts": {
-            "br": 11,
-            "lastRenderedPageBreak": 74,
-            "rPr": 1061,
-            "t": 3437,
-            "tab": 856
+          "skipped_text": {
+            "smartTag": 1
           },
-          "skipped_text": {},
           "styles": {
             "B1 (outline None)": 2297,
             "B2 (outline None)": 608,
@@ -76,14 +70,9 @@
             "toc 6 (outline None)": 43,
             "toc 7 (outline None)": 23
           },
-          "heading_deletions": [],
-          "heading_run_parts": {
-            "br": 14,
-            "rPr": 1331,
-            "t": 4185,
-            "tab": 1080
+          "skipped_text": {
+            "smartTag": 1
           },
-          "skipped_text": {},
           "styles": {
             "B1 (outline None)": 3568,
             "B2 (outline None)": 1149,
@@ -142,14 +131,9 @@
             "toc 6 (outline None)": 20,
             "toc 7 (outline None)": 23
           },
-          "heading_deletions": [],
-          "heading_run_parts": {
-            "br": 15,
-            "rPr": 1814,
-            "t": 6387,
-            "tab": 1261
+          "skipped_text": {
+            "smartTag": 1
           },
-          "skipped_text": {},
           "styles": {
             "B1 (outline None)": 4414,
             "B2 (outline None)": 1472,
@@ -210,15 +194,10 @@
             "toc 6 (outline None)": 19,
             "toc 7 (outline None)": 23
           },
-          "heading_deletions": [],
-          "heading_run_parts": {
-            "br": 14,
-            "lastRenderedPageBreak": 117,
-            "rPr": 1728,
-            "t": 5602,
-            "tab": 1366
+          "skipped_text": {
+            "sdt": 7,
+            "smartTag": 1
           },
-          "skipped_text": {},
           "styles": {
             "B1 (outline None)": 5061,
             "B2 (outline None)": 1935,
@@ -279,15 +258,10 @@
             "toc 6 (outline None)": 19,
             "toc 7 (outline None)": 23
           },
-          "heading_deletions": [],
-          "heading_run_parts": {
-            "br": 14,
-            "lastRenderedPageBreak": 116,
-            "rPr": 1705,
-            "t": 5472,
-            "tab": 1366
+          "skipped_text": {
+            "sdt": 7,
+            "smartTag": 1
           },
-          "skipped_text": {},
           "styles": {
             "B1 (outline None)": 5087,
             "B2 (outline None)": 1935,
@@ -345,13 +319,6 @@
             "Heading 5 (outline 4)": 2,
             "Heading 6 (outline 5)": 31
           },
-          "heading_deletions": [],
-          "heading_run_parts": {
-            "br": 7,
-            "rPr": 2044,
-            "t": 2634,
-            "tab": 938
-          },
           "skipped_text": {},
           "styles": {
             "B1 (outline 0)": 1,
@@ -399,13 +366,6 @@
           "deep_numbered_styles": {
             "Heading 5 (outline 4)": 3,
             "Heading 6 (outline 5)": 31
-          },
-          "heading_deletions": [],
-          "heading_run_parts": {
-            "br": 7,
-            "rPr": 2107,
-            "t": 2728,
-            "tab": 979
           },
           "skipped_text": {},
           "styles": {
@@ -455,15 +415,10 @@
             "Heading 6 (outline 5)": 31,
             "toc 6 (outline None)": 31
           },
-          "heading_deletions": [],
-          "heading_run_parts": {
-            "br": 14,
-            "lastRenderedPageBreak": 89,
-            "rPr": 658,
-            "t": 2646,
-            "tab": 1027
+          "skipped_text": {
+            "smartTag": 45,
+            "smartTag in heading": 5
           },
-          "skipped_text": {},
           "styles": {
             "B1 (outline None)": 2929,
             "B2 (outline None)": 614,
@@ -517,15 +472,10 @@
             "Heading 6 (outline 5)": 31,
             "toc 6 (outline None)": 31
           },
-          "heading_deletions": [],
-          "heading_run_parts": {
-            "br": 14,
-            "lastRenderedPageBreak": 89,
-            "rPr": 500,
-            "t": 2540,
-            "tab": 1040
+          "skipped_text": {
+            "smartTag": 45,
+            "smartTag in heading": 5
           },
-          "skipped_text": {},
           "styles": {
             "B1 (outline None)": 3092,
             "B2 (outline None)": 559,
@@ -573,5 +523,5 @@
     }
   ],
   "kind": "tgpp",
-  "manifest sha256": "de0bf9fb5c6e3be7efc464521b9aeaee1acd1e4c80b9dad26c248a2e2583e4f0"
+  "manifest sha256": "da6396391205d2ed80f78fb7daaf85971755719f1236ce56e95171fa58759891"
 }
