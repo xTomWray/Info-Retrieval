@@ -16,6 +16,7 @@ from typing import IO, Any
 
 from docx import Document
 from docx.table import Table
+from docx.text.paragraph import Paragraph
 
 Clause = dict[str, Any]
 
@@ -24,6 +25,7 @@ ANNEX = re.compile(r"^Annex\s+([A-Z]+)\b[\s:(]*(.*)$", re.DOTALL)
 NUMBERED = re.compile(r"^(?:\d+|[A-Z])(?:\.\d+[A-Za-z0-9]*)*$")
 W = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
 HEADING_3GPP = re.compile(r"H\d")
+CAPTION_WORDS = {"Table", "Figure", "NOTE"}
 DEEP = re.compile(r"^\d+(?:\.\d+[A-Za-z0-9]*){5,}\s")  # used by audit only
 MD_HEADING = re.compile(r"^(#{1,6})\s+(.*?)\s*$")
 MD_SEPARATOR = re.compile(r"^\|?(\s*:?-+:?\s*\|)+\s*:?-*:?\s*$")
@@ -329,32 +331,83 @@ def _outline(paragraph: Any) -> int | None:
     return int(levels[0]) if levels else None
 
 
+def _style(element: Any, document: Any) -> str:
+    style = Paragraph(element, document._body).style
+    return style.name if style is not None else ""
+
+
+def _neighbour(blocks: list[Any], document: Any) -> str:
+    """Style and first word (Table, Figure, NOTE or text) of the first non-empty block."""
+    for block in blocks:
+        if block.tag == f"{W}tbl":
+            return "table"
+        text = _text(block).strip() if block.tag == f"{W}p" else ""
+        if text:
+            word = text.split()[0].rstrip(":")
+            return f"{_style(block, document)} / {word if word in CAPTION_WORDS else 'text'}"
+    return "none"
+
+
+def _table_audit(document: Any) -> dict[str, Any]:
+    """Caption neighbours of each top-level table, spans, nesting and cell paragraph styles."""
+    blocks = list(document.element.body)
+    neighbours: Counter[str] = Counter()
+    first_row: Counter[str] = Counter()
+    other_rows: Counter[str] = Counter()
+    for i, block in enumerate(blocks):
+        if block.tag != f"{W}tbl":
+            continue
+        before = _neighbour(blocks[max(0, i - 3) : i][::-1], document)
+        neighbours[f"{before} || {_neighbour(blocks[i + 1 : i + 4], document)}"] += 1
+        for r, row in enumerate(block.findall(f"{W}tr")):
+            for p in row.iter(f"{W}p"):
+                (first_row if r == 0 else other_rows)[_style(p, document)] += 1
+    body = document.element.body
+    return {
+        "top_level": sum(1 for b in blocks if b.tag == f"{W}tbl"),
+        "nested": len(body.xpath(".//w:tbl//w:tbl")),
+        "grid_span": len(body.xpath(".//w:tc/w:tcPr/w:gridSpan[@w:val > 1]")),
+        "v_merge_restart": len(body.xpath(".//w:tcPr/w:vMerge[@w:val='restart']")),
+        "v_merge_continue": len(body.xpath(".//w:tcPr/w:vMerge[not(@w:val) or @w:val='continue']")),
+        "header_rows_marked": len(body.xpath(".//w:trPr/w:tblHeader")),
+        "caption_neighbours": dict(neighbours.most_common(25)),
+        "first_row_styles": dict(first_row),
+        "other_row_styles": dict(other_rows.most_common(15)),
+    }
+
+
 def audit(source: Path | IO[bytes]) -> dict[str, Any]:
     """Facts about a ``.docx`` that bear on parsing: paragraph styles (with outline level),
-    styles of paragraphs that start with a clause number of depth 6 or more, and text that
-    ``parse`` leaves out (outside runs and ``TEXT_CONTAINERS``), by the element holding it."""
+    styles of paragraphs that start with a clause number of depth 6 or more, text that
+    ``parse`` leaves out (outside runs and ``TEXT_CONTAINERS``) by the element holding it,
+    in body paragraphs and in table cells, and the shape of tables and their captions."""
     document = Document(str(source) if isinstance(source, Path) else source)
     styles: Counter[str] = Counter()
     deep: Counter[str] = Counter()
     skipped: Counter[str] = Counter()
-    for paragraph in document.paragraphs:
-        full = "".join(t.text or "" for t in paragraph._p.iter(f"{W}t"))
+    for element in document.element.body.iter(f"{W}p"):
+        paragraph = Paragraph(element, document._body)
+        full = "".join(t.text or "" for t in element.iter(f"{W}t"))
         if not full.strip():
             continue
         name = paragraph.style.name if paragraph.style is not None else ""
-        label = f"{name} (outline {_outline(paragraph)})"
-        styles[label] += 1
-        if DEEP.match(_text(paragraph._p)):
-            deep[label] += 1
-        for child in paragraph._p:
+        in_table = next(element.iterancestors(f"{W}tc"), None) is not None
+        if not in_table:
+            label = f"{name} (outline {_outline(paragraph)})"
+            styles[label] += 1
+            if DEEP.match(_text(element)):
+                deep[label] += 1
+        for child in element:
             tag = child.tag.removeprefix(W)
             if (
                 tag not in {"r", "pPr", *TEXT_CONTAINERS}
                 and next(child.iter(f"{W}t"), None) is not None
             ):
-                skipped[f"{tag} in heading" if _is_heading(name) else tag] += 1
+                where = " in table" if in_table else " in heading" if _is_heading(name) else ""
+                skipped[tag + where] += 1
     return {
         "styles": dict(styles),
         "deep_numbered_styles": dict(deep),
         "skipped_text": dict(skipped),
+        "tables": _table_audit(document),
     }
