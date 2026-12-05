@@ -1,6 +1,6 @@
 id: p2_table_extraction
 title: Table extraction and rendering for cell-accurate retrieval (loop ledger)
-status: running
+status: stopped (stopping rule)
 # Append-only. One entry per loop, written in two steps (before / after the run). Earlier
 # entries are never edited; corrections are new entries. Reverted code stays in git history.
 metrics:
@@ -223,3 +223,49 @@ loops:
       expected: >-
         Addressed probes and addressed near-identical gold_above_twin rise sharply; unqualified
         MRR@10 may move little (no version in those questions); cost rises slightly.
+    after:
+      run: 47556100151 (results at dea95c7)
+      dev: >-
+        probes: Success@1 0.0512, Success@5 0.2188, MRR@10 0.1197 (-1.09 points), answerable
+        0.4475 (-1.87 points); near-identical gold_above_twin 0.2004; addressed probes:
+        Success@1 0.1412, MRR@10 0.261 (loop 3: 0.0163), answerable 0.425; addressed
+        near-identical: MRR@10 0.2379, gold_above_twin 0.7482 (loop 3: 0.0426); cost median
+        1254.5, p95 15192, total 4727499.
+      examples: >-
+        24.301@16.9.0#table:10.2.1/r12c2 ("T3421 TIMER VALUE", no version in the question) is
+        still at rank 2 behind 24.301@15.8.0#table:10.2.1; r11c3 rises to rank 3. With the
+        address in the question the version twins now separate (addressed gold_above_twin
+        0.7482).
+      verdict: >-
+        Keep: the address is what separates copies of a table across versions (the project's
+        collision thesis), at a 1.1-point cost on questions that name no version.
+      stop: >-
+        Stopping rule met: loops 2, 3 and 4 are three consecutive loops without a dev
+        improvement above 1 point in MRR@10 or answerable on the fixed (unqualified) probes.
+        The success condition is not met (tiles 0.9866 < 0.99; answerable 0.4475 < 0.95;
+        addressed near-identical gold_above_twin 0.7482 < 0.90; lenient captions and
+        references pass).
+  - id: final
+    configuration: >-
+      Table records of loop 0 with C1 (declared-absent grid positions); retrieval units of
+      loop 4: one per data row, each starting with the address line, caption and header rows;
+      change-history tables left out. params tables.unit = row; `table` (one unit per table)
+      kept as the one alternative. The address and change-history choices are fixed in code
+      (tables.units); the loop 2 exact-title variant is gone.
+    held_out: >-
+      Reported once. Baseline under C1 (37e56eb) -> final (dea95c7), held-out 24.501@18.14.0
+      and 24.301@18.9.0: MRR@10 0.0398 -> 0.0511, Success@1 0.0 -> 0.005, answerable 0.4975
+      -> 0.4625; near-identical gold_above_twin 0.027 -> 0.073; addressed MRR@10 0.0057 ->
+      0.2319; addressed near-identical gold_above_twin 0.0054 -> 0.6946; tiles 1.0 -> 1.0;
+      roundtrip 1.0 -> 1.0; cost total 2713113 -> 3079345. Extra held-out (24.301@15.8.0,
+      24.501@16.15.0, 24.501@18.13.0): MRR@10 0.0965 -> 0.1202, answerable 0.5183 -> 0.4633,
+      addressed near-identical gold_above_twin 0.0903 -> 0.7332.
+    confirmation: >-
+      The commit that fixes the final configuration in code re-runs eval_tables; its dev
+      numbers must equal loop 4's (no extraction or unit change, deterministic).
+    unsolved: >-
+      Questions that name no version cannot tell identical copies apart (274 of 564 dev
+      near-identical probes have a byte-identical twin). answerable stays below 0.5: the
+      "<key> <header>" questions are short and generic ("T3420 STATE"), and header detection
+      finds a header in only 58% of dev tables (probes exist only for those). 16 dev records
+      do not tile (24.301@16.9.0, converted from .doc: short rows without gridAfter).

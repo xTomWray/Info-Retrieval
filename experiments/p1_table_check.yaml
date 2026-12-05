@@ -57,3 +57,20 @@ outcome:
     The dangling references now carry 50 characters of context in the check output so the
     cause can be seen (labels with a hyphen suffix such as 5.7.4-1 of another specification,
     references to tables that have no "Table x:" caption).
+corrections_to_the_instrument:
+  references: >-
+    Correction C2 of experiments/p2_table_extraction.yaml: labels keep a "-n" suffix, and a
+    reference is external when "TS/TR <number>" stands just before it or "/", "of", "in",
+    "defined in", "(see" + TS/TR just after it. Shares before (f5b29eb) -> after (a81ce37):
+    24.301 0.9733/0.9745/0.976/0.976 -> 1.0 for all four; 24.501@15.7.0 0.9375 -> 0.9763,
+    16.15.0 0.9345 -> 0.9771, 17.18.1 0.9239 -> 0.9817, 18.13.0 and 18.14.0 0.9162 -> 0.9807.
+outcome_2:
+  source: results/sources/nas_specs_table_check.json at 525c949 (run 47554681669).
+  verdict: >-
+    The four 24.301 documents pass all three parts. The five 24.501 documents fail (a) on one
+    caption (9.12.1.1 titles an ABNF listing written as paragraphs, no table object) and (c)
+    at 0.9763-0.9817: every remaining dangling reference points to a table whose caption in
+    the specification carries another label (e.g. "table 8.2.22.1" vs caption 8.2.22.1.1,
+    9.11.3.18D.1 vs 9.9.3.18D.1). Both are errors in the documents, not in the parse; the
+    lenient measures of C3 (one table in the referring clause; binding failure only next to an
+    uncaptioned table) pass for every document.

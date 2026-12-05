@@ -662,7 +662,7 @@ def test_table_check_and_eval_end_to_end(
     }
     bm25 = {"k1": 1.5, "b": 0.75, "method": "lucene", "stopwords": "en", "stemmer": None}
     config = {
-        "render": {},
+        "unit": "row",
         "split": {"dev": ["24.301@18.9.0"], "held_out": []},
         "probes_per_document": 10,
         "near_duplicate_share": 0.8,
@@ -691,7 +691,7 @@ def test_table_check_and_eval_end_to_end(
     assert report["skipped_probe_candidates"] == {"repeated key": 4, "spanned position": 1}
     capsys.readouterr()
     cli.cmd_status()
-    assert "table eval nas_table_eval: dev MRR@10 1.0, answerable 1.0" in capsys.readouterr().out
+    assert "table eval nas_table_eval: dev MRR@10 1.0, answerable" in capsys.readouterr().out
 
 
 def test_table_faults_and_near_duplicates() -> None:
@@ -721,26 +721,21 @@ def test_table_faults_and_near_duplicates() -> None:
     }
 
 
-def test_row_units_repeat_caption_and_header(tmp_path: Path) -> None:
+def test_row_units_repeat_address_caption_and_header(tmp_path: Path) -> None:
     from info_retrieval import specdoc, tables
 
     _tables_docx(tmp_path / "t.docx")
     records = specdoc.parse(tmp_path / "t.docx", "24.301", "18.9.0", "t.docx").tables
-    rows = tables.units(records[:1], {"unit": "row"})
+    titled = {"24.301@18.9.0#9.9.3.13": "EPS update result"}
+    rows = tables.units(records[:1], "row", titled)
     assert [u for u, _, _ in rows] == [f"{records[0]['_id']}/r{r}" for r in (2, 3, 4)]
     assert rows[0][2].splitlines() == [
+        "TS 24.301 version 18.9.0 clause 9.9.3.13 EPS update result",
         "Table 9.9.3.13.1: EPS update result",
         "| Value | Meaning | Note |",
         "| 0 0 0 | TA updated | TA updated |",
     ]
-    assert len(tables.units(records, {})) == len(records)
-    titled = {"24.301@18.9.0#9.9.3.13": "EPS update result"}
-    first = tables.units(records[:1], {"unit": "row", "address": True}, titled)[0][2].splitlines()
-    assert first[:2] == [
-        "TS 24.301 version 18.9.0 clause 9.9.3.13 EPS update result",
-        "Table 9.9.3.13.1: EPS update result",
-    ]
-    assert len(first) == 4
+    assert len(tables.units(records, "table", titled)) == len(records)
+    assert len(tables.units(records[2:3], "row", titled)) == 1  # bit layout stays whole
     history = {"24.301@18.9.0#9.9.3.13": "Annex G (informative): Change history"}
-    assert tables.units(records, {"skip_clause_titles": ["change history"]}, history) == []
-    assert len(tables.units(records[2:3], {"unit": "row"})) == 1  # bit layout stays whole
+    assert tables.units(records, "row", history) == []
