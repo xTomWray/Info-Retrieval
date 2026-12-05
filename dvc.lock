@@ -116,8 +116,8 @@ stages:
       size: 22731
     - path: src/info_retrieval/tables.py
       hash: md5
-      md5: e92c17944b3f37f61220e4e0e107409d
-      size: 18730
+      md5: 238c82815e1e72e44a821b25065c9637
+      size: 19153
     params:
       params.yaml:
         sources.telco_dpr:
@@ -257,8 +257,8 @@ stages:
       size: 22731
     - path: src/info_retrieval/tables.py
       hash: md5
-      md5: e92c17944b3f37f61220e4e0e107409d
-      size: 18730
+      md5: 238c82815e1e72e44a821b25065c9637
+      size: 19153
     params:
       params.yaml:
         sources.nas_specs:
@@ -2897,8 +2897,8 @@ stages:
       size: 22731
     - path: src/info_retrieval/tables.py
       hash: md5
-      md5: e92c17944b3f37f61220e4e0e107409d
-      size: 18730
+      md5: 238c82815e1e72e44a821b25065c9637
+      size: 19153
     params:
       params.yaml:
         sources.gsma_3gpp:
@@ -2996,8 +2996,8 @@ stages:
       size: 27478
     - path: src/info_retrieval/tables.py
       hash: md5
-      md5: e92c17944b3f37f61220e4e0e107409d
-      size: 18730
+      md5: 238c82815e1e72e44a821b25065c9637
+      size: 19153
     params:
       params.yaml:
         sources.nas_specs.table_check:
@@ -3048,8 +3048,8 @@ stages:
       size: 22731
     - path: src/info_retrieval/tables.py
       hash: md5
-      md5: e92c17944b3f37f61220e4e0e107409d
-      size: 18730
+      md5: 238c82815e1e72e44a821b25065c9637
+      size: 19153
     params:
       params.yaml:
         tables:
@@ -3057,6 +3057,7 @@ stages:
             unit: row
             skip_clause_titles:
             - Change history
+            address: true
           split:
             dev:
             - 24.501@15.7.0
@@ -3078,5 +3079,5 @@ stages:
     outs:
     - path: results/sources/nas_specs_table_eval.json
       hash: md5
-      md5: a42d30a05e463bf608e490efcc94963a
-      size: 28182
+      md5: 27109a47a7845d089a17076661870fe6
+      size: 28251
