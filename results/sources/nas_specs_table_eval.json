@@ -9,13 +9,6 @@
     },
     "near_duplicate_share": 0.8,
     "probes_per_document": 200,
-    "render": {
-      "address": true,
-      "skip_clause_titles": [
-        "Change history"
-      ],
-      "unit": "row"
-    },
     "roundtrip_cells": 40,
     "split": {
       "dev": [
@@ -28,7 +21,8 @@
         "24.501@18.14.0",
         "24.301@18.9.0"
       ]
-    }
+    },
+    "unit": "row"
   },
   "skipped_probe_candidates": {
     "empty header": 430,
