@@ -712,3 +712,19 @@ def test_table_faults_and_near_duplicates() -> None:
         "overlaps": 0,
         "outside": 0,
     }
+
+
+def test_row_units_repeat_caption_and_header(tmp_path: Path) -> None:
+    from info_retrieval import specdoc, tables
+
+    _tables_docx(tmp_path / "t.docx")
+    records = specdoc.parse(tmp_path / "t.docx", "24.301", "18.9.0", "t.docx").tables
+    rows = tables.units(records[:1], {"unit": "row"})
+    assert [u for u, _, _ in rows] == [f"{records[0]['_id']}/r{r}" for r in (2, 3, 4)]
+    assert rows[0][2].splitlines() == [
+        "Table 9.9.3.13.1: EPS update result",
+        "| Value | Meaning | Note |",
+        "| 0 0 0 | TA updated | TA updated |",
+    ]
+    assert len(tables.units(records, {})) == len(records)
+    assert len(tables.units(records[2:3], {"unit": "row"})) == 1  # bit layout stays whole

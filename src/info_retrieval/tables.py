@@ -287,9 +287,21 @@ def faults(record: Record) -> dict[str, int]:
 
 
 def units(records: list[Record], options: Record) -> list[tuple[str, str, str]]:
-    """Retrieval units (unit id, table id, text): one per table, its rendering."""
-    del options  # no unit options yet; loops add them here
-    return [(r["_id"], r["_id"], render(r)) for r in records]
+    """Retrieval units (unit id, table id, text). ``unit: table`` (default) is one unit per
+    table, its rendering. ``unit: row`` is one unit per data row of a grid table: the caption
+    line, the header rows and that row, so each row can be found and read on its own; a bit
+    layout or a table without data rows stays one unit."""
+    found = []
+    for record in records:
+        text = render(record)
+        lines = text.split("\n")
+        head = lines[: 1 + record["header_rows"]]
+        if options.get("unit") != "row" or record["layout"] != "grid" or len(lines) <= len(head):
+            found.append((record["_id"], record["_id"], text))
+            continue
+        for r, line in enumerate(lines[len(head) :], record["header_rows"] + 1):
+            found.append((f"{record['_id']}/r{r}", record["_id"], "\n".join([*head, line])))
+    return found
 
 
 def _norm(text: str) -> str:
