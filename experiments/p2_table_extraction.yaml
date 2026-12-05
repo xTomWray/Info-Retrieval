@@ -269,3 +269,10 @@ loops:
       "<key> <header>" questions are short and generic ("T3420 STATE"), and header detection
       finds a header in only 58% of dev tables (probes exist only for those). 16 dev records
       do not tile (24.301@16.9.0, converted from .doc: short rows without gridAfter).
+  - id: confirmation
+    after:
+      run: 47557193958 (results at d270cf4), code ae6724b with the final configuration in code
+      result: >-
+        nas_specs_table_eval.json is identical to loop 4 (dea95c7) in every metric of every
+        split; only the echoed configuration changed (render options -> unit: row). The final
+        configuration reproduces loop 4 deterministically.

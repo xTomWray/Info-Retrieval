@@ -320,6 +320,16 @@ def test_specdoc_parses_gsma_markdown() -> None:
     assert list(clauses) == ["contents", "foreword", "5", "5.1", "5.1~2", "A", "A.1", "5.2", "6"]
     first = clauses["5.1"]
     assert first["parser"] == "gsma_md" and first["path"] == ["Procedures", "Registration"]
+    parsed = specdoc.parse_markdown(SPEC_MD, "24.501", "15.7.0", "Rel-15/raw.md")
+    lines = SPEC_MD.splitlines()
+    clause = next(c for c in parsed.clauses if c["clause"] == "5.1")
+    assert clause["source"] == {"file": "Rel-15/raw.md"}
+    start, end = clause["locator"]["lines"]
+    assert lines[start - 1] == "### 5.1 Registration" and lines[end].startswith("### 5.1")
+    table = next(t for t in parsed.tables if t["clause"].endswith("#5.1"))
+    first_line, last_line = table["locator"]["lines"]
+    assert lines[first_line - 1].startswith("| Timer") and lines[last_line - 1].startswith("|  ")
+    assert table["spans_known"] is False and table["cells"][2]["text"] == "T3510"
     assert first["text"] == (
         "The UE shall start timer T3510.\n[24.501@15.7.0#5.1/table~1]\n"
         "Uncaptioned table in 24.501@15.7.0#5.1\n| Timer | Value |\n"
