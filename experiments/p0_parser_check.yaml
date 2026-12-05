@@ -1,6 +1,6 @@
 id: p0_parser_check
 title: Check our .docx specification parser against the GSMA/3GPP Markdown mirror
-status: registered
+status: run
 hypothesis: >-
   Our .docx parser (specdoc.parse) finds the same numbered clauses, with the same titles and
   about the same amount of text, as the independent Markdown rendering of the same document
@@ -28,4 +28,35 @@ design:
   caveat: >-
     The mirror is not ground truth: a disagreement says one of the two parses is wrong, and the
     sample file and the listed clause numbers are needed to say which.
-outcome: pending
+outcome:
+  source: >-
+    results/sources/gsma_3gpp_parse_check.json at the commit recording pipeline run
+    47492402942 (f7f558c). Shares are matched / numbered clauses.
+  "24.501@15.7.0": >-
+    PASS. Numbered 861 ours / 852 theirs, matched 848 (0.9849 of ours, 0.9953 of theirs);
+    within 0.8-1.25: 0.9517 (41 outside, 3 with one side empty); title mismatches 1.
+  "24.301@18.9.0": >-
+    PASS. Numbered 1039 / 1039, matched 1029 (0.9904 of each); within band 0.9553 (46 outside,
+    5 one side empty); title mismatches 3.
+  "24.501@18.13.0": >-
+    FAIL. Numbered 1344 ours / 1323 theirs, matched 1291 (0.9606 of ours, 0.9758 of theirs);
+    within band 0.9442 (72 outside, 11 one side empty); title mismatches 5. Fails all three
+    thresholds.
+  not_compared: >-
+    24.301@15.8.0 and 16.9.0 have no .docx parse (published as .doc; nas_specs now holds the
+    mirror's Markdown parse for them). The other nas_specs versions are not in the mirror.
+  disagreements_seen: >-
+    (1) Six-level clauses such as 24.501@18.13.0 5.4.1.2.2.1-12 and 24.301@18.9.0
+    5.6.2.2.1.1-3 exist only in the mirror; ours appears to fold them into the parent clause
+    (maximum length ratios of 244 and 109 in those documents fit this), probably because their
+    headings do not use a Heading* style; not yet verified in the .docx. (2) Runs of clauses such as 24.501@18.13.0 9.11.3.58-69 and
+    8.2.6.31-41 exist only in ours; not yet inspected. (3) Titles differ both ways: ours reads
+    "not due to based congestion control" where the mirror has "APN based" (24.301 6.3.6), so
+    our text extraction drops some runs; the mirror reads "IEs unknown" for "IEIs unknown".
+  check_limitations: >-
+    The numbered-clause pattern counts cover-page headings "3GPP", "3rd" and "5G" in the
+    mirror as numbered (they appear in only_theirs), and does not count 5.5.1.2.5B1 as
+    numbered. Left unchanged after seeing the results; neither changes a verdict.
+  mirror_coverage: >-
+    The mirror's 24.301@15.8.0 raw.md stops in clause 5.6.2.2.1.1 (295 clauses vs 1216 for
+    16.9.0), so nas_specs holds only a partial 15.8.0.
