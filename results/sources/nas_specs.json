@@ -94,7 +94,7 @@
           }
         }
       },
-      "characters": 1354049,
+      "characters": 1692543,
       "clauses": 862,
       "empty_clauses": 170,
       "files": [
@@ -104,8 +104,19 @@
       "other_files": [],
       "parser": "docx",
       "repeated_numbers": 0,
+      "sha256": {
+        "24501-f70.docx": "a121dab3a7e729b30492832ec4508652e0601a1b2ae10a9df83bfdb0fd3b3fcc"
+      },
       "spec": "24.501",
+      "table_records": 267,
       "tables": 264,
+      "unbound_table_captions": [
+        {
+          "block": 7871,
+          "clause": "24.501@15.7.0#9.12.1",
+          "label": "9.12.1.1"
+        }
+      ],
       "version": "15.7.0"
     },
     {
@@ -201,7 +212,7 @@
           }
         }
       },
-      "characters": 2281214,
+      "characters": 2991441,
       "clauses": 1087,
       "empty_clauses": 214,
       "files": [
@@ -211,8 +222,19 @@
       "other_files": [],
       "parser": "docx",
       "repeated_numbers": 0,
+      "sha256": {
+        "24501-gf0.docx": "bb3d368f1c28f24a580ac2a66c69d98f2339bef69447731c963e2458f6f010db"
+      },
       "spec": "24.501",
+      "table_records": 331,
       "tables": 323,
+      "unbound_table_captions": [
+        {
+          "block": 11883,
+          "clause": "24.501@16.15.0#9.12.1",
+          "label": "9.12.1.1"
+        }
+      ],
       "version": "16.15.0"
     },
     {
@@ -315,7 +337,7 @@
           }
         }
       },
-      "characters": 3135672,
+      "characters": 4160312,
       "clauses": 1268,
       "empty_clauses": 241,
       "files": [
@@ -325,8 +347,19 @@
       "other_files": [],
       "parser": "docx",
       "repeated_numbers": 1,
+      "sha256": {
+        "24501-hi1.docx": "a9d8c0c8c7901e8d246320a5714e651a1b13caee519f6bc099a0798579a03cb1"
+      },
       "spec": "24.501",
+      "table_records": 456,
       "tables": 440,
+      "unbound_table_captions": [
+        {
+          "block": 14927,
+          "clause": "24.501@17.18.1#9.12.1",
+          "label": "9.12.1.1"
+        }
+      ],
       "version": "17.18.1"
     },
     {
@@ -437,7 +470,7 @@
           }
         }
       },
-      "characters": 3840445,
+      "characters": 4762065,
       "clauses": 1373,
       "empty_clauses": 246,
       "files": [
@@ -447,8 +480,19 @@
       "other_files": [],
       "parser": "docx",
       "repeated_numbers": 1,
+      "sha256": {
+        "24501-id0.docx": "f8bb6e035d515e798d4c535010e70bdaabd88aac02af55615a4dcf38005bb033"
+      },
       "spec": "24.501",
+      "table_records": 555,
       "tables": 542,
+      "unbound_table_captions": [
+        {
+          "block": 17744,
+          "clause": "24.501@18.13.0#9.12.1",
+          "label": "9.12.1.1"
+        }
+      ],
       "version": "18.13.0"
     },
     {
@@ -553,7 +597,7 @@
           }
         }
       },
-      "characters": 3834521,
+      "characters": 4754712,
       "clauses": 1373,
       "empty_clauses": 246,
       "files": [
@@ -563,8 +607,19 @@
       "other_files": [],
       "parser": "docx",
       "repeated_numbers": 1,
+      "sha256": {
+        "24501-ie0.docx": "69fea453ed28e30d987140639ce698ee6acd90832ae1f9b8095d51727ee366d3"
+      },
       "spec": "24.501",
+      "table_records": 555,
       "tables": 542,
+      "unbound_table_captions": [
+        {
+          "block": 17916,
+          "clause": "24.501@18.14.0#9.12.1",
+          "label": "9.12.1.1"
+        }
+      ],
       "version": "18.14.0"
     },
     {
@@ -660,7 +715,7 @@
           }
         }
       },
-      "characters": 1522784,
+      "characters": 1717510,
       "clauses": 946,
       "empty_clauses": 143,
       "files": [
@@ -672,8 +727,13 @@
       ],
       "parser": "docx",
       "repeated_numbers": 0,
+      "sha256": {
+        "original/Rel-15/24_series/24301-f80.docx": "85d71e70a3248696e2a212db85cfb4b0e9a19a8406b78f3705c0123a2bf62973"
+      },
       "spec": "24.301",
+      "table_records": 221,
       "tables": 221,
+      "unbound_table_captions": [],
       "version": "15.8.0"
     },
     {
@@ -769,7 +829,7 @@
           }
         }
       },
-      "characters": 1691379,
+      "characters": 1909340,
       "clauses": 987,
       "empty_clauses": 144,
       "files": [
@@ -781,8 +841,13 @@
       ],
       "parser": "docx",
       "repeated_numbers": 0,
+      "sha256": {
+        "original/Rel-16/24_series/24301-g90.docx": "857fe3571f597bfeb13902007941ea8398f704882ac5467aa34d322e560960c4"
+      },
       "spec": "24.301",
+      "table_records": 232,
       "tables": 232,
+      "unbound_table_captions": [],
       "version": "16.9.0"
     },
     {
@@ -882,7 +947,7 @@
           }
         }
       },
-      "characters": 1855011,
+      "characters": 2352748,
       "clauses": 1035,
       "empty_clauses": 149,
       "files": [
@@ -892,8 +957,13 @@
       "other_files": [],
       "parser": "docx",
       "repeated_numbers": 0,
+      "sha256": {
+        "24301-hc0.docx": "9b545594cb269662c76f95bd3cd08f5c9dd2ea4ce5f7127a62b4d411ebfcf9fc"
+      },
       "spec": "24.301",
+      "table_records": 243,
       "tables": 241,
+      "unbound_table_captions": [],
       "version": "17.12.0"
     },
     {
@@ -992,7 +1062,7 @@
           }
         }
       },
-      "characters": 1945867,
+      "characters": 2231455,
       "clauses": 1048,
       "empty_clauses": 148,
       "files": [
@@ -1002,11 +1072,17 @@
       "other_files": [],
       "parser": "docx",
       "repeated_numbers": 0,
+      "sha256": {
+        "24301-i90.docx": "6d30654ab390162bb8c1ff7c7ceee4eba9261fa4227643038d14022964fbb3f2"
+      },
       "spec": "24.301",
+      "table_records": 253,
       "tables": 251,
+      "unbound_table_captions": [],
       "version": "18.9.0"
     }
   ],
   "kind": "tgpp",
-  "manifest sha256": "ab0e2df4ddc7ec768c1aafaca4e26e652f2866c2c90191ff1b42a808d43b9f91"
+  "manifest sha256": "e14bcfcf036e696781d478f1148b787c52d9fa1241e585cd32d3800e10152942",
+  "tables": 3113
 }
