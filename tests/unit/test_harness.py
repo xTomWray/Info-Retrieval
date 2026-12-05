@@ -360,7 +360,9 @@ def test_specdoc_compare_and_sample() -> None:
     assert len(rows) == 2 and all(len(row["ours"]) <= 10 for row in rows)
 
 
-def test_markdown_fallback_and_parse_check(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+def test_markdown_fallback_and_parse_check(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
     import zipfile
 
     remote = tmp_path / "remote"
@@ -404,3 +406,11 @@ def test_markdown_fallback_and_parse_check(tmp_path: Path, monkeypatch: pytest.M
     assert result["passes"] is False
     sample = (tmp_path / "results/sources/gsma_parse_sample.jsonl").read_text().splitlines()
     assert len(sample) == 3 and json.loads(sample[0])["_id"].startswith("24.501@15.7.0#")
+    capsys.readouterr()
+    cli.cmd_status()
+    lines = capsys.readouterr().out.splitlines()
+    assert lines[:3] == [
+        "source gsma: 2 documents, 16 clauses",
+        "parse check gsma_parse_check: 0 of 1 documents pass",
+        "source nas: 2 documents, 14 clauses",
+    ]

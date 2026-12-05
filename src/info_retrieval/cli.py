@@ -190,7 +190,12 @@ def status_rows() -> list[tuple[str, str, str, str]]:
 
 def cmd_status() -> None:
     for path in sorted((RESULTS / "sources").glob("*.json")):
-        print(f"source {path.stem}: {_source_line(json.loads(path.read_text(encoding='utf-8')))}")
+        record = json.loads(path.read_text(encoding="utf-8"))
+        if path.stem.endswith("_parse_check"):
+            passed = sum(doc["passes"] for doc in record["documents"].values())
+            print(f"parse check {path.stem}: {passed} of {len(record['documents'])} documents pass")
+        else:
+            print(f"source {path.stem}: {_source_line(record)}")
     rows = [("experiment", "status", "pipeline", "result or decision rule"), *status_rows()]
     widths = [max(len(r[i]) for r in rows) for i in range(3)]
     for row in rows:
