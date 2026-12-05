@@ -20,10 +20,17 @@ TEXT_CONTAINERS = {"hyperlink", "smartTag", "sdt", "sdtContent", "ins", "fldSimp
 # "Table 9.9.3.13.1: title" / "Figure 9.9.3.13.1: title". Bound by position, not by style:
 # 3GPP uses TH before a table and TF after a figure, but also TF and Normal (audit.tables).
 CAPTION = re.compile(r"^(Table|Figure)\s+([0-9A-Z][\w.\-]*\w)\s*:\s*(.*)$", re.DOTALL)
+# A label may end in "-n" (e.g. 9.11.4.34-1). A reference is to another specification when
+# "TS/TR <number>" stands just before it or "/", "of", "in", "defined in", "(see" + TS/TR
+# just after it (correction C2 of experiments/p2_table_extraction.yaml).
 REFERENCE = re.compile(
-    r"\btable\s+(\d+(?:\.\d+[A-Za-z0-9]*)+|[A-Z](?:\.\d+[A-Za-z0-9]*)+)"
-    r"\b(?!\.\w)(?!\s*:)(?![^\n]{0,4}\s(?:of|in)\s+(?:3GPP\s+)?T[SR]\b)",
+    r"\btable\s+(\d+(?:\.\d+[A-Za-z0-9]*)+(?:-\d+)?|[A-Z](?:\.\d+[A-Za-z0-9]*)+(?:-\d+)?)"
+    r"\b(?![.\-]\w)(?!\s*:)"
+    r"(?!\s*(?:/|\(see\s+|(?:of|in|defined\s+in)\s+)(?:3GPP\s+)?T[SR]\b)",
     re.IGNORECASE,
+)
+EXTERNAL_BEFORE = re.compile(
+    r"T[SR]\s+\d+\.\d+\w*(?:\s*\[\w+\])?[,:]?\s*(?:clause\s+[\w.]+,?\s*)?$"
 )
 BITS = [str(b) for b in range(8, 0, -1)]
 
@@ -259,9 +266,18 @@ def from_markdown(rows: list[list[str]], base: Record) -> Record:
     }
 
 
+def reference_matches(text: str) -> list[re.Match[str]]:
+    """In-text references "table x.y.z" that do not point to another specification."""
+    return [
+        m
+        for m in REFERENCE.finditer(text)
+        if not EXTERNAL_BEFORE.search(text[max(0, m.start() - 40) : m.start()])
+    ]
+
+
 def references(text: str) -> list[str]:
     """Labels of in-text references "table x.y.z" that do not point to another specification."""
-    return [m.group(1) for m in REFERENCE.finditer(text)]
+    return [m.group(1) for m in reference_matches(text)]
 
 
 def sha256(data: bytes) -> str:

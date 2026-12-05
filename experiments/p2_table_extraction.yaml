@@ -109,3 +109,49 @@ loops:
       expected: >-
         Much higher MRR@10 and answerable on dev (the row unit holds key, header and value
         together); cost total grows by the repeated headers.
+    after:
+      run: 47552140583 (results at d0cf180)
+      dev: >-
+        probes: Success@1 0.06, Success@5 0.2238, MRR@10 0.1307 (+2.08 points), answerable
+        0.4587 (-5.13 points); near-identical: MRR@10 0.0745, gold_above_twin 0.2855;
+        addressed: MRR@10 0.0559, near-identical gold_above_twin 0.1206; cost median 963,
+        p95 14610, total 5753413 (+41%).
+      examples: >-
+        24.301@16.9.0#table:10.2.1/r11c3 ("T3420 STATE") rises from not in the top 50 to rank
+        20, but the top-1 unit is now a row of 24.301@17.12.0#G/table~2 (the change-history
+        table of annex G, whose rows name the timers changed by each CR); so do r12c2,
+        r12c3, r18c3, r18c5. r14c3 ("T3430 STATE") reaches rank 2 behind the identical
+        24.301@15.8.0#table:10.2.1.
+      verdict: >-
+        Keep as option (params tables.render.unit). MRR@10 improves above the 1-point bar but
+        answerable falls: rows of the change-history tables now compete as short units.
+      next: Keep change-history tables out of the retrieval units (loop 2).
+  - id: C2
+    kind: correction
+    before:
+      evidence: >-
+        Dangling references in nas_specs_table_check.json at d0cf180 (with context): most are
+        references to other specifications written as "table 10.5.118/3GPP TS 24.008",
+        "table 11.2.3 defined in 3GPP TS 24.008", "table 11.2.3(see 3GPP TS 24.008)",
+        "3GPP TS 23.501 [8] table 5.7.4-1", which the registered pattern did not exclude, and
+        labels with a hyphen suffix ("table 9.11.4.34-1") cut at the hyphen. Shares before:
+        24.301 0.9733 / 0.9745 / 0.976 / 0.976, 24.501 0.9375 / 0.9345 / 0.9239 / 0.9162 /
+        0.9162.
+      change: >-
+        Correction of the reference pattern of p1 (the measuring instrument, not the 99%
+        threshold): labels keep a "-n" suffix; a reference is external when "TS/TR <number>"
+        (optionally "[n]" and "clause x") stands just before it, or "/", "of", "in",
+        "defined in", "(see" followed by TS/TR stands just after it. Each dangling reference
+        now lists the tables of its clause.
+  - id: loop2
+    before:
+      idea: Leave the change-history tables (clauses titled "Change history") out of the retrieval units.
+      why: >-
+        Loop 1: five of the first ten dev failures have a row of a change-history table
+        (24.301@17.12.0#G/table~2, 24.301@18.9.0#G/table~2) at rank 1; those rows list CR
+        titles that name timers and IEs, so they match "<key> <header>" lexically.
+      change: >-
+        params tables.render.skip_clause_titles = ["Change history"]; tables.units drops the
+        records owned by such clauses (records stay stored and addressable). Row units kept.
+      expected: >-
+        answerable back above loop 0 and MRR@10 above loop 1 on dev; cost total down.

@@ -166,11 +166,14 @@ def cmd_check_tables(name: str) -> None:
             (m.group(1), c["_id"], " ".join(c["text"][m.start() : m.end() + 50].split()))
             for c in clauses
             if f"{c['spec']}@{c['version']}" == key
-            for m in tables.REFERENCE.finditer(c["text"])
+            for m in tables.reference_matches(c["text"])
         ]
+        in_clause: dict[str, list[str]] = {}
+        for r in top:
+            in_clause.setdefault(r["clause"], []).append(f"{r['kind']}:{r['label']}")
         dangling = sorted(
             {
-                f"{label} in {clause}: {context}"
+                f"{label} in {clause}: {context} | tables in clause: {in_clause.get(clause, [])}"
                 for label, clause, context in refs
                 if label not in known
             }

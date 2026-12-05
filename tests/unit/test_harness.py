@@ -610,6 +610,12 @@ def test_tables_are_structured_bound_addressed_and_located(tmp_path: Path) -> No
         "Figure 9.9.3.13.1: EPS update result IE\noctet", ""
     )
     assert tables.references(clause["text"]) == ["9.9.3.13.1"]
+    external = (
+        "table 10.5.118/3GPP TS 24.008, table 11.2.3 defined in 3GPP TS 24.008, "
+        "table 11.2.3(see 3GPP TS 24.008), see 3GPP TS 23.501 [8] table 5.7.4-1, "
+        "Table 9.11.4.34-1: caption, table 9.11.4.34-2 and table A.1-1."
+    )
+    assert tables.references(external) == ["9.11.4.34-2", "A.1-1"]
     wanted = [
         (r["locator"]["table_index"], c["row"], c["col"], c["text"])
         for r in parsed.tables
