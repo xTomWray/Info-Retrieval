@@ -25,14 +25,15 @@ sources:
       "24.501": ["15.7.0", "16.15.0", "17.18.1", "18.13.0", "18.14.0"]
       "24.301": ["15.8.0", "16.9.0", "17.12.0", "18.9.0"]
     # 3GPP publishes these two only as binary .doc, which the .docx parser cannot read. They are
-    # parsed from the Markdown of the GSMA/3GPP mirror instead (clauses get parser: gsma_md).
-    markdown:
+    # parsed from the GSMA/3GPP mirror's original .docx of the same version (a raw.md is used only
+    # where no .docx exists anywhere; the mirror's 24.301 Rel-15 raw.md is truncated).
+    mirror:
       base_url: https://huggingface.co
       repo: GSMA/3GPP
       revision: &gsma_revision a056f6018a7e8e67052aa68a702e272d0ae95d75
       files:
-        "24.301@15.8.0": marked/Rel-15/24_series/24301/raw.md
-        "24.301@16.9.0": marked/Rel-16/24_series/24301/raw.md
+        "24.301@15.8.0": original/Rel-15/24_series/24301-f80.docx
+        "24.301@16.9.0": original/Rel-16/24_series/24301-g90.docx
   # GSMA/3GPP mirror: an independent Markdown parse (raw.md) of the same documents, used to
   # check our .docx parser (`ir check-parse gsma_3gpp`). Labels are <spec>@<version>; the version
   # is that of the twin original/<release>/24_series/<spec>-<code>.docx at this revision. The

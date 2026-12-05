@@ -164,13 +164,14 @@ def tgpp_url(base_url: str, spec: str, version: str) -> str:
 
 
 def _fetch_tgpp(spec: dict[str, Any], out: Path) -> dict[str, Any]:
-    """Parse each version's ``.docx``. A version published only as ``.doc`` is parsed from the
-    Markdown listed for it under ``markdown`` (the GSMA/3GPP mirror), if any."""
+    """Parse each version's ``.docx`` from the 3GPP archive. A version the archive has only as
+    ``.doc`` is parsed from the file listed for it under ``mirror`` (GSMA/3GPP): the mirror's
+    original ``.docx`` where it has one, its Markdown ``raw.md`` only where no ``.docx`` exists."""
     (out / "raw").mkdir(parents=True, exist_ok=True)
-    markdown: dict[str, Any] = spec.get("markdown") or {"files": {}}
-    if markdown["files"]:
-        args = (markdown["base_url"], markdown["repo"], markdown["revision"], markdown["files"])
-        download(*args, out / "raw" / "markdown")
+    mirror: dict[str, Any] = spec.get("mirror") or {"files": {}}
+    if mirror["files"]:
+        args = (mirror["base_url"], mirror["repo"], mirror["revision"], mirror["files"])
+        download(*args, out / "raw" / "mirror")
     clauses: Rows = []
     documents: Rows = []
     for number, versions in spec["specs"].items():
@@ -179,18 +180,30 @@ def _fetch_tgpp(spec: dict[str, Any], out: Path) -> dict[str, Any]:
             payload = _get(url)
             (out / "raw" / url.rsplit("/", 1)[1]).write_bytes(payload)
             archive = zipfile.ZipFile(io.BytesIO(payload))
-            members = sorted(n for n in archive.namelist() if n.lower().endswith(".docx"))
-            parsed: Rows = []
-            for member in members:
-                parsed += specdoc.parse(io.BytesIO(archive.read(member)), number, version)
-            fallback = markdown["files"].get(f"{number}@{version}")
+            names = archive.namelist()
+            members = sorted(n for n in names if n.lower().endswith(".docx"))
+            files = {m: io.BytesIO(archive.read(m)) for m in members}
+            origin = url
+            fallback = mirror["files"].get(f"{number}@{version}")
             if not members and fallback:
-                text = (out / "raw" / "markdown" / fallback).read_text(encoding="utf-8")
-                parsed, members = specdoc.parse_markdown(text, number, version), [fallback]
+                files = {fallback: io.BytesIO((out / "raw" / "mirror" / fallback).read_bytes())}
+                origin = f"{mirror['repo']}@{mirror['revision']}"
+            parsed: Rows = []
+            audits = {}
+            for name, data in files.items():
+                if name.endswith(".md"):
+                    parsed += specdoc.parse_markdown(data.read().decode("utf-8"), number, version)
+                    continue
+                parsed += specdoc.parse(data, number, version)
+                audits[name] = specdoc.audit(io.BytesIO(data.getvalue()))
             clauses += parsed
             documents.append(
-                _document(number, version, members, parsed)
-                | {"other_files": sorted(set(archive.namelist()) - set(members))}
+                _document(number, version, list(files), parsed)
+                | {
+                    "origin": origin,
+                    "other_files": sorted(set(names) - set(files)),
+                    "audit": audits,
+                }
             )
     _write_jsonl(clauses, out / "corpus.jsonl")
     return {"documents": documents, "clauses": len(clauses)}
