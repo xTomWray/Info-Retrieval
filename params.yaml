@@ -34,6 +34,18 @@ sources:
       files:
         "24.301@15.8.0": original/Rel-15/24_series/24301-f80.docx
         "24.301@16.9.0": original/Rel-16/24_series/24301-g90.docx
+    # Decision rule of experiments/p1_table_check.yaml, registered before the first run.
+    table_check:
+      mirror: gsma_3gpp
+      rule:
+        captions_bound: every Table caption binds to exactly one table object
+        labels_unique: Table labels are unique within the document
+        min_reference_share: 0.99
+      sample:
+        per_type: 2
+        rows: 8
+        chars: 600
+        include: ["24.301@18.9.0#figure:9.9.3.13.1"]
   # GSMA/3GPP mirror: an independent Markdown parse (raw.md) of the same documents, used to
   # check our .docx parser (`ir check-parse gsma_3gpp`). Labels are <spec>@<version>; the version
   # is that of the twin original/<release>/24_series/<spec>-<code>.docx at this revision. The

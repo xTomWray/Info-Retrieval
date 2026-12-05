@@ -113,13 +113,19 @@ def convert_telco_dpr(raw: Path, out: Path, _spec: dict[str, Any]) -> dict[str, 
     return counts
 
 
-def _document(spec: str, version: str, files: list[str], parsed: Rows) -> dict[str, Any]:
+def _document(spec: str, version: str, files: list[str], result: specdoc.Parsed) -> dict[str, Any]:
     """Summary of one parsed specification document for ``source.json``."""
+    parsed = result.clauses
     return {
         "spec": spec,
         "version": version,
         "files": files,
+        "sha256": {
+            c["source"]["file"]: c["source"]["sha256"] for c in parsed if "sha256" in c["source"]
+        },
         "parser": parsed[0]["parser"] if parsed else None,
+        "table_records": len(result.tables),
+        "unbound_table_captions": result.unbound_captions,
         "clauses": len(parsed),
         "empty_clauses": sum(1 for c in parsed if not c["text"]),
         "repeated_numbers": sum(1 for c in parsed if "~" in c["clause"]),
@@ -129,16 +135,21 @@ def _document(spec: str, version: str, files: list[str], parsed: Rows) -> dict[s
 
 
 def convert_gsma_3gpp(raw: Path, out: Path, spec: dict[str, Any]) -> dict[str, Any]:
-    """GSMA/3GPP mirror: parse each ``raw.md`` labelled ``<spec>@<version>`` into clauses."""
+    """GSMA/3GPP mirror: parse each ``raw.md`` labelled ``<spec>@<version>`` into clauses
+    (``corpus.jsonl``) and tables (``tables.jsonl``)."""
     clauses: Rows = []
+    records: Rows = []
     documents: Rows = []
     for address, path in spec["files"].items():
         number, version = address.split("@")
-        parsed = specdoc.parse_markdown((raw / path).read_text(encoding="utf-8"), number, version)
-        clauses += parsed
-        documents.append(_document(number, version, [path], parsed))
+        text = (raw / path).read_text(encoding="utf-8")
+        result = specdoc.parse_markdown(text, number, version, path)
+        clauses += result.clauses
+        records += result.tables
+        documents.append(_document(number, version, [path], result))
     _write_jsonl(clauses, out / "corpus.jsonl")
-    return {"documents": documents, "clauses": len(clauses)}
+    _write_jsonl(records, out / "tables.jsonl")
+    return {"documents": documents, "clauses": len(clauses), "tables": len(records)}
 
 
 CONVERTERS: dict[str, Callable[[Path, Path, dict[str, Any]], dict[str, Any]]] = {
@@ -173,6 +184,7 @@ def _fetch_tgpp(spec: dict[str, Any], out: Path) -> dict[str, Any]:
         args = (mirror["base_url"], mirror["repo"], mirror["revision"], mirror["files"])
         download(*args, out / "raw" / "mirror")
     clauses: Rows = []
+    records: Rows = []
     documents: Rows = []
     for number, versions in spec["specs"].items():
         for version in versions:
@@ -188,17 +200,19 @@ def _fetch_tgpp(spec: dict[str, Any], out: Path) -> dict[str, Any]:
             if not members and fallback:
                 files = {fallback: io.BytesIO((out / "raw" / "mirror" / fallback).read_bytes())}
                 origin = f"{mirror['repo']}@{mirror['revision']}"
-            parsed: Rows = []
+            result = specdoc.Parsed([], [], [])
             audits = {}
             for name, data in files.items():
                 if name.endswith(".md"):
-                    parsed += specdoc.parse_markdown(data.read().decode("utf-8"), number, version)
-                    continue
-                parsed += specdoc.parse(data, number, version)
-                audits[name] = specdoc.audit(io.BytesIO(data.getvalue()))
-            clauses += parsed
+                    one = specdoc.parse_markdown(data.read().decode("utf-8"), number, version, name)
+                else:
+                    one = specdoc.parse(data, number, version, name)
+                    audits[name] = specdoc.audit(io.BytesIO(data.getvalue()))
+                result = specdoc.Parsed(*(a + b for a, b in zip(result, one, strict=True)))
+            clauses += result.clauses
+            records += result.tables
             documents.append(
-                _document(number, version, list(files), parsed)
+                _document(number, version, list(files), result)
                 | {
                     "origin": origin,
                     "other_files": sorted(set(names) - set(files)),
@@ -206,7 +220,8 @@ def _fetch_tgpp(spec: dict[str, Any], out: Path) -> dict[str, Any]:
                 }
             )
     _write_jsonl(clauses, out / "corpus.jsonl")
-    return {"documents": documents, "clauses": len(clauses)}
+    _write_jsonl(records, out / "tables.jsonl")
+    return {"documents": documents, "clauses": len(clauses), "tables": len(records)}
 
 
 FETCHERS: dict[str, Callable[[dict[str, Any], Path], dict[str, Any]]] = {
