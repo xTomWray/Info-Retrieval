@@ -1,0 +1,1077 @@
+{
+  "config": {
+    "bm25": {
+      "b": 0.75,
+      "k1": 1.5,
+      "method": "lucene",
+      "stemmer": "english",
+      "stopwords": "en"
+    },
+    "near_duplicate_share": 0.8,
+    "probes_per_document": 200,
+    "render": {},
+    "roundtrip_cells": 40,
+    "split": {
+      "dev": [
+        "24.501@15.7.0",
+        "24.501@17.18.1",
+        "24.301@16.9.0",
+        "24.301@17.12.0"
+      ],
+      "held_out": [
+        "24.501@18.14.0",
+        "24.301@18.9.0"
+      ]
+    }
+  },
+  "skipped_probe_candidates": {
+    "empty header": 430,
+    "empty key": 17216,
+    "empty value": 108,
+    "repeated key": 97234,
+    "spanned position": 1921
+  },
+  "splits": {
+    "dev": {
+      "cost": {
+        "median": 587.5,
+        "p95": 12428,
+        "total": 4080930
+      },
+      "documents": [
+        "24.301@16.9.0",
+        "24.301@17.12.0",
+        "24.501@15.7.0",
+        "24.501@17.18.1"
+      ],
+      "failures": {
+        "first": [
+          {
+            "answerable": false,
+            "qid": "24.301@16.9.0#table:10.2.1/r11c3",
+            "rank": 1000000,
+            "text": "T3420 STATE",
+            "top": "24.501@16.15.0#table:D.5.4.1.1"
+          },
+          {
+            "answerable": true,
+            "qid": "24.301@16.9.0#table:10.2.1/r12c2",
+            "rank": 2,
+            "text": "T3421 TIMER VALUE",
+            "top": "24.301@15.8.0#table:10.2.1"
+          },
+          {
+            "answerable": false,
+            "qid": "24.301@16.9.0#table:10.2.1/r12c3",
+            "rank": 1000000,
+            "text": "T3421 STATE",
+            "top": "24.501@16.15.0#table:D.5.4.1.1"
+          },
+          {
+            "answerable": true,
+            "qid": "24.301@16.9.0#table:10.2.1/r13c2",
+            "rank": 14,
+            "text": "T3423 TIMER VALUE",
+            "top": "24.301@15.8.0#table:10.2.2"
+          },
+          {
+            "answerable": true,
+            "qid": "24.301@16.9.0#table:10.2.1/r13c4",
+            "rank": 2,
+            "text": "T3423 CAUSE OF START",
+            "top": "24.301@15.8.0#table:10.2.1"
+          },
+          {
+            "answerable": false,
+            "qid": "24.301@16.9.0#table:10.2.1/r14c3",
+            "rank": 28,
+            "text": "T3430 STATE",
+            "top": "24.501@16.15.0#table:D.5.4.1.1"
+          },
+          {
+            "answerable": false,
+            "qid": "24.301@16.9.0#table:10.2.1/r18c3",
+            "rank": 1000000,
+            "text": "T3444 STATE",
+            "top": "24.501@16.15.0#table:D.5.4.1.1"
+          },
+          {
+            "answerable": false,
+            "qid": "24.301@16.9.0#table:10.2.1/r18c5",
+            "rank": 8,
+            "text": "T3444 NORMAL STOP",
+            "top": "24.501@15.7.0#table:D.7.1"
+          },
+          {
+            "answerable": false,
+            "qid": "24.301@16.9.0#table:10.2.1/r19c3",
+            "rank": 1000000,
+            "text": "T3445 STATE",
+            "top": "24.501@16.15.0#table:D.5.4.1.1"
+          },
+          {
+            "answerable": false,
+            "qid": "24.301@16.9.0#table:10.2.1/r22c6",
+            "rank": 32,
+            "text": "T3449 ON EXPIRY",
+            "top": "24.501@15.7.0#table:10.3.2"
+          },
+          {
+            "answerable": true,
+            "qid": "24.301@16.9.0#table:10.2.1/r4c4",
+            "rank": 2,
+            "text": "T3411 CAUSE OF START",
+            "top": "24.301@15.8.0#table:10.2.1"
+          },
+          {
+            "answerable": false,
+            "qid": "24.301@16.9.0#table:10.2.1/r5c5",
+            "rank": 9,
+            "text": "T3412 NORMAL STOP",
+            "top": "24.301@15.8.0#table:10.2.2"
+          },
+          {
+            "answerable": true,
+            "qid": "24.301@16.9.0#table:10.2.1/r8c2",
+            "rank": 2,
+            "text": "T3417ext TIMER VALUE",
+            "top": "24.301@15.8.0#table:10.2.1"
+          },
+          {
+            "answerable": false,
+            "qid": "24.301@16.9.0#table:10.2.1/r9c6",
+            "rank": 24,
+            "text": "T3417ext-mt ON EXPIRY",
+            "top": "24.501@15.7.0#table:10.3.2"
+          },
+          {
+            "answerable": true,
+            "qid": "24.301@16.9.0#table:10.2.2/r10c2",
+            "rank": 2,
+            "text": "Implicit detach timer TIMER VALUE",
+            "top": "24.301@15.8.0#table:10.2.2"
+          },
+          {
+            "answerable": false,
+            "qid": "24.301@16.9.0#table:10.2.2/r10c4",
+            "rank": 4,
+            "text": "Implicit detach timer CAUSE OF START",
+            "top": "24.301@15.8.0#table:10.2.1"
+          },
+          {
+            "answerable": true,
+            "qid": "24.301@16.9.0#table:10.2.2/r10c5",
+            "rank": 2,
+            "text": "Implicit detach timer NORMAL STOP",
+            "top": "24.301@15.8.0#table:10.2.2"
+          },
+          {
+            "answerable": false,
+            "qid": "24.301@16.9.0#table:10.2.2/r4c6",
+            "rank": 25,
+            "text": "T3422 NOTE 7 NOTE 9 ON THE 1st, 2nd, 3rd, 4th EXPIRY (NOTE 1)",
+            "top": "24.501@15.7.0#table:D.7.1"
+          },
+          {
+            "answerable": true,
+            "qid": "24.301@16.9.0#table:10.2.2/r8c2",
+            "rank": 2,
+            "text": "T3470 NOTE 7 NOTE 9 TIMER VALUE",
+            "top": "24.301@15.8.0#table:10.2.2"
+          },
+          {
+            "answerable": true,
+            "qid": "24.301@16.9.0#table:10.3.1/r2c3",
+            "rank": 2,
+            "text": "T3480 NOTE 2 NOTE 3 STATE",
+            "top": "24.301@15.8.0#table:10.3.1"
+          },
+          {
+            "answerable": true,
+            "qid": "24.301@16.9.0#table:10.3.1/r4c3",
+            "rank": 2,
+            "text": "T3482 NOTE 2 NOTE 3 STATE",
+            "top": "24.301@15.8.0#table:10.3.1"
+          },
+          {
+            "answerable": false,
+            "qid": "24.301@16.9.0#table:10.3.1/r4c4",
+            "rank": 10,
+            "text": "T3482 NOTE 2 NOTE 3 CAUSE OF START",
+            "top": "24.301@18.9.0#table:D.1.1"
+          },
+          {
+            "answerable": false,
+            "qid": "24.301@16.9.0#table:10.3.1/r4c6",
+            "rank": 11,
+            "text": "T3482 NOTE 2 NOTE 3 ON THE 1st, 2nd, 3rd, 4th EXPIRY (NOTE 1)",
+            "top": "24.501@15.7.0#table:D.7.1"
+          },
+          {
+            "answerable": false,
+            "qid": "24.301@16.9.0#table:10.3.1/r5c4",
+            "rank": 6,
+            "text": "T3492 NOTE 2 NOTE 3 CAUSE OF START",
+            "top": "24.301@18.9.0#table:D.1.1"
+          },
+          {
+            "answerable": false,
+            "qid": "24.301@16.9.0#table:10.3.2/r2c4",
+            "rank": 6,
+            "text": "T3485 NOTE 2 NOTE 3 CAUSE OF START",
+            "top": "24.301@18.9.0#table:D.1.1"
+          }
+        ],
+        "total": 758
+      },
+      "near_identical": {
+        "MRR@10": 0.0757,
+        "Success@1": 0.0195,
+        "Success@5": 0.1489,
+        "answerable": 0.5248,
+        "gold_above_twin": 0.3351,
+        "probes": 564,
+        "twin_on_top": 0.0319
+      },
+      "probes": {
+        "MRR@10": 0.1099,
+        "Success@1": 0.0525,
+        "Success@5": 0.1775,
+        "answerable": 0.51,
+        "probes": 800
+      },
+      "roundtrip": 1.0,
+      "structure": {
+        "captions_bound": false,
+        "header_found": 0.581,
+        "nested": 15,
+        "not_tiling": {
+          "first": [
+            {
+              "_id": "24.501@15.7.0#table:9.11.2.8.1",
+              "gaps": 14,
+              "outside": 0,
+              "overlaps": 0
+            },
+            {
+              "_id": "24.501@15.7.0#figure:9.11.2.9.1",
+              "gaps": 8,
+              "outside": 0,
+              "overlaps": 0
+            },
+            {
+              "_id": "24.501@15.7.0#table:9.11.2.9.1",
+              "gaps": 18,
+              "outside": 0,
+              "overlaps": 0
+            },
+            {
+              "_id": "24.501@15.7.0#figure:9.11.3.1.1",
+              "gaps": 6,
+              "outside": 0,
+              "overlaps": 0
+            },
+            {
+              "_id": "24.501@15.7.0#table:9.11.3.1.1",
+              "gaps": 24,
+              "outside": 0,
+              "overlaps": 0
+            },
+            {
+              "_id": "24.501@15.7.0#table:9.11.3.4.1",
+              "gaps": 28,
+              "outside": 0,
+              "overlaps": 0
+            },
+            {
+              "_id": "24.501@15.7.0#figure:9.11.3.6.1",
+              "gaps": 4,
+              "outside": 0,
+              "overlaps": 0
+            },
+            {
+              "_id": "24.501@15.7.0#figure:9.11.3.9A.1",
+              "gaps": 4,
+              "outside": 0,
+              "overlaps": 0
+            },
+            {
+              "_id": "24.501@15.7.0#table:9.11.3.11.1",
+              "gaps": 4,
+              "outside": 0,
+              "overlaps": 0
+            },
+            {
+              "_id": "24.501@15.7.0#figure:9.11.3.12.1",
+              "gaps": 4,
+              "outside": 0,
+              "overlaps": 0
+            },
+            {
+              "_id": "24.501@15.7.0#table:9.11.3.31.1",
+              "gaps": 8,
+              "outside": 0,
+              "overlaps": 0
+            },
+            {
+              "_id": "24.501@15.7.0#table:9.11.3.36.1",
+              "gaps": 19,
+              "outside": 0,
+              "overlaps": 0
+            },
+            {
+              "_id": "24.501@15.7.0#table:9.11.3.37A.1",
+              "gaps": 2,
+              "outside": 0,
+              "overlaps": 0
+            },
+            {
+              "_id": "24.501@15.7.0#figure:9.11.3.39.1",
+              "gaps": 1,
+              "outside": 0,
+              "overlaps": 0
+            },
+            {
+              "_id": "24.501@15.7.0#figure:9.11.3.39.2",
+              "gaps": 6,
+              "outside": 0,
+              "overlaps": 0
+            },
+            {
+              "_id": "24.501@15.7.0#figure:9.11.3.39.3",
+              "gaps": 8,
+              "outside": 0,
+              "overlaps": 0
+            },
+            {
+              "_id": "24.501@15.7.0#figure:9.11.3.39.4",
+              "gaps": 4,
+              "outside": 0,
+              "overlaps": 0
+            },
+            {
+              "_id": "24.501@15.7.0#figure:9.11.3.40.1",
+              "gaps": 2,
+              "outside": 0,
+              "overlaps": 0
+            },
+            {
+              "_id": "24.501@15.7.0#figure:9.11.3.51.5",
+              "gaps": 2,
+              "outside": 0,
+              "overlaps": 0
+            },
+            {
+              "_id": "24.501@15.7.0#figure:9.11.3.53A.2",
+              "gaps": 8,
+              "outside": 0,
+              "overlaps": 0
+            }
+          ],
+          "total": 167
+        },
+        "reference_share": {
+          "24.301@16.9.0": 0.9745,
+          "24.301@17.12.0": 0.976,
+          "24.501@15.7.0": 0.9375,
+          "24.501@17.18.1": 0.9239
+        },
+        "references_resolve": false,
+        "tables": 1198,
+        "tiles": 0.8606
+      }
+    },
+    "extra_held_out": {
+      "cost": {
+        "median": 527,
+        "p95": 13463,
+        "total": 3715851
+      },
+      "documents": [
+        "24.301@15.8.0",
+        "24.501@16.15.0",
+        "24.501@18.13.0"
+      ],
+      "failures": {
+        "first": [
+          {
+            "answerable": true,
+            "qid": "24.301@15.8.0#table:10.2.1/r13c3",
+            "rank": 46,
+            "text": "T3423 STATE",
+            "top": "24.301@15.8.0#table:10.2.2"
+          },
+          {
+            "answerable": false,
+            "qid": "24.301@15.8.0#table:10.2.1/r17c5",
+            "rank": 7,
+            "text": "T3442 NORMAL STOP",
+            "top": "24.501@15.7.0#table:D.7.1"
+          },
+          {
+            "answerable": false,
+            "qid": "24.301@15.8.0#table:10.2.1/r21c5",
+            "rank": 7,
+            "text": "T3448 NORMAL STOP",
+            "top": "24.501@15.7.0#table:D.7.1"
+          },
+          {
+            "answerable": false,
+            "qid": "24.301@15.8.0#table:10.2.1/r22c3",
+            "rank": 50,
+            "text": "T3449 STATE",
+            "top": "24.501@16.15.0#table:D.5.4.1.1"
+          },
+          {
+            "answerable": false,
+            "qid": "24.301@15.8.0#table:10.2.1/r2c3",
+            "rank": 36,
+            "text": "T3402 STATE",
+            "top": "24.301@15.8.0#table:4.3.2.4.3"
+          },
+          {
+            "answerable": false,
+            "qid": "24.301@15.8.0#table:10.2.1/r2c5",
+            "rank": 6,
+            "text": "T3402 NORMAL STOP",
+            "top": "24.501@15.7.0#table:D.7.1"
+          },
+          {
+            "answerable": false,
+            "qid": "24.301@15.8.0#table:10.2.1/r7c3",
+            "rank": 50,
+            "text": "T3417 STATE",
+            "top": "24.501@16.15.0#table:D.5.4.1.1"
+          },
+          {
+            "answerable": false,
+            "qid": "24.301@15.8.0#table:10.2.1/r9c6",
+            "rank": 16,
+            "text": "T3417ext-mt ON EXPIRY",
+            "top": "24.501@15.7.0#table:10.3.2"
+          },
+          {
+            "answerable": false,
+            "qid": "24.301@15.8.0#table:10.2.2/r2c3",
+            "rank": 7,
+            "text": "T3413 NOTE 8 NOTE 10 STATE",
+            "top": "24.501@16.15.0#table:10.2.1"
+          },
+          {
+            "answerable": false,
+            "qid": "24.301@15.8.0#table:10.2.2/r4c3",
+            "rank": 13,
+            "text": "T3422 NOTE 7 NOTE 9 STATE",
+            "top": "24.501@16.15.0#table:D.5.4.1.1"
+          },
+          {
+            "answerable": false,
+            "qid": "24.301@15.8.0#table:10.2.2/r8c3",
+            "rank": 13,
+            "text": "T3470 NOTE 7 NOTE 9 STATE",
+            "top": "24.501@16.15.0#table:D.5.4.1.1"
+          },
+          {
+            "answerable": false,
+            "qid": "24.301@15.8.0#table:10.2.2/r8c5",
+            "rank": 20,
+            "text": "T3470 NOTE 7 NOTE 9 NORMAL STOP",
+            "top": "24.501@15.7.0#table:D.7.1"
+          },
+          {
+            "answerable": false,
+            "qid": "24.301@15.8.0#table:10.3.1/r3c6",
+            "rank": 6,
+            "text": "T3481 NOTE 2 NOTE 3 ON THE 1st, 2nd, 3rd, 4th EXPIRY (NOTE 1)",
+            "top": "24.501@15.7.0#table:D.7.1"
+          },
+          {
+            "answerable": false,
+            "qid": "24.301@15.8.0#table:10.3.1/r4c4",
+            "rank": 9,
+            "text": "T3482 NOTE 2 NOTE 3 CAUSE OF START",
+            "top": "24.301@18.9.0#table:D.1.1"
+          },
+          {
+            "answerable": false,
+            "qid": "24.301@15.8.0#table:10.3.2/r5c4",
+            "rank": 5,
+            "text": "T3495 NOTE 2 NOTE 3 CAUSE OF START",
+            "top": "24.301@18.9.0#table:D.1.1"
+          },
+          {
+            "answerable": true,
+            "qid": "24.301@15.8.0#table:8.2.1.1/r12c4",
+            "rank": 49,
+            "text": "23 Presence",
+            "top": "24.301@17.12.0#table:8.2.21.1"
+          },
+          {
+            "answerable": false,
+            "qid": "24.301@15.8.0#table:8.2.1.1/r12c5",
+            "rank": 1000000,
+            "text": "23 Format",
+            "top": "24.301@15.8.0#table:9.9.4.20.2"
+          },
+          {
+            "answerable": true,
+            "qid": "24.301@15.8.0#table:8.2.1.1/r13c4",
+            "rank": 10,
+            "text": "53 Presence",
+            "top": "24.301@17.12.0#table:8.2.20.1"
+          },
+          {
+            "answerable": false,
+            "qid": "24.301@15.8.0#table:8.2.1.1/r14c3",
+            "rank": 1000000,
+            "text": "17 Type/Reference",
+            "top": "24.301@15.8.0#table:8.2.17.1"
+          },
+          {
+            "answerable": true,
+            "qid": "24.301@15.8.0#table:8.2.1.1/r15c6",
+            "rank": 40,
+            "text": "59 Length",
+            "top": "24.501@18.13.0#table:9.11.3.94.1"
+          },
+          {
+            "answerable": false,
+            "qid": "24.301@15.8.0#table:8.2.1.1/r16c5",
+            "rank": 4,
+            "text": "4A Format",
+            "top": "24.501@17.18.1#figure:9.11.3.53A.4A"
+          },
+          {
+            "answerable": false,
+            "qid": "24.301@15.8.0#table:8.2.1.1/r16c6",
+            "rank": 4,
+            "text": "4A Length",
+            "top": "24.501@17.18.1#figure:9.11.3.53A.4A"
+          },
+          {
+            "answerable": false,
+            "qid": "24.301@15.8.0#table:8.2.1.1/r18c4",
+            "rank": 35,
+            "text": "64 Presence",
+            "top": "24.501@15.7.0#table:9.11.4.7.2"
+          },
+          {
+            "answerable": false,
+            "qid": "24.301@15.8.0#table:8.2.1.1/r19c6",
+            "rank": 1000000,
+            "text": "F- Length",
+            "top": "24.301@15.8.0#9.9.3.37A/table~1"
+          },
+          {
+            "answerable": true,
+            "qid": "24.301@15.8.0#table:8.2.1.1/r20c6",
+            "rank": 6,
+            "text": "5E Length",
+            "top": "24.301@17.12.0#table:8.3.18.1"
+          }
+        ],
+        "total": 577
+      },
+      "near_identical": {
+        "MRR@10": 0.0913,
+        "Success@1": 0.0399,
+        "Success@5": 0.1597,
+        "answerable": 0.5588,
+        "gold_above_twin": 0.395,
+        "probes": 476,
+        "twin_on_top": 0.0231
+      },
+      "probes": {
+        "MRR@10": 0.0965,
+        "Success@1": 0.0383,
+        "Success@5": 0.1667,
+        "answerable": 0.5183,
+        "probes": 600
+      },
+      "roundtrip": 1.0,
+      "structure": {
+        "captions_bound": false,
+        "header_found": 0.5971,
+        "nested": 17,
+        "not_tiling": {
+          "first": [
+            {
+              "_id": "24.501@16.15.0#table:4.5.2.2",
+              "gaps": 16,
+              "outside": 0,
+              "overlaps": 0
+            },
+            {
+              "_id": "24.501@16.15.0#table:8.2.6.1.1",
+              "gaps": 40,
+              "outside": 0,
+              "overlaps": 0
+            },
+            {
+              "_id": "24.501@16.15.0#table:8.2.9.1.1",
+              "gaps": 11,
+              "outside": 0,
+              "overlaps": 0
+            },
+            {
+              "_id": "24.501@16.15.0#table:8.3.1.1.1",
+              "gaps": 19,
+              "outside": 0,
+              "overlaps": 0
+            },
+            {
+              "_id": "24.501@16.15.0#table:8.3.2.1.1",
+              "gaps": 25,
+              "outside": 0,
+              "overlaps": 0
+            },
+            {
+              "_id": "24.501@16.15.0#table:8.3.9.1.1",
+              "gaps": 18,
+              "outside": 0,
+              "overlaps": 0
+            },
+            {
+              "_id": "24.501@16.15.0#table:9.7.1",
+              "gaps": 41,
+              "outside": 0,
+              "overlaps": 0
+            },
+            {
+              "_id": "24.501@16.15.0#table:9.11.2.1A.1",
+              "gaps": 4,
+              "outside": 0,
+              "overlaps": 0
+            },
+            {
+              "_id": "24.501@16.15.0#table:9.11.2.8.1",
+              "gaps": 14,
+              "outside": 0,
+              "overlaps": 0
+            },
+            {
+              "_id": "24.501@16.15.0#figure:9.11.2.9.1",
+              "gaps": 8,
+              "outside": 0,
+              "overlaps": 0
+            },
+            {
+              "_id": "24.501@16.15.0#table:9.11.2.9.1",
+              "gaps": 18,
+              "outside": 0,
+              "overlaps": 0
+            },
+            {
+              "_id": "24.501@16.15.0#figure:9.11.3.1.1",
+              "gaps": 16,
+              "outside": 0,
+              "overlaps": 0
+            },
+            {
+              "_id": "24.501@16.15.0#table:9.11.3.1.1",
+              "gaps": 88,
+              "outside": 0,
+              "overlaps": 0
+            },
+            {
+              "_id": "24.501@16.15.0#table:9.11.3.2.1",
+              "gaps": 49,
+              "outside": 0,
+              "overlaps": 0
+            },
+            {
+              "_id": "24.501@16.15.0#table:9.11.3.4.1",
+              "gaps": 28,
+              "outside": 0,
+              "overlaps": 0
+            },
+            {
+              "_id": "24.501@16.15.0#table:9.11.3.5.1",
+              "gaps": 126,
+              "outside": 0,
+              "overlaps": 0
+            },
+            {
+              "_id": "24.501@16.15.0#figure:9.11.3.6.1",
+              "gaps": 4,
+              "outside": 0,
+              "overlaps": 0
+            },
+            {
+              "_id": "24.501@16.15.0#table:9.11.3.6.1",
+              "gaps": 62,
+              "outside": 0,
+              "overlaps": 0
+            },
+            {
+              "_id": "24.501@16.15.0#figure:9.11.3.9A.1",
+              "gaps": 4,
+              "outside": 0,
+              "overlaps": 0
+            },
+            {
+              "_id": "24.501@16.15.0#table:9.11.3.9A.1",
+              "gaps": 37,
+              "outside": 0,
+              "overlaps": 0
+            }
+          ],
+          "total": 100
+        },
+        "reference_share": {
+          "24.301@15.8.0": 0.9733,
+          "24.501@16.15.0": 0.9345,
+          "24.501@18.13.0": 0.9162
+        },
+        "references_resolve": false,
+        "tables": 1107,
+        "tiles": 0.9097
+      }
+    },
+    "held_out": {
+      "cost": {
+        "median": 494.0,
+        "p95": 12117,
+        "total": 2713113
+      },
+      "documents": [
+        "24.301@18.9.0",
+        "24.501@18.14.0"
+      ],
+      "failures": {
+        "first": [
+          {
+            "answerable": true,
+            "qid": "24.301@18.9.0#table:10.2.1/r10c4",
+            "rank": 5,
+            "text": "T3418 CAUSE OF START",
+            "top": "24.301@15.8.0#table:10.2.1"
+          },
+          {
+            "answerable": false,
+            "qid": "24.301@18.9.0#table:10.2.1/r10c5",
+            "rank": 23,
+            "text": "T3418 NORMAL STOP",
+            "top": "24.501@15.7.0#table:D.7.1"
+          },
+          {
+            "answerable": false,
+            "qid": "24.301@18.9.0#table:10.2.1/r11c6",
+            "rank": 35,
+            "text": "T3420 ON EXPIRY",
+            "top": "24.501@15.7.0#table:10.3.2"
+          },
+          {
+            "answerable": false,
+            "qid": "24.301@18.9.0#table:10.2.1/r13c6",
+            "rank": 42,
+            "text": "T3423 ON EXPIRY",
+            "top": "24.301@15.8.0#table:10.2.2"
+          },
+          {
+            "answerable": true,
+            "qid": "24.301@18.9.0#table:10.2.1/r19c2",
+            "rank": 3,
+            "text": "T3445 TIMER VALUE",
+            "top": "24.301@15.8.0#table:10.2.1"
+          },
+          {
+            "answerable": false,
+            "qid": "24.301@18.9.0#table:10.2.1/r20c6",
+            "rank": 31,
+            "text": "T3447 ON EXPIRY",
+            "top": "24.301@16.9.0#table:10.2.2"
+          },
+          {
+            "answerable": false,
+            "qid": "24.301@18.9.0#table:10.2.1/r2c4",
+            "rank": 4,
+            "text": "T3402 CAUSE OF START",
+            "top": "24.301@15.8.0#table:10.2.1"
+          },
+          {
+            "answerable": false,
+            "qid": "24.301@18.9.0#table:10.2.1/r2c5",
+            "rank": 10,
+            "text": "T3402 NORMAL STOP",
+            "top": "24.501@15.7.0#table:D.7.1"
+          },
+          {
+            "answerable": false,
+            "qid": "24.301@18.9.0#table:10.2.1/r3c6",
+            "rank": 33,
+            "text": "T3410 ON EXPIRY",
+            "top": "24.501@15.7.0#table:10.3.2"
+          },
+          {
+            "answerable": false,
+            "qid": "24.301@18.9.0#table:10.2.1/r4c4",
+            "rank": 4,
+            "text": "T3411 CAUSE OF START",
+            "top": "24.301@15.8.0#table:10.2.1"
+          },
+          {
+            "answerable": true,
+            "qid": "24.301@18.9.0#table:10.2.1/r8c2",
+            "rank": 4,
+            "text": "T3417ext TIMER VALUE",
+            "top": "24.301@15.8.0#table:10.2.1"
+          },
+          {
+            "answerable": false,
+            "qid": "24.301@18.9.0#table:10.2.2/r10c6",
+            "rank": 8,
+            "text": "Implicit detach timer ON THE 1st, 2nd, 3rd, 4th EXPIRY (NOTE 1)",
+            "top": "24.501@15.7.0#table:D.7.1"
+          },
+          {
+            "answerable": false,
+            "qid": "24.301@18.9.0#table:10.2.2/r11c2",
+            "rank": 13,
+            "text": "active timer TIMER VALUE",
+            "top": "24.301@15.8.0#table:10.3.2"
+          },
+          {
+            "answerable": false,
+            "qid": "24.301@18.9.0#table:10.2.2/r11c6",
+            "rank": 27,
+            "text": "active timer ON THE 1st, 2nd, 3rd, 4th EXPIRY (NOTE 1)",
+            "top": "24.301@15.8.0#table:10.3.2"
+          },
+          {
+            "answerable": true,
+            "qid": "24.301@18.9.0#table:10.2.2/r5c2",
+            "rank": 3,
+            "text": "T3447 TIMER VALUE",
+            "top": "24.301@16.9.0#table:10.2.2"
+          },
+          {
+            "answerable": false,
+            "qid": "24.301@18.9.0#table:10.2.2/r6c3",
+            "rank": 19,
+            "text": "T3450 NOTE 7 NOTE 9 STATE",
+            "top": "24.501@16.15.0#table:D.5.4.1.1"
+          },
+          {
+            "answerable": false,
+            "qid": "24.301@18.9.0#table:10.2.2/r6c6",
+            "rank": 29,
+            "text": "T3450 NOTE 7 NOTE 9 ON THE 1st, 2nd, 3rd, 4th EXPIRY (NOTE 1)",
+            "top": "24.501@15.7.0#table:D.7.1"
+          },
+          {
+            "answerable": false,
+            "qid": "24.301@18.9.0#table:10.2.2/r7c3",
+            "rank": 19,
+            "text": "T3460 NOTE 7 NOTE 9 STATE",
+            "top": "24.501@16.15.0#table:D.5.4.1.1"
+          },
+          {
+            "answerable": false,
+            "qid": "24.301@18.9.0#table:10.2.2/r7c6",
+            "rank": 29,
+            "text": "T3460 NOTE 7 NOTE 9 ON THE 1st, 2nd, 3rd, 4th EXPIRY (NOTE 1)",
+            "top": "24.501@15.7.0#table:D.7.1"
+          },
+          {
+            "answerable": false,
+            "qid": "24.301@18.9.0#table:10.2.2/r8c3",
+            "rank": 19,
+            "text": "T3470 NOTE 7 NOTE 9 STATE",
+            "top": "24.501@16.15.0#table:D.5.4.1.1"
+          },
+          {
+            "answerable": false,
+            "qid": "24.301@18.9.0#table:4.3.2.2.1/r2c2",
+            "rank": 13,
+            "text": "From data centric to voice centric and \"IMS voice not available\" Procedure to execute",
+            "top": "24.301@15.8.0#table:4.3.2.2.2"
+          },
+          {
+            "answerable": false,
+            "qid": "24.301@18.9.0#table:4.3.2.2.2/r3c2",
+            "rank": 4,
+            "text": "From data centric to voice centric, \"IMS voice not available\" and the UE received a \"CS fallback not preferred\" or \"SMS only\" indication during the last successful combined attach or combined tracking area updating procedure Procedure to execute",
+            "top": "24.301@15.8.0#table:4.3.2.2.2"
+          },
+          {
+            "answerable": true,
+            "qid": "24.301@18.9.0#table:8.2.1.1/r11c6",
+            "rank": 1000000,
+            "text": "13 Length",
+            "top": "24.501@18.13.0#table:9.11.3.101.1"
+          },
+          {
+            "answerable": false,
+            "qid": "24.301@18.9.0#table:8.2.1.1/r14c5",
+            "rank": 1000000,
+            "text": "17 Format",
+            "top": "24.301@15.8.0#table:8.2.17.1"
+          },
+          {
+            "answerable": false,
+            "qid": "24.301@18.9.0#table:8.2.1.1/r16c6",
+            "rank": 18,
+            "text": "4A Length",
+            "top": "24.501@17.18.1#figure:9.11.3.53A.4A"
+          }
+        ],
+        "total": 400
+      },
+      "near_identical": {
+        "MRR@10": 0.0408,
+        "Success@1": 0.0,
+        "Success@5": 0.1,
+        "answerable": 0.5081,
+        "gold_above_twin": 0.027,
+        "probes": 370,
+        "twin_on_top": 0.027
+      },
+      "probes": {
+        "MRR@10": 0.0398,
+        "Success@1": 0.0,
+        "Success@5": 0.0975,
+        "answerable": 0.4975,
+        "probes": 400
+      },
+      "roundtrip": 1.0,
+      "structure": {
+        "captions_bound": false,
+        "header_found": 0.6064,
+        "nested": 11,
+        "not_tiling": {
+          "first": [
+            {
+              "_id": "24.501@18.14.0#preamble/table~1/r6c1/table~1",
+              "gaps": 90,
+              "outside": 0,
+              "overlaps": 0
+            },
+            {
+              "_id": "24.501@18.14.0#figure:9.11.2.14.1",
+              "gaps": 3,
+              "outside": 0,
+              "overlaps": 0
+            },
+            {
+              "_id": "24.501@18.14.0#figure:9.11.2.18.1",
+              "gaps": 4,
+              "outside": 0,
+              "overlaps": 0
+            },
+            {
+              "_id": "24.501@18.14.0#figure:9.11.3.1.1",
+              "gaps": 14,
+              "outside": 0,
+              "overlaps": 0
+            },
+            {
+              "_id": "24.501@18.14.0#figure:9.11.3.6.1",
+              "gaps": 4,
+              "outside": 0,
+              "overlaps": 0
+            },
+            {
+              "_id": "24.501@18.14.0#table:9.11.3.6.1",
+              "gaps": 19,
+              "outside": 0,
+              "overlaps": 0
+            },
+            {
+              "_id": "24.501@18.14.0#figure:9.11.3.9A.1",
+              "gaps": 4,
+              "outside": 0,
+              "overlaps": 0
+            },
+            {
+              "_id": "24.501@18.14.0#figure:9.11.3.12.1",
+              "gaps": 4,
+              "outside": 0,
+              "overlaps": 0
+            },
+            {
+              "_id": "24.501@18.14.0#figure:9.11.3.18C.2",
+              "gaps": 26,
+              "outside": 0,
+              "overlaps": 0
+            },
+            {
+              "_id": "24.501@18.14.0#table:9.11.3.31.1",
+              "gaps": 15,
+              "outside": 0,
+              "overlaps": 0
+            },
+            {
+              "_id": "24.501@18.14.0#figure:9.11.3.40.1",
+              "gaps": 1,
+              "outside": 0,
+              "overlaps": 0
+            },
+            {
+              "_id": "24.501@18.14.0#figure:9.11.3.51.5",
+              "gaps": 2,
+              "outside": 0,
+              "overlaps": 0
+            },
+            {
+              "_id": "24.501@18.14.0#figure:9.11.3.51.10B",
+              "gaps": 7,
+              "outside": 0,
+              "overlaps": 0
+            },
+            {
+              "_id": "24.501@18.14.0#figure:9.11.3.51.11B",
+              "gaps": 5,
+              "outside": 0,
+              "overlaps": 0
+            },
+            {
+              "_id": "24.501@18.14.0#figure:9.11.3.51.11C",
+              "gaps": 7,
+              "outside": 0,
+              "overlaps": 0
+            },
+            {
+              "_id": "24.501@18.14.0#figure:9.11.3.51.11D",
+              "gaps": 6,
+              "outside": 0,
+              "overlaps": 0
+            },
+            {
+              "_id": "24.501@18.14.0#figure:9.11.3.51.11E",
+              "gaps": 5,
+              "outside": 0,
+              "overlaps": 0
+            },
+            {
+              "_id": "24.501@18.14.0#figure:9.11.3.51.11F",
+              "gaps": 6,
+              "outside": 0,
+              "overlaps": 0
+            },
+            {
+              "_id": "24.501@18.14.0#figure:9.11.3.51.11G",
+              "gaps": 6,
+              "outside": 0,
+              "overlaps": 0
+            },
+            {
+              "_id": "24.501@18.14.0#figure:9.11.3.51.11H",
+              "gaps": 3,
+              "outside": 0,
+              "overlaps": 0
+            }
+          ],
+          "total": 46
+        },
+        "reference_share": {
+          "24.301@18.9.0": 0.976,
+          "24.501@18.14.0": 0.9162
+        },
+        "references_resolve": false,
+        "tables": 808,
+        "tiles": 0.9431
+      }
+    }
+  }
+}

@@ -17,7 +17,7 @@
           "median": 1.0,
           "min": 0.1096,
           "p5": 0.8926,
-          "p95": 1.1815
+          "p95": 1.1879
         },
         "one_side_empty": 0,
         "outside_band": 19,
@@ -474,12 +474,12 @@
           "max": 108.6809,
           "median": 1.0,
           "min": 0.0961,
-          "p5": 0.9526,
-          "p95": 1.0457
+          "p5": 0.8971,
+          "p95": 1.8212
         },
         "one_side_empty": 5,
-        "outside_band": 60,
-        "within_share": 0.9391
+        "outside_band": 100,
+        "within_share": 0.8985
       },
       "matched": 985,
       "matched_share_of_ours": 0.999,
@@ -607,12 +607,12 @@
           "max": 108.6596,
           "median": 1.0,
           "min": 0.1004,
-          "p5": 0.9694,
-          "p95": 1.05
+          "p5": 0.9246,
+          "p95": 1.5093
         },
         "one_side_empty": 4,
-        "outside_band": 45,
-        "within_share": 0.9566
+        "outside_band": 87,
+        "within_share": 0.9161
       },
       "matched": 1037,
       "matched_share_of_ours": 0.9904,
@@ -730,7 +730,7 @@
         "first": [],
         "total": 0
       },
-      "passes": true,
+      "passes": false,
       "tables": {
         "matched_clauses_with_different_count": 22,
         "ours": 251,
@@ -830,12 +830,12 @@
           "max": 113.3404,
           "median": 1.0,
           "min": 0.1098,
-          "p5": 0.9135,
-          "p95": 1.0088
+          "p5": 0.8953,
+          "p95": 1.8375
         },
         "one_side_empty": 3,
-        "outside_band": 41,
-        "within_share": 0.9517
+        "outside_band": 91,
+        "within_share": 0.8927
       },
       "matched": 848,
       "matched_share_of_ours": 0.9849,
@@ -994,7 +994,7 @@
         ],
         "total": 1
       },
-      "passes": true,
+      "passes": false,
       "tables": {
         "matched_clauses_with_different_count": 22,
         "ours": 264,
@@ -1089,12 +1089,12 @@
           "max": 244.1277,
           "median": 1.0,
           "min": 0.0918,
-          "p5": 0.9396,
-          "p95": 1.1008
+          "p5": 0.9015,
+          "p95": 2.0019
         },
         "one_side_empty": 4,
-        "outside_band": 66,
-        "within_share": 0.95
+        "outside_band": 144,
+        "within_share": 0.8908
       },
       "matched": 1319,
       "matched_share_of_ours": 0.9614,
@@ -1625,9 +1625,9 @@
       },
       "passes": false,
       "tables": {
-        "matched_clauses_with_different_count": 43,
+        "matched_clauses_with_different_count": 44,
         "ours": 542,
-        "theirs": 732
+        "theirs": 734
       },
       "title_mismatches": {
         "first": [

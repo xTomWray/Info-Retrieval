@@ -1,0 +1,89 @@
+id: p2_table_extraction
+title: Table extraction and rendering for cell-accurate retrieval (loop ledger)
+status: running
+# Append-only. One entry per loop, written in two steps (before / after the run). Earlier
+# entries are never edited; corrections are new entries. Reverted code stays in git history.
+metrics:
+  source: >-
+    results/sources/nas_specs_table_eval.json (stage eval_tables, ir eval-tables nas_specs)
+    and results/sources/nas_specs_table_check.json; all mechanical, no model writes a label.
+  structure: >-
+    tiles: share of table records whose cells cover the n_rows x n_cols grid exactly once
+    (grid from w:tblGrid / the row's grid positions); header_found: share with header rows;
+    nested: nested records kept; captions_bound and references_resolve: the p1 rule.
+  probe: >-
+    For each grid table with a header row, data rows keyed by column 1: question
+    "<row key> <column header>", gold the cell address <table>/r<row>c<col>. Skipped and
+    counted: empty or repeated key, empty header, spanned position, empty value. At most
+    probes_per_document per document, lowest sha256 of the cell address. BM25 (params
+    tables.bm25) over the retrieval units of all nine documents. Table-level Success@1,
+    Success@5, MRR@10 (rank of the first unit of the gold table), and answerable: the top-1
+    unit's text holds the value, the column header and the row key (case and whitespace
+    normalised).
+  near_identical: >-
+    Probes whose gold table has a near-duplicate: same spec, other clause or version, same
+    header row text, >= 80% of grid positions with identical text. Same scores, plus
+    twin_on_top (top-1 is a near-duplicate) and gold_above_twin (gold ranked above every
+    near-duplicate).
+  cost: "rendered characters per table (all its units): median, p95, total."
+  roundtrip: >-
+    For 40 cells per document (lowest sha256 of the cell address), the cell read from the
+    original file at (sha256, table_index, row, col) equals the stored text.
+split:
+  dev: [24.501@15.7.0, 24.501@17.18.1, 24.301@16.9.0, 24.301@17.12.0]
+  held_out: [24.501@18.14.0, 24.301@18.9.0]
+  extra_held_out: the other three versions
+  use: Ideas are chosen and compared on dev only. Held-out is reported once at the end.
+stopping_rule: >-
+  Stop at 10 loops; or after 3 consecutive loops with no dev improvement above 1 percentage
+  point in table-level MRR@10 or answerable; or if a loop would need something the rules
+  forbid. Metrics and split are not relaxed mid-way; a flawed metric gets a correction entry,
+  a fix, and a re-run of the baseline before continuing.
+success_condition: >-
+  On dev: tiles >= 99%; captions_bound and references_resolve pass the p1 rule; answerable
+  >= 95%; on the near-identical subset gold_above_twin >= 90%. If met, one confirmation loop
+  without code change, held-out reported once, then stop. A target shown unreachable by
+  construction gets a correction entry with the evidence and a restated target.
+loops:
+  - id: loop0
+    before:
+      idea: "Baseline: the table records of PR #9 (commit 7b59b4e) with the single rendering."
+      why: Reference point for every later loop.
+      change: "none to extraction; adds the eval_tables stage and these metrics."
+      expected: "none."
+    after:
+      run: 47549399062 (results at f414860)
+      dev: >-
+        tiles 0.8606 (167 of 1198 records do not tile), header_found 0.581, nested 15,
+        captions_bound false, references_resolve false (shares 0.9239-0.976); probes 800:
+        Success@1 0.0525, Success@5 0.1775, MRR@10 0.1099, answerable 0.51; near-identical
+        564 probes: MRR@10 0.0757, gold_above_twin 0.3351, twin_on_top 0.0319; cost median
+        587.5, p95 12428, total 4080930 characters; roundtrip 1.0.
+      examples: >-
+        24.301@16.9.0#table:10.2.1/r11c3 ("T3420 STATE"): the whole timer table is one unit
+        and is not in the top 50; a small table 24.501@16.15.0#table:D.5.4.1.1 wins.
+        24.501@15.7.0#table:9.11.3.4.1 does not tile (28 positions without a cell).
+      verdict: baseline.
+      next: >-
+        Two metric problems first (correction C1), then the unit granularity: whole tables are
+        long units that BM25 length normalisation pushes down.
+  - id: C1
+    kind: correction
+    before:
+      evidence: >-
+        (1) The not-tiling records have gaps but no overlaps (e.g. 9.11.3.4.1: 28 gaps): rows
+        that end early. Word declares such positions with w:gridBefore / w:gridAfter, which
+        the record did not keep, so the metric called a well-formed grid broken. (2) Probe
+        questions carry no document address, while 564 of 800 dev probes have a near-duplicate
+        table in another version; a byte-identical twin gets the same BM25 score as the gold
+        table, so gold_above_twin >= 90% cannot be reached by construction for those.
+      change: >-
+        (1) Table records keep `absent` (positions declared by gridBefore/gridAfter) and tiles
+        counts them as covered. (2) The eval also reports `identical_twin` (probes whose twin
+        has 100% identical cells) and an address-qualified copy of every probe
+        ("TS <spec> version <version> <row key> <column header>") with its own scores;
+        unqualified probes stay as they are.
+      restated_target: >-
+        The near-identical success target is read on the address-qualified probes:
+        addressed_near_identical.gold_above_twin >= 90% on dev. All other targets unchanged.
+      rerun: baseline (no extraction change) under the corrected metrics.

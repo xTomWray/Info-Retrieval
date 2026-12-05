@@ -8,22 +8,36 @@ Two parsers produce the same record: ``parse`` reads a ``.docx`` (``parser: docx
 
 import hashlib
 import html
+import io
 import re
 import statistics
 from collections import Counter
 from pathlib import Path
-from typing import IO, Any
+from typing import IO, Any, NamedTuple
 
 from docx import Document
-from docx.table import Table
+from docx.text.paragraph import Paragraph
+
+from info_retrieval import tables
+from info_retrieval.tables import TEXT_CONTAINERS, W
+from info_retrieval.tables import text_of as _text
 
 Clause = dict[str, Any]
+
+
+class Parsed(NamedTuple):
+    """One parsed document: clauses, table records, and Table captions bound to no table."""
+
+    clauses: list[Clause]
+    tables: list[dict[str, Any]]
+    unbound_captions: list[dict[str, Any]]
+
 
 ANNEX = re.compile(r"^Annex\s+([A-Z]+)\b[\s:(]*(.*)$", re.DOTALL)
 # A clause number: digits or one capital (annex), then dot-separated parts such as 2A or 5B1.
 NUMBERED = re.compile(r"^(?:\d+|[A-Z])(?:\.\d+[A-Za-z0-9]*)*$")
-W = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
 HEADING_3GPP = re.compile(r"H\d")
+CAPTION_WORDS = {"Table", "Figure", "NOTE"}
 DEEP = re.compile(r"^\d+(?:\.\d+[A-Za-z0-9]*){5,}\s")  # used by audit only
 MD_HEADING = re.compile(r"^(#{1,6})\s+(.*?)\s*$")
 MD_SEPARATOR = re.compile(r"^\|?(\s*:?-+:?\s*\|)+\s*:?-*:?\s*$")
@@ -44,40 +58,6 @@ def _split_heading(text: str) -> tuple[str, str]:
     return re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-") or "untitled", " ".join(text.split())
 
 
-def _cells_line(cells: list[str]) -> str:
-    kept: list[str] = []
-    for value in cells:
-        if not kept or value != kept[-1]:  # merged cells repeat their text
-            kept.append(value)
-    return "| " + " | ".join(kept) + " |"
-
-
-# Paragraph children whose runs are visible text. python-docx's paragraph.text reads only
-# w:r and w:hyperlink, and so drops e.g. "APN" held in a w:smartTag in 24.301 headings.
-TEXT_CONTAINERS = {"hyperlink", "smartTag", "sdt", "sdtContent", "ins", "fldSimple", "customXml"}
-
-
-def _text(element: Any) -> str:
-    """Visible text of a paragraph (or container): its runs, including runs inside smart tags,
-    content controls, simple fields, hyperlinks and tracked insertions; deletions excluded."""
-    parts = []
-    for child in element:
-        tag = child.tag.removeprefix(W)
-        if tag == "r":
-            parts.append(child.text)
-        elif tag in TEXT_CONTAINERS:
-            parts.append(_text(child))
-    return "".join(parts)
-
-
-def _cell_text(cell: Any) -> str:
-    return " ".join("\n".join(_text(p._p) for p in cell.paragraphs).split())
-
-
-def _table_text(table: Table) -> str:
-    return "\n".join(_cells_line([_cell_text(cell) for cell in row.cells]) for row in table.rows)
-
-
 def _path(number: str, titles: dict[str, str]) -> list[str]:
     parts = number.split(".")
     prefixes = [".".join(parts[:i]) for i in range(1, len(parts) + 1)]
@@ -85,15 +65,25 @@ def _path(number: str, titles: dict[str, str]) -> list[str]:
 
 
 class _Builder:
-    """Collects clauses in document order; both parsers feed it headings and body blocks."""
+    """Collects clauses in document order; both parsers feed it headings, body text and tables.
+    ``key`` names the locator unit: ``block`` (.docx body blocks) or ``line`` (raw.md lines)."""
 
-    def __init__(self, spec: str, version: str, parser: str) -> None:
-        self.spec, self.version, self.parser = spec, version, parser
+    def __init__(self, spec: str, version: str, parser: str, source: dict[str, str], key: str):
+        self.spec, self.version, self.parser, self.source, self.key = (
+            spec,
+            version,
+            parser,
+            source,
+            key,
+        )
         self.clauses: list[Clause] = []
         self.titles: dict[str, str] = {}
         self.seen: dict[str, int] = {}
 
-    def heading(self, number: str, title: str) -> None:
+    def current(self) -> str:
+        return self.clauses[-1]["_id"] if self.clauses else f"{self.spec}@{self.version}#preamble"
+
+    def heading(self, number: str, title: str, locator: dict[str, Any]) -> None:
         self.titles.setdefault(number, title)
         self.seen[number] = self.seen.get(number, 0) + 1
         clause = number if self.seen[number] == 1 else f"{number}~{self.seen[number]}"
@@ -107,20 +97,55 @@ class _Builder:
                 "title": title,
                 "path": _path(number, self.titles),
                 "parser": self.parser,
+                "source": self.source,
+                "locator": locator,
                 "tables": 0,
+                "table_ids": [],
                 "body": [],
             }
         )
 
-    def body(self, text: str, table: bool = False) -> None:
+    def body(self, text: str) -> None:
         if self.clauses and text:
             self.clauses[-1]["body"].append(text)
-            self.clauses[-1]["tables"] += int(table)
 
-    def done(self) -> list[Clause]:
-        for record in self.clauses:
+    def table(self, records: list[dict[str, Any]]) -> None:
+        """A table in place: each record's ``[<_id>]`` line and rendered text."""
+        if self.clauses:
+            self.clauses[-1]["tables"] += 1
+            for record in records:
+                self.clauses[-1]["table_ids"].append(record["_id"])
+                self.body(f"[{record['_id']}]\n{tables.render(record)}")
+
+    def done(self, last: int) -> list[Clause]:
+        starts = [c["locator"][self.key] for c in self.clauses] + [last + 1]
+        for record, end in zip(self.clauses, starts[1:], strict=True):
             record["text"] = "\n".join(record.pop("body"))
+            record["locator"][f"{self.key}s"] = [record["locator"][self.key], end - 1]
         return self.clauses
+
+
+class _Tables:
+    """Addresses table records: ``#table:<label>`` / ``#figure:<label>`` (``~n`` if repeated),
+    else ``<clause address>/table~<n>`` in document order within the clause."""
+
+    def __init__(self, spec: str, version: str) -> None:
+        self.prefix = f"{spec}@{version}"
+        self.labels: Counter[str] = Counter()
+        self.uncaptioned: Counter[str] = Counter()
+
+    def address(
+        self, clause: str, found: tuple[str, str, str] | None
+    ) -> tuple[str, dict[str, Any]]:
+        if found is None:
+            self.uncaptioned[clause] += 1
+            fields = {"kind": "uncaptioned", "label": None, "title": ""}
+            return f"{clause}/table~{self.uncaptioned[clause]}", fields
+        kind, label, title = found
+        self.labels[f"{kind}:{label}"] += 1
+        n = self.labels[f"{kind}:{label}"]
+        address = f"{self.prefix}#{kind}:{label}" + (f"~{n}" if n > 1 else "")
+        return address, {"kind": kind, "label": label, "title": title}
 
 
 def _is_heading(style: str) -> bool:
@@ -128,21 +153,76 @@ def _is_heading(style: str) -> bool:
     return style.startswith("Heading") or HEADING_3GPP.fullmatch(style) is not None
 
 
-def parse(source: Path | IO[bytes], spec: str, version: str) -> list[Clause]:
-    """Clauses of a ``.docx``: a heading is a paragraph whose style starts with ``Heading``."""
-    out = _Builder(spec, version, "docx")
-    document = Document(str(source) if isinstance(source, Path) else source)
-    for block in document.iter_inner_content():
-        if isinstance(block, Table):
-            out.body(_table_text(block), table=True)
+def _bookmarks(paragraph: Any) -> list[str]:
+    return [str(n) for n in paragraph.xpath("./w:bookmarkStart/@w:name")]
+
+
+def parse(source: Path | IO[bytes], spec: str, version: str, file: str = "") -> Parsed:
+    """Clauses and tables of a ``.docx``. A heading is a paragraph in a ``Heading n`` or ``Hn``
+    style. Locators count the body's paragraphs and tables together (``block``)."""
+    data = source.read_bytes() if isinstance(source, Path) else source.read()
+    document = Document(io.BytesIO(data))
+    body = document.element.body
+    blocks = [b for b in body if b.tag in {f"{W}p", f"{W}tbl"}]
+    index = {t: i for i, t in enumerate(body.iter(f"{W}tbl"))}
+    texts = [("tbl", "") if b.tag == f"{W}tbl" else ("p", _text(b)) for b in blocks]
+    bound = tables.bind(texts)
+    captions = set(bound.values())
+    src = {"file": file, "sha256": tables.sha256(data)}
+    out = _Builder(spec, version, "docx", src, "block")
+    names = _Tables(spec, version)
+    records: list[dict[str, Any]] = []
+    unbound = []
+    for i, block in enumerate(blocks):
+        clause = out.current()
+        if block.tag == f"{W}tbl":
+            found = tables.caption(texts[bound[i]][1]) if i in bound else None
+            address, fields = names.address(clause, found)
+            base = {
+                "spec": spec,
+                "version": version,
+                "release": int(version.split(".")[0]),
+                "clause": clause,
+                **fields,
+                "parent": None,
+                "parser": "docx",
+                "source": src,
+                "locator": {
+                    "block": i,
+                    "table_index": index[block],
+                    "caption_block": bound.get(i),
+                    "clause": clause,
+                },
+            }
+            found_records = tables.from_docx(block, address, base, index)
+            records += found_records
+            out.table(found_records)
             continue
-        style = block.style.name if block.style is not None else ""
-        text = _text(block._p)
-        if _is_heading(style) and text.strip():
-            out.heading(*_split_heading(text))
+        text = texts[i][1]
+        if i in captions:
+            continue
+        if (found := tables.caption(text)) and found[0] == "table":
+            unbound.append({"label": found[1], "block": i, "clause": clause})
+        style = Paragraph(block, document._body).style
+        if _is_heading(style.name if style is not None else "") and text.strip():
+            out.heading(*_split_heading(text), {"block": i, "bookmarks": _bookmarks(block)})
         else:
             out.body(text.strip())
-    return out.done()
+    return Parsed(out.done(len(blocks) - 1), records, unbound)
+
+
+def read_cells(source: Path | IO[bytes], cells: list[tuple[int, int, int]]) -> list[str]:
+    """Texts of cells given as (table_index, row, col) grid coordinates of a .docx, read from
+    the file alone (the locator round trip): ``table_index`` counts every ``w:tbl`` in order."""
+    data = source.read_bytes() if isinstance(source, Path) else source.read()
+    found = list(Document(io.BytesIO(data)).element.body.iter(f"{W}tbl"))
+    texts = []
+    for table_index, row, col in cells:
+        grid = tables._cells(found[table_index])[0]
+        texts.append(
+            tables.cell_text(next(c["tc"] for c in grid if (c["row"], c["col"]) == (row, col)))
+        )
+    return texts
 
 
 def _md_text(text: str) -> str:
@@ -151,12 +231,11 @@ def _md_text(text: str) -> str:
     return html.unescape(text).strip()
 
 
-def _md_row(line: str) -> str | None:
-    """One table row as ``| cell | cell |``; None for separator and all-empty rows."""
+def _md_cells(line: str) -> list[str] | None:
+    """Cleaned cells of one table row; None for the separator row."""
     if MD_SEPARATOR.match(line.strip()):
         return None
-    cells = [" ".join(_md_text(cell).split()) for cell in line.strip().strip("|").split("|")]
-    return _cells_line(cells) if any(cells) else None
+    return [" ".join(_md_text(cell).split()) for cell in line.strip().strip("|").split("|")]
 
 
 def _md_heading(text: str) -> tuple[str, str]:
@@ -166,24 +245,68 @@ def _md_heading(text: str) -> tuple[str, str]:
     return (number, title) if NUMBERED.match(number) else _split_heading(text)
 
 
-def parse_markdown(text: str, spec: str, version: str) -> list[Clause]:
-    """Clauses of a GSMA/3GPP ``raw.md``: ``#`` headings, pipe tables, paragraphs."""
-    out = _Builder(spec, version, "gsma_md")
-    rows: list[str] = []
-    for line in [*text.splitlines(), ""]:
-        if line.lstrip().startswith("|"):
-            row = _md_row(line)
-            rows += [row] if row else []
+def parse_markdown(text: str, spec: str, version: str, file: str = "") -> Parsed:
+    """Clauses and tables of a GSMA/3GPP ``raw.md``: ``#`` headings, pipe tables, paragraphs.
+    Locators are 1-based line numbers in the file."""
+    lines = text.splitlines()
+    blocks: list[tuple[str, str]] = []
+    spans: list[tuple[int, int]] = []
+    i = 0
+    while i < len(lines):
+        start = i
+        if lines[i].lstrip().startswith("|"):
+            while i < len(lines) and lines[i].lstrip().startswith("|"):
+                i += 1
+            blocks.append(("tbl", ""))
+        else:
+            heading = MD_HEADING.match(lines[i])
+            plain = "" if lines[i].strip() in {"---", "***"} else _md_text(lines[i])
+            blocks.append(("h" if heading and _md_text(heading.group(2)) else "p", plain))
+            i += 1
+        spans.append((start + 1, i))
+    bound = tables.bind([("tbl" if k == "tbl" else "p", t) for k, t in blocks])
+    captions = set(bound.values())
+    out = _Builder(spec, version, "gsma_md", {"file": file}, "line")
+    names = _Tables(spec, version)
+    records: list[dict[str, Any]] = []
+    unbound = []
+    for n, (kind, plain) in enumerate(blocks):
+        first, last = spans[n]
+        clause = out.current()
+        if kind == "tbl":
+            rows = [r for r in map(_md_cells, lines[first - 1 : last]) if r is not None]
+            found = tables.caption(blocks[bound[n]][1]) if n in bound else None
+            address, fields = names.address(clause, found)
+            base = {
+                "_id": address,
+                "spec": spec,
+                "version": version,
+                "release": int(version.split(".")[0]),
+                "clause": clause,
+                **fields,
+                "parent": None,
+                "parser": "gsma_md",
+                "source": {"file": file},
+                "locator": {
+                    "lines": [first, last],
+                    "caption_line": spans[bound[n]][0] if n in bound else None,
+                    "clause": clause,
+                },
+            }
+            record = tables.from_markdown(rows, base)
+            records.append(record)
+            out.table([record])
+        elif n in captions:
             continue
-        if rows:  # a table ends at the first line that is not a row
-            out.body("\n".join(rows), table=True)
-            rows = []
-        heading = MD_HEADING.match(line)
-        if heading and _md_text(heading.group(2)):
-            out.heading(*_md_heading(heading.group(2)))
-        elif line.strip() not in {"---", "***"}:
-            out.body(_md_text(line))
-    return out.done()
+        elif kind == "h":
+            heading = MD_HEADING.match(lines[first - 1])
+            assert heading is not None
+            out.heading(*_md_heading(heading.group(2)), {"line": first})
+        else:
+            if (found := tables.caption(plain)) and found[0] == "table":
+                unbound.append({"label": found[1], "line": first, "clause": clause})
+            out.body(plain)
+    return Parsed(out.done(len(lines)), records, unbound)
 
 
 def _clause_key(clause: str) -> list[Any]:
@@ -329,32 +452,83 @@ def _outline(paragraph: Any) -> int | None:
     return int(levels[0]) if levels else None
 
 
+def _style(element: Any, document: Any) -> str:
+    style = Paragraph(element, document._body).style
+    return style.name if style is not None else ""
+
+
+def _neighbour(blocks: list[Any], document: Any) -> str:
+    """Style and first word (Table, Figure, NOTE or text) of the first non-empty block."""
+    for block in blocks:
+        if block.tag == f"{W}tbl":
+            return "table"
+        text = _text(block).strip() if block.tag == f"{W}p" else ""
+        if text:
+            word = text.split()[0].rstrip(":")
+            return f"{_style(block, document)} / {word if word in CAPTION_WORDS else 'text'}"
+    return "none"
+
+
+def _table_audit(document: Any) -> dict[str, Any]:
+    """Caption neighbours of each top-level table, spans, nesting and cell paragraph styles."""
+    blocks = list(document.element.body)
+    neighbours: Counter[str] = Counter()
+    first_row: Counter[str] = Counter()
+    other_rows: Counter[str] = Counter()
+    for i, block in enumerate(blocks):
+        if block.tag != f"{W}tbl":
+            continue
+        before = _neighbour(blocks[max(0, i - 3) : i][::-1], document)
+        neighbours[f"{before} || {_neighbour(blocks[i + 1 : i + 4], document)}"] += 1
+        for r, row in enumerate(block.findall(f"{W}tr")):
+            for p in row.iter(f"{W}p"):
+                (first_row if r == 0 else other_rows)[_style(p, document)] += 1
+    body = document.element.body
+    return {
+        "top_level": sum(1 for b in blocks if b.tag == f"{W}tbl"),
+        "nested": len(body.xpath(".//w:tbl//w:tbl")),
+        "grid_span": len(body.xpath(".//w:tc/w:tcPr/w:gridSpan[@w:val > 1]")),
+        "v_merge_restart": len(body.xpath(".//w:tcPr/w:vMerge[@w:val='restart']")),
+        "v_merge_continue": len(body.xpath(".//w:tcPr/w:vMerge[not(@w:val) or @w:val='continue']")),
+        "header_rows_marked": len(body.xpath(".//w:trPr/w:tblHeader")),
+        "caption_neighbours": dict(neighbours.most_common(25)),
+        "first_row_styles": dict(first_row),
+        "other_row_styles": dict(other_rows.most_common(15)),
+    }
+
+
 def audit(source: Path | IO[bytes]) -> dict[str, Any]:
     """Facts about a ``.docx`` that bear on parsing: paragraph styles (with outline level),
-    styles of paragraphs that start with a clause number of depth 6 or more, and text that
-    ``parse`` leaves out (outside runs and ``TEXT_CONTAINERS``), by the element holding it."""
+    styles of paragraphs that start with a clause number of depth 6 or more, text that
+    ``parse`` leaves out (outside runs and ``TEXT_CONTAINERS``) by the element holding it,
+    in body paragraphs and in table cells, and the shape of tables and their captions."""
     document = Document(str(source) if isinstance(source, Path) else source)
     styles: Counter[str] = Counter()
     deep: Counter[str] = Counter()
     skipped: Counter[str] = Counter()
-    for paragraph in document.paragraphs:
-        full = "".join(t.text or "" for t in paragraph._p.iter(f"{W}t"))
+    for element in document.element.body.iter(f"{W}p"):
+        paragraph = Paragraph(element, document._body)
+        full = "".join(t.text or "" for t in element.iter(f"{W}t"))
         if not full.strip():
             continue
         name = paragraph.style.name if paragraph.style is not None else ""
-        label = f"{name} (outline {_outline(paragraph)})"
-        styles[label] += 1
-        if DEEP.match(_text(paragraph._p)):
-            deep[label] += 1
-        for child in paragraph._p:
+        in_table = next(element.iterancestors(f"{W}tc"), None) is not None
+        if not in_table:
+            label = f"{name} (outline {_outline(paragraph)})"
+            styles[label] += 1
+            if DEEP.match(_text(element)):
+                deep[label] += 1
+        for child in element:
             tag = child.tag.removeprefix(W)
             if (
                 tag not in {"r", "pPr", *TEXT_CONTAINERS}
                 and next(child.iter(f"{W}t"), None) is not None
             ):
-                skipped[f"{tag} in heading" if _is_heading(name) else tag] += 1
+                where = " in table" if in_table else " in heading" if _is_heading(name) else ""
+                skipped[tag + where] += 1
     return {
         "styles": dict(styles),
         "deep_numbered_styles": dict(deep),
         "skipped_text": dict(skipped),
+        "tables": _table_audit(document),
     }

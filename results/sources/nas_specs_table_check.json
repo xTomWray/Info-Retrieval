@@ -1,0 +1,1861 @@
+{
+  "documents": {
+    "24.301@15.8.0": {
+      "bound_captions": 218,
+      "dangling_references": {
+        "first": [
+          "10.5.118 in 24.301@15.8.0#9.9.3.37A: table 10.5.118/3GPP TS 24.008 [13]. NOTE 3: If the emergency num",
+          "11.2.3 in 24.301@15.8.0#6.5.1.4.2: table 11.2.3 defined in 3GPP TS 24.008 [13], and: a) shall not",
+          "11.2.3 in 24.301@15.8.0#6.5.1.4.3: table 11.2.3(see 3GPP TS 24.008 [13]), and shall not initiate",
+          "11.2.3 in 24.301@15.8.0#6.5.1.4.3: table 11.2.3(see 3GPP TS 24.008 [13]), and: a) shall not initi"
+        ],
+        "total": 4
+      },
+      "duplicate_table_labels": {
+        "first": [],
+        "total": 0
+      },
+      "mirror": {
+        "clauses_that_differ": {
+          "first": [
+            {
+              "clause": "24.301@15.8.0#3.2",
+              "mirror": 2,
+              "ours": 0
+            },
+            {
+              "clause": "24.301@15.8.0#4.3.2.1",
+              "mirror": 2,
+              "ours": 0
+            },
+            {
+              "clause": "24.301@15.8.0#4.3.2.2",
+              "mirror": 0,
+              "ours": 2
+            },
+            {
+              "clause": "24.301@15.8.0#8.2.1.1",
+              "mirror": 0,
+              "ours": 1
+            },
+            {
+              "clause": "24.301@15.8.0#8.2.2",
+              "mirror": 0,
+              "ours": 1
+            },
+            {
+              "clause": "24.301@15.8.0#8.2.3.1",
+              "mirror": 0,
+              "ours": 1
+            },
+            {
+              "clause": "24.301@15.8.0#8.2.4.1",
+              "mirror": 0,
+              "ours": 1
+            },
+            {
+              "clause": "24.301@15.8.0#8.2.5.1",
+              "mirror": 0,
+              "ours": 1
+            },
+            {
+              "clause": "24.301@15.8.0#8.2.6",
+              "mirror": 0,
+              "ours": 1
+            },
+            {
+              "clause": "24.301@15.8.0#8.2.7",
+              "mirror": 0,
+              "ours": 1
+            },
+            {
+              "clause": "24.301@15.8.0#8.2.8",
+              "mirror": 0,
+              "ours": 1
+            },
+            {
+              "clause": "24.301@15.8.0#8.2.9.1",
+              "mirror": 0,
+              "ours": 1
+            },
+            {
+              "clause": "24.301@15.8.0#8.2.10.1",
+              "mirror": 0,
+              "ours": 1
+            },
+            {
+              "clause": "24.301@15.8.0#8.2.10.2",
+              "mirror": 0,
+              "ours": 1
+            },
+            {
+              "clause": "24.301@15.8.0#8.2.11.1",
+              "mirror": 0,
+              "ours": 1
+            },
+            {
+              "clause": "24.301@15.8.0#8.2.11.2.1",
+              "mirror": 0,
+              "ours": 1
+            },
+            {
+              "clause": "24.301@15.8.0#8.2.12",
+              "mirror": 0,
+              "ours": 1
+            },
+            {
+              "clause": "24.301@15.8.0#8.2.13.1",
+              "mirror": 0,
+              "ours": 1
+            },
+            {
+              "clause": "24.301@15.8.0#8.2.14",
+              "mirror": 0,
+              "ours": 1
+            },
+            {
+              "clause": "24.301@15.8.0#8.2.15.1",
+              "mirror": 0,
+              "ours": 1
+            },
+            {
+              "clause": "24.301@15.8.0#8.2.16.1",
+              "mirror": 0,
+              "ours": 1
+            },
+            {
+              "clause": "24.301@15.8.0#8.2.17",
+              "mirror": 0,
+              "ours": 1
+            },
+            {
+              "clause": "24.301@15.8.0#8.2.18",
+              "mirror": 0,
+              "ours": 1
+            },
+            {
+              "clause": "24.301@15.8.0#8.2.19",
+              "mirror": 0,
+              "ours": 1
+            },
+            {
+              "clause": "24.301@15.8.0#8.2.20.1",
+              "mirror": 0,
+              "ours": 1
+            },
+            {
+              "clause": "24.301@15.8.0#8.2.21.1",
+              "mirror": 0,
+              "ours": 1
+            },
+            {
+              "clause": "24.301@15.8.0#8.2.22",
+              "mirror": 0,
+              "ours": 1
+            },
+            {
+              "clause": "24.301@15.8.0#8.2.23",
+              "mirror": 0,
+              "ours": 1
+            },
+            {
+              "clause": "24.301@15.8.0#8.2.24.1",
+              "mirror": 0,
+              "ours": 1
+            },
+            {
+              "clause": "24.301@15.8.0#8.2.25",
+              "mirror": 0,
+              "ours": 1
+            },
+            {
+              "clause": "24.301@15.8.0#8.2.26.1",
+              "mirror": 0,
+              "ours": 1
+            },
+            {
+              "clause": "24.301@15.8.0#8.2.27",
+              "mirror": 0,
+              "ours": 1
+            },
+            {
+              "clause": "24.301@15.8.0#8.2.28.1",
+              "mirror": 0,
+              "ours": 1
+            },
+            {
+              "clause": "24.301@15.8.0#8.2.29.1",
+              "mirror": 0,
+              "ours": 1
+            },
+            {
+              "clause": "24.301@15.8.0#8.2.30",
+              "mirror": 0,
+              "ours": 1
+            },
+            {
+              "clause": "24.301@15.8.0#8.2.31.1",
+              "mirror": 0,
+              "ours": 1
+            },
+            {
+              "clause": "24.301@15.8.0#8.2.32.1",
+              "mirror": 0,
+              "ours": 1
+            },
+            {
+              "clause": "24.301@15.8.0#8.2.33.1",
+              "mirror": 0,
+              "ours": 1
+            },
+            {
+              "clause": "24.301@15.8.0#8.2.34.1",
+              "mirror": 0,
+              "ours": 1
+            },
+            {
+              "clause": "24.301@15.8.0#8.3.1.1",
+              "mirror": 0,
+              "ours": 1
+            },
+            {
+              "clause": "24.301@15.8.0#8.3.2.1",
+              "mirror": 0,
+              "ours": 1
+            },
+            {
+              "clause": "24.301@15.8.0#8.3.3.1",
+              "mirror": 0,
+              "ours": 1
+            },
+            {
+              "clause": "24.301@15.8.0#8.3.4.1",
+              "mirror": 0,
+              "ours": 1
+            },
+            {
+              "clause": "24.301@15.8.0#8.3.5.1",
+              "mirror": 0,
+              "ours": 1
+            },
+            {
+              "clause": "24.301@15.8.0#8.3.6.1",
+              "mirror": 0,
+              "ours": 1
+            },
+            {
+              "clause": "24.301@15.8.0#8.3.7.1",
+              "mirror": 0,
+              "ours": 1
+            },
+            {
+              "clause": "24.301@15.8.0#8.3.8.1",
+              "mirror": 0,
+              "ours": 1
+            },
+            {
+              "clause": "24.301@15.8.0#8.3.9.1",
+              "mirror": 0,
+              "ours": 1
+            },
+            {
+              "clause": "24.301@15.8.0#8.3.10.1",
+              "mirror": 0,
+              "ours": 1
+            },
+            {
+              "clause": "24.301@15.8.0#8.3.11.1",
+              "mirror": 0,
+              "ours": 1
+            }
+          ],
+          "total": 140
+        },
+        "mirror_by_kind": {
+          "table": 9,
+          "uncaptioned": 19
+        },
+        "mirror_continuations": 19,
+        "mirror_tables": 28,
+        "ours_top_level": 221
+      },
+      "passes": {
+        "captions_bound": true,
+        "labels_unique": true,
+        "references_resolve": false
+      },
+      "references": {
+        "resolved": 146,
+        "share": 0.9733,
+        "total": 150
+      },
+      "spans": {
+        "bit_layouts": 62,
+        "colspan_cells": 1521,
+        "header_rows_found": 138,
+        "nested_tables": 0,
+        "rowspan_cells": 59,
+        "tiling": 208
+      },
+      "tables_by_kind": {
+        "figure": 72,
+        "table": 146,
+        "uncaptioned": 3
+      },
+      "top_level": 221,
+      "unbound_table_captions": {
+        "first": [],
+        "total": 0
+      },
+      "uncaptioned": {
+        "first": [
+          {
+            "_id": "24.301@15.8.0#9.9.3.37A/table~1",
+            "clause": "24.301@15.8.0#9.9.3.37A"
+          },
+          {
+            "_id": "24.301@15.8.0#G/table~1",
+            "clause": "24.301@15.8.0#G"
+          },
+          {
+            "_id": "24.301@15.8.0#G/table~2",
+            "clause": "24.301@15.8.0#G"
+          }
+        ],
+        "total": 3
+      }
+    },
+    "24.301@16.9.0": {
+      "bound_captions": 229,
+      "dangling_references": {
+        "first": [
+          "10.5.118 in 24.301@16.9.0#9.9.3.37A: table 10.5.118/3GPP TS 24.008 [13]. NOTE 3: If the emergency num",
+          "11.2.3 in 24.301@16.9.0#6.5.1.4.2: table 11.2.3 defined in 3GPP TS 24.008 [13], and: a) shall not",
+          "11.2.3 in 24.301@16.9.0#6.5.1.4.3: table 11.2.3(see 3GPP TS 24.008 [13]), and shall not initiate",
+          "11.2.3 in 24.301@16.9.0#6.5.1.4.3: table 11.2.3(see 3GPP TS 24.008 [13]), and: a) shall not initi"
+        ],
+        "total": 4
+      },
+      "duplicate_table_labels": {
+        "first": [],
+        "total": 0
+      },
+      "mirror": {
+        "clauses_that_differ": {
+          "first": [
+            {
+              "clause": "24.301@16.9.0#3.2",
+              "mirror": 3,
+              "ours": 0
+            },
+            {
+              "clause": "24.301@16.9.0#4.3.2.1",
+              "mirror": 2,
+              "ours": 0
+            },
+            {
+              "clause": "24.301@16.9.0#4.3.2.2",
+              "mirror": 0,
+              "ours": 2
+            },
+            {
+              "clause": "24.301@16.9.0#5gs-encryption-algorithms-supported-octet-4",
+              "mirror": 1,
+              "ours": 0
+            },
+            {
+              "clause": "24.301@16.9.0#8.2.1.1",
+              "mirror": 2,
+              "ours": 1
+            },
+            {
+              "clause": "24.301@16.9.0#8.2.4.1",
+              "mirror": 0,
+              "ours": 1
+            },
+            {
+              "clause": "24.301@16.9.0#8.2.26.1",
+              "mirror": 2,
+              "ours": 1
+            },
+            {
+              "clause": "24.301@16.9.0#8.2.29.1",
+              "mirror": 2,
+              "ours": 1
+            },
+            {
+              "clause": "24.301@16.9.0#9.9.3.12A",
+              "mirror": 1,
+              "ours": 2
+            },
+            {
+              "clause": "24.301@16.9.0#9.9.3.23",
+              "mirror": 3,
+              "ours": 2
+            },
+            {
+              "clause": "24.301@16.9.0#9.9.3.32",
+              "mirror": 1,
+              "ours": 2
+            },
+            {
+              "clause": "24.301@16.9.0#9.9.3.33",
+              "mirror": 6,
+              "ours": 5
+            },
+            {
+              "clause": "24.301@16.9.0#9.9.3.34",
+              "mirror": 1,
+              "ours": 2
+            },
+            {
+              "clause": "24.301@16.9.0#9.9.3.36",
+              "mirror": 1,
+              "ours": 2
+            },
+            {
+              "clause": "24.301@16.9.0#9.9.3.37A",
+              "mirror": 1,
+              "ours": 2
+            },
+            {
+              "clause": "24.301@16.9.0#9.9.3.43",
+              "mirror": 1,
+              "ours": 2
+            },
+            {
+              "clause": "24.301@16.9.0#9.9.3.53",
+              "mirror": 1,
+              "ours": 2
+            },
+            {
+              "clause": "24.301@16.9.0#9.9.3.56",
+              "mirror": 2,
+              "ours": 3
+            },
+            {
+              "clause": "24.301@16.9.0#9.9.4.2",
+              "mirror": 1,
+              "ours": 2
+            },
+            {
+              "clause": "24.301@16.9.0#9.9.4.3",
+              "mirror": 1,
+              "ours": 2
+            },
+            {
+              "clause": "24.301@16.9.0#9.9.4.27",
+              "mirror": 1,
+              "ours": 2
+            },
+            {
+              "clause": "24.301@16.9.0#10.2",
+              "mirror": 9,
+              "ours": 2
+            },
+            {
+              "clause": "24.301@16.9.0#D.1",
+              "mirror": 10,
+              "ours": 1
+            },
+            {
+              "clause": "24.301@16.9.0#G",
+              "mirror": 45,
+              "ours": 2
+            },
+            {
+              "clause": "24.301@16.9.0#contents",
+              "mirror": 18,
+              "ours": 0
+            },
+            {
+              "clause": "24.301@16.9.0#eps-encryption-algorithm-128-eea1-supported-octet-3-bit-7~2",
+              "mirror": 1,
+              "ours": 0
+            },
+            {
+              "clause": "24.301@16.9.0#eps-encryption-algorithm-128-eea2-supported-octet-3-bit-6~2",
+              "mirror": 1,
+              "ours": 0
+            },
+            {
+              "clause": "24.301@16.9.0#eps-encryption-algorithm-128-eea3-supported-octet-3-bit-5~2",
+              "mirror": 1,
+              "ours": 0
+            },
+            {
+              "clause": "24.301@16.9.0#eps-encryption-algorithm-eea0-supported-octet-3-bit-8~2",
+              "mirror": 1,
+              "ours": 0
+            },
+            {
+              "clause": "24.301@16.9.0#eps-encryption-algorithm-eea4-supported-octet-3-bit-4~2",
+              "mirror": 1,
+              "ours": 0
+            },
+            {
+              "clause": "24.301@16.9.0#eps-encryption-algorithm-eea5-supported-octet-3-bit-3~2",
+              "mirror": 1,
+              "ours": 0
+            },
+            {
+              "clause": "24.301@16.9.0#eps-encryption-algorithm-eea6-supported-octet-3-bit-2~2",
+              "mirror": 1,
+              "ours": 0
+            },
+            {
+              "clause": "24.301@16.9.0#eps-encryption-algorithm-eea7-supported-octet-3-bit-1~2",
+              "mirror": 1,
+              "ours": 0
+            },
+            {
+              "clause": "24.301@16.9.0#eps-integrity-algorithm-128-eia1-supported-octet-4-bit-7~2",
+              "mirror": 1,
+              "ours": 0
+            },
+            {
+              "clause": "24.301@16.9.0#eps-integrity-algorithm-128-eia2-supported-octet-4-bit-6~2",
+              "mirror": 1,
+              "ours": 0
+            },
+            {
+              "clause": "24.301@16.9.0#eps-integrity-algorithm-128-eia3-supported-octet-4-bit-5~2",
+              "mirror": 1,
+              "ours": 0
+            },
+            {
+              "clause": "24.301@16.9.0#eps-integrity-algorithm-eia0-supported-octet-4-bit-8~2",
+              "mirror": 1,
+              "ours": 0
+            },
+            {
+              "clause": "24.301@16.9.0#eps-integrity-algorithm-eia4-supported-octet-4-bit-4~2",
+              "mirror": 1,
+              "ours": 0
+            },
+            {
+              "clause": "24.301@16.9.0#eps-integrity-algorithm-eia5-supported-octet-4-bit-3~2",
+              "mirror": 1,
+              "ours": 0
+            },
+            {
+              "clause": "24.301@16.9.0#eps-integrity-algorithm-eia6-supported-octet-4-bit-2~2",
+              "mirror": 1,
+              "ours": 0
+            },
+            {
+              "clause": "24.301@16.9.0#eps-integrity-algorithm-eia7-supported-octet-4-bit-1",
+              "mirror": 1,
+              "ours": 0
+            },
+            {
+              "clause": "24.301@16.9.0#eps-integrity-algorithm-eia7-supported-octet-4-bit-1~2",
+              "mirror": 1,
+              "ours": 0
+            },
+            {
+              "clause": "24.301@16.9.0#extended-protocol-configuration-options-epco-octet-4-bit-4",
+              "mirror": 1,
+              "ours": 0
+            },
+            {
+              "clause": "24.301@16.9.0#figure-9-9-3-37a-1-extended-emergency-number-list-ie",
+              "mirror": 1,
+              "ours": 0
+            },
+            {
+              "clause": "24.301@16.9.0#header-compression-for-control-plane-ciot-eps-optimization-hc-cp-ciot",
+              "mirror": 1,
+              "ours": 0
+            },
+            {
+              "clause": "24.301@16.9.0#interworking-without-n26-interface-indicator-iwk-n26-octet-4-bit-7",
+              "mirror": 1,
+              "ours": 0
+            },
+            {
+              "clause": "24.301@16.9.0#n1-mode-supported-n1mode-octet-9-bit-6",
+              "mirror": 1,
+              "ours": 0
+            },
+            {
+              "clause": "24.301@16.9.0#restriction-on-enhanced-coverage-restrictec-octet-4-bit-5",
+              "mirror": 1,
+              "ours": 0
+            },
+            {
+              "clause": "24.301@16.9.0#restriction-on-the-use-of-dual-connectivity-with-nr-restrictdcnr-octet-4-bit-6",
+              "mirror": 1,
+              "ours": 0
+            },
+            {
+              "clause": "24.301@16.9.0#s1-u-data-transfer-s1-u-data",
+              "mirror": 1,
+              "ours": 0
+            }
+          ],
+          "total": 53
+        },
+        "mirror_by_kind": {
+          "figure": 77,
+          "table": 130,
+          "uncaptioned": 135
+        },
+        "mirror_continuations": 188,
+        "mirror_tables": 342,
+        "ours_top_level": 232
+      },
+      "passes": {
+        "captions_bound": true,
+        "labels_unique": true,
+        "references_resolve": false
+      },
+      "references": {
+        "resolved": 153,
+        "share": 0.9745,
+        "total": 157
+      },
+      "spans": {
+        "bit_layouts": 65,
+        "colspan_cells": 1722,
+        "header_rows_found": 141,
+        "nested_tables": 0,
+        "rowspan_cells": 61,
+        "tiling": 216
+      },
+      "tables_by_kind": {
+        "figure": 78,
+        "table": 151,
+        "uncaptioned": 3
+      },
+      "top_level": 232,
+      "unbound_table_captions": {
+        "first": [],
+        "total": 0
+      },
+      "uncaptioned": {
+        "first": [
+          {
+            "_id": "24.301@16.9.0#9.9.3.37A/table~1",
+            "clause": "24.301@16.9.0#9.9.3.37A"
+          },
+          {
+            "_id": "24.301@16.9.0#G/table~1",
+            "clause": "24.301@16.9.0#G"
+          },
+          {
+            "_id": "24.301@16.9.0#G/table~2",
+            "clause": "24.301@16.9.0#G"
+          }
+        ],
+        "total": 3
+      }
+    },
+    "24.301@17.12.0": {
+      "bound_captions": 238,
+      "dangling_references": {
+        "first": [
+          "10.5.118 in 24.301@17.12.0#9.9.3.37A: table 10.5.118/3GPP TS 24.008 [13]. NOTE 3: If the emergency num",
+          "11.2.3 in 24.301@17.12.0#6.5.1.4.2: table 11.2.3 defined in 3GPP TS 24.008 [13], and: a) shall not",
+          "11.2.3 in 24.301@17.12.0#6.5.1.4.3: table 11.2.3(see 3GPP TS 24.008 [13]), and shall not initiate",
+          "11.2.3 in 24.301@17.12.0#6.5.1.4.3: table 11.2.3(see 3GPP TS 24.008 [13]), and: a) shall not initi"
+        ],
+        "total": 4
+      },
+      "duplicate_table_labels": {
+        "first": [],
+        "total": 0
+      },
+      "passes": {
+        "captions_bound": true,
+        "labels_unique": true,
+        "references_resolve": false
+      },
+      "references": {
+        "resolved": 163,
+        "share": 0.976,
+        "total": 167
+      },
+      "spans": {
+        "bit_layouts": 69,
+        "colspan_cells": 11953,
+        "header_rows_found": 146,
+        "nested_tables": 0,
+        "rowspan_cells": 61,
+        "tiling": 193
+      },
+      "tables_by_kind": {
+        "figure": 83,
+        "table": 155,
+        "uncaptioned": 5
+      },
+      "top_level": 243,
+      "unbound_table_captions": {
+        "first": [],
+        "total": 0
+      },
+      "uncaptioned": {
+        "first": [
+          {
+            "_id": "24.301@17.12.0#preamble/table~1",
+            "clause": "24.301@17.12.0#preamble"
+          },
+          {
+            "_id": "24.301@17.12.0#preamble/table~2",
+            "clause": "24.301@17.12.0#preamble"
+          },
+          {
+            "_id": "24.301@17.12.0#9.9.3.37A/table~1",
+            "clause": "24.301@17.12.0#9.9.3.37A"
+          },
+          {
+            "_id": "24.301@17.12.0#G/table~1",
+            "clause": "24.301@17.12.0#G"
+          },
+          {
+            "_id": "24.301@17.12.0#G/table~2",
+            "clause": "24.301@17.12.0#G"
+          }
+        ],
+        "total": 5
+      }
+    },
+    "24.301@18.9.0": {
+      "bound_captions": 248,
+      "dangling_references": {
+        "first": [
+          "10.5.118 in 24.301@18.9.0#9.9.3.37A: table 10.5.118/3GPP TS 24.008 [13]. NOTE 3: If the emergency num",
+          "11.2.3 in 24.301@18.9.0#6.5.1.4.2: table 11.2.3 defined in 3GPP TS 24.008 [13], and: a) shall not",
+          "11.2.3 in 24.301@18.9.0#6.5.1.4.3: table 11.2.3(see 3GPP TS 24.008 [13]), and shall not initiate",
+          "11.2.3 in 24.301@18.9.0#6.5.1.4.3: table 11.2.3(see 3GPP TS 24.008 [13]), and the UE: a) shall no"
+        ],
+        "total": 4
+      },
+      "duplicate_table_labels": {
+        "first": [],
+        "total": 0
+      },
+      "mirror": {
+        "clauses_that_differ": {
+          "first": [
+            {
+              "clause": "24.301@18.9.0#3.2",
+              "mirror": 2,
+              "ours": 0
+            },
+            {
+              "clause": "24.301@18.9.0#6.4.3.2",
+              "mirror": 1,
+              "ours": 0
+            },
+            {
+              "clause": "24.301@18.9.0#8.2.1.1",
+              "mirror": 2,
+              "ours": 1
+            },
+            {
+              "clause": "24.301@18.9.0#8.2.4.1",
+              "mirror": 2,
+              "ours": 1
+            },
+            {
+              "clause": "24.301@18.9.0#8.2.26.1",
+              "mirror": 2,
+              "ours": 1
+            },
+            {
+              "clause": "24.301@18.9.0#8.2.29.1",
+              "mirror": 2,
+              "ours": 1
+            },
+            {
+              "clause": "24.301@18.9.0#9.9.3.4",
+              "mirror": 1,
+              "ours": 2
+            },
+            {
+              "clause": "24.301@18.9.0#9.9.3.4B",
+              "mirror": 1,
+              "ours": 2
+            },
+            {
+              "clause": "24.301@18.9.0#9.9.3.12A",
+              "mirror": 11,
+              "ours": 2
+            },
+            {
+              "clause": "24.301@18.9.0#9.9.3.19",
+              "mirror": 4,
+              "ours": 2
+            },
+            {
+              "clause": "24.301@18.9.0#9.9.3.21",
+              "mirror": 0,
+              "ours": 2
+            },
+            {
+              "clause": "24.301@18.9.0#9.9.3.33",
+              "mirror": 6,
+              "ours": 5
+            },
+            {
+              "clause": "24.301@18.9.0#9.9.3.47",
+              "mirror": 3,
+              "ours": 2
+            },
+            {
+              "clause": "24.301@18.9.0#9.9.3.53",
+              "mirror": 3,
+              "ours": 2
+            },
+            {
+              "clause": "24.301@18.9.0#9.9.3.56",
+              "mirror": 2,
+              "ours": 3
+            },
+            {
+              "clause": "24.301@18.9.0#9.9.3.71",
+              "mirror": 0,
+              "ours": 2
+            },
+            {
+              "clause": "24.301@18.9.0#9.9.3.72",
+              "mirror": 0,
+              "ours": 2
+            },
+            {
+              "clause": "24.301@18.9.0#9.9.4.2",
+              "mirror": 1,
+              "ours": 2
+            },
+            {
+              "clause": "24.301@18.9.0#9.9.4.3",
+              "mirror": 1,
+              "ours": 2
+            },
+            {
+              "clause": "24.301@18.9.0#9.9.4.13A",
+              "mirror": 1,
+              "ours": 2
+            },
+            {
+              "clause": "24.301@18.9.0#9.9.4.22",
+              "mirror": 1,
+              "ours": 2
+            },
+            {
+              "clause": "24.301@18.9.0#9.9.4.27",
+              "mirror": 1,
+              "ours": 2
+            },
+            {
+              "clause": "24.301@18.9.0#10.2",
+              "mirror": 9,
+              "ours": 2
+            },
+            {
+              "clause": "24.301@18.9.0#D.1",
+              "mirror": 11,
+              "ours": 1
+            },
+            {
+              "clause": "24.301@18.9.0#G",
+              "mirror": 45,
+              "ours": 2
+            },
+            {
+              "clause": "24.301@18.9.0#contents",
+              "mirror": 18,
+              "ours": 0
+            },
+            {
+              "clause": "24.301@18.9.0#gprs-encryption-algorithms-supported-octet-7",
+              "mirror": 1,
+              "ours": 0
+            },
+            {
+              "clause": "24.301@18.9.0#max-cid-octet-4-and-octet-5",
+              "mirror": 2,
+              "ours": 0
+            },
+            {
+              "clause": "24.301@18.9.0#preamble",
+              "mirror": 0,
+              "ours": 2
+            },
+            {
+              "clause": "24.301@18.9.0#umts-integrity-algorithms-supported-octet-6",
+              "mirror": 12,
+              "ours": 0
+            },
+            {
+              "clause": "24.301@18.9.0#value-part-of-the-ciphering-key-data-information-element-octets-4-to-n",
+              "mirror": 9,
+              "ours": 0
+            }
+          ],
+          "total": 31
+        },
+        "mirror_by_kind": {
+          "figure": 82,
+          "table": 139,
+          "uncaptioned": 139
+        },
+        "mirror_continuations": 213,
+        "mirror_tables": 360,
+        "ours_top_level": 253
+      },
+      "passes": {
+        "captions_bound": true,
+        "labels_unique": true,
+        "references_resolve": false
+      },
+      "references": {
+        "resolved": 163,
+        "share": 0.976,
+        "total": 167
+      },
+      "spans": {
+        "bit_layouts": 79,
+        "colspan_cells": 2409,
+        "header_rows_found": 156,
+        "nested_tables": 0,
+        "rowspan_cells": 61,
+        "tiling": 243
+      },
+      "tables_by_kind": {
+        "figure": 88,
+        "table": 160,
+        "uncaptioned": 5
+      },
+      "top_level": 253,
+      "unbound_table_captions": {
+        "first": [],
+        "total": 0
+      },
+      "uncaptioned": {
+        "first": [
+          {
+            "_id": "24.301@18.9.0#preamble/table~1",
+            "clause": "24.301@18.9.0#preamble"
+          },
+          {
+            "_id": "24.301@18.9.0#preamble/table~2",
+            "clause": "24.301@18.9.0#preamble"
+          },
+          {
+            "_id": "24.301@18.9.0#9.9.3.37A/table~1",
+            "clause": "24.301@18.9.0#9.9.3.37A"
+          },
+          {
+            "_id": "24.301@18.9.0#G/table~1",
+            "clause": "24.301@18.9.0#G"
+          },
+          {
+            "_id": "24.301@18.9.0#G/table~2",
+            "clause": "24.301@18.9.0#G"
+          }
+        ],
+        "total": 5
+      }
+    },
+    "24.501@15.7.0": {
+      "bound_captions": 263,
+      "dangling_references": {
+        "first": [
+          "5.7.4 in 24.501@15.7.0#6.2.5.1.1.4: table 5.7.4-1 applies for the averaging window. If the averag",
+          "5.7.4 in 24.501@15.7.0#6.2.5.1.1.4: table 5.7.4-1, the averaging window associated with the 5QI i",
+          "5.7.4 in 24.501@15.7.0#6.2.5.1.1.4: table 5.7.4-1, the standardized value of two seconds is used",
+          "5.7.4 in 24.501@15.7.0#6.3.2.4: table 5.7.4-1) with a QFI corresponding to the QFI of the QoS",
+          "5.7.4 in 24.501@15.7.0#6.3.2.4: table 5.7.4-1), and there is no QoS flow description with a Q",
+          "5.7.4 in 24.501@15.7.0#6.4.1.3: table 5.7.4-1) with a QFI corresponding to the QFI of the QoS",
+          "5.7.4 in 24.501@15.7.0#6.4.1.3: table 5.7.4-1), and there is no QoS flow description with a Q",
+          "8.2.15.1.1 in 24.501@15.7.0#8.2.15.1: table 8.2.15.1.1. Message type: DEREGISTRATION ACCEPT Significance",
+          "8.2.22.1 in 24.501@15.7.0#8.2.22.1: table 8.2.22.1. Message type: IDENTITY RESPONSE Significance: du",
+          "8.2.24.1.1 in 24.501@15.7.0#8.2.24.1: table 8.2.24.1.1. Message type: NOTIFICATION RESPONSE Significance",
+          "9.12.1.1 in 24.501@15.7.0#9.12.1: table 9.12.1.1 Table 9.12.1.1: ABNF syntax of SNN SNN = SNN-serv"
+        ],
+        "total": 11
+      },
+      "duplicate_table_labels": {
+        "first": [],
+        "total": 0
+      },
+      "mirror": {
+        "clauses_that_differ": {
+          "first": [
+            {
+              "clause": "24.501@15.7.0#3.2",
+              "mirror": 2,
+              "ours": 0
+            },
+            {
+              "clause": "24.501@15.7.0#4.5.2",
+              "mirror": 3,
+              "ours": 2
+            },
+            {
+              "clause": "24.501@15.7.0#8.2.27.1",
+              "mirror": 1,
+              "ours": 0
+            },
+            {
+              "clause": "24.501@15.7.0#8.6.27.1",
+              "mirror": 0,
+              "ours": 1
+            },
+            {
+              "clause": "24.501@15.7.0#9.11.2.7",
+              "mirror": 4,
+              "ours": 2
+            },
+            {
+              "clause": "24.501@15.7.0#9.11.2.8",
+              "mirror": 0,
+              "ours": 2
+            },
+            {
+              "clause": "24.501@15.7.0#9.11.3.2A",
+              "mirror": 3,
+              "ours": 2
+            },
+            {
+              "clause": "24.501@15.7.0#9.11.3.4",
+              "mirror": 7,
+              "ours": 8
+            },
+            {
+              "clause": "24.501@15.7.0#9.11.3.5",
+              "mirror": 1,
+              "ours": 2
+            },
+            {
+              "clause": "24.501@15.7.0#9.11.3.8",
+              "mirror": 1,
+              "ours": 2
+            },
+            {
+              "clause": "24.501@15.7.0#9.11.3.20",
+              "mirror": 9,
+              "ours": 2
+            },
+            {
+              "clause": "24.501@15.7.0#9.11.3.24",
+              "mirror": 0,
+              "ours": 2
+            },
+            {
+              "clause": "24.501@15.7.0#9.11.3.29",
+              "mirror": 0,
+              "ours": 2
+            },
+            {
+              "clause": "24.501@15.7.0#9.11.3.30",
+              "mirror": 0,
+              "ours": 3
+            },
+            {
+              "clause": "24.501@15.7.0#9.11.3.38",
+              "mirror": 7,
+              "ours": 3
+            },
+            {
+              "clause": "24.501@15.7.0#9.11.3.41",
+              "mirror": 1,
+              "ours": 2
+            },
+            {
+              "clause": "24.501@15.7.0#9.11.3.42",
+              "mirror": 1,
+              "ours": 2
+            },
+            {
+              "clause": "24.501@15.7.0#9.11.3.43",
+              "mirror": 1,
+              "ours": 2
+            },
+            {
+              "clause": "24.501@15.7.0#9.11.3.44",
+              "mirror": 1,
+              "ours": 2
+            },
+            {
+              "clause": "24.501@15.7.0#9.11.3.49",
+              "mirror": 5,
+              "ours": 6
+            },
+            {
+              "clause": "24.501@15.7.0#9.11.4.8",
+              "mirror": 3,
+              "ours": 4
+            },
+            {
+              "clause": "24.501@15.7.0#9.11.4.9",
+              "mirror": 1,
+              "ours": 2
+            },
+            {
+              "clause": "24.501@15.7.0#9.11.4.12",
+              "mirror": 6,
+              "ours": 5
+            },
+            {
+              "clause": "24.501@15.7.0#9.12.1",
+              "mirror": 1,
+              "ours": 0
+            },
+            {
+              "clause": "24.501@15.7.0#10.2",
+              "mirror": 7,
+              "ours": 2
+            },
+            {
+              "clause": "24.501@15.7.0#10.3",
+              "mirror": 3,
+              "ours": 2
+            },
+            {
+              "clause": "24.501@15.7.0#D.6.4",
+              "mirror": 2,
+              "ours": 3
+            },
+            {
+              "clause": "24.501@15.7.0#E",
+              "mirror": 17,
+              "ours": 1
+            },
+            {
+              "clause": "24.501@15.7.0#bit",
+              "mirror": 3,
+              "ours": 0
+            },
+            {
+              "clause": "24.501@15.7.0#bits",
+              "mirror": 7,
+              "ours": 0
+            },
+            {
+              "clause": "24.501@15.7.0#bits~2",
+              "mirror": 5,
+              "ours": 0
+            },
+            {
+              "clause": "24.501@15.7.0#bits~3",
+              "mirror": 1,
+              "ours": 0
+            },
+            {
+              "clause": "24.501@15.7.0#bits~4",
+              "mirror": 1,
+              "ours": 0
+            },
+            {
+              "clause": "24.501@15.7.0#bits~5",
+              "mirror": 1,
+              "ours": 0
+            },
+            {
+              "clause": "24.501@15.7.0#bit~2",
+              "mirror": 1,
+              "ours": 0
+            },
+            {
+              "clause": "24.501@15.7.0#contents",
+              "mirror": 15,
+              "ours": 0
+            },
+            {
+              "clause": "24.501@15.7.0#preamble",
+              "mirror": 0,
+              "ours": 2
+            }
+          ],
+          "total": 37
+        },
+        "mirror_by_kind": {
+          "figure": 121,
+          "table": 111,
+          "uncaptioned": 87
+        },
+        "mirror_continuations": 145,
+        "mirror_tables": 319,
+        "ours_top_level": 266
+      },
+      "passes": {
+        "captions_bound": false,
+        "labels_unique": true,
+        "references_resolve": false
+      },
+      "references": {
+        "resolved": 165,
+        "share": 0.9375,
+        "total": 176
+      },
+      "spans": {
+        "bit_layouts": 95,
+        "colspan_cells": 2216,
+        "header_rows_found": 158,
+        "nested_tables": 1,
+        "rowspan_cells": 56,
+        "tiling": 237
+      },
+      "tables_by_kind": {
+        "figure": 125,
+        "nested": 1,
+        "table": 138,
+        "uncaptioned": 3
+      },
+      "top_level": 266,
+      "unbound_table_captions": {
+        "first": [
+          {
+            "block": 7871,
+            "clause": "24.501@15.7.0#9.12.1",
+            "label": "9.12.1.1"
+          }
+        ],
+        "total": 1
+      },
+      "uncaptioned": {
+        "first": [
+          {
+            "_id": "24.501@15.7.0#preamble/table~1",
+            "clause": "24.501@15.7.0#preamble"
+          },
+          {
+            "_id": "24.501@15.7.0#preamble/table~2",
+            "clause": "24.501@15.7.0#preamble"
+          },
+          {
+            "_id": "24.501@15.7.0#E/table~1",
+            "clause": "24.501@15.7.0#E"
+          }
+        ],
+        "total": 3
+      }
+    },
+    "24.501@16.15.0": {
+      "bound_captions": 322,
+      "dangling_references": {
+        "first": [
+          "5.7.4 in 24.501@16.15.0#6.1.4.1: table 5.7.4-1) which lacks at least one of the mandatory para",
+          "5.7.4 in 24.501@16.15.0#6.2.5.1.1.4: table 5.7.4-1 applies for the averaging window. If the averag",
+          "5.7.4 in 24.501@16.15.0#6.2.5.1.1.4: table 5.7.4-1, the averaging window associated with the 5QI i",
+          "5.7.4 in 24.501@16.15.0#6.2.5.1.1.4: table 5.7.4-1, the standardized value of two seconds is used",
+          "5.7.4 in 24.501@16.15.0#6.3.2.4: table 5.7.4-1) which lacks at least one of the mandatory para",
+          "5.7.4 in 24.501@16.15.0#6.3.2.4: table 5.7.4-1) with a QFI corresponding to the QFI of the QoS",
+          "5.7.4 in 24.501@16.15.0#6.3.2.4: table 5.7.4-1), and there is no QoS flow description with a Q",
+          "5.7.4 in 24.501@16.15.0#6.4.1.3: table 5.7.4-1) which lacks at least one of the mandatory para",
+          "5.7.4 in 24.501@16.15.0#6.4.1.3: table 5.7.4-1) with a QFI corresponding to the QFI of the QoS",
+          "5.7.4 in 24.501@16.15.0#6.4.1.3: table 5.7.4-1), and there is no QoS flow description with a Q",
+          "8.2.15.1.1 in 24.501@16.15.0#8.2.15.1: table 8.2.15.1.1. Message type: DEREGISTRATION ACCEPT Significance",
+          "8.2.22.1 in 24.501@16.15.0#8.2.22.1: table 8.2.22.1. Message type: IDENTITY RESPONSE Significance: du",
+          "8.2.24.1.1 in 24.501@16.15.0#8.2.24.1: table 8.2.24.1.1. Message type: NOTIFICATION RESPONSE Significance",
+          "9.11.3.18D.1 in 24.501@16.15.0#9.11.3.18D: table 9.11.3.18D.1. The Control plane service type is a type 1 infor",
+          "9.12.1.1 in 24.501@16.15.0#9.12.1: table 9.12.1.1 Table 9.12.1.1: ABNF syntax of SNN SNN = SNN-serv"
+        ],
+        "total": 15
+      },
+      "duplicate_table_labels": {
+        "first": [],
+        "total": 0
+      },
+      "passes": {
+        "captions_bound": false,
+        "labels_unique": true,
+        "references_resolve": false
+      },
+      "references": {
+        "resolved": 214,
+        "share": 0.9345,
+        "total": 229
+      },
+      "spans": {
+        "bit_layouts": 118,
+        "colspan_cells": 5879,
+        "header_rows_found": 188,
+        "nested_tables": 6,
+        "rowspan_cells": 67,
+        "tiling": 280
+      },
+      "tables_by_kind": {
+        "figure": 156,
+        "nested": 6,
+        "table": 166,
+        "uncaptioned": 3
+      },
+      "top_level": 325,
+      "unbound_table_captions": {
+        "first": [
+          {
+            "block": 11883,
+            "clause": "24.501@16.15.0#9.12.1",
+            "label": "9.12.1.1"
+          }
+        ],
+        "total": 1
+      },
+      "uncaptioned": {
+        "first": [
+          {
+            "_id": "24.501@16.15.0#preamble/table~1",
+            "clause": "24.501@16.15.0#preamble"
+          },
+          {
+            "_id": "24.501@16.15.0#preamble/table~2",
+            "clause": "24.501@16.15.0#preamble"
+          },
+          {
+            "_id": "24.501@16.15.0#F/table~1",
+            "clause": "24.501@16.15.0#F"
+          }
+        ],
+        "total": 3
+      }
+    },
+    "24.501@17.18.1": {
+      "bound_captions": 439,
+      "dangling_references": {
+        "first": [
+          "5.7.4 in 24.501@17.18.1#6.1.4.1: table 5.7.4-1) which lacks at least one of the mandatory para",
+          "5.7.4 in 24.501@17.18.1#6.1.4.1: table 5.7.4-1) with a QFI corresponding to the QFI of the QoS",
+          "5.7.4 in 24.501@17.18.1#6.1.4.1: table 5.7.4-1), and there is no QoS flow description with a Q",
+          "5.7.4 in 24.501@17.18.1#6.2.5.1.1.4: table 5.7.4-1 applies for the averaging window. If the averag",
+          "5.7.4 in 24.501@17.18.1#6.2.5.1.1.4: table 5.7.4-1, the averaging window associated with the 5QI i",
+          "5.7.4 in 24.501@17.18.1#6.2.5.1.1.4: table 5.7.4-1, the standardized value of two seconds is used",
+          "5.7.4 in 24.501@17.18.1#6.3.2.4: table 5.7.4-1) which lacks at least one of the mandatory para",
+          "5.7.4 in 24.501@17.18.1#6.3.2.4: table 5.7.4-1) with a QFI corresponding to the QFI of the QoS",
+          "5.7.4 in 24.501@17.18.1#6.3.2.4: table 5.7.4-1). B) flow description operation is \"Delete exis",
+          "5.7.4 in 24.501@17.18.1#6.4.1.3: table 5.7.4-1) which lacks at least one of the mandatory para",
+          "5.7.4 in 24.501@17.18.1#6.4.1.3: table 5.7.4-1). 5) When the flow description operation is \"Cr",
+          "8.2.15.1.1 in 24.501@17.18.1#8.2.15.1: table 8.2.15.1.1. Message type: DEREGISTRATION ACCEPT Significance",
+          "8.2.22.1 in 24.501@17.18.1#8.2.22.1: table 8.2.22.1. Message type: IDENTITY RESPONSE Significance: du",
+          "8.2.24.1.1 in 24.501@17.18.1#8.2.24.1: table 8.2.24.1.1. Message type: NOTIFICATION RESPONSE Significance",
+          "9.11.3.18D.1 in 24.501@17.18.1#9.11.3.18D: table 9.11.3.18D.1. The Control plane service type is a type 1 infor",
+          "9.11.4.34 in 24.501@17.18.1#9.11.4.34: Table 9.11.4.34-1: ECS address information element | Type of ECS",
+          "9.11.4.34 in 24.501@17.18.1#9.11.4.34: Table 9.11.4.34-2: Spatial validity condition contents | If the t",
+          "9.11.4.34 in 24.501@17.18.1#9.11.4.34: table 9.11.4.34-1, and table 9.11.4.34-2. The ECS address informa",
+          "9.11.4.34 in 24.501@17.18.1#9.11.4.34: table 9.11.4.34-2. The ECS address information element is a type",
+          "9.12.1.1 in 24.501@17.18.1#9.12.1: table 9.12.1.1 Table 9.12.1.1: ABNF syntax of SNN SNN = SNN-serv"
+        ],
+        "total": 20
+      },
+      "duplicate_table_labels": {
+        "first": [],
+        "total": 0
+      },
+      "passes": {
+        "captions_bound": false,
+        "labels_unique": true,
+        "references_resolve": false
+      },
+      "references": {
+        "resolved": 267,
+        "share": 0.9239,
+        "total": 289
+      },
+      "spans": {
+        "bit_layouts": 169,
+        "colspan_cells": 6677,
+        "header_rows_found": 251,
+        "nested_tables": 14,
+        "rowspan_cells": 80,
+        "tiling": 385
+      },
+      "tables_by_kind": {
+        "figure": 228,
+        "nested": 14,
+        "table": 211,
+        "uncaptioned": 3
+      },
+      "top_level": 442,
+      "unbound_table_captions": {
+        "first": [
+          {
+            "block": 14927,
+            "clause": "24.501@17.18.1#9.12.1",
+            "label": "9.12.1.1"
+          }
+        ],
+        "total": 1
+      },
+      "uncaptioned": {
+        "first": [
+          {
+            "_id": "24.501@17.18.1#preamble/table~1",
+            "clause": "24.501@17.18.1#preamble"
+          },
+          {
+            "_id": "24.501@17.18.1#preamble/table~2",
+            "clause": "24.501@17.18.1#preamble"
+          },
+          {
+            "_id": "24.501@17.18.1#F/table~1",
+            "clause": "24.501@17.18.1#F"
+          }
+        ],
+        "total": 3
+      }
+    },
+    "24.501@18.13.0": {
+      "bound_captions": 539,
+      "dangling_references": {
+        "first": [
+          "5.2.1 in 24.501@18.13.0#9.11.3.51: table 5.2.1. | The time period field is coded as the route se",
+          "5.2.1 in 24.501@18.13.0#9.11.3.51: table 5.2.1. | | | | | | Location assistance information (",
+          "5.2.1 in 24.501@18.13.0#9.11.3.51: table 5.2.1. | | | | | | Type of shape | Type of shape | T",
+          "5.2.1 in 24.501@18.13.0#9.11.3.86: table 5.2.1. | The time period field is coded as the route se",
+          "5.2.1 in 24.501@18.13.0#9.11.3.86: table 5.2.1. | | | | | If the length of CAG-ID with additio",
+          "5.2.1 in 24.501@18.13.0#9.11.4.38: table 5.2.1. |",
+          "5.7.4 in 24.501@18.13.0#6.1.4.1: table 5.7.4-1) which lacks at least one of the mandatory para",
+          "5.7.4 in 24.501@18.13.0#6.1.4.1: table 5.7.4-1) with a QFI corresponding to the QFI of the QoS",
+          "5.7.4 in 24.501@18.13.0#6.1.4.1: table 5.7.4-1), and there is no QoS flow description with a Q",
+          "5.7.4 in 24.501@18.13.0#6.2.5.1.1.4: table 5.7.4-1 applies for the averaging window. If the averag",
+          "5.7.4 in 24.501@18.13.0#6.2.5.1.1.4: table 5.7.4-1, the averaging window associated with the 5QI i",
+          "5.7.4 in 24.501@18.13.0#6.2.5.1.1.4: table 5.7.4-1, the standardized value of two seconds is used",
+          "5.7.4 in 24.501@18.13.0#6.3.2.4: table 5.7.4-1) which lacks at least one of the mandatory para",
+          "5.7.4 in 24.501@18.13.0#6.3.2.4: table 5.7.4-1) with a QFI corresponding to the QFI of the QoS",
+          "5.7.4 in 24.501@18.13.0#6.3.2.4: table 5.7.4-1). B) flow description operation is \"Delete exis",
+          "5.7.4 in 24.501@18.13.0#6.4.1.3: table 5.7.4-1) which lacks at least one of the mandatory para",
+          "5.7.4 in 24.501@18.13.0#6.4.1.3: table 5.7.4-1). 5) When the flow description operation is \"Cr",
+          "8.2.15.1.1 in 24.501@18.13.0#8.2.15.1: table 8.2.15.1.1. Message type: DEREGISTRATION ACCEPT Significance",
+          "8.2.22.1 in 24.501@18.13.0#8.2.22.1: table 8.2.22.1. Message type: IDENTITY RESPONSE Significance: du",
+          "8.2.24.1.1 in 24.501@18.13.0#8.2.24.1: table 8.2.24.1.1. Message type: NOTIFICATION RESPONSE Significance",
+          "9.11.3.18D.1 in 24.501@18.13.0#9.11.3.18D: table 9.11.3.18D.1. The Control plane service type is a type 1 infor",
+          "9.12.1.1 in 24.501@18.13.0#9.12.1: table 9.12.1.1 Table 9.12.1.1: ABNF syntax of SNN SNN = SNN-serv",
+          "9.3.1.1 in 24.501@18.13.0#9.11.4.36: table 9.3.1.1-2 of subclause 9.3.1.1 of 3GPP TS 24.502 [18]. Wh"
+        ],
+        "total": 23
+      },
+      "duplicate_table_labels": {
+        "first": [],
+        "total": 0
+      },
+      "mirror": {
+        "clauses_that_differ": {
+          "first": [
+            {
+              "clause": "24.501@18.13.0#3.2",
+              "mirror": 4,
+              "ours": 0
+            },
+            {
+              "clause": "24.501@18.13.0#4.5.2",
+              "mirror": 4,
+              "ours": 2
+            },
+            {
+              "clause": "24.501@18.13.0#4.5.2A",
+              "mirror": 3,
+              "ours": 2
+            },
+            {
+              "clause": "24.501@18.13.0#5.5.4.1",
+              "mirror": 2,
+              "ours": 0
+            },
+            {
+              "clause": "24.501@18.13.0#5g-prose-layer-2-ue-to-ue-relay-5g-prose-i2u2u-relay-octet-9-bit-7",
+              "mirror": 1,
+              "ours": 0
+            },
+            {
+              "clause": "24.501@18.13.0#8.2.6.1",
+              "mirror": 2,
+              "ours": 1
+            },
+            {
+              "clause": "24.501@18.13.0#8.2.7.1",
+              "mirror": 3,
+              "ours": 1
+            },
+            {
+              "clause": "24.501@18.13.0#8.2.19.1",
+              "mirror": 2,
+              "ours": 1
+            },
+            {
+              "clause": "24.501@18.13.0#8.2.27.1",
+              "mirror": 1,
+              "ours": 0
+            },
+            {
+              "clause": "24.501@18.13.0#8.6.27.1",
+              "mirror": 0,
+              "ours": 1
+            },
+            {
+              "clause": "24.501@18.13.0#9.11.2.2",
+              "mirror": 4,
+              "ours": 2
+            },
+            {
+              "clause": "24.501@18.13.0#9.11.2.6",
+              "mirror": 0,
+              "ours": 2
+            },
+            {
+              "clause": "24.501@18.13.0#9.11.3.1",
+              "mirror": 1,
+              "ours": 2
+            },
+            {
+              "clause": "24.501@18.13.0#9.11.3.4",
+              "mirror": 9,
+              "ours": 10
+            },
+            {
+              "clause": "24.501@18.13.0#9.11.3.7",
+              "mirror": 3,
+              "ours": 2
+            },
+            {
+              "clause": "24.501@18.13.0#9.11.3.8",
+              "mirror": 1,
+              "ours": 2
+            },
+            {
+              "clause": "24.501@18.13.0#9.11.3.9",
+              "mirror": 4,
+              "ours": 5
+            },
+            {
+              "clause": "24.501@18.13.0#9.11.3.13",
+              "mirror": 1,
+              "ours": 2
+            },
+            {
+              "clause": "24.501@18.13.0#9.11.3.18B",
+              "mirror": 7,
+              "ours": 5
+            },
+            {
+              "clause": "24.501@18.13.0#9.11.3.18C",
+              "mirror": 2,
+              "ours": 3
+            },
+            {
+              "clause": "24.501@18.13.0#9.11.3.20",
+              "mirror": 4,
+              "ours": 2
+            },
+            {
+              "clause": "24.501@18.13.0#9.11.3.24",
+              "mirror": 0,
+              "ours": 2
+            },
+            {
+              "clause": "24.501@18.13.0#9.11.3.38",
+              "mirror": 7,
+              "ours": 3
+            },
+            {
+              "clause": "24.501@18.13.0#9.11.3.39",
+              "mirror": 10,
+              "ours": 7
+            },
+            {
+              "clause": "24.501@18.13.0#9.11.3.42",
+              "mirror": 1,
+              "ours": 2
+            },
+            {
+              "clause": "24.501@18.13.0#9.11.3.43",
+              "mirror": 1,
+              "ours": 2
+            },
+            {
+              "clause": "24.501@18.13.0#9.11.3.44",
+              "mirror": 1,
+              "ours": 2
+            },
+            {
+              "clause": "24.501@18.13.0#9.11.3.49",
+              "mirror": 5,
+              "ours": 6
+            },
+            {
+              "clause": "24.501@18.13.0#9.11.3.51",
+              "mirror": 34,
+              "ours": 35
+            },
+            {
+              "clause": "24.501@18.13.0#9.11.3.54",
+              "mirror": 3,
+              "ours": 2
+            },
+            {
+              "clause": "24.501@18.13.0#9.11.3.57",
+              "mirror": 5,
+              "ours": 2
+            },
+            {
+              "clause": "24.501@18.13.0#9.11.3.68",
+              "mirror": 0,
+              "ours": 2
+            },
+            {
+              "clause": "24.501@18.13.0#9.11.3.69",
+              "mirror": 0,
+              "ours": 2
+            },
+            {
+              "clause": "24.501@18.13.0#9.11.3.75",
+              "mirror": 4,
+              "ours": 5
+            },
+            {
+              "clause": "24.501@18.13.0#9.11.3.86",
+              "mirror": 7,
+              "ours": 6
+            },
+            {
+              "clause": "24.501@18.13.0#9.11.3.92",
+              "mirror": 3,
+              "ours": 4
+            },
+            {
+              "clause": "24.501@18.13.0#9.11.3.93",
+              "mirror": 3,
+              "ours": 4
+            },
+            {
+              "clause": "24.501@18.13.0#9.11.3.94",
+              "mirror": 1,
+              "ours": 2
+            },
+            {
+              "clause": "24.501@18.13.0#9.11.3.98",
+              "mirror": 2,
+              "ours": 3
+            },
+            {
+              "clause": "24.501@18.13.0#9.11.3.99",
+              "mirror": 1,
+              "ours": 2
+            },
+            {
+              "clause": "24.501@18.13.0#9.11.3.109",
+              "mirror": 0,
+              "ours": 2
+            },
+            {
+              "clause": "24.501@18.13.0#9.11.4.5",
+              "mirror": 4,
+              "ours": 2
+            },
+            {
+              "clause": "24.501@18.13.0#9.11.4.7",
+              "mirror": 0,
+              "ours": 2
+            },
+            {
+              "clause": "24.501@18.13.0#9.11.4.8",
+              "mirror": 3,
+              "ours": 4
+            },
+            {
+              "clause": "24.501@18.13.0#9.11.4.9",
+              "mirror": 1,
+              "ours": 2
+            },
+            {
+              "clause": "24.501@18.13.0#9.11.4.12",
+              "mirror": 6,
+              "ours": 5
+            },
+            {
+              "clause": "24.501@18.13.0#9.11.4.13",
+              "mirror": 6,
+              "ours": 5
+            },
+            {
+              "clause": "24.501@18.13.0#9.11.4.24",
+              "mirror": 1,
+              "ours": 2
+            },
+            {
+              "clause": "24.501@18.13.0#9.11.4.31",
+              "mirror": 11,
+              "ours": 12
+            },
+            {
+              "clause": "24.501@18.13.0#9.11.4.34",
+              "mirror": 8,
+              "ours": 11
+            }
+          ],
+          "total": 125
+        },
+        "mirror_by_kind": {
+          "figure": 275,
+          "table": 188,
+          "uncaptioned": 271
+        },
+        "mirror_continuations": 375,
+        "mirror_tables": 734,
+        "ours_top_level": 544
+      },
+      "passes": {
+        "captions_bound": false,
+        "labels_unique": true,
+        "references_resolve": false
+      },
+      "references": {
+        "resolved": 306,
+        "share": 0.9162,
+        "total": 334
+      },
+      "spans": {
+        "bit_layouts": 252,
+        "colspan_cells": 5337,
+        "header_rows_found": 335,
+        "nested_tables": 11,
+        "rowspan_cells": 95,
+        "tiling": 519
+      },
+      "tables_by_kind": {
+        "figure": 299,
+        "nested": 11,
+        "table": 240,
+        "uncaptioned": 5
+      },
+      "top_level": 544,
+      "unbound_table_captions": {
+        "first": [
+          {
+            "block": 17744,
+            "clause": "24.501@18.13.0#9.12.1",
+            "label": "9.12.1.1"
+          }
+        ],
+        "total": 1
+      },
+      "uncaptioned": {
+        "first": [
+          {
+            "_id": "24.501@18.13.0#preamble/table~1",
+            "clause": "24.501@18.13.0#preamble"
+          },
+          {
+            "_id": "24.501@18.13.0#preamble/table~2",
+            "clause": "24.501@18.13.0#preamble"
+          },
+          {
+            "_id": "24.501@18.13.0#9.11.3.86/table~1",
+            "clause": "24.501@18.13.0#9.11.3.86"
+          },
+          {
+            "_id": "24.501@18.13.0#9.11.3.86/table~2",
+            "clause": "24.501@18.13.0#9.11.3.86"
+          },
+          {
+            "_id": "24.501@18.13.0#F/table~1",
+            "clause": "24.501@18.13.0#F"
+          }
+        ],
+        "total": 5
+      }
+    },
+    "24.501@18.14.0": {
+      "bound_captions": 539,
+      "dangling_references": {
+        "first": [
+          "5.2.1 in 24.501@18.14.0#9.11.3.51: table 5.2.1. | The time period field is coded as the route se",
+          "5.2.1 in 24.501@18.14.0#9.11.3.51: table 5.2.1. | | | | | | Location assistance information (",
+          "5.2.1 in 24.501@18.14.0#9.11.3.51: table 5.2.1. | | | | | | Type of shape | Type of shape | T",
+          "5.2.1 in 24.501@18.14.0#9.11.3.86: table 5.2.1. | The time period field is coded as the route se",
+          "5.2.1 in 24.501@18.14.0#9.11.3.86: table 5.2.1. | | | | | If the length of CAG-ID with additio",
+          "5.2.1 in 24.501@18.14.0#9.11.4.38: table 5.2.1. |",
+          "5.7.4 in 24.501@18.14.0#6.1.4.1: table 5.7.4-1) which lacks at least one of the mandatory para",
+          "5.7.4 in 24.501@18.14.0#6.1.4.1: table 5.7.4-1) with a QFI corresponding to the QFI of the QoS",
+          "5.7.4 in 24.501@18.14.0#6.1.4.1: table 5.7.4-1), and there is no QoS flow description with a Q",
+          "5.7.4 in 24.501@18.14.0#6.2.5.1.1.4: table 5.7.4-1 applies for the averaging window. If the averag",
+          "5.7.4 in 24.501@18.14.0#6.2.5.1.1.4: table 5.7.4-1, the averaging window associated with the 5QI i",
+          "5.7.4 in 24.501@18.14.0#6.2.5.1.1.4: table 5.7.4-1, the standardized value of two seconds is used",
+          "5.7.4 in 24.501@18.14.0#6.3.2.4: table 5.7.4-1) which lacks at least one of the mandatory para",
+          "5.7.4 in 24.501@18.14.0#6.3.2.4: table 5.7.4-1) with a QFI corresponding to the QFI of the QoS",
+          "5.7.4 in 24.501@18.14.0#6.3.2.4: table 5.7.4-1). B) flow description operation is \"Delete exis",
+          "5.7.4 in 24.501@18.14.0#6.4.1.3: table 5.7.4-1) which lacks at least one of the mandatory para",
+          "5.7.4 in 24.501@18.14.0#6.4.1.3: table 5.7.4-1). 5) When the flow description operation is \"Cr",
+          "8.2.15.1.1 in 24.501@18.14.0#8.2.15.1: table 8.2.15.1.1. Message type: DEREGISTRATION ACCEPT Significance",
+          "8.2.22.1 in 24.501@18.14.0#8.2.22.1: table 8.2.22.1. Message type: IDENTITY RESPONSE Significance: du",
+          "8.2.24.1.1 in 24.501@18.14.0#8.2.24.1: table 8.2.24.1.1. Message type: NOTIFICATION RESPONSE Significance",
+          "9.11.3.18D.1 in 24.501@18.14.0#9.11.3.18D: table 9.11.3.18D.1. The Control plane service type is a type 1 infor",
+          "9.12.1.1 in 24.501@18.14.0#9.12.1: table 9.12.1.1 Table 9.12.1.1: ABNF syntax of SNN SNN = SNN-serv",
+          "9.3.1.1 in 24.501@18.14.0#9.11.4.36: table 9.3.1.1-2 of clause 9.3.1.1 of 3GPP TS 24.502 [18]. When"
+        ],
+        "total": 23
+      },
+      "duplicate_table_labels": {
+        "first": [],
+        "total": 0
+      },
+      "passes": {
+        "captions_bound": false,
+        "labels_unique": true,
+        "references_resolve": false
+      },
+      "references": {
+        "resolved": 306,
+        "share": 0.9162,
+        "total": 334
+      },
+      "spans": {
+        "bit_layouts": 252,
+        "colspan_cells": 5344,
+        "header_rows_found": 334,
+        "nested_tables": 11,
+        "rowspan_cells": 95,
+        "tiling": 519
+      },
+      "tables_by_kind": {
+        "figure": 299,
+        "nested": 11,
+        "table": 240,
+        "uncaptioned": 5
+      },
+      "top_level": 544,
+      "unbound_table_captions": {
+        "first": [
+          {
+            "block": 17916,
+            "clause": "24.501@18.14.0#9.12.1",
+            "label": "9.12.1.1"
+          }
+        ],
+        "total": 1
+      },
+      "uncaptioned": {
+        "first": [
+          {
+            "_id": "24.501@18.14.0#preamble/table~1",
+            "clause": "24.501@18.14.0#preamble"
+          },
+          {
+            "_id": "24.501@18.14.0#preamble/table~2",
+            "clause": "24.501@18.14.0#preamble"
+          },
+          {
+            "_id": "24.501@18.14.0#9.11.3.86/table~1",
+            "clause": "24.501@18.14.0#9.11.3.86"
+          },
+          {
+            "_id": "24.501@18.14.0#9.11.3.86/table~2",
+            "clause": "24.501@18.14.0#9.11.3.86"
+          },
+          {
+            "_id": "24.501@18.14.0#F/table~1",
+            "clause": "24.501@18.14.0#F"
+          }
+        ],
+        "total": 5
+      }
+    }
+  },
+  "rule": {
+    "captions_bound": "every Table caption binds to exactly one table object",
+    "labels_unique": "Table labels are unique within the document",
+    "min_reference_share": 0.99
+  }
+}
