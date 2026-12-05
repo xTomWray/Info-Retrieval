@@ -28,6 +28,7 @@ DEEP = re.compile(r"^\d+(?:\.\d+[A-Za-z0-9]*){5,}\s")  # used by audit only
 MD_HEADING = re.compile(r"^(#{1,6})\s+(.*?)\s*$")
 MD_SEPARATOR = re.compile(r"^\|?(\s*:?-+:?\s*\|)+\s*:?-*:?\s*$")
 MD_MARKUP = re.compile(r"<[^>]+>|\*\*|__|!\[[^\]]*\]\([^)]*\)")
+MD_RULE = re.compile(r"^-{3,}\s*")
 MD_ESCAPE = re.compile(r"\\([\\`*_{}\[\]()#+\-.!|<>])")
 
 
@@ -139,7 +140,7 @@ def _md_row(line: str) -> str | None:
 
 def _md_heading(text: str) -> tuple[str, str]:
     """(clause number, title): a leading clause number, else as for a ``.docx`` heading."""
-    text = " ".join(_md_text(text).split())
+    text = MD_RULE.sub("", " ".join(_md_text(text).split()))  # some headings start with "--- "
     number, _, title = text.partition(" ")
     return (number, title) if NUMBERED.match(number) else _split_heading(text)
 
@@ -315,8 +316,6 @@ def audit(source: Path | IO[bytes]) -> dict[str, Any]:
     styles: Counter[str] = Counter()
     deep: Counter[str] = Counter()
     skipped: Counter[str] = Counter()
-    run_parts: Counter[str] = Counter()
-    deletions: list[dict[str, str]] = []
     for paragraph in document.paragraphs:
         full = "".join(t.text or "" for t in paragraph._p.iter(f"{W}t"))
         if not full.strip():
@@ -328,18 +327,10 @@ def audit(source: Path | IO[bytes]) -> dict[str, Any]:
             deep[label] += 1
         for child in paragraph._p:
             tag = child.tag.removeprefix(W)
-            if tag not in {"r", "hyperlink", "pPr"} and any(child.iter(f"{W}t")):
-                skipped[tag] += 1
-        if _is_heading(name):
-            for part in paragraph._p.xpath(".//w:r/*"):
-                run_parts[part.tag.rsplit("}", 1)[-1]] += 1
-            deleted = "".join(d.text or "" for d in paragraph._p.iter(f"{W}delText"))
-            if deleted and len(deletions) < 10:
-                deletions.append({"heading": paragraph.text, "deleted": deleted})
+            if tag not in {"r", "hyperlink", "pPr"} and next(child.iter(f"{W}t"), None) is not None:
+                skipped[f"{tag} in heading" if _is_heading(name) else tag] += 1
     return {
         "styles": dict(styles),
         "deep_numbered_styles": dict(deep),
         "skipped_text": dict(skipped),
-        "heading_run_parts": dict(run_parts),
-        "heading_deletions": deletions,
     }

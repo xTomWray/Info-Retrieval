@@ -299,6 +299,8 @@ The UE shall start timer T<sub>3510</sub>.
 - An \\*example\\* &amp; more.
 
 ### 5.2
+
+# --- 6 Ruled heading
 """
 
 
@@ -306,7 +308,7 @@ def test_specdoc_parses_gsma_markdown() -> None:
     from info_retrieval import specdoc
 
     clauses = {c["clause"]: c for c in specdoc.parse_markdown(SPEC_MD, "24.501", "15.7.0")}
-    assert list(clauses) == ["contents", "foreword", "5", "5.1", "5.1~2", "A", "A.1", "5.2"]
+    assert list(clauses) == ["contents", "foreword", "5", "5.1", "5.1~2", "A", "A.1", "5.2", "6"]
     first = clauses["5.1"]
     assert first["parser"] == "gsma_md" and first["path"] == ["Procedures", "Registration"]
     assert first["text"] == (
@@ -414,10 +416,10 @@ def test_markdown_fallback_and_parse_check(
     cli.main(["fetch", "nas"])
     cli.main(["fetch", "gsma"])
     documents = json.loads((tmp_path / "results/sources/nas.json").read_text())["documents"]
-    assert [(d["parser"], d["clauses"]) for d in documents] == [("docx", 6), ("gsma_md", 8)]
+    assert [(d["parser"], d["clauses"]) for d in documents] == [("docx", 6), ("gsma_md", 9)]
     assert documents[1]["files"] == ["Rel-16/raw.md"]
     gsma_record = json.loads((tmp_path / "results/sources/gsma.json").read_text())
-    assert gsma_record["clauses"] == 16 and gsma_record["commit"] == "rev"
+    assert gsma_record["clauses"] == 18 and gsma_record["commit"] == "rev"
     cli.main(["check-parse", "gsma"])
     report = json.loads((tmp_path / "results/sources/gsma_parse_check.json").read_text())
     assert report["not_compared"] == {"24.501@15.8.0": "no docx parse in nas"}
@@ -430,9 +432,9 @@ def test_markdown_fallback_and_parse_check(
     cli.cmd_status()
     lines = capsys.readouterr().out.splitlines()
     assert lines[:3] == [
-        "source gsma: 2 documents, 16 clauses",
+        "source gsma: 2 documents, 18 clauses",
         "parse check gsma_parse_check: 0 of 1 documents pass",
-        "source nas: 2 documents, 14 clauses",
+        "source nas: 2 documents, 15 clauses",
     ]
 
 
@@ -449,11 +451,10 @@ def test_specdoc_reads_3gpp_h6_headings_and_audits(tmp_path: Path) -> None:
     doc.add_paragraph("Parent text.")
     doc.add_paragraph("5.4.1.2.2.1\tInitiation", style="H6")
     doc.add_paragraph("Child text.")
-    heading = doc.add_heading("5.4.1.2.3\tDeleted ", level=5)
+    body = doc.add_paragraph("Shown ")
     namespace = 'xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"'
-    heading._p.append(
-        parse_xml(f"<w:del {namespace}><w:r><w:delText>old</w:delText></w:r></w:del>")
-    )
+    body._p.append(parse_xml(f"<w:ins {namespace}><w:r><w:t>inserted</w:t></w:r></w:ins>"))
+    doc.add_heading("5.4.1.2.3\tNext", level=5)
     doc.save(str(tmp_path / "h6.docx"))
     clauses = {c["clause"]: c for c in specdoc.parse(tmp_path / "h6.docx", "24.501", "18.13.0")}
     assert list(clauses) == ["5.4.1.2.2", "5.4.1.2.2.1", "5.4.1.2.3"]
@@ -461,5 +462,4 @@ def test_specdoc_reads_3gpp_h6_headings_and_audits(tmp_path: Path) -> None:
     assert clauses["5.4.1.2.2.1"]["path"][-1] == "Initiation"
     audit = specdoc.audit(tmp_path / "h6.docx")
     assert audit["deep_numbered_styles"] == {"H6 (outline None)": 1}
-    assert audit["heading_deletions"] == [{"heading": "5.4.1.2.3\tDeleted ", "deleted": "old"}]
-    assert audit["heading_run_parts"]["t"] == 6 and audit["heading_run_parts"]["tab"] == 3
+    assert audit["skipped_text"] == {"ins": 1}  # paragraph.text leaves tracked insertions out
