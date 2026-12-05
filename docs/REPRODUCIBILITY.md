@@ -30,13 +30,24 @@ The Experiments workflow runs `dvc repro` on a clean GitHub runner for every pul
 touches the pipeline, then commits `dvc.lock` and `results/` to the branch as `github-actions[bot]`.
 A result committed that way was produced from the lockfile alone, not on a developer machine.
 
-The runner is fresh but its DVC cache is not: the workflow restores `.dvc/cache` from earlier
-runs (GitHub Actions cache, keyed on `dvc.lock`) and runs `dvc checkout` before `dvc repro`.
-A stage whose dependencies and parameters still match `dvc.lock` and whose outputs are in that
-cache is therefore not rerun; its outputs are checked out by hash. In particular the `fetch`
-stages do not download again unless their parameters or code change. Only stages that DVC
-reports as changed are recomputed on the runner. To recompute everything, delete the
-`dvc-cache-*` entries under the repository's Actions caches before the run.
+The runner is fresh but it does not recompute everything: the workflow runs `dvc pull` from the
+bucket before `dvc repro`. A stage whose dependencies and parameters still match `dvc.lock` is
+checked out from the bucket and skipped. To force a full recomputation, run `dvc repro --force`
+locally or change the stage's inputs.
+
+## Data store
+
+Every DVC-tracked output (all versions of `data/`, `run.trec` and `per_query.jsonl`) is stored by
+content hash in the private Hugging Face bucket `xTomWray/IR-RAG-researchdata` under `dvc-cache/`.
+It is the default DVC remote. The runner uploads with `hf sync` after each run and then checks
+with `dvc status --cloud` that nothing is missing.
+
+To read it you need a Hugging Face token with access to the bucket:
+
+```bash
+dvc remote modify --local hf password "Bearer $HF_TOKEN"   # stored in .dvc/config.local, not in git
+dvc pull
+```
 
 ## Before reporting a number
 
@@ -48,10 +59,8 @@ reports as changed are recomputed on the runner. To recompute everything, delete
 
 ## Known gaps
 
-- The Experiments workflow copies the DVC cache (every version of `data/`, `run.trec` and
-  `per_query.jsonl`, stored by content hash) to the Hugging Face bucket
-  `xTomWray/IR-RAG-researchdata` under `dvc-cache/`, but only when the `HF_TOKEN` repository
-  secret is set. The bucket is not yet configured as a DVC remote, so `dvc pull` does not work.
-- The cache contains 3GPP specification files and text parsed from them. 3GPP restricts
-  reproduction, so the bucket must stay private; a public release needs a copy without them.
+- The bucket contains 3GPP specification files and text parsed from them. 3GPP restricts
+  reproduction, so the bucket must stay private. A public release (Zenodo, at publication)
+  needs a copy without them; those files are reproducible from the pinned URLs and hashes.
+- Uploads go through `hf sync`, not `dvc push`, so only the runner's workflow uploads today.
 - Runs so far use one deterministic method; seeds and repeated runs are not handled yet.
