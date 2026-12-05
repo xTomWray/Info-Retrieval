@@ -1,12 +1,22 @@
 {
-  "clauses": 9891,
+  "clauses": 9979,
   "documents": [
     {
       "audit": {
         "24501-f70.docx": {
           "deep_numbered_styles": {
-            "Heading 6 (outline 5)": 28,
-            "toc 6 (outline None)": 28
+            "Heading 6 (outline 5)": 41,
+            "Heading 7 (outline 6)": 23,
+            "toc 6 (outline None)": 41,
+            "toc 7 (outline None)": 23
+          },
+          "heading_deletions": [],
+          "heading_run_parts": {
+            "br": 11,
+            "lastRenderedPageBreak": 74,
+            "rPr": 1061,
+            "t": 3437,
+            "tab": 856
           },
           "skipped_text": {},
           "styles": {
@@ -61,8 +71,17 @@
       "audit": {
         "24501-gf0.docx": {
           "deep_numbered_styles": {
-            "Heading 6 (outline 5)": 28,
-            "toc 6 (outline None)": 28
+            "Heading 6 (outline 5)": 43,
+            "Heading 7 (outline 6)": 23,
+            "toc 6 (outline None)": 43,
+            "toc 7 (outline None)": 23
+          },
+          "heading_deletions": [],
+          "heading_run_parts": {
+            "br": 14,
+            "rPr": 1331,
+            "t": 4185,
+            "tab": 1080
           },
           "skipped_text": {},
           "styles": {
@@ -117,9 +136,18 @@
       "audit": {
         "24501-hi1.docx": {
           "deep_numbered_styles": {
-            "H6 (outline 9)": 16,
-            "Heading 6 (outline 5)": 12,
-            "toc 6 (outline None)": 12
+            "H6 (outline 9)": 24,
+            "Heading 6 (outline 5)": 20,
+            "Heading 7 (outline 6)": 23,
+            "toc 6 (outline None)": 20,
+            "toc 7 (outline None)": 23
+          },
+          "heading_deletions": [],
+          "heading_run_parts": {
+            "br": 15,
+            "rPr": 1814,
+            "t": 6387,
+            "tab": 1261
           },
           "skipped_text": {},
           "styles": {
@@ -158,9 +186,9 @@
           }
         }
       },
-      "characters": 3136890,
-      "clauses": 1242,
-      "empty_clauses": 234,
+      "characters": 3135667,
+      "clauses": 1268,
+      "empty_clauses": 241,
       "files": [
         "24501-hi1.docx"
       ],
@@ -176,9 +204,19 @@
       "audit": {
         "24501-id0.docx": {
           "deep_numbered_styles": {
-            "H6 (outline 9)": 17,
-            "Heading 6 (outline 5)": 11,
-            "toc 6 (outline None)": 11
+            "H6 (outline 9)": 26,
+            "Heading 6 (outline 5)": 19,
+            "Heading 7 (outline 6)": 23,
+            "toc 6 (outline None)": 19,
+            "toc 7 (outline None)": 23
+          },
+          "heading_deletions": [],
+          "heading_run_parts": {
+            "br": 14,
+            "lastRenderedPageBreak": 117,
+            "rPr": 1728,
+            "t": 5602,
+            "tab": 1366
           },
           "skipped_text": {},
           "styles": {
@@ -217,9 +255,9 @@
           }
         }
       },
-      "characters": 3841310,
-      "clauses": 1345,
-      "empty_clauses": 238,
+      "characters": 3839993,
+      "clauses": 1373,
+      "empty_clauses": 246,
       "files": [
         "24501-id0.docx"
       ],
@@ -235,9 +273,19 @@
       "audit": {
         "24501-ie0.docx": {
           "deep_numbered_styles": {
-            "H6 (outline 9)": 17,
-            "Heading 6 (outline 5)": 11,
-            "toc 6 (outline None)": 11
+            "H6 (outline 9)": 26,
+            "Heading 6 (outline 5)": 19,
+            "Heading 7 (outline 6)": 23,
+            "toc 6 (outline None)": 19,
+            "toc 7 (outline None)": 23
+          },
+          "heading_deletions": [],
+          "heading_run_parts": {
+            "br": 14,
+            "lastRenderedPageBreak": 116,
+            "rPr": 1705,
+            "t": 5472,
+            "tab": 1366
           },
           "skipped_text": {},
           "styles": {
@@ -276,9 +324,9 @@
           }
         }
       },
-      "characters": 3835386,
-      "clauses": 1345,
-      "empty_clauses": 238,
+      "characters": 3834069,
+      "clauses": 1373,
+      "empty_clauses": 246,
       "files": [
         "24501-ie0.docx"
       ],
@@ -294,8 +342,15 @@
       "audit": {
         "original/Rel-15/24_series/24301-f80.docx": {
           "deep_numbered_styles": {
-            "Heading 5 (outline 4)": 1,
-            "Heading 6 (outline 5)": 4
+            "Heading 5 (outline 4)": 2,
+            "Heading 6 (outline 5)": 31
+          },
+          "heading_deletions": [],
+          "heading_run_parts": {
+            "br": 7,
+            "rPr": 2044,
+            "t": 2634,
+            "tab": 938
           },
           "skipped_text": {},
           "styles": {
@@ -342,8 +397,15 @@
       "audit": {
         "original/Rel-16/24_series/24301-g90.docx": {
           "deep_numbered_styles": {
-            "Heading 5 (outline 4)": 2,
-            "Heading 6 (outline 5)": 4
+            "Heading 5 (outline 4)": 3,
+            "Heading 6 (outline 5)": 31
+          },
+          "heading_deletions": [],
+          "heading_run_parts": {
+            "br": 7,
+            "rPr": 2107,
+            "t": 2728,
+            "tab": 979
           },
           "skipped_text": {},
           "styles": {
@@ -389,9 +451,17 @@
       "audit": {
         "24301-hc0.docx": {
           "deep_numbered_styles": {
-            "H6 (outline 9)": 2,
-            "Heading 6 (outline 5)": 4,
-            "toc 6 (outline None)": 4
+            "H6 (outline 9)": 3,
+            "Heading 6 (outline 5)": 31,
+            "toc 6 (outline None)": 31
+          },
+          "heading_deletions": [],
+          "heading_run_parts": {
+            "br": 14,
+            "lastRenderedPageBreak": 89,
+            "rPr": 658,
+            "t": 2646,
+            "tab": 1027
           },
           "skipped_text": {},
           "styles": {
@@ -425,9 +495,9 @@
           }
         }
       },
-      "characters": 1854881,
-      "clauses": 1032,
-      "empty_clauses": 148,
+      "characters": 1854775,
+      "clauses": 1035,
+      "empty_clauses": 149,
       "files": [
         "24301-hc0.docx"
       ],
@@ -443,9 +513,17 @@
       "audit": {
         "24301-i90.docx": {
           "deep_numbered_styles": {
-            "H6 (outline 9)": 2,
-            "Heading 6 (outline 5)": 4,
-            "toc 6 (outline None)": 4
+            "H6 (outline 9)": 3,
+            "Heading 6 (outline 5)": 31,
+            "toc 6 (outline None)": 31
+          },
+          "heading_deletions": [],
+          "heading_run_parts": {
+            "br": 14,
+            "lastRenderedPageBreak": 89,
+            "rPr": 500,
+            "t": 2540,
+            "tab": 1040
           },
           "skipped_text": {},
           "styles": {
@@ -479,9 +557,9 @@
           }
         }
       },
-      "characters": 1945737,
-      "clauses": 1045,
-      "empty_clauses": 147,
+      "characters": 1945631,
+      "clauses": 1048,
+      "empty_clauses": 148,
       "files": [
         "24301-i90.docx"
       ],
@@ -495,5 +573,5 @@
     }
   ],
   "kind": "tgpp",
-  "manifest sha256": "b066adf38bfb749bb85879d4a21fb0a2cad04f6b2aec7e6ce69905388cea3677"
+  "manifest sha256": "de0bf9fb5c6e3be7efc464521b9aeaee1acd1e4c80b9dad26c248a2e2583e4f0"
 }

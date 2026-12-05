@@ -744,7 +744,7 @@
     },
     "24.301@18.9.0": {
       "clauses": {
-        "ours": 1045,
+        "ours": 1048,
         "theirs": 1125
       },
       "length_ratio": {
@@ -752,23 +752,23 @@
           0.8,
           1.25
         ],
-        "both_empty": 147,
+        "both_empty": 148,
         "distribution": {
           "max": 108.6596,
           "median": 1.0,
           "min": 0.1004,
-          "p5": 0.9666,
-          "p95": 1.0503
+          "p5": 0.9662,
+          "p95": 1.05
         },
-        "one_side_empty": 5,
-        "outside_band": 46,
-        "within_share": 0.9553
+        "one_side_empty": 4,
+        "outside_band": 45,
+        "within_share": 0.9564
       },
-      "matched": 1030,
+      "matched": 1033,
       "matched_share_of_ours": 0.9904,
-      "matched_share_of_theirs": 0.9932,
+      "matched_share_of_theirs": 0.9961,
       "numbered": {
-        "ours": 1040,
+        "ours": 1043,
         "theirs": 1037
       },
       "only_ours": {
@@ -889,36 +889,6 @@
             "title": "IMSI-DETACH-INITIATED"
           },
           {
-            "after": "5.6.2.2.1",
-            "clause": "5.6.2.2.1.1",
-            "heading_in_other_text": "5.6.2.2.1",
-            "other_next": {
-              "clause": "5.6.2.2.2",
-              "title": "Paging for EPS services through E-UTRAN using IMSI"
-            },
-            "title": "General"
-          },
-          {
-            "after": "5.6.2.2.1",
-            "clause": "5.6.2.2.1.2",
-            "heading_in_other_text": "5.6.2.2.1",
-            "other_next": {
-              "clause": "5.6.2.2.2",
-              "title": "Paging for EPS services through E-UTRAN using IMSI"
-            },
-            "title": "Abnormal cases on the network side"
-          },
-          {
-            "after": "5.6.2.2.1",
-            "clause": "5.6.2.2.1.3",
-            "heading_in_other_text": "5.6.2.2.1",
-            "other_next": {
-              "clause": "5.6.2.2.2",
-              "title": "Paging for EPS services through E-UTRAN using IMSI"
-            },
-            "title": "Abnormal cases in the UE"
-          },
-          {
             "after": "8.2.4.13",
             "clause": "8.2.4.14",
             "heading_in_other_text": null,
@@ -949,7 +919,7 @@
             "title": "SS Code"
           }
         ],
-        "total": 7
+        "total": 4
       },
       "passes": true,
       "tables": {
@@ -1306,7 +1276,7 @@
     },
     "24.501@18.13.0": {
       "clauses": {
-        "ours": 1345,
+        "ours": 1373,
         "theirs": 1517
       },
       "length_ratio": {
@@ -1314,23 +1284,23 @@
           0.8,
           1.25
         ],
-        "both_empty": 220,
+        "both_empty": 228,
         "distribution": {
           "max": 244.1277,
           "median": 1.0,
           "min": 0.0918,
-          "p5": 0.9501,
-          "p95": 1.103
+          "p5": 0.9396,
+          "p95": 1.0979
         },
-        "one_side_empty": 11,
-        "outside_band": 72,
-        "within_share": 0.9442
+        "one_side_empty": 4,
+        "outside_band": 66,
+        "within_share": 0.95
       },
-      "matched": 1291,
-      "matched_share_of_ours": 0.9606,
-      "matched_share_of_theirs": 0.978,
+      "matched": 1319,
+      "matched_share_of_ours": 0.9614,
+      "matched_share_of_theirs": 0.9992,
       "numbered": {
-        "ours": 1344,
+        "ours": 1372,
         "theirs": 1320
       },
       "only_ours": {
@@ -1841,286 +1811,6 @@
       "only_theirs": {
         "first": [
           {
-            "after": "4.20",
-            "clause": "4.21",
-            "heading_in_other_text": "4.20",
-            "other_next": {
-              "clause": "4.22.1",
-              "title": "General"
-            },
-            "title": "Authentication and Key Management for Applications (AKMA)"
-          },
-          {
-            "after": "4.20",
-            "clause": "4.22",
-            "heading_in_other_text": "4.20",
-            "other_next": {
-              "clause": "4.22.1",
-              "title": "General"
-            },
-            "title": "Uncrewed aerial vehicle identification, authentication, and authorization"
-          },
-          {
-            "after": "5.4.1.2.2",
-            "clause": "5.4.1.2.2.1",
-            "heading_in_other_text": "5.4.1.2.2",
-            "other_next": {
-              "clause": "5.4.1.2.3",
-              "title": "EAP-TLS related procedures"
-            },
-            "title": "General"
-          },
-          {
-            "after": "5.4.1.2.2",
-            "clause": "5.4.1.2.2.2",
-            "heading_in_other_text": "5.4.1.2.2",
-            "other_next": {
-              "clause": "5.4.1.2.3",
-              "title": "EAP-TLS related procedures"
-            },
-            "title": "Initiation"
-          },
-          {
-            "after": "5.4.1.2.2",
-            "clause": "5.4.1.2.2.3",
-            "heading_in_other_text": "5.4.1.2.2",
-            "other_next": {
-              "clause": "5.4.1.2.3",
-              "title": "EAP-TLS related procedures"
-            },
-            "title": "UE successfully authenticates network"
-          },
-          {
-            "after": "5.4.1.2.2",
-            "clause": "5.4.1.2.2.4",
-            "heading_in_other_text": "5.4.1.2.2",
-            "other_next": {
-              "clause": "5.4.1.2.3",
-              "title": "EAP-TLS related procedures"
-            },
-            "title": "Errors when handling EAP-request/AKA'-challenge message"
-          },
-          {
-            "after": "5.4.1.2.2",
-            "clause": "5.4.1.2.2.5",
-            "heading_in_other_text": "5.4.1.2.2",
-            "other_next": {
-              "clause": "5.4.1.2.3",
-              "title": "EAP-TLS related procedures"
-            },
-            "title": "Network successfully authenticates UE"
-          },
-          {
-            "after": "5.4.1.2.2",
-            "clause": "5.4.1.2.2.6",
-            "heading_in_other_text": "5.4.1.2.2",
-            "other_next": {
-              "clause": "5.4.1.2.3",
-              "title": "EAP-TLS related procedures"
-            },
-            "title": "UE handling EAP-AKA' notification message"
-          },
-          {
-            "after": "5.4.1.2.2",
-            "clause": "5.4.1.2.2.6A",
-            "heading_in_other_text": "5.4.1.2.2",
-            "other_next": {
-              "clause": "5.4.1.2.3",
-              "title": "EAP-TLS related procedures"
-            },
-            "title": "EAP based Identification initiation by the network"
-          },
-          {
-            "after": "5.4.1.2.2",
-            "clause": "5.4.1.2.2.6B",
-            "heading_in_other_text": "5.4.1.2.2",
-            "other_next": {
-              "clause": "5.4.1.2.3",
-              "title": "EAP-TLS related procedures"
-            },
-            "title": "EAP based Identification response by the UE"
-          },
-          {
-            "after": "5.4.1.2.2",
-            "clause": "5.4.1.2.2.7",
-            "heading_in_other_text": "5.4.1.2.2",
-            "other_next": {
-              "clause": "5.4.1.2.3",
-              "title": "EAP-TLS related procedures"
-            },
-            "title": "Network sending EAP-success message"
-          },
-          {
-            "after": "5.4.1.2.2",
-            "clause": "5.4.1.2.2.8",
-            "heading_in_other_text": "5.4.1.2.2",
-            "other_next": {
-              "clause": "5.4.1.2.3",
-              "title": "EAP-TLS related procedures"
-            },
-            "title": "UE handling EAP-success message"
-          },
-          {
-            "after": "5.4.1.2.2",
-            "clause": "5.4.1.2.2.9",
-            "heading_in_other_text": "5.4.1.2.2",
-            "other_next": {
-              "clause": "5.4.1.2.3",
-              "title": "EAP-TLS related procedures"
-            },
-            "title": "Network not successfully authenticates UE"
-          },
-          {
-            "after": "5.4.1.2.2",
-            "clause": "5.4.1.2.2.10",
-            "heading_in_other_text": "5.4.1.2.2",
-            "other_next": {
-              "clause": "5.4.1.2.3",
-              "title": "EAP-TLS related procedures"
-            },
-            "title": "Network sending EAP-failure message"
-          },
-          {
-            "after": "5.4.1.2.2",
-            "clause": "5.4.1.2.2.11",
-            "heading_in_other_text": "5.4.1.2.2",
-            "other_next": {
-              "clause": "5.4.1.2.3",
-              "title": "EAP-TLS related procedures"
-            },
-            "title": "UE handling EAP-failure message"
-          },
-          {
-            "after": "5.4.1.2.2",
-            "clause": "5.4.1.2.2.12",
-            "heading_in_other_text": "5.4.1.2.2",
-            "other_next": {
-              "clause": "5.4.1.2.3",
-              "title": "EAP-TLS related procedures"
-            },
-            "title": "Abnormal cases in the UE"
-          },
-          {
-            "after": "5.4.1.2.3",
-            "clause": "5.4.1.2.3.1",
-            "heading_in_other_text": "5.4.1.2.3",
-            "other_next": {
-              "clause": "5.4.1.2.3A",
-              "title": "Procedures related to EAP methods other than EAP-AKA' and EAP-TLS"
-            },
-            "title": "General"
-          },
-          {
-            "after": "5.4.1.2.3A",
-            "clause": "5.4.1.2.3A.1",
-            "heading_in_other_text": "5.4.1.2.3A",
-            "other_next": {
-              "clause": "5.4.1.2.3B",
-              "title": "Procedures related to EAP methods used for primary authentication of an N5GC device"
-            },
-            "title": "General"
-          },
-          {
-            "after": "5.4.1.2.3A",
-            "clause": "5.4.1.2.3A.2",
-            "heading_in_other_text": "5.4.1.2.3A",
-            "other_next": {
-              "clause": "5.4.1.2.3B",
-              "title": "Procedures related to EAP methods used for primary authentication of an N5GC device"
-            },
-            "title": "EAP-TTLS with two phases of authentication"
-          },
-          {
-            "after": "5.4.1.2.3B",
-            "clause": "5.4.1.2.3B.1",
-            "heading_in_other_text": "5.4.1.2.3B",
-            "other_next": {
-              "clause": "5.4.1.2.3C",
-              "title": "Procedures related to EAP methods used for primary authentication of an AUN3 device"
-            },
-            "title": "General"
-          },
-          {
-            "after": "5.4.1.2.3C",
-            "clause": "5.4.1.2.3C.1",
-            "heading_in_other_text": "5.4.1.2.3C",
-            "other_next": {
-              "clause": "5.4.1.2.4",
-              "title": "EAP message reliable transport procedure"
-            },
-            "title": "General"
-          },
-          {
-            "after": "5.4.1.2.4",
-            "clause": "5.4.1.2.4.1",
-            "heading_in_other_text": "5.4.1.2.4",
-            "other_next": {
-              "clause": "5.4.1.2.5",
-              "title": "EAP result message transport procedure"
-            },
-            "title": "General"
-          },
-          {
-            "after": "5.4.1.2.4",
-            "clause": "5.4.1.2.4.2",
-            "heading_in_other_text": "5.4.1.2.4",
-            "other_next": {
-              "clause": "5.4.1.2.5",
-              "title": "EAP result message transport procedure"
-            },
-            "title": "EAP message reliable transport procedure initiation by the network"
-          },
-          {
-            "after": "5.4.1.2.4",
-            "clause": "5.4.1.2.4.3",
-            "heading_in_other_text": "5.4.1.2.4",
-            "other_next": {
-              "clause": "5.4.1.2.5",
-              "title": "EAP result message transport procedure"
-            },
-            "title": "EAP message reliable transport procedure accepted by the UE"
-          },
-          {
-            "after": "5.4.1.2.4",
-            "clause": "5.4.1.2.4.4",
-            "heading_in_other_text": "5.4.1.2.4",
-            "other_next": {
-              "clause": "5.4.1.2.5",
-              "title": "EAP result message transport procedure"
-            },
-            "title": "Abnormal cases on the network side"
-          },
-          {
-            "after": "5.4.1.2.4",
-            "clause": "5.4.1.2.4.5",
-            "heading_in_other_text": "5.4.1.2.4",
-            "other_next": {
-              "clause": "5.4.1.2.5",
-              "title": "EAP result message transport procedure"
-            },
-            "title": "Abnormal cases in the UE"
-          },
-          {
-            "after": "5.4.1.2.5",
-            "clause": "5.4.1.2.5.1",
-            "heading_in_other_text": "5.4.1.2.5",
-            "other_next": {
-              "clause": "5.4.1.3",
-              "title": "5G AKA based primary authentication and key agreement procedure"
-            },
-            "title": "General"
-          },
-          {
-            "after": "5.4.1.2.5",
-            "clause": "5.4.1.2.5.2",
-            "heading_in_other_text": "5.4.1.2.5",
-            "other_next": {
-              "clause": "5.4.1.3",
-              "title": "5G AKA based primary authentication and key agreement procedure"
-            },
-            "title": "EAP result message transport procedure initiation by the network"
-          },
-          {
             "after": "8.2.27",
             "clause": "8.2.27.1",
             "heading_in_other_text": null,
@@ -2131,7 +1821,7 @@
             "title": "Message definition"
           }
         ],
-        "total": 29
+        "total": 1
       },
       "passes": false,
       "tables": {

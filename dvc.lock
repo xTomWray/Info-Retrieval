@@ -112,8 +112,8 @@ stages:
       size: 9370
     - path: src/info_retrieval/specdoc.py
       hash: md5
-      md5: fa532fff673d23742344e7c375eabcfb
-      size: 13515
+      md5: e0cf76b9fd714cafa358900a05e2df06
+      size: 14300
     params:
       params.yaml:
         sources.telco_dpr:
@@ -249,8 +249,8 @@ stages:
       size: 9370
     - path: src/info_retrieval/specdoc.py
       hash: md5
-      md5: fa532fff673d23742344e7c375eabcfb
-      size: 13515
+      md5: e0cf76b9fd714cafa358900a05e2df06
+      size: 14300
     params:
       params.yaml:
         sources.nas_specs:
@@ -278,13 +278,13 @@ stages:
     outs:
     - path: data/nas_specs
       hash: md5
-      md5: 3b9d62dedb448247bae9946e29ee388a.dir
-      size: 56790402
+      md5: 67fddd40849bea2516538a52ad300456.dir
+      size: 56830879
       nfiles: 13
     - path: results/sources/nas_specs.json
       hash: md5
-      md5: e050d8605175387b12d052f7eae8fd4a
-      size: 15928
+      md5: 5cb01a11e5d34f0bdda020f608971ef3
+      size: 18114
   manifest@e0_telco_dpr_bm25__stem:
     cmd: ir manifest e0_telco_dpr_bm25__stem
     deps:
@@ -2872,8 +2872,8 @@ stages:
       size: 9370
     - path: src/info_retrieval/specdoc.py
       hash: md5
-      md5: fa532fff673d23742344e7c375eabcfb
-      size: 13515
+      md5: e0cf76b9fd714cafa358900a05e2df06
+      size: 14300
     params:
       params.yaml:
         sources.gsma_3gpp:
@@ -2916,16 +2916,16 @@ stages:
       size: 11670489
     - path: data/nas_specs/corpus.jsonl
       hash: md5
-      md5: 07913a9bee84de9c9938da63d8f28951
-      size: 25239382
+      md5: e2f88a20e12dd38741fab942c2f9dfec
+      size: 25277673
     - path: src/info_retrieval/cli.py
       hash: md5
       md5: 274af7c658c3f0cd2b9298bee7a0d4c6
       size: 9855
     - path: src/info_retrieval/specdoc.py
       hash: md5
-      md5: fa532fff673d23742344e7c375eabcfb
-      size: 13515
+      md5: e0cf76b9fd714cafa358900a05e2df06
+      size: 14300
     params:
       params.yaml:
         sources.gsma_3gpp.check:
@@ -2940,8 +2940,8 @@ stages:
     outs:
     - path: results/sources/gsma_3gpp_parse_check.json
       hash: md5
-      md5: 3959714b1aa52dcc9c53f34cd0ba583e
-      size: 73836
+      md5: 203c7669f8cd9928b7387695c4a2f00e
+      size: 63098
     - path: results/sources/gsma_3gpp_parse_sample.jsonl
       hash: md5
       md5: 1c0550a45af3ee885de86377938ed96e
