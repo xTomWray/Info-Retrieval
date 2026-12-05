@@ -7,11 +7,9 @@ import argparse
 import hashlib
 import io
 import json
-import statistics
 import subprocess
 import zipfile
 from collections import Counter
-from collections.abc import Callable
 from pathlib import Path
 from typing import Any
 
@@ -114,8 +112,119 @@ def _capped(items: list[Any], cap: int = 50) -> dict[str, Any]:
     return {"total": len(items), "first": items[:cap]}
 
 
+def _header_miss(record: dict[str, Any]) -> str:
+    """Why a table has no header row, from its cells' paragraph styles (a fixed rule)."""
+
+    def styles(rows: set[int]) -> set[str]:
+        return {
+            p.get("style", "")
+            for c in record["cells"]
+            if c["row"] in rows
+            for p in c["paragraphs"]
+            if p.get("text", "").strip()
+        }
+
+    first, later = styles({1}), styles(set(range(2, record["n_rows"] + 1)))
+    if record["n_rows"] < 2:
+        return "single row"
+    if "TH" in first:
+        return "caption row (TH) inside the table"
+    if "TAH" in later:
+        return "TAH only below the first row"
+    if first and first <= {"TAC"}:
+        return "first row in TAC (header styled as data)"
+    if record["n_cols"] == 2:
+        return "two columns, no header style (key-value)"
+    if first and first <= {"TAL"}:
+        return "first row in TAL (no header style)"
+    return (
+        "other: " + ",".join(sorted(x or "no style" for x in first)) if first else "first row empty"
+    )
+
+
+def _fidelity(folder: Path, records: list[dict[str, Any]]) -> dict[str, Any]:
+    """experiments/p3_table_fidelity.yaml: every table of every .docx-parsed document read
+    from the XML and compared with its stored record (inventory, round trip, HTML round trip),
+    and the reasons tables have no header row."""
+    summaries = json.loads((folder / "source.json").read_text(encoding="utf-8"))["documents"]
+    report: dict[str, Any] = {"documents": {}}
+    for summary in summaries:
+        key = f"{summary['spec']}@{summary['version']}"
+        mine = [
+            r for r in records if f"{r['spec']}@{r['version']}" == key and r["parser"] == "docx"
+        ]
+        if not mine:
+            continue
+        file = mine[0]["source"]["file"]
+        archive = folder / "raw" / summary["origin"].rsplit("/", 1)[1]
+        raw = (
+            zipfile.ZipFile(archive).read(file)
+            if archive.suffix == ".zip"
+            else (folder / "raw" / "mirror" / file).read_bytes()
+        )
+        by_index = {r["locator"]["table_index"]: r for r in mine}
+        children = {r["_id"]: r for r in mine if r["parent"]}
+        source_total: Counter[str] = Counter()
+        stored_total: Counter[str] = Counter()
+        failing: dict[str, list[str]] = {}
+        exact = html = 0
+        elements = specdoc.table_elements(io.BytesIO(raw))
+        for i, tbl in enumerate(elements):
+            record = by_index.get(i)
+            if record is None:
+                failing.setdefault("not stored", []).append(f"table_index {i}")
+                continue
+            seen, kept = tables.source_inventory(tbl), tables.stored_inventory(record)
+            source_total.update(seen)
+            stored_total.update(kept)
+            problems = tables.round_trip(tbl, record)
+            exact += not problems
+            problems += [
+                item
+                for item in tables.INVENTORY
+                if item not in tables.NOT_STORED and seen[item] != kept[item]
+            ]
+            nested = [c for c in children.values() if c["parent"] == record["_id"]]
+            inner = sum(len(c["tc"].findall(f"{tables.W}tbl")) for c in tables._cells(tbl)[0])
+            if inner != len(nested):
+                problems.append("nesting")
+            back = tables.from_html(tables.to_html(record, children))
+            expected = [record] + [children[r["_id"]] for r in back[1:] if r["_id"] in children]
+            same = back == expected
+            html += same
+            problems += [] if same else ["html"]
+            for problem in problems:
+                failing.setdefault(problem, []).append(record["_id"])
+        report["documents"][key] = {
+            "tables": len(elements),
+            "round_trip_exact": round(exact / max(len(elements), 1), 4),
+            "html_exact": round(html / max(len(elements), 1), 4),
+            "passes": not failing,
+            "mismatches": {k: _capped(v, 200) for k, v in sorted(failing.items())},
+            "inventory": {
+                item: {"source": source_total[item], "stored": stored_total[item]}
+                for item in tables.INVENTORY
+            },
+            "not_stored": sorted(tables.NOT_STORED),
+        }
+        print(f"{key}: {len(elements)} tables, round trip {exact}, html {html}")
+    missing: dict[str, list[str]] = {}
+    docx = [r for r in records if r["parser"] == "docx"]
+    for record in sorted(docx, key=lambda r: r["_id"]):
+        if not record["header_rows"]:
+            missing.setdefault(_header_miss(record), []).append(record["_id"])
+    report["header_missing"] = {
+        "tables": len(docx),
+        "without_header": sum(len(v) for v in missing.values()),
+        "categories": {k: {"total": len(v), "first": v[:2]} for k, v in sorted(missing.items())},
+    }
+    return report
+
+
 def _table_type(record: dict[str, Any]) -> str:
     """Sample stratum of a table record (a fixed, mechanical rule on its structure and title)."""
+    if not record["header_rows"] and record["parser"] == "docx" and not record["parent"]:
+        return "no header: " + _header_miss(record)
     title = record["title"].lower()
     heads = " ".join(c["text"] for c in record["cells"] if c["header"])
     if record["parent"]:
@@ -215,7 +324,6 @@ def cmd_check_tables(name: str) -> None:
                 "colspan_cells": sum(1 for r in mine for c in r["cells"] if c["colspan"] > 1),
                 "rowspan_cells": sum(1 for r in mine for c in r["cells"] if c["rowspan"] > 1),
                 "nested_tables": sum(1 for r in mine if r["parent"]),
-                "tiling": sum(1 for r in mine if r["tiles"]),
                 "bit_layouts": sum(1 for r in mine if r["layout"] == "bits"),
                 "header_rows_found": sum(1 for r in mine if r["header_rows"]),
             },
@@ -244,6 +352,9 @@ def cmd_check_tables(name: str) -> None:
         report["documents"][key] = result
         print(f"{key}: {len(top)} tables, passes {result['passes']}")
     _write_json(RESULTS / "sources" / f"{name}_table_check.json", report)
+    _write_json(
+        RESULTS / "sources" / f"{name}_table_fidelity.json", _fidelity(data / name, records)
+    )
     picks: dict[str, list[dict[str, Any]]] = {}
     for record in sorted(records, key=lambda r: hashlib.sha256(r["_id"].encode()).hexdigest()):
         group = picks.setdefault(_table_type(record), [])
@@ -253,6 +364,7 @@ def cmd_check_tables(name: str) -> None:
         ):
             group.append(record)
     sample = config["sample"]
+    children = {r["_id"]: r for r in records if r["parent"]}
     rows = []
     for kind, group in sorted(picks.items()):
         for record in group:
@@ -263,200 +375,13 @@ def cmd_check_tables(name: str) -> None:
                 "size": f"{record['n_rows']} x {record['n_cols']}",
                 "cells": [c for c in record["cells"] if c["row"] <= sample["rows"]],
                 "rendered": tables.render(record)[: sample["chars"]],
+                "html": tables.to_html(record, children)[: sample.get("html_chars", 1500)],
             }
             if record["_id"] in sample["include"]:
                 row["rendered_before"] = _before(record)[: sample["chars"]]
             rows.append(row)
     with (RESULTS / "sources" / f"{name}_table_sample.jsonl").open("w", encoding="utf-8") as out:
         out.writelines(json.dumps(row, ensure_ascii=False, sort_keys=True) + "\n" for row in rows)
-
-
-def _summary(values: list[float]) -> dict[str, float]:
-    ordered = sorted(values) or [0.0]
-    return {
-        "median": round(statistics.median(ordered), 1),
-        "p95": round(ordered[min(len(ordered) - 1, int(0.95 * len(ordered)))], 1),
-        "total": round(sum(ordered), 1),
-    }
-
-
-def _scores(rows: list[dict[str, Any]]) -> dict[str, Any]:
-    """Table-level Success@1/@5, MRR@10 and the answerable-from-unit rate of probe rows."""
-    n = len(rows) or 1
-    return {
-        "probes": len(rows),
-        "Success@1": round(sum(r["rank"] == 1 for r in rows) / n, 4),
-        "Success@5": round(sum(r["rank"] <= 5 for r in rows) / n, 4),
-        "MRR@10": round(sum(1 / r["rank"] for r in rows if r["rank"] <= 10) / n, 4),
-        "answerable": round(sum(r["answerable"] for r in rows) / n, 4),
-    }
-
-
-def cmd_eval_tables(name: str) -> None:
-    """Fixed table metrics of experiments/p2_table_extraction.yaml for the current
-    configuration (params ``tables``): structure, cell-lookup probes with BM25 over the
-    retrieval units, near-identical tables, cost and the locator round trip, by split."""
-    config = yaml.safe_load(PARAMS.read_text(encoding="utf-8"))["tables"]
-    data = Path("data") / name
-    records = _jsonl(data / "tables.jsonl")
-    summaries = json.loads((data / "source.json").read_text(encoding="utf-8"))["documents"]
-    check = json.loads((RESULTS / "sources" / f"{name}_table_check.json").read_text("utf-8"))
-    split_of = {d: s for s in ("dev", "held_out") for d in config["split"][s]}
-
-    def split(key: str) -> str:
-        return split_of.get(key, "extra_held_out")
-
-    titles = {c["_id"]: c["title"] for c in _jsonl(data / "corpus.jsonl")}
-    units = tables.units(records, config["unit"], titles)
-    owner = {unit: table for unit, table, _ in units}
-    text = {unit: body for unit, _, body in units}
-    found, skipped = tables.probes(records)
-    cap = config["probes_per_document"]
-    probes: list[dict[str, Any]] = []
-    for key in sorted({p["document"] for p in found}):
-        ours = [p for p in found if p["document"] == key]
-        probes += sorted(ours, key=lambda p: hashlib.sha256(p["qid"].encode()).hexdigest())[:cap]
-    twins = tables.near_duplicates(records, config["near_duplicate_share"])
-    corpus = {u: body for u, _, body in units}
-
-    def score(question: Callable[[dict[str, Any]], str]) -> list[dict[str, Any]]:
-        run = bm25.retrieve(corpus, {p["qid"]: question(p) for p in probes}, k=50, **config["bm25"])
-        rows = []
-        for probe in probes:
-            ranked = sorted(run.get(probe["qid"], {}).items(), key=lambda x: (-x[1], x[0]))
-            order: list[str] = []
-            for unit, _ in ranked:
-                if owner[unit] not in order:
-                    order.append(owner[unit])
-            rank = order.index(probe["table"]) + 1 if probe["table"] in order else 10**6
-            dups: dict[str, float] = twins.get(probe["table"], {})
-            dup_rank = min((order.index(t) + 1 for t in dups if t in order), default=10**6)
-            rows.append(
-                {
-                    **probe,
-                    "rank": rank,
-                    "top": order[0] if order else None,
-                    "answerable": bool(ranked) and tables.answerable(probe, text[ranked[0][0]]),
-                    "twin": bool(dups),
-                    "identical_twin": 1.0 in dups.values(),
-                    "twin_on_top": bool(order) and order[0] in dups,
-                    "gold_above_twin": rank < dup_rank,
-                }
-            )
-        return rows
-
-    rows = score(lambda p: p["text"])
-    # Correction C1 of the ledger: the same questions qualified with the document's address.
-    addressed = score(lambda p: f"TS {p['document'].replace('@', ' version ')} {p['text']}")
-
-    cost: dict[str, list[float]] = {}
-    for unit, table in owner.items():
-        cost.setdefault(table, []).append(len(text[unit]))
-    by_doc = {f"{d['spec']}@{d['version']}": d for d in summaries}
-    roundtrip: dict[str, list[bool]] = {}
-    for key, summary in sorted(by_doc.items()):
-        cells = [
-            (r, c)
-            for r in records
-            if f"{r['spec']}@{r['version']}" == key and r["parser"] == "docx"
-            for c in r["cells"]
-        ]
-        cells.sort(
-            key=lambda rc: hashlib.sha256(
-                f"{rc[0]['_id']}/r{rc[1]['row']}c{rc[1]['col']}".encode()
-            ).hexdigest()
-        )
-        chosen = cells[: config["roundtrip_cells"]]
-        if not chosen:
-            continue
-        file = chosen[0][0]["source"]["file"]
-        zipped = data / "raw" / summary["origin"].rsplit("/", 1)[1]
-        raw = (
-            zipfile.ZipFile(zipped).read(file)
-            if zipped.suffix == ".zip"
-            else (data / "raw" / "mirror" / file).read_bytes()
-        )
-        assert tables.sha256(raw) == chosen[0][0]["source"]["sha256"]
-        got = specdoc.read_cells(
-            io.BytesIO(raw), [(r["locator"]["table_index"], c["row"], c["col"]) for r, c in chosen]
-        )
-        roundtrip[key] = [g == c["text"] for g, (_, c) in zip(got, chosen, strict=True)]
-    report: dict[str, Any] = {
-        "config": config,
-        "skipped_probe_candidates": dict(sorted(skipped.items())),
-        "splits": {},
-    }
-    for name_ in ("dev", "held_out", "extra_held_out"):
-        mine = [r for r in records if split(f"{r['spec']}@{r['version']}") == name_]
-        docs = sorted({f"{r['spec']}@{r['version']}" for r in mine})
-        if not docs:
-            continue
-        probe_rows = [r for r in rows if split(r["document"]) == name_]
-        twin_rows = [r for r in probe_rows if r["twin"]]
-        qualified = [r for r in addressed if split(r["document"]) == name_]
-        qualified_twins = [r for r in qualified if r["twin"]]
-        trips = [t for d in docs for t in roundtrip.get(d, [])]
-        report["splits"][name_] = {
-            "documents": docs,
-            "structure": {
-                "tables": len(mine),
-                "tiles": round(sum(r["tiles"] for r in mine) / max(len(mine), 1), 4),
-                "header_found": round(
-                    sum(bool(r["header_rows"]) for r in mine) / max(len(mine), 1), 4
-                ),
-                "nested": sum(1 for r in mine if r["parent"]),
-                "captions_bound": all(
-                    check["documents"][d]["passes"]["captions_bound"] for d in docs
-                ),
-                "references_resolve": all(
-                    check["documents"][d]["passes"]["references_resolve"] for d in docs
-                ),
-                "lenient_captions_bound": not any(
-                    check["documents"][d]["binding_failures"]["total"] for d in docs
-                ),
-                "lenient_references_resolve": all(
-                    check["documents"][d]["references"]["lenient_share"]
-                    >= check["rule"]["min_reference_share"]
-                    for d in docs
-                ),
-                "reference_share": {d: check["documents"][d]["references"]["share"] for d in docs},
-                "not_tiling": _capped(
-                    [{"_id": r["_id"], **tables.faults(r)} for r in mine if not r["tiles"]], 20
-                ),
-            },
-            "probes": _scores(probe_rows),
-            "near_identical": {
-                **_scores(twin_rows),
-                "twin_on_top": round(
-                    sum(r["twin_on_top"] for r in twin_rows) / max(len(twin_rows), 1), 4
-                ),
-                "gold_above_twin": round(
-                    sum(r["gold_above_twin"] for r in twin_rows) / max(len(twin_rows), 1), 4
-                ),
-                "identical_twin": sum(r["identical_twin"] for r in twin_rows),
-            },
-            "addressed_probes": _scores(qualified),
-            "addressed_near_identical": {
-                **_scores(qualified_twins),
-                "gold_above_twin": round(
-                    sum(r["gold_above_twin"] for r in qualified_twins)
-                    / max(len(qualified_twins), 1),
-                    4,
-                ),
-            },
-            "cost": _summary([sum(cost[r["_id"]]) for r in mine if r["_id"] in cost]),
-            "roundtrip": round(sum(trips) / max(len(trips), 1), 4),
-            "failures": _capped(
-                [
-                    {k: r[k] for k in ("qid", "text", "rank", "top", "answerable")}
-                    for r in sorted(probe_rows, key=lambda r: r["qid"])
-                    if r["rank"] > 1 or not r["answerable"]
-                ],
-                25,
-            ),
-        }
-        print(f"{name_}: {report['splits'][name_]['probes']}")
-    _write_json(RESULTS / "sources" / f"{name}_table_eval.json", report)
 
 
 def cmd_manifest(run_id: str) -> None:
@@ -552,11 +477,13 @@ def cmd_status() -> None:
     for path in sorted((RESULTS / "sources").glob("*.json")):
         record = json.loads(path.read_text(encoding="utf-8"))
         if path.stem.endswith("_table_eval"):
-            dev = record["splits"].get("dev", {}).get("probes", {})
+            continue  # the p2 record; no stage writes it any more
+        if path.stem.endswith("_table_fidelity"):
+            passed = sum(doc["passes"] for doc in record["documents"].values())
             print(
-                f"table eval {path.stem}: dev MRR@10 {dev.get('MRR@10')},"
-                f" answerable {dev.get('answerable')}"
+                f"table fidelity {path.stem}: {passed} of {len(record['documents'])} documents pass"
             )
+            continue
         elif path.stem.endswith("_table_check"):
             passed = sum(all(doc["passes"].values()) for doc in record["documents"].values())
             print(f"table check {path.stem}: {passed} of {len(record['documents'])} documents pass")
@@ -596,7 +523,6 @@ def main(argv: list[str] | None = None) -> None:
             "fetch": cmd_fetch,
             "check-parse": cmd_check_parse,
             "check-tables": cmd_check_tables,
-            "eval-tables": cmd_eval_tables,
             "manifest": cmd_manifest,
             "retrieve": cmd_retrieve,
             "evaluate": cmd_evaluate,

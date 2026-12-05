@@ -13,7 +13,7 @@ params.yaml ──► dvc.yaml stages ──► results/<experiment>/
                                        results/sources/gsma_3gpp_parse_sample.jsonl (git)
                   check_tables         results/sources/nas_specs_table_check.json  (git)
                                        results/sources/nas_specs_table_sample.jsonl (git)
-                  eval_tables          results/sources/nas_specs_table_eval.json   (git)
+                                       results/sources/nas_specs_table_fidelity.json (git)
   runs:           manifest@<id>        manifest.json             (git)
                   retrieve@<id>        run.trec                  (DVC cache)
                                        metadata.yaml             (git)
@@ -28,10 +28,10 @@ the tuple: git commit, `dvc.lock`, and the files under `results/<experiment>/`.
 
 | Path | Responsibility | Used by |
 |---|---|---|
-| `src/info_retrieval/cli.py` | The `ir` command. One subcommand per stage (`fetch`, `check-parse`, `check-tables`, `eval-tables`, `manifest`, `retrieve`, `evaluate`), plus `status`. All file layout decisions live here. | `dvc.yaml`, people, agents |
+| `src/info_retrieval/cli.py` | The `ir` command. One subcommand per stage (`fetch`, `check-parse`, `check-tables`, `manifest`, `retrieve`, `evaluate`), plus `status`. All file layout decisions live here. | `dvc.yaml`, people, agents |
 | `src/info_retrieval/sources.py` | Download pinned source data (named files only) and convert it to the collection layout. Two kinds: `huggingface` (one converter function per dataset: `telco_dpr`, `gsma_3gpp`) and `tgpp` (3GPP specifications at explicit versions; a version the archive has only as `.doc` is parsed from the file listed under `mirror`: the GSMA/3GPP mirror's original `.docx` when it has one, its `raw.md` only when no `.docx` exists anywhere). Each document records its `origin` and an `audit` of the `.docx`. | `ir fetch` |
-| `src/info_retrieval/specdoc.py` | Parse one specification into clauses with addresses `<spec>@<version>#<clause>`: `parse` reads a `.docx` (headings: styles `Heading n` and 3GPP's `Hn`; text: runs, including those in smart tags, content controls, simple fields, hyperlinks and tracked insertions), `parse_markdown` a GSMA/3GPP `raw.md`; same record, `parser` says which. `audit` lists a `.docx`'s paragraph styles and any text `parse` leaves out. `compare` and `sample` check one parse against the other. `read_cell` reads one cell back from the file through its locator. | `sources.py`, `ir check-parse` |
-| `src/info_retrieval/tables.py` | Table records: grid cells with spans from `w:gridSpan`/`w:vMerge` (`from_docx`) or from pipe tables (`from_markdown`), nested tables, header and NOTE rows, caption binding (`bind`), the one retrieval rendering (`render`), and in-text references (`references`); the retrieval `units` of tables; and, for the table metrics, cell-lookup `probes`, `near_duplicates`, `faults` and `answerable`. Holds the `.docx` text primitive `text_of`. | `specdoc.py`, `ir check-tables`, `ir eval-tables` |
+| `src/info_retrieval/specdoc.py` | Parse one specification into clauses with addresses `<spec>@<version>#<clause>`: `parse` reads a `.docx` (headings: styles `Heading n` and 3GPP's `Hn`; text: runs, including those in smart tags, content controls, simple fields, hyperlinks and tracked insertions), `parse_markdown` a GSMA/3GPP `raw.md`; same record, `parser` says which. `audit` lists a `.docx`'s paragraph styles and any text `parse` leaves out. `compare` and `sample` check one parse against the other. `table_elements` lists a file's tables in `table_index` order; `read_cells` reads cells back from the file through their locators. | `sources.py`, `ir check-parse` |
+| `src/info_retrieval/tables.py` | Lossless table records: grid cells with spans (`from_docx`; `from_markdown` for pipe tables), each cell's paragraphs (`paragraph`: text, marks, objects, style), nested tables, header and NOTE rows, caption binding (`bind`), in-text references (`references`). Two views: `to_html` (lossless; `from_html` reads it back) and `render` (lossy, inside clause text). For the fidelity check, an independent XML reader (`source_cells`, `source_inventory`) and `stored_inventory`, `round_trip`. Holds the `.docx` text primitive `text_of`. | `specdoc.py`, `ir check-tables` |
 | `src/info_retrieval/collection.py` | Read collections (BEIR layout; the indexed text is the run's `fields` joined) and read/write TREC run files. | every stage |
 | `src/info_retrieval/hashing.py` | SHA-256 of files and JSON objects; build and verify a data manifest. | `ir manifest`, `ir retrieve` |
 | `src/info_retrieval/bm25.py` | BM25 retrieval (bm25s), optional Snowball stemming (PyStemmer). | `ir retrieve` |
@@ -59,10 +59,18 @@ the tuple: git commit, `dvc.lock`, and the files under `results/<experiment>/`.
   first heading), `label`, `kind` (`table`, `figure`, `uncaptioned`, `nested`), `title`,
   `n_rows`, `n_cols` (grid columns), `header_rows` (leading rows marked `tblHeader` or all in
   style TAH; row 1 of a bit layout), `layout` (`bits` when row 1 reads 8..1, else `grid`),
-  `absent` (grid positions a row declares empty with `w:gridBefore`/`w:gridAfter`), `tiles`
-  (cells and absent positions cover the grid exactly once), `notes` (full-width TAN cells), `cells`
-  (`row`, `col` 1-based top-left grid coordinates, `rowspan`, `colspan`, `header`, `text`; a
-  nested table stands in its cell's text as `[table~k]`), `parser`, `source`, `locator`.
+  `absent` (grid positions with no cell: declared by `w:gridBefore`/`w:gridAfter`, or left by a
+  row that ends early), `notes` (full-width TAN cells), `cells` (`row`, `col` 1-based top-left
+  grid coordinates, `rowspan`, `colspan`, `header`, `paragraphs`, `text`), `parser`, `source`,
+  `locator`. `paragraphs` is the canonical cell content, one entry per paragraph in order:
+  `text` (runs through smart tags, content controls, simple fields, hyperlinks and insertions;
+  deletions excluded; `w:br`/`w:cr` as `\n`, `w:tab` as `\t`, `w:noBreakHyphen` as U+2011,
+  `w:softHyphen` as U+00AD, `w:sym` as its character), optional `style` (TAH, TAL, TAC, TAN…),
+  `marks` (`[start, end, kind]`, kinds `sup`, `sub`, `strike`, `hidden`), `objects` (`at` an
+  offset in `text`; kinds `symbol` with its font, `image` / `embedded` with a name, `equation`
+  with its text, `footnote` / `endnote` with the note id); a nested table stands as
+  `{"table": "table~k"}`. `text` is the cell's paragraphs joined by newlines (a nested table as
+  `[table~k]`), kept for the lossy views. Bold and italic are not stored.
   Markdown records have every cell 1x1, `spans_known: false`, and `continuation` when the
   first row is empty (the converter splits a table at page breaks).
 - **Addresses and locators:** a cell is `<table address>/r<row>c<col>`. `source` is
@@ -72,30 +80,29 @@ the tuple: git commit, `dvc.lock`, and the files under `results/<experiment>/`.
   together) from its heading to the block before the next heading, and the heading's Word
   bookmarks. A table `locator` is `{block, table_index, caption_block, clause}`;
   `table_index` counts every `w:tbl` of the document in order, nested ones included, so
-  (sha256, table_index, row, col) reads a cell back (`specdoc.read_cell`). The Markdown path
+  (sha256, table_index, row, col) reads a cell back (`specdoc.read_cells`). The Markdown path
   uses `{line, lines}` and `{lines, caption_line}` (1-based lines of `raw.md`). A future viewer
   can render one spec@version to HTML with an anchor per clause, table and cell from these.
-- **Rendering:** a bit layout lists each row as `<octet label>: bits 8–5: <field>; bit 4: …`.
-  Every other table is a pipe grid in which a spanned cell's text is repeated in each grid
-  position it covers: every row then reads on its own, columns stay under their header, and
-  no cell is lost (the old rendering collapsed equal neighbours and lost spans).
+- **Views of a table:** the JSON record is canonical. `to_html` is the one lossless reading
+  form: `<table id>` with the record's other fields in `data-record`, `<caption>`, one `<tr>`
+  per grid row, `<th>`/`<td>` with `rowspan`/`colspan` and `id` = cell address, a `<p>` per
+  paragraph (class = style), `<br>`, `<sup>`/`<sub>`/`<s>`/`<span class="hidden">`, objects as
+  empty `<span class="object" data-object>`, nested tables in place; `from_html` gives back the
+  identical records. `render` is the LOSSY compact retrieval view used in clause text (spans
+  repeated, whitespace collapsed, marks and objects dropped): a bit layout as
+  `<octet label>: bits 8–5: <field>; bit 4: …`, any other table as a pipe grid.
 - **Table check:** `results/sources/nas_specs_table_check.json` holds per document the
   records by kind, bound captions, unbound Table captions, uncaptioned tables with their
   clause, duplicate labels, references and dangling ones, span and nesting counts, pass flags
   for `sources.nas_specs.table_check.rule`, and for documents in the mirror the table counts
   by clause where they differ. `_table_sample.jsonl` holds a few tables per type by eye.
-- **Table retrieval units** (`tables.units`, chosen in `experiments/p2_table_extraction.yaml`):
-  one unit per data row of a grid table, holding an address line
-  `TS <spec> version <version> clause <number> <clause title>`, the caption line, the header
-  rows and that row; a bit layout or a table without data rows is one unit; change-history
-  tables give none. Unit id `<table address>/r<row>`. `params.yaml` `tables.unit: table` is the
-  kept alternative (one unit per table). The address line is what separates copies of a table
-  across versions.
-- **Table metrics:** `results/sources/nas_specs_table_eval.json` holds, per split of
-  `params.yaml` `tables.split` (dev, held-out, extra held-out), structure fidelity, the
-  cell-lookup probe scores (table-level Success@1/@5, MRR@10, answerable-from-unit), the same
-  on probes whose table has a near-duplicate, rendered size and the locator round trip.
-  `experiments/p2_table_extraction.yaml` defines them and logs each change against them.
+- **Table fidelity:** `results/sources/nas_specs_table_fidelity.json`
+  (`experiments/p3_table_fidelity.yaml`) holds per .docx-parsed document every table read from
+  the XML by `source_cells` / `source_inventory` and compared with its record: inventory counts
+  source vs stored, the exact share of the grid-and-text round trip and of the HTML round trip,
+  mismatching table addresses by category, and the categories of tables without header rows.
+  `results/sources/nas_specs_table_eval.json` is the record of the retrieval experiment p2
+  (no stage writes it any more; its code is in git history).
 - **Parse check:** `results/sources/<source>_parse_check.json` holds, per spec@version in both
   parses, clause counts, matched and unmatched clause numbers (lists capped at 50; each
   unmatched clause with the matched clause before it, what the other parse has next, and

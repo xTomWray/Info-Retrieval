@@ -37,11 +37,10 @@ stages:
   check_tables:
     cmd: ir check-tables nas_specs
     deps:
-      - data/nas_specs/tables.jsonl
-      - data/nas_specs/corpus.jsonl
-      - data/nas_specs/source.json
+      - data/nas_specs
       - data/gsma_3gpp/tables.jsonl
       - src/info_retrieval/tables.py
+      - src/info_retrieval/specdoc.py
       - src/info_retrieval/cli.py
     params:
       - sources.nas_specs.table_check
@@ -50,21 +49,7 @@ stages:
           cache: false
       - results/sources/nas_specs_table_sample.jsonl:
           cache: false
-
-  # Fixed table metrics (experiments/p2_table_extraction.yaml) for the configuration in params.
-  eval_tables:
-    cmd: ir eval-tables nas_specs
-    deps:
-      - data/nas_specs
-      - results/sources/nas_specs_table_check.json
-      - src/info_retrieval/tables.py
-      - src/info_retrieval/specdoc.py
-      - src/info_retrieval/bm25.py
-      - src/info_retrieval/cli.py
-    params:
-      - tables
-    outs:
-      - results/sources/nas_specs_table_eval.json:
+      - results/sources/nas_specs_table_fidelity.json:
           cache: false
 
   manifest:

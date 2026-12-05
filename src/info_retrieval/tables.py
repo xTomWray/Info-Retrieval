@@ -1,22 +1,40 @@
-"""Tables of a 3GPP specification as structured records, and their retrieval text.
+"""Tables of a 3GPP specification as lossless structured records, and two views of them.
 
-A table record holds the grid of one ``w:tbl`` (or one Markdown pipe table): cells with grid
-coordinates and spans from ``w:gridSpan`` and ``w:vMerge``, header rows, NOTE rows, nested
-tables as child records, the bound caption, and a locator back into the original file.
-``render`` turns a record into retrieval text; it is the only place that decides layout.
+A table record holds the grid of one ``w:tbl``: cells with grid coordinates and spans from
+``w:gridSpan``, ``w:vMerge`` and ``w:gridBefore``/``w:gridAfter``, and for every cell its
+paragraphs (text with line breaks, tabs and symbols; superscript, subscript, strikethrough and
+hidden marks; placeholders for images, objects, equations and note references; the paragraph
+style), nested tables as child records, header and NOTE rows, the bound caption and a locator.
+``to_html`` is the lossless reading form (``from_html`` reads it back); ``render`` is the
+compact, lossy retrieval text used inside clause text. ``source_cells`` reads a table from the
+XML independently of the parser, for the fidelity check.
 """
 
 import hashlib
+import json
 import re
-from collections import Counter
+from html import escape
+from html.parser import HTMLParser
 from typing import Any
 
 Record = dict[str, Any]
 
 W = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
+M = "{http://schemas.openxmlformats.org/officeDocument/2006/math}"
 # Paragraph children whose runs are visible text. python-docx's paragraph.text reads only
 # w:r and w:hyperlink, and so drops e.g. "APN" held in a w:smartTag in 24.301 headings.
 TEXT_CONTAINERS = {"hyperlink", "smartTag", "sdt", "sdtContent", "ins", "fldSimple", "customXml"}
+CHARACTERS = {
+    "tab": "\t",
+    "ptab": "\t",
+    "br": "\n",
+    "cr": "\n",
+    "noBreakHyphen": "\u2011",
+    "softHyphen": "\u00ad",
+}
+OBJECTS = {"drawing": "image", "pict": "image", "object": "embedded", "AlternateContent": "image"}
+NOTES = {"footnoteReference": "footnote", "endnoteReference": "endnote"}
+MARK_TAGS = {"sup": "sup", "sub": "sub", "strike": "s", "hidden": "span"}
 # "Table 9.9.3.13.1: title" / "Figure 9.9.3.13.1: title". Bound by position, not by style:
 # 3GPP uses TH before a table and TF after a figure, but also TF and Normal (audit.tables).
 CAPTION = re.compile(r"^(Table|Figure)\s+([0-9A-Z][\w.\-]*\w)\s*:\s*(.*)$", re.DOTALL)
@@ -33,19 +51,92 @@ EXTERNAL_BEFORE = re.compile(
     r"T[SR]\s+\d+\.\d+\w*(?:\s*\[\w+\])?[,:]?\s*(?:clause\s+[\w.]+,?\s*)?$"
 )
 BITS = [str(b) for b in range(8, 0, -1)]
+ROWS = "./w:tr | ./w:sdt/w:sdtContent/w:tr | ./w:customXml/w:tr"
+CELLS = "./w:tc | ./w:sdt/w:sdtContent/w:tc | ./w:customXml/w:tc"
+
+
+def _local(element: Any) -> str:
+    return str(element.tag).rsplit("}", 1)[-1]
+
+
+def _items(element: Any) -> Any:
+    """Runs and equations of a paragraph in reading order, through text containers."""
+    for child in element:
+        tag = _local(child)
+        if child.tag in {f"{W}r", f"{M}oMath", f"{M}oMathPara"}:
+            yield child
+        elif child.tag.startswith(W) and tag in TEXT_CONTAINERS:
+            yield from _items(child)
+
+
+def _marks(run: Any) -> list[str]:
+    def on(name: str) -> bool:
+        found = run.find(f"{W}rPr/{W}{name}")
+        return found is not None and found.get(f"{W}val") not in {"0", "false"}
+
+    align = run.xpath("./w:rPr/w:vertAlign/@w:val")
+    kinds = {"superscript": ["sup"], "subscript": ["sub"]}.get(align[0] if align else "", [])
+    return kinds + ["strike"] * (on("strike") or on("dstrike")) + ["hidden"] * on("vanish")
+
+
+def paragraph(p: Any) -> Record:
+    """One paragraph: ``text``, and when present ``style``, ``marks`` ([start, end, kind],
+    kinds sup / sub / strike / hidden) and ``objects`` (``at`` an offset in ``text``)."""
+    text = ""
+    marks: list[list[Any]] = []
+    objects: list[Record] = []
+    for item in _items(p):
+        if item.tag != f"{W}r":
+            objects.append(
+                {
+                    "at": len(text),
+                    "kind": "equation",
+                    "text": "".join(t.text or "" for t in item.iter(f"{M}t")),
+                }
+            )
+            continue
+        start = len(text)
+        for part in item:
+            tag = _local(part)
+            if part.tag == f"{W}t":
+                text += part.text or ""
+            elif tag in CHARACTERS:
+                text += CHARACTERS[tag]
+            elif tag == "sym":
+                objects.append(
+                    {"at": len(text), "kind": "symbol", "font": part.get(f"{W}font", "")}
+                )
+                text += chr(int(part.get(f"{W}char", "0"), 16))
+            elif tag in OBJECTS:
+                names = part.xpath(
+                    ".//*[local-name()='docPr']/@name | .//*[local-name()='OLEObject']/@ProgID"
+                )
+                objects.append(
+                    {"at": len(text), "kind": OBJECTS[tag], "name": str(names[0]) if names else ""}
+                )
+            elif tag in NOTES:
+                objects.append({"at": len(text), "kind": NOTES[tag], "id": part.get(f"{W}id", "")})
+        for kind in _marks(item) if len(text) > start else []:
+            last = next((m for m in reversed(marks) if m[2] == kind), None)
+            if last and last[1] == start:
+                last[1] = len(text)
+            else:
+                marks.append([start, len(text), kind])
+    found: Record = {"text": text}
+    style = _style(p)
+    if style:
+        found["style"] = style
+    if marks:
+        found["marks"] = sorted(marks)
+    if objects:
+        found["objects"] = objects
+    return found
 
 
 def text_of(element: Any) -> str:
-    """Visible text of a paragraph (or container): its runs, including runs inside smart tags,
-    content controls, simple fields, hyperlinks and tracked insertions; deletions excluded."""
-    parts = []
-    for child in element:
-        tag = child.tag.removeprefix(W)
-        if tag == "r":
-            parts.append(child.text)
-        elif tag in TEXT_CONTAINERS:
-            parts.append(text_of(child))
-    return "".join(parts)
+    """Visible text of a paragraph: its runs (through smart tags, content controls, simple
+    fields, hyperlinks and tracked insertions; deletions excluded), breaks, tabs, symbols."""
+    return str(paragraph(element)["text"])
 
 
 def _style(paragraph: Any) -> str:
@@ -55,18 +146,16 @@ def _style(paragraph: Any) -> str:
 
 def _cells(tbl: Any) -> tuple[list[Record], int, int, list[list[int]]]:
     """Grid cells of one table (1-based, top-left of a span), rows, grid columns, and the grid
-    positions a row declares absent with ``w:gridBefore`` / ``w:gridAfter``."""
+    positions without a cell: declared by ``w:gridBefore`` / ``w:gridAfter`` or left by a row
+    that ends early (Word shows them empty)."""
     cells: list[Record] = []
-    absent: list[list[int]] = []
+    covered: set[tuple[int, int]] = set()
     above: dict[int, Record] = {}
-    rows = tbl.findall(f"{W}tr")
+    rows = tbl.xpath(ROWS)
     n_cols = len(tbl.findall(f"{W}tblGrid/{W}gridCol"))
     for r, tr in enumerate(rows, 1):
-        before = int((tr.xpath("./w:trPr/w:gridBefore/@w:val") or [0])[0])
-        after = int((tr.xpath("./w:trPr/w:gridAfter/@w:val") or [0])[0])
-        absent += [[r, k] for k in range(1, before + 1)]
-        col = 1 + before
-        for tc in tr.xpath("./w:tc | ./w:sdt/w:sdtContent/w:tc | ./w:customXml/w:tc"):
+        col = 1 + int((tr.xpath("./w:trPr/w:gridBefore/@w:val") or [0])[0])
+        for tc in tr.xpath(CELLS):
             span = int((tc.xpath("./w:tcPr/w:gridSpan/@w:val") or [1])[0])
             merge = tc.xpath("./w:tcPr/w:vMerge")
             if merge and merge[0].get(f"{W}val") in (None, "continue") and col in above:
@@ -74,29 +163,35 @@ def _cells(tbl: Any) -> tuple[list[Record], int, int, list[list[int]]]:
             else:
                 above[col] = {"row": r, "col": col, "rowspan": 1, "colspan": span, "tc": tc}
                 cells.append(above[col])
+            covered |= {(r, k) for k in range(col, col + span)}
             col += span
-        absent += [[r, k] for k in range(col, col + after)]
+        after = int((tr.xpath("./w:trPr/w:gridAfter/@w:val") or [0])[0])
         n_cols = max(n_cols, col - 1 + after)
+    absent = [
+        [r, k]
+        for r in range(1, len(rows) + 1)
+        for k in range(1, n_cols + 1)
+        if (r, k) not in covered
+    ]
     return cells, len(rows), n_cols, absent
 
 
-def cell_text(tc: Any) -> str:
-    """Text of one cell: its paragraphs, and ``[table~k]`` where its k-th nested table stands
-    (that table's address is the cell address followed by ``/table~k``)."""
-    lines = []
-    for child in tc:
-        if child.tag == f"{W}p":
-            lines.append(text_of(child).strip())
-        elif child.tag == f"{W}tbl":
-            lines.append(f"[table~{sum(1 for x in lines if x.startswith('[table~')) + 1}]")
-    return "\n".join(line for line in lines if line)
+def cell_content(tc: Any) -> list[Record]:
+    """The paragraphs of a cell in order; a nested table stands as ``{"table": "table~k"}``."""
+    found: list[Record] = []
+    nested = 0
+    for child in tc.xpath("./w:p | ./w:tbl | ./w:sdt/w:sdtContent/w:p | ./w:customXml/w:p"):
+        if child.tag == f"{W}tbl":
+            nested += 1
+            found.append({"table": f"table~{nested}"})
+        else:
+            found.append(paragraph(child))
+    return found
 
 
-def tiles(cells: list[Record], n_rows: int, n_cols: int, absent: list[list[int]]) -> bool:
-    """True if the cells and the declared-absent positions cover the n_rows x n_cols grid
-    once each: no gaps, no overlaps."""
-    found = faults({"cells": cells, "n_rows": n_rows, "n_cols": n_cols, "absent": absent})
-    return not any(found.values())
+def cell_text(paragraphs: list[Record]) -> str:
+    """Plain text of a cell: its paragraphs joined by newlines, a nested table as ``[table~k]``."""
+    return "\n".join(p["text"] if "text" in p else f"[{p['table']}]" for p in paragraphs)
 
 
 def from_docx(tbl: Any, address: str, base: Record, index: dict[Any, int]) -> list[Record]:
@@ -109,15 +204,15 @@ def from_docx(tbl: Any, address: str, base: Record, index: dict[Any, int]) -> li
             nested = {**base, "label": None, "kind": "nested", "title": "", "parent": address}
             nested["locator"] = {**base["locator"], "table_index": index[inner]}
             children += from_docx(inner, child, nested, index)
-        cell["text"] = cell_text(cell["tc"])
-        styles = {_style(p) for p in cell["tc"].iter(f"{W}p") if text_of(p).strip()}
-        cell["styles"] = sorted(styles)
+        cell["paragraphs"] = cell_content(cell["tc"])
+        cell["text"] = cell_text(cell["paragraphs"])
+        cell["styles"] = sorted(
+            {p.get("style", "") for p in cell["paragraphs"] if p.get("text", "").strip()}
+        )
     first = {c["col"]: c["text"] for c in cells if c["row"] == 1}
     bits = [first.get(k, "") for k in range(1, 9)] == BITS
     header_rows = 1 if bits else 0
-    marked = {
-        r for r, tr in enumerate(tbl.findall(f"{W}tr"), 1) if tr.xpath("./w:trPr/w:tblHeader")
-    }
+    marked = {r for r, tr in enumerate(tbl.xpath(ROWS), 1) if tr.xpath("./w:trPr/w:tblHeader")}
     while not bits and header_rows < n_rows:
         row = [c for c in cells if c["row"] == header_rows + 1]
         if not row or not (
@@ -135,7 +230,6 @@ def from_docx(tbl: Any, address: str, base: Record, index: dict[Any, int]) -> li
         "n_cols": n_cols,
         "header_rows": header_rows,
         "layout": "bits" if bits else "grid",
-        "tiles": tiles(cells, n_rows, n_cols, absent),
         "absent": absent,
         "notes": notes,
         "cells": [
@@ -145,6 +239,7 @@ def from_docx(tbl: Any, address: str, base: Record, index: dict[Any, int]) -> li
                 "rowspan": c["rowspan"],
                 "colspan": c["colspan"],
                 "header": c["row"] <= header_rows,
+                "paragraphs": c["paragraphs"],
                 "text": c["text"],
             }
             for c in cells
@@ -247,18 +342,25 @@ def from_markdown(rows: list[list[str]], base: Record) -> Record:
             "rowspan": 1,
             "colspan": 1,
             "header": r == 1 and not continuation,
+            "paragraphs": [{"text": t}],
             "text": t,
         }
         for r, row in enumerate(body, 1)
         for k, t in enumerate(row, 1)
     ]
+    covered = {(c["row"], c["col"]) for c in cells}
     return {
         **base,
         "n_rows": len(body),
         "n_cols": n_cols,
         "header_rows": 0 if continuation else 1,
         "layout": "grid",
-        "tiles": tiles(cells, len(body), n_cols, []),
+        "absent": [
+            [r, k]
+            for r in range(1, len(body) + 1)
+            for k in range(1, n_cols + 1)
+            if (r, k) not in covered
+        ],
         "spans_known": False,
         "continuation": continuation,
         "notes": [c["text"] for c in cells if c["col"] == 1 and c["text"].startswith("NOTE")],
@@ -280,154 +382,295 @@ def references(text: str) -> list[str]:
     return [m.group(1) for m in reference_matches(text)]
 
 
-def sha256(data: bytes) -> str:
-    return hashlib.sha256(data).hexdigest()
+def _content(p: Record) -> str:
+    """HTML of one paragraph's text: marks as sup/sub/s/span.hidden, objects as empty spans."""
+    text, marks, objects = p["text"], p.get("marks", []), p.get("objects", [])
+    cuts = sorted(
+        {0, len(text), *(m[0] for m in marks), *(m[1] for m in marks), *(o["at"] for o in objects)}
+    )
+    out = []
+    for a, b in zip(cuts, [*cuts[1:], None], strict=True):
+        out += [
+            f"<span class=\"object\" data-object='{escape(json.dumps(o, sort_keys=True))}'></span>"
+            for o in objects
+            if o["at"] == a
+        ]
+        if b is None:
+            break
+        kinds = [k for k in MARK_TAGS if any(m[0] <= a and b <= m[1] and m[2] == k for m in marks)]
+        piece = escape(text[a:b], quote=False).replace("\n", "<br>")
+        opened = "".join(
+            f"<{MARK_TAGS[k]}{' class="hidden"' if k == 'hidden' else ''}>" for k in kinds
+        )
+        closed = "".join(f"</{MARK_TAGS[k]}>" for k in reversed(kinds))
+        out.append(opened + piece + closed)
+    return "".join(out)
 
 
-def faults(record: Record) -> dict[str, int]:
-    """Grid positions covered by no cell and not declared absent (gaps), covered more than
-    once (overlaps), or covered outside the grid (outside)."""
-    seen: Counter[tuple[int, int]] = Counter((r, k) for r, k in record.get("absent", []))
+def _class(style: str) -> str:
+    return f' class="{escape(style)}"' if style else ""
+
+
+def to_html(record: Record, children: dict[str, Record]) -> str:
+    """Lossless HTML of a table record: <caption>, one <tr> per grid row, <th>/<td> with
+    rowspan/colspan and ``id`` = cell address, a <p> per paragraph (class = paragraph style),
+    nested tables in place; the record's other fields in ``data-record``."""
+    meta = escape(json.dumps({k: v for k, v in record.items() if k != "cells"}, sort_keys=True))
+    parts = [f"<table id=\"{escape(record['_id'])}\" data-record='{meta}'>"]
+    if record["kind"] in {"table", "figure"}:
+        head = f"{record['kind'].capitalize()} {record['label']}: {record['title']}"
+        parts.append(f"<caption>{escape(head)}</caption>")
+    for r in range(1, record["n_rows"] + 1):
+        parts.append("<tr>")
+        for c in sorted((c for c in record["cells"] if c["row"] == r), key=lambda c: c["col"]):
+            tag = "th" if c["header"] else "td"
+            address = f"{record['_id']}/r{c['row']}c{c['col']}"
+            body = "".join(
+                to_html(children[f"{address}/{p['table']}"], children)
+                if "table" in p
+                else f"<p{_class(p.get('style', ''))}>{_content(p)}</p>"
+                for p in c["paragraphs"]
+            )
+            parts.append(
+                f'<{tag} id="{escape(address)}" data-row="{c["row"]}" data-col="{c["col"]}"'
+                f' rowspan="{c["rowspan"]}" colspan="{c["colspan"]}">{body}</{tag}>'
+            )
+        parts.append("</tr>")
+    return "".join([*parts, "</table>"])
+
+
+class _Reader(HTMLParser):
+    """Reads ``to_html`` output back into records (outer first, then nested in order)."""
+
+    def __init__(self) -> None:
+        super().__init__(convert_charrefs=True)
+        self.records: list[Record] = []
+        self.stack: list[Record] = []
+        self.cells: list[Record] = []
+        self.paragraph: Record | None = None
+        self.open: list[str] = []
+        self.starts: dict[str, int] = {}
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        found = dict(attrs)
+        if tag == "table":
+            record = {**json.loads(found["data-record"] or "{}"), "cells": []}
+            if self.cells:
+                self.cells[-1]["paragraphs"].append({"table": record["_id"].rsplit("/", 1)[1]})
+            self.records.append(record)
+            self.stack.append(record)
+        elif tag in {"td", "th"}:
+            cell: Record = {k: int(found[f"data-{k}"] or 0) for k in ("row", "col")}
+            cell |= {k: int(found[k] or 1) for k in ("rowspan", "colspan")}
+            cell |= {"header": tag == "th", "paragraphs": []}
+            self.stack[-1]["cells"].append(cell)
+            self.cells.append(cell)
+        elif tag == "p":
+            self.paragraph = {"text": ""} | (
+                {"style": found["class"]} if found.get("class") else {}
+            )
+            self.cells[-1]["paragraphs"].append(self.paragraph)
+        elif tag == "br" and self.paragraph is not None:
+            self.paragraph["text"] += "\n"
+        elif tag == "span" and found.get("class") == "object" and self.paragraph is not None:
+            obj = json.loads(found["data-object"] or "{}")
+            self.paragraph.setdefault("objects", []).append(obj)
+        elif self.paragraph is not None and tag in {"sup", "sub", "s", "span"}:
+            kind = {"sup": "sup", "sub": "sub", "s": "strike", "span": "hidden"}[tag]
+            self.open.append(kind)
+            self.starts[kind] = len(self.paragraph["text"])
+
+    def handle_endtag(self, tag: str) -> None:
+        if tag == "table":
+            self.stack.pop()
+        elif tag in {"td", "th"}:
+            cell = self.cells.pop()
+            cell["text"] = cell_text(cell["paragraphs"])
+        elif tag == "p" and self.paragraph is not None:
+            if "marks" in self.paragraph:
+                self.paragraph["marks"].sort()
+            self.paragraph = None
+        elif self.paragraph is not None and tag in {"sup", "sub", "s", "span"} and self.open:
+            kind = self.open.pop()
+            start, end = self.starts.pop(kind), len(self.paragraph["text"])
+            marks = self.paragraph.setdefault("marks", [])
+            last = next((m for m in reversed(marks) if m[2] == kind), None)
+            if last and last[1] == start:
+                last[1] = end
+            elif end > start:
+                marks.append([start, end, kind])
+
+    def handle_data(self, data: str) -> None:
+        if self.paragraph is not None:
+            self.paragraph["text"] += data
+
+
+def from_html(text: str) -> list[Record]:
+    reader = _Reader()
+    reader.feed(text)
+    return reader.records
+
+
+def source_cells(tbl: Any) -> dict[tuple[int, int], tuple[int, int, list[str]]]:
+    """Read a table from the XML without the parser: every grid position -> (row, col of the
+    cell that covers it, that cell's paragraph texts). Text is every w:t, w:tab, w:br/w:cr,
+    w:noBreakHyphen, w:softHyphen and w:sym under the paragraph, outside nested tables,
+    deletions, moved-from text and text boxes."""
+    found: dict[tuple[int, int], tuple[int, int, list[str]]] = {}
+    origin: dict[int, tuple[int, int, list[str]]] = {}
+    skip = {f"{W}del", f"{W}moveFrom", f"{W}txbxContent", f"{W}tbl"}
+    for r, tr in enumerate(tbl.xpath(ROWS), 1):
+        col = 1 + int((tr.xpath("./w:trPr/w:gridBefore/@w:val") or [0])[0])
+        for tc in tr.xpath(CELLS):
+            span = int((tc.xpath("./w:tcPr/w:gridSpan/@w:val") or [1])[0])
+            merge = tc.xpath("./w:tcPr/w:vMerge")
+            if not (merge and merge[0].get(f"{W}val") in (None, "continue") and col in origin):
+                texts = [_plain(p, skip) for p in tc.iter(f"{W}p") if not _within(p, tc, skip)]
+                origin[col] = (r, col, texts)
+            for k in range(col, col + span):
+                found[(r, k)] = origin[col]
+            col += span
+    return found
+
+
+def _within(element: Any, stop: Any, tags: set[str]) -> bool:
+    """True if an ancestor of ``element`` below ``stop`` has one of ``tags``."""
+    parent = element.getparent()
+    while parent is not None and parent is not stop:
+        if parent.tag in tags:
+            return True
+        parent = parent.getparent()
+    return False
+
+
+def _plain(p: Any, skip: set[str]) -> str:
+    out = []
+    for e in p.iter():
+        if _within(e, p, skip):
+            continue
+        tag = _local(e)
+        if e.tag == f"{W}t":
+            out.append(e.text or "")
+        elif e.tag.startswith(W) and tag in CHARACTERS:
+            out.append(CHARACTERS[tag])
+        elif e.tag == f"{W}sym":
+            out.append(chr(int(e.get(f"{W}char", "0"), 16)))
+    return "".join(out)
+
+
+def _continues(tc: Any) -> bool:
+    merge = tc.xpath("./w:tcPr/w:vMerge")
+    return bool(merge) and merge[0].get(f"{W}val") in (None, "continue")
+
+
+def _own(tbl: Any) -> list[Any]:
+    """Elements of a table outside its nested tables and text boxes, in document order."""
+    return [e for e in tbl.iter() if not _within(e, tbl, {f"{W}tbl"}) and e is not tbl]
+
+
+def source_inventory(tbl: Any) -> dict[str, int]:
+    """Counts of what one w:tbl holds, read from the XML (nested tables are counted in their
+    own records): cells, paragraphs, breaks, tabs, special characters, marked characters,
+    non-text content, note references, header and note styles, tracked and hidden text."""
+    own = _own(tbl)
+    count: dict[str, int] = dict.fromkeys(INVENTORY, 0)
+    boxed = {f"{W}txbxContent"}
+    merged = [tc for tc in own if tc.tag == f"{W}tc" and _continues(tc)]
+    for tc in merged:  # a vertically merged cell's own paragraphs: Word shows the first cell's
+        count["merged_away_paragraphs"] += len(tc.findall(f"{W}p"))
+        count["merged_away_chars"] += sum(len(_plain(p, set())) for p in tc.findall(f"{W}p"))
+    hidden = {id(p) for tc in merged for p in tc.findall(f"{W}p")}
+    for e in own:
+        tag, inside_box = _local(e), _within(e, tbl, boxed)
+        if e.tag == f"{W}p" and id(e) not in hidden:
+            key = "text_box_paragraphs" if inside_box else "paragraphs"
+            count[key] += 1
+            count["TAH_paragraphs"] += _style(e) == "TAH" and not inside_box
+            count["TAN_paragraphs"] += _style(e) == "TAN" and not inside_box
+        if inside_box or _within(e, tbl, {f"{W}del", f"{W}moveFrom"}):
+            continue
+        if e.tag.startswith(W) and tag in CHARACTERS:
+            count[{"ptab": "tab", "cr": "br"}.get(tag, tag)] += 1
+        elif e.tag == f"{W}sym":
+            count["sym"] += 1
+        elif e.tag == f"{W}t":
+            count["nbsp"] += (e.text or "").count("\u00a0")
+        elif e.tag == f"{W}r":
+            n = len(_plain(e, set()))
+            for kind in _marks(e):
+                count[f"{kind}_chars"] += n
+            count["bold_runs"] += e.find(f"{W}rPr/{W}b") is not None
+            count["italic_runs"] += e.find(f"{W}rPr/{W}i") is not None
+            for part in e:
+                if _local(part) in OBJECTS:
+                    count[OBJECTS[_local(part)]] += 1
+                elif _local(part) in NOTES:
+                    count[NOTES[_local(part)]] += 1
+        elif e.tag == f"{M}oMathPara" or (
+            e.tag == f"{M}oMath" and not _within(e, tbl, {f"{M}oMathPara"})
+        ):
+            count["equation"] += 1
+        elif e.tag == f"{W}ins":
+            count["insertions"] += 1
+        elif tag in {"tblHeader"} and e.tag.startswith(W):
+            count["header_rows_marked"] += 1
+    count["deletions"] = sum(1 for e in own if e.tag in {f"{W}del", f"{W}moveFrom"})
+    count["cells"] = len(_cells(tbl)[0])
+    return count
+
+
+INVENTORY = [
+    *["cells", "paragraphs", "text_box_paragraphs", "br", "tab", "noBreakHyphen", "softHyphen"],
+    *["sym", "nbsp", "sup_chars", "sub_chars", "strike_chars", "hidden_chars", "image"],
+    *["embedded", "equation", "footnote", "endnote", "TAH_paragraphs", "TAN_paragraphs"],
+    *["header_rows_marked", "bold_runs", "italic_runs", "insertions", "deletions"],
+    *["merged_away_paragraphs", "merged_away_chars"],
+]
+# Counted in the source but deliberately not stored (or stored as their effect only).
+# merged_away_paragraphs: the empty paragraph every vMerge continuation cell holds; any text in
+# such a cell (merged_away_chars, which must stay 0) would be lost and is a mismatch.
+NOT_STORED = {"bold_runs", "italic_runs", "insertions", "deletions", "header_rows_marked"}
+NOT_STORED |= {"merged_away_paragraphs"}
+
+
+def stored_inventory(record: Record) -> dict[str, int]:
+    """The same counts as ``source_inventory``, from a stored record."""
+    count: dict[str, int] = dict.fromkeys(INVENTORY, 0)
+    count["cells"] = len(record["cells"])
+    for cell in record["cells"]:
+        for p in cell.get("paragraphs", []):
+            if "table" in p:
+                continue
+            text = p["text"]
+            count["paragraphs"] += 1
+            count["br"] += text.count("\n")
+            count["tab"] += text.count("\t")
+            count["noBreakHyphen"] += text.count("\u2011")
+            count["softHyphen"] += text.count("\u00ad")
+            count["nbsp"] += text.count("\u00a0")
+            count["TAH_paragraphs"] += p.get("style") == "TAH"
+            count["TAN_paragraphs"] += p.get("style") == "TAN"
+            for start, end, kind in p.get("marks", []):
+                count[f"{kind}_chars"] += end - start
+            for obj in p.get("objects", []):
+                count["sym" if obj["kind"] == "symbol" else obj["kind"]] += 1
+    return count
+
+
+def round_trip(tbl: Any, record: Record) -> list[str]:
+    """Categories in which the stored record differs from the XML read by ``source_cells``:
+    ``grid`` (shape or which cell covers each position) and ``text`` (paragraph texts)."""
+    source = source_cells(tbl)
+    rebuilt: dict[tuple[int, int], tuple[int, int, list[str]]] = {}
     for c in record["cells"]:
+        texts = [p["text"] for p in c.get("paragraphs", []) if "text" in p]
         for r in range(c["row"], c["row"] + c["rowspan"]):
             for k in range(c["col"], c["col"] + c["colspan"]):
-                seen[(r, k)] += 1
-    inside = {
-        (r, k) for r in range(1, record["n_rows"] + 1) for k in range(1, record["n_cols"] + 1)
-    }
-    return {
-        "gaps": len(inside - set(seen)),
-        "overlaps": sum(1 for n in seen.values() if n > 1),
-        "outside": len(set(seen) - inside),
-    }
+                rebuilt[(r, k)] = (c["row"], c["col"], texts)
+    grid = {k: v[:2] for k, v in source.items()} != {k: v[:2] for k, v in rebuilt.items()}
+    text = {v[:2]: v[2] for v in source.values()} != {v[:2]: v[2] for v in rebuilt.values()}
+    return ["grid"] * grid + ["text"] * text
 
 
-def units(records: list[Record], unit: str, titles: dict[str, str]) -> list[tuple[str, str, str]]:
-    """Retrieval units (unit id, table id, text), chosen in experiments/p2_table_extraction.yaml.
-
-    Every unit starts with its address "TS <spec> version <version> clause <number> <clause
-    title>" (``titles``: clause address -> title), so copies of a table in other versions
-    differ. ``unit: row`` (chosen) gives one unit per data row of a grid table: address,
-    caption line, header rows and that row; a bit layout or a table without data rows stays
-    one unit. ``unit: table`` (the alternative) gives one unit per table. Tables of a
-    change-history clause (title ending "Change history") give no unit."""
-    found = []
-    for record in records:
-        title = titles.get(record["clause"], "")
-        if title.casefold().endswith("change history"):
-            continue
-        clause = record["clause"].split("#", 1)[1]
-        address = f"TS {record['spec']} version {record['version']} clause {clause} {title}"
-        lines = [address, *render(record).split("\n")]
-        head = lines[: 2 + record["header_rows"]]
-        if unit != "row" or record["layout"] != "grid" or len(lines) <= len(head):
-            found.append((record["_id"], record["_id"], "\n".join(lines)))
-            continue
-        for r, line in enumerate(lines[len(head) :], record["header_rows"] + 1):
-            found.append((f"{record['_id']}/r{r}", record["_id"], "\n".join([*head, line])))
-    return found
-
-
-def _norm(text: str) -> str:
-    return " ".join(text.split()).casefold()
-
-
-def _header(record: Record, col: int) -> str:
-    """Text of the header cells above grid column ``col``, top to bottom, repeats dropped."""
-    parts: list[str] = []
-    for c in sorted(record["cells"], key=lambda c: c["row"]):
-        if c["header"] and c["col"] <= col < c["col"] + c["colspan"]:
-            text = " ".join(c["text"].split())
-            if text and text not in parts:
-                parts.append(text)
-    return " ".join(parts)
-
-
-def probes(records: list[Record]) -> tuple[list[Record], Counter[str]]:
-    """Cell-lookup questions "<row key> <column header>" with gold (table, cell address).
-
-    A table qualifies if it has a header row, a grid layout and data rows; the key is the text
-    of column 1. A candidate is skipped (and counted) if its key is empty or repeated in the
-    table, its header is empty, the value is empty, or the grid position is covered by a span
-    starting elsewhere."""
-    found: list[Record] = []
-    skipped: Counter[str] = Counter()
-    for record in records:
-        if not record["header_rows"] or record["layout"] != "grid" or record["n_cols"] < 2:
-            continue
-        origin = {(c["row"], c["col"]): c for c in record["cells"]}
-        cover = {}
-        for c in record["cells"]:
-            for r in range(c["row"], c["row"] + c["rowspan"]):
-                for k in range(c["col"], c["col"] + c["colspan"]):
-                    cover[(r, k)] = c
-        rows = range(record["header_rows"] + 1, record["n_rows"] + 1)
-        keys = Counter(_norm(cover[(r, 1)]["text"]) for r in rows if (r, 1) in cover)
-        for r in rows:
-            key = " ".join(cover[(r, 1)]["text"].split()) if (r, 1) in cover else ""
-            for k in range(2, record["n_cols"] + 1):
-                cell, header = origin.get((r, k)), _header(record, k)
-                reason = (
-                    "empty key"
-                    if not key
-                    else "repeated key"
-                    if keys[_norm(key)] > 1
-                    else "empty header"
-                    if not header
-                    else "spanned position"
-                    if cell is None
-                    else "empty value"
-                    if not cell["text"].strip()
-                    else ""
-                )
-                if reason:
-                    skipped[reason] += 1
-                    continue
-                assert cell is not None
-                found.append(
-                    {
-                        "qid": f"{record['_id']}/r{r}c{k}",
-                        "text": f"{key} {header}",
-                        "table": record["_id"],
-                        "document": f"{record['spec']}@{record['version']}",
-                        "key": key,
-                        "header": header,
-                        "value": " ".join(cell["text"].split()),
-                    }
-                )
-    return found, skipped
-
-
-def near_duplicates(records: list[Record], threshold: float) -> dict[str, dict[str, float]]:
-    """Tables of the same spec, in another clause or version, with the same header row text and
-    at least ``threshold`` of grid positions holding identical cell text."""
-    groups: dict[tuple[str, str], list[Record]] = {}
-    for r in records:
-        if r["header_rows"]:
-            heads = "|".join(_header(r, k) for k in range(1, r["n_cols"] + 1))
-            groups.setdefault((r["spec"], heads), []).append(r)
-    cells = {
-        r["_id"]: {(c["row"], c["col"]): _norm(c["text"]) for c in r["cells"]} for r in records
-    }
-    found: dict[str, dict[str, float]] = {}
-    for group in groups.values():
-        for i, a in enumerate(group):
-            for b in group[i + 1 :]:
-                if (a["clause"].split("#")[1], a["version"]) == (
-                    b["clause"].split("#")[1],
-                    b["version"],
-                ):
-                    continue
-                x, y = cells[a["_id"]], cells[b["_id"]]
-                same = sum(1 for p, t in x.items() if y.get(p) == t)
-                share = round(same / max(len(x), len(y), 1), 4)
-                if share >= threshold:
-                    found.setdefault(a["_id"], {})[b["_id"]] = share
-                    found.setdefault(b["_id"], {})[a["_id"]] = share
-    return found
-
-
-def answerable(probe: Record, text: str) -> bool:
-    """True if the unit text holds the probe's value, column header and row key."""
-    unit = _norm(text)
-    return all(_norm(probe[k]) in unit for k in ("value", "header", "key"))
+def sha256(data: bytes) -> str:
+    return hashlib.sha256(data).hexdigest()

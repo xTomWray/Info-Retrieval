@@ -211,17 +211,21 @@ def parse(source: Path | IO[bytes], spec: str, version: str, file: str = "") -> 
     return Parsed(out.done(len(blocks) - 1), records, unbound)
 
 
+def table_elements(source: Path | IO[bytes]) -> list[Any]:
+    """Every ``w:tbl`` of a .docx in document order, nested ones included (``table_index``)."""
+    data = source.read_bytes() if isinstance(source, Path) else source.read()
+    return list(Document(io.BytesIO(data)).element.body.iter(f"{W}tbl"))
+
+
 def read_cells(source: Path | IO[bytes], cells: list[tuple[int, int, int]]) -> list[str]:
     """Texts of cells given as (table_index, row, col) grid coordinates of a .docx, read from
-    the file alone (the locator round trip): ``table_index`` counts every ``w:tbl`` in order."""
-    data = source.read_bytes() if isinstance(source, Path) else source.read()
-    found = list(Document(io.BytesIO(data)).element.body.iter(f"{W}tbl"))
+    the file alone (the locator round trip)."""
+    found = table_elements(source)
     texts = []
     for table_index, row, col in cells:
         grid = tables._cells(found[table_index])[0]
-        texts.append(
-            tables.cell_text(next(c["tc"] for c in grid if (c["row"], c["col"]) == (row, col)))
-        )
+        tc = next(c["tc"] for c in grid if (c["row"], c["col"]) == (row, col))
+        texts.append(tables.cell_text(tables.cell_content(tc)))
     return texts
 
 
