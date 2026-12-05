@@ -42,10 +42,59 @@
             "toc 6 (outline None)": 41,
             "toc 7 (outline None)": 23,
             "toc 8 (outline None)": 5
+          },
+          "tables": {
+            "caption_neighbours": {
+              "Heading 8 / text || none": 1,
+              "NO / NOTE || TF / Figure": 4,
+              "Normal / Table || Heading 4 / text": 1,
+              "Normal / text || Normal / Figure": 1,
+              "Normal / text || TF / Figure": 71,
+              "TF / Figure || TF / Figure": 49,
+              "TH / Table || Heading 1 / text": 1,
+              "TH / Table || Heading 2 / text": 8,
+              "TH / Table || Heading 3 / text": 22,
+              "TH / Table || Heading 4 / text": 94,
+              "TH / Table || Heading 8 / text": 2,
+              "TH / Table || NO / NOTE": 3,
+              "TH / Table || Normal / text": 3,
+              "TH / Table || TH / Table": 4,
+              "none || table": 1,
+              "table || TT / text": 1
+            },
+            "first_row_styles": {
+              "Guidance": 1,
+              "Normal": 32,
+              "TAC": 1016,
+              "TAH": 346,
+              "TAL": 473,
+              "TAN": 1,
+              "ZA": 1
+            },
+            "grid_span": 2241,
+            "header_rows_marked": 6,
+            "nested": 1,
+            "other_row_styles": {
+              "FP": 18,
+              "LD": 1,
+              "Normal": 56,
+              "TAC": 7657,
+              "TAH": 265,
+              "TAL": 6648,
+              "TAN": 71,
+              "ZB": 1,
+              "ZT": 5,
+              "ZU": 1,
+              "ZV": 1,
+              "toc 3": 1346
+            },
+            "top_level": 266,
+            "v_merge_continue": 84,
+            "v_merge_restart": 56
           }
         }
       },
-      "characters": 1354049,
+      "characters": 1692543,
       "clauses": 862,
       "empty_clauses": 170,
       "files": [
@@ -55,8 +104,19 @@
       "other_files": [],
       "parser": "docx",
       "repeated_numbers": 0,
+      "sha256": {
+        "24501-f70.docx": "a121dab3a7e729b30492832ec4508652e0601a1b2ae10a9df83bfdb0fd3b3fcc"
+      },
       "spec": "24.501",
+      "table_records": 267,
       "tables": 264,
+      "unbound_table_captions": [
+        {
+          "block": 7871,
+          "clause": "24.501@15.7.0#9.12.1",
+          "label": "9.12.1.1"
+        }
+      ],
       "version": "15.7.0"
     },
     {
@@ -100,10 +160,59 @@
             "toc 6 (outline None)": 43,
             "toc 7 (outline None)": 23,
             "toc 8 (outline None)": 6
+          },
+          "tables": {
+            "caption_neighbours": {
+              "Heading 8 / text || none": 1,
+              "NO / NOTE || TF / Figure": 5,
+              "Normal / Table || Heading 4 / text": 1,
+              "Normal / text || Normal / Figure": 1,
+              "Normal / text || TF / Figure": 92,
+              "TF / Figure || TF / Figure": 58,
+              "TH / Table || Heading 1 / text": 1,
+              "TH / Table || Heading 2 / text": 9,
+              "TH / Table || Heading 3 / text": 24,
+              "TH / Table || Heading 4 / text": 118,
+              "TH / Table || Heading 8 / text": 1,
+              "TH / Table || NO / NOTE": 5,
+              "TH / Table || Normal / text": 4,
+              "TH / Table || TH / Table": 3,
+              "none || table": 1,
+              "table || TT / text": 1
+            },
+            "first_row_styles": {
+              "Guidance": 1,
+              "Normal": 32,
+              "TAC": 1269,
+              "TAH": 376,
+              "TAL": 620,
+              "TAN": 2,
+              "ZA": 1
+            },
+            "grid_span": 5911,
+            "header_rows_marked": 6,
+            "nested": 6,
+            "other_row_styles": {
+              "FP": 18,
+              "LD": 7,
+              "Normal": 68,
+              "TAC": 12848,
+              "TAH": 331,
+              "TAL": 11812,
+              "TAN": 123,
+              "ZB": 1,
+              "ZT": 5,
+              "ZU": 1,
+              "ZV": 1,
+              "toc 3": 3000
+            },
+            "top_level": 325,
+            "v_merge_continue": 107,
+            "v_merge_restart": 67
           }
         }
       },
-      "characters": 2281214,
+      "characters": 2991441,
       "clauses": 1087,
       "empty_clauses": 214,
       "files": [
@@ -113,8 +222,19 @@
       "other_files": [],
       "parser": "docx",
       "repeated_numbers": 0,
+      "sha256": {
+        "24501-gf0.docx": "bb3d368f1c28f24a580ac2a66c69d98f2339bef69447731c963e2458f6f010db"
+      },
       "spec": "24.501",
+      "table_records": 331,
       "tables": 323,
+      "unbound_table_captions": [
+        {
+          "block": 11883,
+          "clause": "24.501@16.15.0#9.12.1",
+          "label": "9.12.1.1"
+        }
+      ],
       "version": "16.15.0"
     },
     {
@@ -161,10 +281,63 @@
             "toc 6 (outline None)": 20,
             "toc 7 (outline None)": 23,
             "toc 8 (outline None)": 6
+          },
+          "tables": {
+            "caption_neighbours": {
+              "Heading 8 / text || none": 1,
+              "NO / NOTE || TF / Figure": 4,
+              "Normal / Table || Heading 4 / text": 2,
+              "Normal / text || TF / Figure": 122,
+              "Normal / text || TH / Figure": 1,
+              "TF / Figure || TF / Figure": 95,
+              "TF / Table || Heading 4 / text": 1,
+              "TF / Table || table": 1,
+              "TH / Table || Heading 1 / text": 3,
+              "TH / Table || Heading 2 / text": 13,
+              "TH / Table || Heading 3 / text": 23,
+              "TH / Table || Heading 4 / text": 146,
+              "TH / Table || NO / NOTE": 8,
+              "TH / Table || Normal / text": 5,
+              "TH / Table || TH / Table": 4,
+              "TH / Table || table": 5,
+              "none || table": 1,
+              "table || TF / Figure": 6,
+              "table || TT / text": 1
+            },
+            "first_row_styles": {
+              "Guidance": 1,
+              "Normal": 60,
+              "TAC": 1853,
+              "TAH": 430,
+              "TAL": 752,
+              "TAN": 2,
+              "ZA": 1
+            },
+            "grid_span": 6724,
+            "header_rows_marked": 6,
+            "nested": 14,
+            "other_row_styles": {
+              "FP": 126,
+              "Guidance": 7,
+              "LD": 3,
+              "Normal": 344,
+              "TAC": 19043,
+              "TAH": 520,
+              "TAL": 18806,
+              "TAN": 174,
+              "ZB": 1,
+              "ZT": 5,
+              "ZU": 1,
+              "ZV": 1,
+              "toc 3": 4179
+            },
+            "top_level": 442,
+            "v_merge_continue": 129,
+            "v_merge_restart": 80
           }
         }
       },
-      "characters": 3135672,
+      "characters": 4160312,
       "clauses": 1268,
       "empty_clauses": 241,
       "files": [
@@ -174,8 +347,19 @@
       "other_files": [],
       "parser": "docx",
       "repeated_numbers": 1,
+      "sha256": {
+        "24501-hi1.docx": "a9d8c0c8c7901e8d246320a5714e651a1b13caee519f6bc099a0798579a03cb1"
+      },
       "spec": "24.501",
+      "table_records": 456,
       "tables": 440,
+      "unbound_table_captions": [
+        {
+          "block": 14927,
+          "clause": "24.501@17.18.1#9.12.1",
+          "label": "9.12.1.1"
+        }
+      ],
       "version": "17.18.1"
     },
     {
@@ -222,10 +406,71 @@
             "toc 6 (outline None)": 19,
             "toc 7 (outline None)": 23,
             "toc 8 (outline None)": 6
+          },
+          "tables": {
+            "caption_neighbours": {
+              "B1 / text || TF / Figure": 1,
+              "NO / NOTE || TF / Figure": 5,
+              "Normal / Figure || Normal / Figure": 5,
+              "Normal / Table || Heading 4 / text": 5,
+              "Normal / text || Normal / Figure": 3,
+              "Normal / text || TF / Figure": 140,
+              "Normal / text || TH / Figure": 1,
+              "TF / Figure || NF / NOTE": 2,
+              "TF / Figure || Normal / Figure": 1,
+              "TF / Figure || TF / Figure": 134,
+              "TF / Table || Heading 4 / text": 2,
+              "TF / Table || table": 2,
+              "TH / Table || Heading 1 / text": 3,
+              "TH / Table || Heading 2 / text": 16,
+              "TH / Table || Heading 3 / text": 21,
+              "TH / Table || Heading 4 / text": 163,
+              "TH / Table || Heading 5 / text": 1,
+              "TH / Table || NO / NOTE": 10,
+              "TH / Table || Normal / Table": 1,
+              "TH / Table || Normal / text": 4,
+              "TH / Table || TH / Table": 5,
+              "TH / Table || table": 6,
+              "none || table": 1,
+              "table || TF / Figure": 8,
+              "table || TT / text": 1
+            },
+            "first_row_styles": {
+              "Guidance": 1,
+              "Normal": 165,
+              "TAC": 2343,
+              "TAH": 436,
+              "TAL": 868,
+              "TAN": 2,
+              "ZA": 1
+            },
+            "grid_span": 5396,
+            "header_rows_marked": 6,
+            "nested": 11,
+            "other_row_styles": {
+              "Default": 1,
+              "FP": 126,
+              "Guidance": 7,
+              "LD": 3,
+              "Normal": 1364,
+              "TAC": 22370,
+              "TAH": 578,
+              "TAL": 24918,
+              "TAN": 200,
+              "TAR": 1,
+              "ZB": 1,
+              "ZT": 5,
+              "ZU": 1,
+              "ZV": 1,
+              "toc 3": 5214
+            },
+            "top_level": 544,
+            "v_merge_continue": 144,
+            "v_merge_restart": 95
           }
         }
       },
-      "characters": 3840445,
+      "characters": 4762065,
       "clauses": 1373,
       "empty_clauses": 246,
       "files": [
@@ -235,8 +480,19 @@
       "other_files": [],
       "parser": "docx",
       "repeated_numbers": 1,
+      "sha256": {
+        "24501-id0.docx": "f8bb6e035d515e798d4c535010e70bdaabd88aac02af55615a4dcf38005bb033"
+      },
       "spec": "24.501",
+      "table_records": 555,
       "tables": 542,
+      "unbound_table_captions": [
+        {
+          "block": 17744,
+          "clause": "24.501@18.13.0#9.12.1",
+          "label": "9.12.1.1"
+        }
+      ],
       "version": "18.13.0"
     },
     {
@@ -283,10 +539,65 @@
             "toc 6 (outline None)": 19,
             "toc 7 (outline None)": 23,
             "toc 8 (outline None)": 6
+          },
+          "tables": {
+            "caption_neighbours": {
+              "B1 / text || TF / Figure": 1,
+              "Heading 8 / text || none": 1,
+              "NO / NOTE || TF / Figure": 5,
+              "Normal / text || TF / Figure": 143,
+              "Normal / text || TH / Figure": 1,
+              "TF / Figure || NF / NOTE": 2,
+              "TF / Figure || TF / Figure": 141,
+              "TH / Table || Heading 1 / text": 3,
+              "TH / Table || Heading 2 / text": 16,
+              "TH / Table || Heading 3 / text": 21,
+              "TH / Table || Heading 4 / text": 170,
+              "TH / Table || Heading 5 / text": 1,
+              "TH / Table || NO / NOTE": 10,
+              "TH / Table || Normal / text": 4,
+              "TH / Table || TH / Table": 7,
+              "TH / Table || table": 8,
+              "none || table": 1,
+              "table || TF / Figure": 8,
+              "table || TT / text": 1
+            },
+            "first_row_styles": {
+              "Guidance": 1,
+              "Normal": 40,
+              "TAC": 2461,
+              "TAH": 436,
+              "TAL": 875,
+              "TAN": 2,
+              "ZA": 1
+            },
+            "grid_span": 5403,
+            "header_rows_marked": 6,
+            "nested": 11,
+            "other_row_styles": {
+              "Default": 1,
+              "FP": 126,
+              "Guidance": 7,
+              "LD": 3,
+              "Normal": 84,
+              "TAC": 30321,
+              "TAH": 455,
+              "TAL": 19649,
+              "TAN": 201,
+              "TAR": 3918,
+              "ZB": 1,
+              "ZT": 5,
+              "ZU": 1,
+              "ZV": 1,
+              "toc 3": 14
+            },
+            "top_level": 544,
+            "v_merge_continue": 144,
+            "v_merge_restart": 95
           }
         }
       },
-      "characters": 3834521,
+      "characters": 4754712,
       "clauses": 1373,
       "empty_clauses": 246,
       "files": [
@@ -296,8 +607,19 @@
       "other_files": [],
       "parser": "docx",
       "repeated_numbers": 1,
+      "sha256": {
+        "24501-ie0.docx": "69fea453ed28e30d987140639ce698ee6acd90832ae1f9b8095d51727ee366d3"
+      },
       "spec": "24.501",
+      "table_records": 555,
       "tables": 542,
+      "unbound_table_captions": [
+        {
+          "block": 17916,
+          "clause": "24.501@18.14.0#9.12.1",
+          "label": "9.12.1.1"
+        }
+      ],
       "version": "18.14.0"
     },
     {
@@ -305,7 +627,9 @@
         "original/Rel-15/24_series/24301-f80.docx": {
           "deep_numbered_styles": {
             "Heading 5 (outline 4)": 2,
-            "Heading 6 (outline 5)": 31
+            "Heading 6 (outline 5)": 31,
+            "TOC 5 (outline None)": 2,
+            "TOC 6 (outline None)": 31
           },
           "skipped_text": {},
           "styles": {
@@ -316,6 +640,7 @@
             "B4 (outline None)": 32,
             "EW (outline None)": 120,
             "EX (outline None)": 84,
+            "FP (outline None)": 34,
             "Heading 1 (outline 0)": 19,
             "Heading 2 (outline 1)": 50,
             "Heading 3 (outline 2)": 161,
@@ -325,14 +650,72 @@
             "Heading 8 (outline 7)": 7,
             "NF (outline None)": 13,
             "NO (outline None)": 242,
-            "Normal (outline None)": 2264,
+            "Normal (outline None)": 2266,
             "TF (outline None)": 120,
             "TH (outline None)": 146,
-            "TT (outline 0)": 2
+            "TOC 1 (outline None)": 19,
+            "TOC 2 (outline None)": 50,
+            "TOC 3 (outline None)": 161,
+            "TOC 4 (outline None)": 567,
+            "TOC 5 (outline None)": 111,
+            "TOC 6 (outline None)": 31,
+            "TOC 8 (outline None)": 7,
+            "TT (outline 0)": 2,
+            "ZA (outline None)": 2,
+            "ZB (outline None)": 2,
+            "ZT (outline None)": 8
+          },
+          "tables": {
+            "caption_neighbours": {
+              "Heading 8 / text || table": 1,
+              "NO / NOTE || TF / Figure": 1,
+              "Normal / text || NF / NOTE": 1,
+              "Normal / text || TF / Figure": 65,
+              "TF / Figure || TF / Figure": 5,
+              "TH / Table || B1 / text": 3,
+              "TH / Table || Heading 1 / text": 1,
+              "TH / Table || Heading 2 / text": 3,
+              "TH / Table || Heading 3 / text": 21,
+              "TH / Table || Heading 4 / text": 106,
+              "TH / Table || Heading 5 / text": 1,
+              "TH / Table || Heading 8 / text": 1,
+              "TH / Table || NO / NOTE": 4,
+              "TH / Table || Normal / text": 3,
+              "TH / Table || TH / Table": 2,
+              "TH / Table || table": 1,
+              "table || TF / Figure": 1,
+              "table || none": 1
+            },
+            "first_row_styles": {
+              "Normal": 6,
+              "TAC": 581,
+              "TAH": 420,
+              "TAL": 631,
+              "TAN": 1,
+              "TH": 18
+            },
+            "grid_span": 1561,
+            "header_rows_marked": 1,
+            "nested": 0,
+            "other_row_styles": {
+              "Editor's Note": 8,
+              "FP": 39,
+              "LD": 5,
+              "Normal": 59,
+              "PL": 1,
+              "TAC": 8187,
+              "TAH": 191,
+              "TAL": 15087,
+              "TAN": 50,
+              "TAR": 359
+            },
+            "top_level": 221,
+            "v_merge_continue": 128,
+            "v_merge_restart": 59
           }
         }
       },
-      "characters": 1522784,
+      "characters": 1717510,
       "clauses": 946,
       "empty_clauses": 143,
       "files": [
@@ -344,8 +727,13 @@
       ],
       "parser": "docx",
       "repeated_numbers": 0,
+      "sha256": {
+        "original/Rel-15/24_series/24301-f80.docx": "85d71e70a3248696e2a212db85cfb4b0e9a19a8406b78f3705c0123a2bf62973"
+      },
       "spec": "24.301",
+      "table_records": 221,
       "tables": 221,
+      "unbound_table_captions": [],
       "version": "15.8.0"
     },
     {
@@ -353,7 +741,9 @@
         "original/Rel-16/24_series/24301-g90.docx": {
           "deep_numbered_styles": {
             "Heading 5 (outline 4)": 3,
-            "Heading 6 (outline 5)": 31
+            "Heading 6 (outline 5)": 31,
+            "TOC 5 (outline None)": 3,
+            "TOC 6 (outline None)": 31
           },
           "skipped_text": {},
           "styles": {
@@ -363,6 +753,7 @@
             "B4 (outline None)": 35,
             "EW (outline None)": 125,
             "EX (outline None)": 101,
+            "FP (outline None)": 34,
             "Heading 1 (outline 0)": 19,
             "Heading 2 (outline 1)": 50,
             "Heading 3 (outline 2)": 167,
@@ -372,14 +763,73 @@
             "Heading 8 (outline 7)": 7,
             "NF (outline None)": 13,
             "NO (outline None)": 273,
-            "Normal (outline None)": 2469,
+            "Normal (outline None)": 2471,
             "TF (outline None)": 127,
             "TH (outline None)": 150,
-            "TT (outline 0)": 2
+            "TOC 1 (outline None)": 19,
+            "TOC 2 (outline None)": 50,
+            "TOC 3 (outline None)": 167,
+            "TOC 4 (outline None)": 598,
+            "TOC 5 (outline None)": 115,
+            "TOC 6 (outline None)": 31,
+            "TOC 8 (outline None)": 7,
+            "TT (outline 0)": 2,
+            "ZA (outline None)": 2,
+            "ZB (outline None)": 2,
+            "ZT (outline None)": 8
+          },
+          "tables": {
+            "caption_neighbours": {
+              "Heading 8 / text || table": 1,
+              "NO / NOTE || TF / Figure": 1,
+              "Normal / text || NF / NOTE": 1,
+              "Normal / text || TF / Figure": 70,
+              "TF / Figure || TF / Figure": 6,
+              "TF / Table || Heading 3 / text": 1,
+              "TH / Table || B1 / text": 3,
+              "TH / Table || Heading 1 / text": 1,
+              "TH / Table || Heading 2 / text": 3,
+              "TH / Table || Heading 3 / text": 20,
+              "TH / Table || Heading 4 / text": 111,
+              "TH / Table || Heading 5 / text": 1,
+              "TH / Table || Heading 8 / text": 1,
+              "TH / Table || NO / NOTE": 4,
+              "TH / Table || Normal / text": 3,
+              "TH / Table || TH / Table": 2,
+              "TH / Table || table": 1,
+              "table || TF / Figure": 1,
+              "table || none": 1
+            },
+            "first_row_styles": {
+              "Normal": 6,
+              "TAC": 626,
+              "TAH": 420,
+              "TAL": 644,
+              "TAN": 3,
+              "TH": 18
+            },
+            "grid_span": 1764,
+            "header_rows_marked": 1,
+            "nested": 0,
+            "other_row_styles": {
+              "Editor's Note": 8,
+              "FP": 39,
+              "LD": 5,
+              "Normal": 64,
+              "PL": 1,
+              "TAC": 9609,
+              "TAH": 326,
+              "TAL": 15680,
+              "TAN": 52,
+              "TAR": 488
+            },
+            "top_level": 232,
+            "v_merge_continue": 129,
+            "v_merge_restart": 61
           }
         }
       },
-      "characters": 1691379,
+      "characters": 1909340,
       "clauses": 987,
       "empty_clauses": 144,
       "files": [
@@ -391,8 +841,13 @@
       ],
       "parser": "docx",
       "repeated_numbers": 0,
+      "sha256": {
+        "original/Rel-16/24_series/24301-g90.docx": "857fe3571f597bfeb13902007941ea8398f704882ac5467aa34d322e560960c4"
+      },
       "spec": "24.301",
+      "table_records": 232,
       "tables": 232,
+      "unbound_table_captions": [],
       "version": "16.9.0"
     },
     {
@@ -432,10 +887,67 @@
             "toc 5 (outline None)": 115,
             "toc 6 (outline None)": 31,
             "toc 8 (outline None)": 7
+          },
+          "tables": {
+            "caption_neighbours": {
+              "Heading 8 / text || table": 1,
+              "NO / NOTE || TF / Figure": 1,
+              "Normal / text || NF / NOTE": 1,
+              "Normal / text || TF / Figure": 74,
+              "TF / Figure || TF / Figure": 7,
+              "TF / Table || Heading 4 / text": 2,
+              "TH / Table || B1 / text": 3,
+              "TH / Table || Heading 1 / text": 1,
+              "TH / Table || Heading 2 / text": 3,
+              "TH / Table || Heading 3 / text": 21,
+              "TH / Table || Heading 4 / text": 113,
+              "TH / Table || Heading 5 / text": 1,
+              "TH / Table || Heading 8 / text": 1,
+              "TH / Table || NO / NOTE": 4,
+              "TH / Table || Normal / text": 3,
+              "TH / Table || TH / Table": 2,
+              "TH / Table || table": 1,
+              "none || table": 1,
+              "table || TF / Figure": 1,
+              "table || TT / text": 1,
+              "table || none": 1
+            },
+            "first_row_styles": {
+              "Guidance": 1,
+              "Normal": 7,
+              "TAC": 674,
+              "TAH": 420,
+              "TAL": 655,
+              "TAN": 3,
+              "TH": 18,
+              "ZA": 1
+            },
+            "grid_span": 11996,
+            "header_rows_marked": 33,
+            "nested": 0,
+            "other_row_styles": {
+              "Editor's Note": 8,
+              "FP": 48,
+              "LD": 3,
+              "Normal": 77,
+              "PL": 1,
+              "TAC": 10562,
+              "TAH": 334,
+              "TAL": 17350,
+              "TAN": 66,
+              "TAR": 488,
+              "ZB": 1,
+              "ZT": 5,
+              "ZU": 1,
+              "ZV": 1
+            },
+            "top_level": 243,
+            "v_merge_continue": 131,
+            "v_merge_restart": 61
           }
         }
       },
-      "characters": 1855011,
+      "characters": 2352748,
       "clauses": 1035,
       "empty_clauses": 149,
       "files": [
@@ -445,8 +957,13 @@
       "other_files": [],
       "parser": "docx",
       "repeated_numbers": 0,
+      "sha256": {
+        "24301-hc0.docx": "9b545594cb269662c76f95bd3cd08f5c9dd2ea4ce5f7127a62b4d411ebfcf9fc"
+      },
       "spec": "24.301",
+      "table_records": 243,
       "tables": 241,
+      "unbound_table_captions": [],
       "version": "17.12.0"
     },
     {
@@ -486,10 +1003,66 @@
             "toc 5 (outline None)": 115,
             "toc 6 (outline None)": 31,
             "toc 8 (outline None)": 7
+          },
+          "tables": {
+            "caption_neighbours": {
+              "Heading 8 / text || table": 1,
+              "NO / NOTE || TF / Figure": 1,
+              "Normal / text || NF / NOTE": 1,
+              "Normal / text || TF / Figure": 79,
+              "TF / Figure || TF / Figure": 7,
+              "TF / Table || Heading 4 / text": 2,
+              "TH / Table || B1 / text": 3,
+              "TH / Table || Heading 1 / text": 1,
+              "TH / Table || Heading 2 / text": 3,
+              "TH / Table || Heading 3 / text": 21,
+              "TH / Table || Heading 4 / text": 119,
+              "TH / Table || Heading 5 / text": 1,
+              "TH / Table || Heading 8 / text": 1,
+              "TH / Table || NO / NOTE": 4,
+              "TH / Table || Normal / text": 2,
+              "TH / Table || TH / Table": 2,
+              "TH / Table || table": 1,
+              "none || table": 1,
+              "table || TF / Figure": 1,
+              "table || TT / text": 1,
+              "table || none": 1
+            },
+            "first_row_styles": {
+              "Guidance": 1,
+              "Normal": 8,
+              "TAC": 718,
+              "TAH": 420,
+              "TAL": 668,
+              "TAN": 3,
+              "TH": 18,
+              "ZA": 1
+            },
+            "grid_span": 2450,
+            "header_rows_marked": 33,
+            "nested": 0,
+            "other_row_styles": {
+              "Editor's Note": 8,
+              "FP": 57,
+              "LD": 4,
+              "Normal": 73,
+              "PL": 1,
+              "TAC": 7111,
+              "TAH": 353,
+              "TAL": 22860,
+              "TAN": 68,
+              "ZB": 1,
+              "ZT": 5,
+              "ZU": 1,
+              "ZV": 1
+            },
+            "top_level": 253,
+            "v_merge_continue": 149,
+            "v_merge_restart": 61
           }
         }
       },
-      "characters": 1945867,
+      "characters": 2231455,
       "clauses": 1048,
       "empty_clauses": 148,
       "files": [
@@ -499,11 +1072,17 @@
       "other_files": [],
       "parser": "docx",
       "repeated_numbers": 0,
+      "sha256": {
+        "24301-i90.docx": "6d30654ab390162bb8c1ff7c7ceee4eba9261fa4227643038d14022964fbb3f2"
+      },
       "spec": "24.301",
+      "table_records": 253,
       "tables": 251,
+      "unbound_table_captions": [],
       "version": "18.9.0"
     }
   ],
   "kind": "tgpp",
-  "manifest sha256": "0aef2127edd3709e7a22cd2647c7e460e505815ee75a8603bf4feb56d60e80ff"
+  "manifest sha256": "2fae410147c797ffe20fcb58e513d59193c0897b8b03cfb15d10fb4bbb05cfa3",
+  "tables": 3113
 }

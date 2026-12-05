@@ -1,0 +1,1198 @@
+{
+  "documents": {
+    "24.301@15.8.0": {
+      "html_exact": 1.0,
+      "inventory": {
+        "TAH_paragraphs": {
+          "source": 611,
+          "stored": 611
+        },
+        "TAN_paragraphs": {
+          "source": 51,
+          "stored": 51
+        },
+        "bold_runs": {
+          "source": 36,
+          "stored": 0
+        },
+        "br": {
+          "source": 193,
+          "stored": 193
+        },
+        "cells": {
+          "source": 23663,
+          "stored": 23663
+        },
+        "deletions": {
+          "source": 0,
+          "stored": 0
+        },
+        "embedded": {
+          "source": 0,
+          "stored": 0
+        },
+        "endnote": {
+          "source": 0,
+          "stored": 0
+        },
+        "equation": {
+          "source": 0,
+          "stored": 0
+        },
+        "footnote": {
+          "source": 0,
+          "stored": 0
+        },
+        "header_rows_marked": {
+          "source": 1,
+          "stored": 0
+        },
+        "hidden_chars": {
+          "source": 0,
+          "stored": 0
+        },
+        "image": {
+          "source": 0,
+          "stored": 0
+        },
+        "insertions": {
+          "source": 0,
+          "stored": 0
+        },
+        "italic_runs": {
+          "source": 3,
+          "stored": 0
+        },
+        "merged_away_chars": {
+          "source": 0,
+          "stored": 0
+        },
+        "merged_away_paragraphs": {
+          "source": 128,
+          "stored": 0
+        },
+        "nbsp": {
+          "source": 522,
+          "stored": 522
+        },
+        "noBreakHyphen": {
+          "source": 53,
+          "stored": 53
+        },
+        "paragraphs": {
+          "source": 25515,
+          "stored": 25515
+        },
+        "softHyphen": {
+          "source": 0,
+          "stored": 0
+        },
+        "strike_chars": {
+          "source": 0,
+          "stored": 0
+        },
+        "sub_chars": {
+          "source": 76,
+          "stored": 76
+        },
+        "sup_chars": {
+          "source": 14,
+          "stored": 14
+        },
+        "sym": {
+          "source": 0,
+          "stored": 0
+        },
+        "tab": {
+          "source": 310,
+          "stored": 310
+        },
+        "text_box_paragraphs": {
+          "source": 0,
+          "stored": 0
+        }
+      },
+      "mismatches": {},
+      "not_stored": [
+        "bold_runs",
+        "deletions",
+        "header_rows_marked",
+        "insertions",
+        "italic_runs",
+        "merged_away_paragraphs"
+      ],
+      "passes": true,
+      "round_trip_exact": 1.0,
+      "tables": 221
+    },
+    "24.301@16.9.0": {
+      "html_exact": 1.0,
+      "inventory": {
+        "TAH_paragraphs": {
+          "source": 746,
+          "stored": 746
+        },
+        "TAN_paragraphs": {
+          "source": 55,
+          "stored": 55
+        },
+        "bold_runs": {
+          "source": 141,
+          "stored": 0
+        },
+        "br": {
+          "source": 194,
+          "stored": 194
+        },
+        "cells": {
+          "source": 25927,
+          "stored": 25927
+        },
+        "deletions": {
+          "source": 0,
+          "stored": 0
+        },
+        "embedded": {
+          "source": 0,
+          "stored": 0
+        },
+        "endnote": {
+          "source": 0,
+          "stored": 0
+        },
+        "equation": {
+          "source": 0,
+          "stored": 0
+        },
+        "footnote": {
+          "source": 0,
+          "stored": 0
+        },
+        "header_rows_marked": {
+          "source": 1,
+          "stored": 0
+        },
+        "hidden_chars": {
+          "source": 0,
+          "stored": 0
+        },
+        "image": {
+          "source": 0,
+          "stored": 0
+        },
+        "insertions": {
+          "source": 0,
+          "stored": 0
+        },
+        "italic_runs": {
+          "source": 3,
+          "stored": 0
+        },
+        "merged_away_chars": {
+          "source": 0,
+          "stored": 0
+        },
+        "merged_away_paragraphs": {
+          "source": 129,
+          "stored": 0
+        },
+        "nbsp": {
+          "source": 570,
+          "stored": 570
+        },
+        "noBreakHyphen": {
+          "source": 53,
+          "stored": 53
+        },
+        "paragraphs": {
+          "source": 27860,
+          "stored": 27860
+        },
+        "softHyphen": {
+          "source": 0,
+          "stored": 0
+        },
+        "strike_chars": {
+          "source": 0,
+          "stored": 0
+        },
+        "sub_chars": {
+          "source": 82,
+          "stored": 82
+        },
+        "sup_chars": {
+          "source": 14,
+          "stored": 14
+        },
+        "sym": {
+          "source": 0,
+          "stored": 0
+        },
+        "tab": {
+          "source": 318,
+          "stored": 318
+        },
+        "text_box_paragraphs": {
+          "source": 0,
+          "stored": 0
+        }
+      },
+      "mismatches": {},
+      "not_stored": [
+        "bold_runs",
+        "deletions",
+        "header_rows_marked",
+        "insertions",
+        "italic_runs",
+        "merged_away_paragraphs"
+      ],
+      "passes": true,
+      "round_trip_exact": 1.0,
+      "tables": 232
+    },
+    "24.301@17.12.0": {
+      "html_exact": 1.0,
+      "inventory": {
+        "TAH_paragraphs": {
+          "source": 754,
+          "stored": 754
+        },
+        "TAN_paragraphs": {
+          "source": 69,
+          "stored": 69
+        },
+        "bold_runs": {
+          "source": 145,
+          "stored": 0
+        },
+        "br": {
+          "source": 202,
+          "stored": 202
+        },
+        "cells": {
+          "source": 28523,
+          "stored": 28523
+        },
+        "deletions": {
+          "source": 0,
+          "stored": 0
+        },
+        "embedded": {
+          "source": 0,
+          "stored": 0
+        },
+        "endnote": {
+          "source": 0,
+          "stored": 0
+        },
+        "equation": {
+          "source": 0,
+          "stored": 0
+        },
+        "footnote": {
+          "source": 0,
+          "stored": 0
+        },
+        "header_rows_marked": {
+          "source": 33,
+          "stored": 0
+        },
+        "hidden_chars": {
+          "source": 0,
+          "stored": 0
+        },
+        "image": {
+          "source": 2,
+          "stored": 2
+        },
+        "insertions": {
+          "source": 0,
+          "stored": 0
+        },
+        "italic_runs": {
+          "source": 6,
+          "stored": 0
+        },
+        "merged_away_chars": {
+          "source": 0,
+          "stored": 0
+        },
+        "merged_away_paragraphs": {
+          "source": 131,
+          "stored": 0
+        },
+        "nbsp": {
+          "source": 673,
+          "stored": 673
+        },
+        "noBreakHyphen": {
+          "source": 53,
+          "stored": 53
+        },
+        "paragraphs": {
+          "source": 30593,
+          "stored": 30593
+        },
+        "softHyphen": {
+          "source": 0,
+          "stored": 0
+        },
+        "strike_chars": {
+          "source": 0,
+          "stored": 0
+        },
+        "sub_chars": {
+          "source": 82,
+          "stored": 82
+        },
+        "sup_chars": {
+          "source": 22,
+          "stored": 22
+        },
+        "sym": {
+          "source": 0,
+          "stored": 0
+        },
+        "tab": {
+          "source": 325,
+          "stored": 325
+        },
+        "text_box_paragraphs": {
+          "source": 0,
+          "stored": 0
+        }
+      },
+      "mismatches": {},
+      "not_stored": [
+        "bold_runs",
+        "deletions",
+        "header_rows_marked",
+        "insertions",
+        "italic_runs",
+        "merged_away_paragraphs"
+      ],
+      "passes": true,
+      "round_trip_exact": 1.0,
+      "tables": 243
+    },
+    "24.301@18.9.0": {
+      "html_exact": 1.0,
+      "inventory": {
+        "TAH_paragraphs": {
+          "source": 773,
+          "stored": 773
+        },
+        "TAN_paragraphs": {
+          "source": 71,
+          "stored": 71
+        },
+        "bold_runs": {
+          "source": 148,
+          "stored": 0
+        },
+        "br": {
+          "source": 220,
+          "stored": 220
+        },
+        "cells": {
+          "source": 30081,
+          "stored": 30081
+        },
+        "deletions": {
+          "source": 0,
+          "stored": 0
+        },
+        "embedded": {
+          "source": 0,
+          "stored": 0
+        },
+        "endnote": {
+          "source": 0,
+          "stored": 0
+        },
+        "equation": {
+          "source": 0,
+          "stored": 0
+        },
+        "footnote": {
+          "source": 0,
+          "stored": 0
+        },
+        "header_rows_marked": {
+          "source": 33,
+          "stored": 0
+        },
+        "hidden_chars": {
+          "source": 0,
+          "stored": 0
+        },
+        "image": {
+          "source": 2,
+          "stored": 2
+        },
+        "insertions": {
+          "source": 0,
+          "stored": 0
+        },
+        "italic_runs": {
+          "source": 6,
+          "stored": 0
+        },
+        "merged_away_chars": {
+          "source": 0,
+          "stored": 0
+        },
+        "merged_away_paragraphs": {
+          "source": 149,
+          "stored": 0
+        },
+        "nbsp": {
+          "source": 719,
+          "stored": 719
+        },
+        "noBreakHyphen": {
+          "source": 53,
+          "stored": 53
+        },
+        "paragraphs": {
+          "source": 32231,
+          "stored": 32231
+        },
+        "softHyphen": {
+          "source": 0,
+          "stored": 0
+        },
+        "strike_chars": {
+          "source": 0,
+          "stored": 0
+        },
+        "sub_chars": {
+          "source": 82,
+          "stored": 82
+        },
+        "sup_chars": {
+          "source": 22,
+          "stored": 22
+        },
+        "sym": {
+          "source": 0,
+          "stored": 0
+        },
+        "tab": {
+          "source": 328,
+          "stored": 328
+        },
+        "text_box_paragraphs": {
+          "source": 0,
+          "stored": 0
+        }
+      },
+      "mismatches": {},
+      "not_stored": [
+        "bold_runs",
+        "deletions",
+        "header_rows_marked",
+        "insertions",
+        "italic_runs",
+        "merged_away_paragraphs"
+      ],
+      "passes": true,
+      "round_trip_exact": 1.0,
+      "tables": 253
+    },
+    "24.501@15.7.0": {
+      "html_exact": 1.0,
+      "inventory": {
+        "TAH_paragraphs": {
+          "source": 611,
+          "stored": 611
+        },
+        "TAN_paragraphs": {
+          "source": 72,
+          "stored": 72
+        },
+        "bold_runs": {
+          "source": 12,
+          "stored": 0
+        },
+        "br": {
+          "source": 100,
+          "stored": 100
+        },
+        "cells": {
+          "source": 15619,
+          "stored": 15619
+        },
+        "deletions": {
+          "source": 0,
+          "stored": 0
+        },
+        "embedded": {
+          "source": 0,
+          "stored": 0
+        },
+        "endnote": {
+          "source": 0,
+          "stored": 0
+        },
+        "equation": {
+          "source": 0,
+          "stored": 0
+        },
+        "footnote": {
+          "source": 0,
+          "stored": 0
+        },
+        "header_rows_marked": {
+          "source": 6,
+          "stored": 0
+        },
+        "hidden_chars": {
+          "source": 0,
+          "stored": 0
+        },
+        "image": {
+          "source": 2,
+          "stored": 2
+        },
+        "insertions": {
+          "source": 0,
+          "stored": 0
+        },
+        "italic_runs": {
+          "source": 3,
+          "stored": 0
+        },
+        "merged_away_chars": {
+          "source": 0,
+          "stored": 0
+        },
+        "merged_away_paragraphs": {
+          "source": 84,
+          "stored": 0
+        },
+        "nbsp": {
+          "source": 393,
+          "stored": 393
+        },
+        "noBreakHyphen": {
+          "source": 0,
+          "stored": 0
+        },
+        "paragraphs": {
+          "source": 17856,
+          "stored": 17856
+        },
+        "softHyphen": {
+          "source": 0,
+          "stored": 0
+        },
+        "strike_chars": {
+          "source": 0,
+          "stored": 0
+        },
+        "sub_chars": {
+          "source": 64,
+          "stored": 64
+        },
+        "sup_chars": {
+          "source": 48,
+          "stored": 48
+        },
+        "sym": {
+          "source": 0,
+          "stored": 0
+        },
+        "tab": {
+          "source": 269,
+          "stored": 269
+        },
+        "text_box_paragraphs": {
+          "source": 0,
+          "stored": 0
+        }
+      },
+      "mismatches": {},
+      "not_stored": [
+        "bold_runs",
+        "deletions",
+        "header_rows_marked",
+        "insertions",
+        "italic_runs",
+        "merged_away_paragraphs"
+      ],
+      "passes": true,
+      "round_trip_exact": 1.0,
+      "tables": 267
+    },
+    "24.501@16.15.0": {
+      "html_exact": 1.0,
+      "inventory": {
+        "TAH_paragraphs": {
+          "source": 707,
+          "stored": 707
+        },
+        "TAN_paragraphs": {
+          "source": 125,
+          "stored": 125
+        },
+        "bold_runs": {
+          "source": 23,
+          "stored": 0
+        },
+        "br": {
+          "source": 138,
+          "stored": 138
+        },
+        "cells": {
+          "source": 27526,
+          "stored": 27526
+        },
+        "deletions": {
+          "source": 0,
+          "stored": 0
+        },
+        "embedded": {
+          "source": 0,
+          "stored": 0
+        },
+        "endnote": {
+          "source": 0,
+          "stored": 0
+        },
+        "equation": {
+          "source": 0,
+          "stored": 0
+        },
+        "footnote": {
+          "source": 0,
+          "stored": 0
+        },
+        "header_rows_marked": {
+          "source": 6,
+          "stored": 0
+        },
+        "hidden_chars": {
+          "source": 0,
+          "stored": 0
+        },
+        "image": {
+          "source": 2,
+          "stored": 2
+        },
+        "insertions": {
+          "source": 0,
+          "stored": 0
+        },
+        "italic_runs": {
+          "source": 3,
+          "stored": 0
+        },
+        "merged_away_chars": {
+          "source": 0,
+          "stored": 0
+        },
+        "merged_away_paragraphs": {
+          "source": 107,
+          "stored": 0
+        },
+        "nbsp": {
+          "source": 711,
+          "stored": 711
+        },
+        "noBreakHyphen": {
+          "source": 0,
+          "stored": 0
+        },
+        "paragraphs": {
+          "source": 30409,
+          "stored": 30409
+        },
+        "softHyphen": {
+          "source": 0,
+          "stored": 0
+        },
+        "strike_chars": {
+          "source": 0,
+          "stored": 0
+        },
+        "sub_chars": {
+          "source": 87,
+          "stored": 87
+        },
+        "sup_chars": {
+          "source": 48,
+          "stored": 48
+        },
+        "sym": {
+          "source": 0,
+          "stored": 0
+        },
+        "tab": {
+          "source": 396,
+          "stored": 396
+        },
+        "text_box_paragraphs": {
+          "source": 0,
+          "stored": 0
+        }
+      },
+      "mismatches": {},
+      "not_stored": [
+        "bold_runs",
+        "deletions",
+        "header_rows_marked",
+        "insertions",
+        "italic_runs",
+        "merged_away_paragraphs"
+      ],
+      "passes": true,
+      "round_trip_exact": 1.0,
+      "tables": 331
+    },
+    "24.501@17.18.1": {
+      "html_exact": 1.0,
+      "inventory": {
+        "TAH_paragraphs": {
+          "source": 950,
+          "stored": 950
+        },
+        "TAN_paragraphs": {
+          "source": 176,
+          "stored": 176
+        },
+        "bold_runs": {
+          "source": 204,
+          "stored": 0
+        },
+        "br": {
+          "source": 174,
+          "stored": 174
+        },
+        "cells": {
+          "source": 42176,
+          "stored": 42176
+        },
+        "deletions": {
+          "source": 0,
+          "stored": 0
+        },
+        "embedded": {
+          "source": 0,
+          "stored": 0
+        },
+        "endnote": {
+          "source": 0,
+          "stored": 0
+        },
+        "equation": {
+          "source": 0,
+          "stored": 0
+        },
+        "footnote": {
+          "source": 0,
+          "stored": 0
+        },
+        "header_rows_marked": {
+          "source": 6,
+          "stored": 0
+        },
+        "hidden_chars": {
+          "source": 0,
+          "stored": 0
+        },
+        "image": {
+          "source": 2,
+          "stored": 2
+        },
+        "insertions": {
+          "source": 0,
+          "stored": 0
+        },
+        "italic_runs": {
+          "source": 15,
+          "stored": 0
+        },
+        "merged_away_chars": {
+          "source": 0,
+          "stored": 0
+        },
+        "merged_away_paragraphs": {
+          "source": 129,
+          "stored": 0
+        },
+        "nbsp": {
+          "source": 1124,
+          "stored": 1124
+        },
+        "noBreakHyphen": {
+          "source": 0,
+          "stored": 0
+        },
+        "paragraphs": {
+          "source": 46180,
+          "stored": 46180
+        },
+        "softHyphen": {
+          "source": 0,
+          "stored": 0
+        },
+        "strike_chars": {
+          "source": 0,
+          "stored": 0
+        },
+        "sub_chars": {
+          "source": 118,
+          "stored": 118
+        },
+        "sup_chars": {
+          "source": 54,
+          "stored": 54
+        },
+        "sym": {
+          "source": 0,
+          "stored": 0
+        },
+        "tab": {
+          "source": 470,
+          "stored": 470
+        },
+        "text_box_paragraphs": {
+          "source": 0,
+          "stored": 0
+        }
+      },
+      "mismatches": {},
+      "not_stored": [
+        "bold_runs",
+        "deletions",
+        "header_rows_marked",
+        "insertions",
+        "italic_runs",
+        "merged_away_paragraphs"
+      ],
+      "passes": true,
+      "round_trip_exact": 1.0,
+      "tables": 456
+    },
+    "24.501@18.13.0": {
+      "html_exact": 1.0,
+      "inventory": {
+        "TAH_paragraphs": {
+          "source": 1014,
+          "stored": 1014
+        },
+        "TAN_paragraphs": {
+          "source": 202,
+          "stored": 202
+        },
+        "bold_runs": {
+          "source": 283,
+          "stored": 0
+        },
+        "br": {
+          "source": 200,
+          "stored": 200
+        },
+        "cells": {
+          "source": 53505,
+          "stored": 53505
+        },
+        "deletions": {
+          "source": 0,
+          "stored": 0
+        },
+        "embedded": {
+          "source": 2,
+          "stored": 2
+        },
+        "endnote": {
+          "source": 0,
+          "stored": 0
+        },
+        "equation": {
+          "source": 0,
+          "stored": 0
+        },
+        "footnote": {
+          "source": 0,
+          "stored": 0
+        },
+        "header_rows_marked": {
+          "source": 6,
+          "stored": 0
+        },
+        "hidden_chars": {
+          "source": 0,
+          "stored": 0
+        },
+        "image": {
+          "source": 0,
+          "stored": 0
+        },
+        "insertions": {
+          "source": 0,
+          "stored": 0
+        },
+        "italic_runs": {
+          "source": 14,
+          "stored": 0
+        },
+        "merged_away_chars": {
+          "source": 0,
+          "stored": 0
+        },
+        "merged_away_paragraphs": {
+          "source": 144,
+          "stored": 0
+        },
+        "nbsp": {
+          "source": 1388,
+          "stored": 1388
+        },
+        "noBreakHyphen": {
+          "source": 0,
+          "stored": 0
+        },
+        "paragraphs": {
+          "source": 58462,
+          "stored": 58462
+        },
+        "softHyphen": {
+          "source": 0,
+          "stored": 0
+        },
+        "strike_chars": {
+          "source": 0,
+          "stored": 0
+        },
+        "sub_chars": {
+          "source": 130,
+          "stored": 130
+        },
+        "sup_chars": {
+          "source": 60,
+          "stored": 60
+        },
+        "sym": {
+          "source": 0,
+          "stored": 0
+        },
+        "tab": {
+          "source": 519,
+          "stored": 519
+        },
+        "text_box_paragraphs": {
+          "source": 0,
+          "stored": 0
+        }
+      },
+      "mismatches": {},
+      "not_stored": [
+        "bold_runs",
+        "deletions",
+        "header_rows_marked",
+        "insertions",
+        "italic_runs",
+        "merged_away_paragraphs"
+      ],
+      "passes": true,
+      "round_trip_exact": 1.0,
+      "tables": 555
+    },
+    "24.501@18.14.0": {
+      "html_exact": 1.0,
+      "inventory": {
+        "TAH_paragraphs": {
+          "source": 891,
+          "stored": 891
+        },
+        "TAN_paragraphs": {
+          "source": 203,
+          "stored": 203
+        },
+        "bold_runs": {
+          "source": 176,
+          "stored": 0
+        },
+        "br": {
+          "source": 200,
+          "stored": 200
+        },
+        "cells": {
+          "source": 53518,
+          "stored": 53518
+        },
+        "deletions": {
+          "source": 0,
+          "stored": 0
+        },
+        "embedded": {
+          "source": 2,
+          "stored": 2
+        },
+        "endnote": {
+          "source": 0,
+          "stored": 0
+        },
+        "equation": {
+          "source": 0,
+          "stored": 0
+        },
+        "footnote": {
+          "source": 0,
+          "stored": 0
+        },
+        "header_rows_marked": {
+          "source": 6,
+          "stored": 0
+        },
+        "hidden_chars": {
+          "source": 0,
+          "stored": 0
+        },
+        "image": {
+          "source": 0,
+          "stored": 0
+        },
+        "insertions": {
+          "source": 0,
+          "stored": 0
+        },
+        "italic_runs": {
+          "source": 14,
+          "stored": 0
+        },
+        "merged_away_chars": {
+          "source": 0,
+          "stored": 0
+        },
+        "merged_away_paragraphs": {
+          "source": 144,
+          "stored": 0
+        },
+        "nbsp": {
+          "source": 1388,
+          "stored": 1388
+        },
+        "noBreakHyphen": {
+          "source": 0,
+          "stored": 0
+        },
+        "paragraphs": {
+          "source": 58459,
+          "stored": 58459
+        },
+        "softHyphen": {
+          "source": 0,
+          "stored": 0
+        },
+        "strike_chars": {
+          "source": 0,
+          "stored": 0
+        },
+        "sub_chars": {
+          "source": 130,
+          "stored": 130
+        },
+        "sup_chars": {
+          "source": 60,
+          "stored": 60
+        },
+        "sym": {
+          "source": 0,
+          "stored": 0
+        },
+        "tab": {
+          "source": 515,
+          "stored": 515
+        },
+        "text_box_paragraphs": {
+          "source": 0,
+          "stored": 0
+        }
+      },
+      "mismatches": {},
+      "not_stored": [
+        "bold_runs",
+        "deletions",
+        "header_rows_marked",
+        "insertions",
+        "italic_runs",
+        "merged_away_paragraphs"
+      ],
+      "passes": true,
+      "round_trip_exact": 1.0,
+      "tables": 555
+    }
+  },
+  "header_missing": {
+    "categories": {
+      "TAH only below the first row": {
+        "first": [
+          "24.301@15.8.0#table:9.3.1",
+          "24.301@15.8.0#table:9.9.3.0A.1"
+        ],
+        "total": 447
+      },
+      "first row in TAC (header styled as data)": {
+        "first": [
+          "24.301@15.8.0#9.9.3.37A/table~1",
+          "24.301@15.8.0#figure:9.9.3.0B.1"
+        ],
+        "total": 260
+      },
+      "first row in TAL (no header style)": {
+        "first": [
+          "24.301@15.8.0#G/table~1",
+          "24.301@15.8.0#G/table~2"
+        ],
+        "total": 324
+      },
+      "other: Normal": {
+        "first": [
+          "24.301@15.8.0#table:9.9.3.43.1",
+          "24.301@15.8.0#table:9.9.3.50.1"
+        ],
+        "total": 4
+      },
+      "other: TAC,TAL": {
+        "first": [
+          "24.301@16.9.0#figure:9.9.3.57.1",
+          "24.501@16.15.0#table:9.11.3.1.1/r73c2/table~1"
+        ],
+        "total": 18
+      },
+      "other: TAL,no style": {
+        "first": [
+          "24.501@17.18.1#table:9.11.4.13.1",
+          "24.501@18.13.0#table:9.11.4.13.1"
+        ],
+        "total": 4
+      },
+      "other: no style": {
+        "first": [
+          "24.301@17.12.0#table:9.9.3.43.1",
+          "24.301@17.12.0#table:9.9.3.50.1"
+        ],
+        "total": 15
+      },
+      "single row": {
+        "first": [
+          "24.301@15.8.0#table:9.9.2.1.1",
+          "24.301@15.8.0#table:9.9.3.32.1"
+        ],
+        "total": 136
+      },
+      "two columns, no header style (key-value)": {
+        "first": [
+          "24.301@17.12.0#preamble/table~1",
+          "24.301@18.9.0#preamble/table~1"
+        ],
+        "total": 58
+      }
+    },
+    "tables": 3113,
+    "without_header": 1266
+  }
+}

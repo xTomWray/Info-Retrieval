@@ -1,0 +1,76 @@
+id: p1_table_check
+title: Tables are bound to their captions and addressable, so in-text references resolve
+status: run
+hypothesis: >-
+  Parsing each w:tbl into a record bound to its caption ("Table x" before it, or "Figure x"
+  after it for figures drawn as tables) gives every captioned table a unique address, and the
+  specification's own references "table x.y.z" resolve to stored tables.
+decision_rule: >-
+  Per spec@version in nas_specs, passes if (a) every Table caption binds to exactly one table
+  object, (b) Table labels are unique within the document, and (c) at least 99% of in-text
+  references "table x.y.z.n" to the same document resolve to a stored Table label.
+# Registered before the first run of the check_tables stage.
+design:
+  pipeline: >-
+    Stage check_tables (ir check-tables nas_specs) reads data/nas_specs/tables.jsonl,
+    corpus.jsonl and source.json, and data/gsma_3gpp/tables.jsonl, and writes
+    results/sources/nas_specs_table_check.json and nas_specs_table_sample.jsonl.
+  caption: >-
+    A caption is a paragraph whose text matches "Table <label>: <title>" or
+    "Figure <label>: <title>" (any style; the audit shows TH, TF and Normal). A table binds the
+    nearest non-empty paragraph before it if that is a Table caption, else the nearest after it
+    if that is a Figure caption; a caption binds at most once. Rule (a) counts Table captions
+    bound to no table (each binds to at most one by construction).
+  references: >-
+    Case-insensitive "table <label>" where the label has at least one dot (or is an annex
+    label such as A.1), not followed by ":" (a caption line) and not followed within the next
+    few characters by "of/in [3GPP] TS/TR" (another specification). Scanned in every clause's
+    text, table renderings included. Resolves if the label is the label of a stored record of
+    kind table in the same document.
+  mirror: >-
+    For documents in gsma_3gpp, top-level table counts ours vs mirror by owning clause, for
+    clauses that differ (first 50), and the mirror's count of page-continuation tables (first
+    row all empty).
+outcome:
+  source: results/sources/nas_specs_table_check.json at f5b29eb (pipeline run 47548575040).
+  verdict: >-
+    No document passes all three parts. (a) captions bound: passes for the four 24.301
+    documents; fails for each 24.501 document with exactly one unbound Table caption
+    (9.12.1.1 in clause 9.12.1). (b) labels unique: passes everywhere (0 duplicates).
+    (c) references resolve: fails everywhere; shares 0.9733 (24.301@15.8.0), 0.9745 (16.9.0),
+    0.976 (17.12.0, 18.9.0), 0.9375 (24.501@15.7.0), 0.9345 (16.15.0), 0.9239 (17.18.1),
+    0.9162 (18.13.0, 18.14.0).
+  "24.501@18.13.0": >-
+    544 top-level tables (240 table, 299 figure, 5 uncaptioned) and 11 nested; 539 bound
+    captions; 334 references, 306 resolved, 13 distinct dangling (e.g. 5.7.4, 5.2.1 in
+    several clauses, 8.2.15.1.1, 9.12.1.1).
+  "24.301@18.9.0": >-
+    253 top-level tables (160 table, 88 figure, 5 uncaptioned), no nesting; 248 bound
+    captions; 167 references, 163 resolved; dangling 10.5.118 and 11.2.3.
+  mirror_gap: >-
+    24.501@18.13.0: the mirror has 734 tables against our 544 top-level; 375 of the mirror's
+    are page-break continuations (first row empty). 125 clauses differ in count. 24.301@18.9.0:
+    360 vs 253 with 213 continuations. The rest of the gap is captions the Markdown does not
+    bind and clauses the mirror splits differently (it has fewer table and figure captions
+    bound: 188 / 275 vs our 240 / 299).
+  follow_up: >-
+    The dangling references now carry 50 characters of context in the check output so the
+    cause can be seen (labels with a hyphen suffix such as 5.7.4-1 of another specification,
+    references to tables that have no "Table x:" caption).
+corrections_to_the_instrument:
+  references: >-
+    Correction C2 of experiments/p2_table_extraction.yaml: labels keep a "-n" suffix, and a
+    reference is external when "TS/TR <number>" stands just before it or "/", "of", "in",
+    "defined in", "(see" + TS/TR just after it. Shares before (f5b29eb) -> after (a81ce37):
+    24.301 0.9733/0.9745/0.976/0.976 -> 1.0 for all four; 24.501@15.7.0 0.9375 -> 0.9763,
+    16.15.0 0.9345 -> 0.9771, 17.18.1 0.9239 -> 0.9817, 18.13.0 and 18.14.0 0.9162 -> 0.9807.
+outcome_2:
+  source: results/sources/nas_specs_table_check.json at 525c949 (run 47554681669).
+  verdict: >-
+    The four 24.301 documents pass all three parts. The five 24.501 documents fail (a) on one
+    caption (9.12.1.1 titles an ABNF listing written as paragraphs, no table object) and (c)
+    at 0.9763-0.9817: every remaining dangling reference points to a table whose caption in
+    the specification carries another label (e.g. "table 8.2.22.1" vs caption 8.2.22.1.1,
+    9.11.3.18D.1 vs 9.9.3.18D.1). Both are errors in the documents, not in the parse; the
+    lenient measures of C3 (one table in the referring clause; binding failure only next to an
+    uncaptioned table) pass for every document.

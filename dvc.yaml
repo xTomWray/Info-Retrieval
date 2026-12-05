@@ -9,6 +9,7 @@ stages:
       deps:
         - src/info_retrieval/sources.py
         - src/info_retrieval/specdoc.py
+        - src/info_retrieval/tables.py
       params:
         - sources.${key}
       outs:
@@ -30,6 +31,25 @@ stages:
       - results/sources/gsma_3gpp_parse_check.json:
           cache: false
       - results/sources/gsma_3gpp_parse_sample.jsonl:
+          cache: false
+
+  # Table records of nas_specs: caption binding, labels, references, shape, against the mirror.
+  check_tables:
+    cmd: ir check-tables nas_specs
+    deps:
+      - data/nas_specs
+      - data/gsma_3gpp/tables.jsonl
+      - src/info_retrieval/tables.py
+      - src/info_retrieval/specdoc.py
+      - src/info_retrieval/cli.py
+    params:
+      - sources.nas_specs.table_check
+    outs:
+      - results/sources/nas_specs_table_check.json:
+          cache: false
+      - results/sources/nas_specs_table_sample.jsonl:
+          cache: false
+      - results/sources/nas_specs_table_fidelity.json:
           cache: false
 
   manifest:

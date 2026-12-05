@@ -1,0 +1,278 @@
+id: p2_table_extraction
+title: Table extraction and rendering for cell-accurate retrieval (loop ledger)
+status: stopped (stopping rule)
+# Append-only. One entry per loop, written in two steps (before / after the run). Earlier
+# entries are never edited; corrections are new entries. Reverted code stays in git history.
+metrics:
+  source: >-
+    results/sources/nas_specs_table_eval.json (stage eval_tables, ir eval-tables nas_specs)
+    and results/sources/nas_specs_table_check.json; all mechanical, no model writes a label.
+  structure: >-
+    tiles: share of table records whose cells cover the n_rows x n_cols grid exactly once
+    (grid from w:tblGrid / the row's grid positions); header_found: share with header rows;
+    nested: nested records kept; captions_bound and references_resolve: the p1 rule.
+  probe: >-
+    For each grid table with a header row, data rows keyed by column 1: question
+    "<row key> <column header>", gold the cell address <table>/r<row>c<col>. Skipped and
+    counted: empty or repeated key, empty header, spanned position, empty value. At most
+    probes_per_document per document, lowest sha256 of the cell address. BM25 (params
+    tables.bm25) over the retrieval units of all nine documents. Table-level Success@1,
+    Success@5, MRR@10 (rank of the first unit of the gold table), and answerable: the top-1
+    unit's text holds the value, the column header and the row key (case and whitespace
+    normalised).
+  near_identical: >-
+    Probes whose gold table has a near-duplicate: same spec, other clause or version, same
+    header row text, >= 80% of grid positions with identical text. Same scores, plus
+    twin_on_top (top-1 is a near-duplicate) and gold_above_twin (gold ranked above every
+    near-duplicate).
+  cost: "rendered characters per table (all its units): median, p95, total."
+  roundtrip: >-
+    For 40 cells per document (lowest sha256 of the cell address), the cell read from the
+    original file at (sha256, table_index, row, col) equals the stored text.
+split:
+  dev: [24.501@15.7.0, 24.501@17.18.1, 24.301@16.9.0, 24.301@17.12.0]
+  held_out: [24.501@18.14.0, 24.301@18.9.0]
+  extra_held_out: the other three versions
+  use: Ideas are chosen and compared on dev only. Held-out is reported once at the end.
+stopping_rule: >-
+  Stop at 10 loops; or after 3 consecutive loops with no dev improvement above 1 percentage
+  point in table-level MRR@10 or answerable; or if a loop would need something the rules
+  forbid. Metrics and split are not relaxed mid-way; a flawed metric gets a correction entry,
+  a fix, and a re-run of the baseline before continuing.
+success_condition: >-
+  On dev: tiles >= 99%; captions_bound and references_resolve pass the p1 rule; answerable
+  >= 95%; on the near-identical subset gold_above_twin >= 90%. If met, one confirmation loop
+  without code change, held-out reported once, then stop. A target shown unreachable by
+  construction gets a correction entry with the evidence and a restated target.
+loops:
+  - id: loop0
+    before:
+      idea: "Baseline: the table records of PR #9 (commit 7b59b4e) with the single rendering."
+      why: Reference point for every later loop.
+      change: "none to extraction; adds the eval_tables stage and these metrics."
+      expected: "none."
+    after:
+      run: 47549399062 (results at f414860)
+      dev: >-
+        tiles 0.8606 (167 of 1198 records do not tile), header_found 0.581, nested 15,
+        captions_bound false, references_resolve false (shares 0.9239-0.976); probes 800:
+        Success@1 0.0525, Success@5 0.1775, MRR@10 0.1099, answerable 0.51; near-identical
+        564 probes: MRR@10 0.0757, gold_above_twin 0.3351, twin_on_top 0.0319; cost median
+        587.5, p95 12428, total 4080930 characters; roundtrip 1.0.
+      examples: >-
+        24.301@16.9.0#table:10.2.1/r11c3 ("T3420 STATE"): the whole timer table is one unit
+        and is not in the top 50; a small table 24.501@16.15.0#table:D.5.4.1.1 wins.
+        24.501@15.7.0#table:9.11.3.4.1 does not tile (28 positions without a cell).
+      verdict: baseline.
+      next: >-
+        Two metric problems first (correction C1), then the unit granularity: whole tables are
+        long units that BM25 length normalisation pushes down.
+  - id: C1
+    kind: correction
+    before:
+      evidence: >-
+        (1) The not-tiling records have gaps but no overlaps (e.g. 9.11.3.4.1: 28 gaps): rows
+        that end early. Word declares such positions with w:gridBefore / w:gridAfter, which
+        the record did not keep, so the metric called a well-formed grid broken. (2) Probe
+        questions carry no document address, while 564 of 800 dev probes have a near-duplicate
+        table in another version; a byte-identical twin gets the same BM25 score as the gold
+        table, so gold_above_twin >= 90% cannot be reached by construction for those.
+      change: >-
+        (1) Table records keep `absent` (positions declared by gridBefore/gridAfter) and tiles
+        counts them as covered. (2) The eval also reports `identical_twin` (probes whose twin
+        has 100% identical cells) and an address-qualified copy of every probe
+        ("TS <spec> version <version> <row key> <column header>") with its own scores;
+        unqualified probes stay as they are.
+      restated_target: >-
+        The near-identical success target is read on the address-qualified probes:
+        addressed_near_identical.gold_above_twin >= 90% on dev. All other targets unchanged.
+      rerun: baseline (no extraction change) under the corrected metrics.
+    after:
+      run: 47550932096 (results at 37e56eb)
+      dev: >-
+        Baseline under C1. tiles 0.9866 (16 records do not tile, all in 24.301@16.9.0, the
+        .docx converted from .doc: short rows with no gridAfter); header_found 0.581;
+        probes: Success@1 0.0525, MRR@10 0.1099, answerable 0.51; near-identical 564 probes,
+        274 with an identical twin, gold_above_twin 0.3351; addressed probes MRR@10 0.0331,
+        answerable 0.0325, addressed near-identical gold_above_twin 0.1259; roundtrip 1.0.
+      verdict: >-
+        Correction kept. The address in the question does not help while no unit carries the
+        address: its tokens only add noise.
+  - id: loop1
+    before:
+      idea: One retrieval unit per data row, with the caption line and the header rows repeated.
+      why: >-
+        Loop 0 failures: whole tables are long units (cost p95 12428 characters) and the gold
+        timer table 24.301@16.9.0#table:10.2.1 is not in the top 50 for "T3420 STATE" while a
+        short unrelated table wins; BM25 length normalisation penalises long units.
+      change: params tables.render.unit = row (tables.units); rendering unchanged.
+      expected: >-
+        Much higher MRR@10 and answerable on dev (the row unit holds key, header and value
+        together); cost total grows by the repeated headers.
+    after:
+      run: 47552140583 (results at d0cf180)
+      dev: >-
+        probes: Success@1 0.06, Success@5 0.2238, MRR@10 0.1307 (+2.08 points), answerable
+        0.4587 (-5.13 points); near-identical: MRR@10 0.0745, gold_above_twin 0.2855;
+        addressed: MRR@10 0.0559, near-identical gold_above_twin 0.1206; cost median 963,
+        p95 14610, total 5753413 (+41%).
+      examples: >-
+        24.301@16.9.0#table:10.2.1/r11c3 ("T3420 STATE") rises from not in the top 50 to rank
+        20, but the top-1 unit is now a row of 24.301@17.12.0#G/table~2 (the change-history
+        table of annex G, whose rows name the timers changed by each CR); so do r12c2,
+        r12c3, r18c3, r18c5. r14c3 ("T3430 STATE") reaches rank 2 behind the identical
+        24.301@15.8.0#table:10.2.1.
+      verdict: >-
+        Keep as option (params tables.render.unit). MRR@10 improves above the 1-point bar but
+        answerable falls: rows of the change-history tables now compete as short units.
+      next: Keep change-history tables out of the retrieval units (loop 2).
+  - id: C2
+    kind: correction
+    before:
+      evidence: >-
+        Dangling references in nas_specs_table_check.json at d0cf180 (with context): most are
+        references to other specifications written as "table 10.5.118/3GPP TS 24.008",
+        "table 11.2.3 defined in 3GPP TS 24.008", "table 11.2.3(see 3GPP TS 24.008)",
+        "3GPP TS 23.501 [8] table 5.7.4-1", which the registered pattern did not exclude, and
+        labels with a hyphen suffix ("table 9.11.4.34-1") cut at the hyphen. Shares before:
+        24.301 0.9733 / 0.9745 / 0.976 / 0.976, 24.501 0.9375 / 0.9345 / 0.9239 / 0.9162 /
+        0.9162.
+      change: >-
+        Correction of the reference pattern of p1 (the measuring instrument, not the 99%
+        threshold): labels keep a "-n" suffix; a reference is external when "TS/TR <number>"
+        (optionally "[n]" and "clause x") stands just before it, or "/", "of", "in",
+        "defined in", "(see" followed by TS/TR stands just after it. Each dangling reference
+        now lists the tables of its clause.
+  - id: loop2
+    before:
+      idea: Leave the change-history tables (clauses titled "Change history") out of the retrieval units.
+      why: >-
+        Loop 1: five of the first ten dev failures have a row of a change-history table
+        (24.301@17.12.0#G/table~2, 24.301@18.9.0#G/table~2) at rank 1; those rows list CR
+        titles that name timers and IEs, so they match "<key> <header>" lexically.
+      change: >-
+        params tables.render.skip_clause_titles = ["Change history"]; tables.units drops the
+        records owned by such clauses (records stay stored and addressable). Row units kept.
+      expected: >-
+        answerable back above loop 0 and MRR@10 above loop 1 on dev; cost total down.
+    after:
+      run: 47553664175 (results at a81ce37)
+      dev: >-
+        Identical to loop 1 in every probe metric (MRR@10 0.1307, answerable 0.4587, cost
+        total 5753413): no unit was dropped.
+      examples: >-
+        The top-1 for 24.301@16.9.0#table:10.2.1/r11c3 is still 24.301@17.12.0#G/table~2. The
+        annex clause title is "Annex G (informative): Change history", and the option compared
+        whole titles, so it never matched. An implementation fault, not evidence on the idea.
+      verdict: revert the exact-title match; the idea is re-run correctly as loop 3.
+      c2_result: >-
+        From nas_specs_table_check.json at a81ce37: reference shares 1.0 for all four 24.301
+        documents (pass); 24.501 0.9763 (15.7.0), 0.9771 (16.15.0), 0.9817 (17.18.1), 0.9807
+        (18.13.0, 18.14.0), still below 0.99.
+  - id: C3
+    kind: correction
+    before:
+      evidence: >-
+        After C2 the remaining dangling references of 24.501@17.18.1 are all mislabelled
+        captions in the specification itself: "table 8.2.15.1.1" where the clause's only table
+        is captioned 8.2.15.1.1.1; 8.2.22.1 vs 8.2.22.1.1; 8.2.24.1.1 vs 8.2.2341.1;
+        9.11.3.18D.1 vs 9.9.3.18D.1. The one unbound Table caption (9.12.1.1, every 24.501
+        version) titles an ABNF listing written as paragraphs, so there is no table object to
+        bind. Rules (a) and (c) of p1 cannot pass for 24.501 by construction.
+      change: >-
+        The check also reports a lenient reference share (a dangling reference counts as
+        resolved when its clause owns exactly one Table) and binding_failures (unbound Table
+        captions in a clause that holds an uncaptioned table). The p1 rule is unchanged and
+        still reported.
+      restated_target: >-
+        Success needs lenient_captions_bound and lenient_references_resolve (>= 0.99) on dev
+        in place of the strict p1 flags. All other targets unchanged.
+  - id: loop3
+    before:
+      idea: Loop 2's idea done correctly - drop change-history tables from the units, matching the end of the clause title.
+      why: >-
+        Loop 2 changed nothing because annex titles read "Annex G (informative) - Change
+        history" (with a colon), which the whole-title match missed.
+      change: tables.units matches skip_clause_titles as a title suffix. Row units kept.
+      expected: answerable back above loop 0 and MRR@10 above loop 1 on dev; cost total down.
+    after:
+      run: 47554681669 (results at 525c949); 47554662230 failed on the unparsable ledger line
+      dev: >-
+        probes: Success@1 0.0575, Success@5 0.2225, MRR@10 0.1306 (loop 1: 0.1307), answerable
+        0.4662 (+0.75 points over loop 1); near-identical: MRR@10 0.0803, gold_above_twin
+        0.2819; addressed: MRR@10 0.0163, near-identical gold_above_twin 0.0426; cost median
+        947, p95 13718, total 3959879 (-31%). C3: lenient_captions_bound and
+        lenient_references_resolve both true on dev; tiles 0.9866.
+      examples: >-
+        24.301@16.9.0#table:10.2.1/r12c2, r12c3, r13c4, r14c3: gold at rank 2 behind the
+        identical row of 24.301@15.8.0#table:10.2.1 (another version). r11c3 ("T3420 STATE")
+        now rank 8; top-1 24.501@16.15.0#table:9.11.4.2.1.
+      verdict: >-
+        Keep (smaller index at no loss), but no gain above 1 point: second loop in a row
+        without improvement (loops 2 and 3). The remaining ceiling is version twins.
+      next: Put the document address in every unit so versions differ lexically (loop 4).
+  - id: loop4
+    before:
+      idea: Start every unit with its address "TS <spec> version <version> clause <number> <clause title>".
+      why: >-
+        Loop 3: the gold row is at rank 2 behind the byte-identical row of another version
+        (e.g. 24.301@16.9.0#table:10.2.1 behind 24.301@15.8.0); 274 of 564 near-identical dev
+        probes have an identical twin, and address-qualified probes score MRR@10 0.0163 because
+        no unit carries an address. The clause title also adds the topic words.
+      change: params tables.render.address = true (tables.units). Row units, change history dropped.
+      expected: >-
+        Addressed probes and addressed near-identical gold_above_twin rise sharply; unqualified
+        MRR@10 may move little (no version in those questions); cost rises slightly.
+    after:
+      run: 47556100151 (results at dea95c7)
+      dev: >-
+        probes: Success@1 0.0512, Success@5 0.2188, MRR@10 0.1197 (-1.09 points), answerable
+        0.4475 (-1.87 points); near-identical gold_above_twin 0.2004; addressed probes:
+        Success@1 0.1412, MRR@10 0.261 (loop 3: 0.0163), answerable 0.425; addressed
+        near-identical: MRR@10 0.2379, gold_above_twin 0.7482 (loop 3: 0.0426); cost median
+        1254.5, p95 15192, total 4727499.
+      examples: >-
+        24.301@16.9.0#table:10.2.1/r12c2 ("T3421 TIMER VALUE", no version in the question) is
+        still at rank 2 behind 24.301@15.8.0#table:10.2.1; r11c3 rises to rank 3. With the
+        address in the question the version twins now separate (addressed gold_above_twin
+        0.7482).
+      verdict: >-
+        Keep: the address is what separates copies of a table across versions (the project's
+        collision thesis), at a 1.1-point cost on questions that name no version.
+      stop: >-
+        Stopping rule met: loops 2, 3 and 4 are three consecutive loops without a dev
+        improvement above 1 point in MRR@10 or answerable on the fixed (unqualified) probes.
+        The success condition is not met (tiles 0.9866 < 0.99; answerable 0.4475 < 0.95;
+        addressed near-identical gold_above_twin 0.7482 < 0.90; lenient captions and
+        references pass).
+  - id: final
+    configuration: >-
+      Table records of loop 0 with C1 (declared-absent grid positions); retrieval units of
+      loop 4: one per data row, each starting with the address line, caption and header rows;
+      change-history tables left out. params tables.unit = row; `table` (one unit per table)
+      kept as the one alternative. The address and change-history choices are fixed in code
+      (tables.units); the loop 2 exact-title variant is gone.
+    held_out: >-
+      Reported once. Baseline under C1 (37e56eb) -> final (dea95c7), held-out 24.501@18.14.0
+      and 24.301@18.9.0: MRR@10 0.0398 -> 0.0511, Success@1 0.0 -> 0.005, answerable 0.4975
+      -> 0.4625; near-identical gold_above_twin 0.027 -> 0.073; addressed MRR@10 0.0057 ->
+      0.2319; addressed near-identical gold_above_twin 0.0054 -> 0.6946; tiles 1.0 -> 1.0;
+      roundtrip 1.0 -> 1.0; cost total 2713113 -> 3079345. Extra held-out (24.301@15.8.0,
+      24.501@16.15.0, 24.501@18.13.0): MRR@10 0.0965 -> 0.1202, answerable 0.5183 -> 0.4633,
+      addressed near-identical gold_above_twin 0.0903 -> 0.7332.
+    confirmation: >-
+      The commit that fixes the final configuration in code re-runs eval_tables; its dev
+      numbers must equal loop 4's (no extraction or unit change, deterministic).
+    unsolved: >-
+      Questions that name no version cannot tell identical copies apart (274 of 564 dev
+      near-identical probes have a byte-identical twin). answerable stays below 0.5: the
+      "<key> <header>" questions are short and generic ("T3420 STATE"), and header detection
+      finds a header in only 58% of dev tables (probes exist only for those). 16 dev records
+      do not tile (24.301@16.9.0, converted from .doc: short rows without gridAfter).
+  - id: confirmation
+    after:
+      run: 47557193958 (results at d270cf4), code ae6724b with the final configuration in code
+      result: >-
+        nas_specs_table_eval.json is identical to loop 4 (dea95c7) in every metric of every
+        split; only the echoed configuration changed (render options -> unit: row). The final
+        configuration reproduces loop 4 deterministically.

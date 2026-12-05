@@ -1,0 +1,76 @@
+id: p3_table_fidelity
+title: Table records are lossless with respect to the source w:tbl
+status: run
+hypothesis: >-
+  A table record (tables.jsonl) is lossless with respect to the source w:tbl: from the record
+  alone an agent can recover the table's grid, every cell's full visible text with its
+  paragraph and line structure, the inline formatting that changes meaning, notes, non-text
+  content (as located placeholders), nested tables, header cells, caption and locators.
+decision_rule: >-
+  For every .docx-parsed document of nas_specs, 100% of tables pass every inventory item and
+  the round trip, or each exception is listed by table address with its category. Every table
+  in every document; no sampling.
+# Registered before the first run of the fidelity check.
+inventory:
+  read_from: >-
+    The document XML, by a reader separate from the parser: every w:tbl of the document
+    (nested included), its w:tr / w:tc, and every descendant of each cell outside nested tables.
+  items:
+    grid: >-
+      rows, grid columns (w:tblGrid), every cell's row, col, rowspan, colspan from w:gridSpan,
+      w:vMerge, w:gridBefore / w:gridAfter; positions with no cell in short rows.
+    text: >-
+      every cell's visible text, exact: paragraph boundaries, w:br / w:cr line breaks, w:tab,
+      w:noBreakHyphen, w:softHyphen, w:sym characters, non-breaking spaces, and text inside the
+      containers the body parser reads (hyperlink, smartTag, sdt, ins, fldSimple, customXml).
+    inline: superscript, subscript, strikethrough (stored); bold and italic (counted).
+    notes: NOTE rows and TAN paragraphs; footnote and endnote references inside cells.
+    non_text: drawings / pictures, embedded objects, equations (OMML) inside cells.
+    nesting: nested tables, each with its own full record.
+    header: TAH header cells and rows marked w:tblHeader; categories of tables without header rows.
+    caption_and_locators: caption, label, owning clause, table and cell locators.
+    tracked_and_hidden: >-
+      insertions read, deletions (and moved-from text) excluded, inside cells too; hidden text
+      (w:vanish) counted and kept with a mark.
+  round_trip: >-
+    For every table: the grid positions and per-position cell texts rebuilt from the stored
+    record equal those read from the XML. Reported as exact-match share and failing addresses.
+  html: >-
+    One lossless reading form generated from the record (HTML table). record -> HTML -> parsed
+    back -> identical record, for every table; 100% required.
+corrections_to_the_instrument:
+  - id: F1
+    evidence: >-
+      First run 47576508922 (results at 4072738): every mismatch in every document is in the
+      categories "tab" and "text" together (5 to 7 tables per 24.301 document, 1 to 3 per 24.501
+      document; e.g. 24.501@18.13.0#preamble/table~1, source 520 tabs vs stored 519). The XML
+      reader counted every w:tab element, including tab-stop definitions in w:pPr/w:tabs, which
+      are not characters.
+    change: >-
+      The reader counts w:tab / w:ptab / w:br / w:cr / w:noBreakHyphen / w:softHyphen only as
+      children of a run (w:r), like the parser. Rule and inventory unchanged. A test cell now
+      holds a tab-stop definition.
+outcome:
+  source: results/sources/nas_specs_table_fidelity.json at 67d6e57 (run 47577684039).
+  verdict: >-
+    PASS for all nine .docx-parsed documents: 3113 tables, round trip exact 1.0 and HTML round
+    trip exact 1.0 in every document, no mismatching table in any category. Per document:
+    24.301@15.8.0 221 tables, 16.9.0 232, 17.12.0 243, 18.9.0 253; 24.501@15.7.0 267,
+    16.15.0 331, 17.18.1 456, 18.13.0 555, 18.14.0 555.
+  inventory_totals: >-
+    Source = stored over all nine documents: 300538 cells, 327565 paragraphs, 1621 line breaks,
+    3450 tabs, 7488 non-breaking spaces, 212 non-breaking hyphens, 342 superscript and 851
+    subscript characters, 10 images and 4 embedded objects (placeholders), 7057 TAH and 1024 TAN
+    paragraphs; 0 symbols, equations, footnote or endnote references, strikethrough or hidden
+    characters, text-box paragraphs, insertions or deletions in table cells.
+  not_stored_by_design: >-
+    1168 bold and 67 italic runs (counted only); the w:tblHeader flag on 98 rows (its effect is
+    in header_rows); 1145 empty paragraphs of vertically merged continuation cells (0 characters
+    in them); image and object content (placeholders with name and position only).
+  header_missing: >-
+    1266 of 3113 tables have no header row: TAH only below the first row 447 (information
+    element value tables whose first row is a description line, e.g.
+    24.501@15.7.0#table:9.11.3.11.1); first row in TAL 324 (includes the change-history tables);
+    first row in TAC 260 (bit layouts whose 8..1 row starts after a gridBefore cell, e.g.
+    24.501@18.13.0#figure:9.11.3.12.1, so the 8..1 test fails); single row 136; two columns
+    without header style 58 (cover-page tables); other 41.
