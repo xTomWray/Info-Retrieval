@@ -38,4 +38,16 @@ inventory:
   html: >-
     One lossless reading form generated from the record (HTML table). record -> HTML -> parsed
     back -> identical record, for every table; 100% required.
+corrections_to_the_instrument:
+  - id: F1
+    evidence: >-
+      First run 47576508922 (results at 4072738): every mismatch in every document is in the
+      categories "tab" and "text" together (5 to 7 tables per 24.301 document, 1 to 3 per 24.501
+      document; e.g. 24.501@18.13.0#preamble/table~1, source 520 tabs vs stored 519). The XML
+      reader counted every w:tab element, including tab-stop definitions in w:pPr/w:tabs, which
+      are not characters.
+    change: >-
+      The reader counts w:tab / w:ptab / w:br / w:cr / w:noBreakHyphen / w:softHyphen only as
+      children of a run (w:r), like the parser. Rule and inventory unchanged. A test cell now
+      holds a tab-stop definition.
 outcome: pending

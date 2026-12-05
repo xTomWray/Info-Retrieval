@@ -555,7 +555,8 @@ def _tables_docx(path: Path) -> None:
     m = 'xmlns:m="http://schemas.openxmlformats.org/officeDocument/2006/math"'
     wp = 'xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing"'
     for xml in (
-        '<w:p><w:pPr><w:pStyle w:val="TAL"/></w:pPr><w:r><w:t xml:space="preserve">2</w:t></w:r>'
+        '<w:p><w:pPr><w:pStyle w:val="TAL"/><w:tabs><w:tab w:val="left" w:pos="720"/></w:tabs>'
+        '</w:pPr><w:r><w:t xml:space="preserve">2</w:t></w:r>'
         '<w:r><w:rPr><w:vertAlign w:val="superscript"/></w:rPr><w:t>n</w:t></w:r>'
         "<w:r><w:br/><w:t>a\u00a0b</w:t><w:tab/><w:noBreakHyphen/>"
         '<w:sym w:font="Symbol" w:char="F0B3"/></w:r>'
@@ -798,6 +799,7 @@ def test_table_check_and_fidelity_end_to_end(
     assert fidelity["header_missing"]["without_header"] == 2
     rows = (tmp_path / "results/sources/nas_table_sample.jsonl").read_text().splitlines()
     assert all(json.loads(row)["html"].startswith("<table id=") for row in rows)
+    assert not any("data-record" in json.loads(row)["html"] for row in rows)
     capsys.readouterr()
     cli.cmd_status()
     out = capsys.readouterr().out

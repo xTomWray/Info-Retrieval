@@ -7,6 +7,7 @@ import argparse
 import hashlib
 import io
 import json
+import re
 import subprocess
 import zipfile
 from collections import Counter
@@ -375,7 +376,9 @@ def cmd_check_tables(name: str) -> None:
                 "size": f"{record['n_rows']} x {record['n_cols']}",
                 "cells": [c for c in record["cells"] if c["row"] <= sample["rows"]],
                 "rendered": tables.render(record)[: sample["chars"]],
-                "html": tables.to_html(record, children)[: sample.get("html_chars", 1500)],
+                "html": re.sub(r" data-record='[^']*'", "", tables.to_html(record, children))[
+                    : sample.get("html_chars", 1500)
+                ],
             }
             if record["_id"] in sample["include"]:
                 row["rendered_before"] = _before(record)[: sample["chars"]]

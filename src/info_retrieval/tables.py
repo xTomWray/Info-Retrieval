@@ -551,7 +551,7 @@ def _plain(p: Any, skip: set[str]) -> str:
         tag = _local(e)
         if e.tag == f"{W}t":
             out.append(e.text or "")
-        elif e.tag.startswith(W) and tag in CHARACTERS:
+        elif e.tag.startswith(W) and tag in CHARACTERS and e.getparent().tag == f"{W}r":
             out.append(CHARACTERS[tag])
         elif e.tag == f"{W}sym":
             out.append(chr(int(e.get(f"{W}char", "0"), 16)))
@@ -589,7 +589,7 @@ def source_inventory(tbl: Any) -> dict[str, int]:
             count["TAN_paragraphs"] += _style(e) == "TAN" and not inside_box
         if inside_box or _within(e, tbl, {f"{W}del", f"{W}moveFrom"}):
             continue
-        if e.tag.startswith(W) and tag in CHARACTERS:
+        if e.tag.startswith(W) and tag in CHARACTERS and e.getparent().tag == f"{W}r":
             count[{"ptab": "tab", "cr": "br"}.get(tag, tag)] += 1
         elif e.tag == f"{W}sym":
             count["sym"] += 1
