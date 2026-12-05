@@ -112,8 +112,8 @@ stages:
       size: 9370
     - path: src/info_retrieval/specdoc.py
       hash: md5
-      md5: cc8e39fcb70c03638353b6b060c98510
-      size: 14846
+      md5: a5797fa47e6c23f698ebd7ed40035f9a
+      size: 17341
     params:
       params.yaml:
         sources.telco_dpr:
@@ -249,8 +249,8 @@ stages:
       size: 9370
     - path: src/info_retrieval/specdoc.py
       hash: md5
-      md5: cc8e39fcb70c03638353b6b060c98510
-      size: 14846
+      md5: a5797fa47e6c23f698ebd7ed40035f9a
+      size: 17341
     params:
       params.yaml:
         sources.nas_specs:
@@ -278,13 +278,13 @@ stages:
     outs:
     - path: data/nas_specs
       hash: md5
-      md5: 42f34d36e8cc8d9c9449be4d6dce84f2.dir
-      size: 56831762
+      md5: c0722c957a4e941b5e9489056abade5f.dir
+      size: 56848854
       nfiles: 13
     - path: results/sources/nas_specs.json
       hash: md5
-      md5: a35041ea93abdcb328992aae20fbc09b
-      size: 16339
+      md5: ffa21ea2c7853abaf5a37fda0048fe49
+      size: 33431
   manifest@e0_telco_dpr_bm25__stem:
     cmd: ir manifest e0_telco_dpr_bm25__stem
     deps:
@@ -2872,8 +2872,8 @@ stages:
       size: 9370
     - path: src/info_retrieval/specdoc.py
       hash: md5
-      md5: cc8e39fcb70c03638353b6b060c98510
-      size: 14846
+      md5: a5797fa47e6c23f698ebd7ed40035f9a
+      size: 17341
     params:
       params.yaml:
         sources.gsma_3gpp:
@@ -2924,8 +2924,8 @@ stages:
       size: 9855
     - path: src/info_retrieval/specdoc.py
       hash: md5
-      md5: cc8e39fcb70c03638353b6b060c98510
-      size: 14846
+      md5: a5797fa47e6c23f698ebd7ed40035f9a
+      size: 17341
     params:
       params.yaml:
         sources.gsma_3gpp.check:
