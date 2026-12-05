@@ -682,7 +682,7 @@
         "header_rows_found": 146,
         "nested_tables": 0,
         "rowspan_cells": 61,
-        "tiling": 193
+        "tiling": 243
       },
       "tables_by_kind": {
         "figure": 83,
@@ -921,7 +921,7 @@
         "header_rows_found": 156,
         "nested_tables": 0,
         "rowspan_cells": 61,
-        "tiling": 243
+        "tiling": 253
       },
       "tables_by_kind": {
         "figure": 88,
@@ -1197,7 +1197,7 @@
         "header_rows_found": 158,
         "nested_tables": 1,
         "rowspan_cells": 56,
-        "tiling": 237
+        "tiling": 267
       },
       "tables_by_kind": {
         "figure": 125,
@@ -1276,7 +1276,7 @@
         "header_rows_found": 188,
         "nested_tables": 6,
         "rowspan_cells": 67,
-        "tiling": 280
+        "tiling": 331
       },
       "tables_by_kind": {
         "figure": 156,
@@ -1360,7 +1360,7 @@
         "header_rows_found": 251,
         "nested_tables": 14,
         "rowspan_cells": 80,
-        "tiling": 385
+        "tiling": 456
       },
       "tables_by_kind": {
         "figure": 228,
@@ -1712,7 +1712,7 @@
         "header_rows_found": 335,
         "nested_tables": 11,
         "rowspan_cells": 95,
-        "tiling": 519
+        "tiling": 555
       },
       "tables_by_kind": {
         "figure": 299,
@@ -1807,7 +1807,7 @@
         "header_rows_found": 334,
         "nested_tables": 11,
         "rowspan_cells": 95,
-        "tiling": 519
+        "tiling": 555
       },
       "tables_by_kind": {
         "figure": 299,

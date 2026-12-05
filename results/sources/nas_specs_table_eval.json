@@ -33,6 +33,21 @@
   },
   "splits": {
     "dev": {
+      "addressed_near_identical": {
+        "MRR@10": 0.0226,
+        "Success@1": 0.0089,
+        "Success@5": 0.0372,
+        "answerable": 0.0248,
+        "gold_above_twin": 0.1259,
+        "probes": 564
+      },
+      "addressed_probes": {
+        "MRR@10": 0.0331,
+        "Success@1": 0.0175,
+        "Success@5": 0.055,
+        "answerable": 0.0325,
+        "probes": 800
+      },
       "cost": {
         "median": 587.5,
         "p95": 12428,
@@ -230,6 +245,7 @@
         "Success@5": 0.1489,
         "answerable": 0.5248,
         "gold_above_twin": 0.3351,
+        "identical_twin": 274,
         "probes": 564,
         "twin_on_top": 0.0319
       },
@@ -248,127 +264,103 @@
         "not_tiling": {
           "first": [
             {
-              "_id": "24.501@15.7.0#table:9.11.2.8.1",
-              "gaps": 14,
+              "_id": "24.301@16.9.0#table:8.2.15.1",
+              "gaps": 10,
               "outside": 0,
               "overlaps": 0
             },
             {
-              "_id": "24.501@15.7.0#figure:9.11.2.9.1",
+              "_id": "24.301@16.9.0#table:8.2.24.1",
               "gaps": 8,
               "outside": 0,
               "overlaps": 0
             },
             {
-              "_id": "24.501@15.7.0#table:9.11.2.9.1",
-              "gaps": 18,
+              "_id": "24.301@16.9.0#table:8.2.25.1",
+              "gaps": 5,
               "outside": 0,
               "overlaps": 0
             },
             {
-              "_id": "24.501@15.7.0#figure:9.11.3.1.1",
-              "gaps": 6,
+              "_id": "24.301@16.9.0#table:8.2.28.1",
+              "gaps": 7,
               "outside": 0,
               "overlaps": 0
             },
             {
-              "_id": "24.501@15.7.0#table:9.11.3.1.1",
-              "gaps": 24,
+              "_id": "24.301@16.9.0#table:8.3.19.1",
+              "gaps": 11,
               "outside": 0,
               "overlaps": 0
             },
             {
-              "_id": "24.501@15.7.0#table:9.11.3.4.1",
-              "gaps": 28,
+              "_id": "24.301@16.9.0#figure:9.9.3.12A.1",
+              "gaps": 5,
               "outside": 0,
               "overlaps": 0
             },
             {
-              "_id": "24.501@15.7.0#figure:9.11.3.6.1",
-              "gaps": 4,
+              "_id": "24.301@16.9.0#table:9.9.3.12A.1",
+              "gaps": 99,
               "outside": 0,
               "overlaps": 0
             },
             {
-              "_id": "24.501@15.7.0#figure:9.11.3.9A.1",
-              "gaps": 4,
+              "_id": "24.301@16.9.0#figure:9.9.3.34.1",
+              "gaps": 13,
               "outside": 0,
               "overlaps": 0
             },
             {
-              "_id": "24.501@15.7.0#table:9.11.3.11.1",
-              "gaps": 4,
+              "_id": "24.301@16.9.0#table:9.9.3.34.1",
+              "gaps": 234,
               "outside": 0,
               "overlaps": 0
             },
             {
-              "_id": "24.501@15.7.0#figure:9.11.3.12.1",
-              "gaps": 4,
-              "outside": 0,
-              "overlaps": 0
-            },
-            {
-              "_id": "24.501@15.7.0#table:9.11.3.31.1",
+              "_id": "24.301@16.9.0#figure:9.9.3.36.1",
               "gaps": 8,
               "outside": 0,
               "overlaps": 0
             },
             {
-              "_id": "24.501@15.7.0#table:9.11.3.36.1",
-              "gaps": 19,
+              "_id": "24.301@16.9.0#figure:9.9.3.53.1",
+              "gaps": 7,
               "outside": 0,
               "overlaps": 0
             },
             {
-              "_id": "24.501@15.7.0#table:9.11.3.37A.1",
-              "gaps": 2,
+              "_id": "24.301@16.9.0#table:9.9.3.56.1",
+              "gaps": 154,
               "outside": 0,
               "overlaps": 0
             },
             {
-              "_id": "24.501@15.7.0#figure:9.11.3.39.1",
-              "gaps": 1,
+              "_id": "24.301@16.9.0#table:9.9.3.57.1",
+              "gaps": 72,
               "outside": 0,
               "overlaps": 0
             },
             {
-              "_id": "24.501@15.7.0#figure:9.11.3.39.2",
-              "gaps": 6,
-              "outside": 0,
-              "overlaps": 0
-            },
-            {
-              "_id": "24.501@15.7.0#figure:9.11.3.39.3",
-              "gaps": 8,
-              "outside": 0,
-              "overlaps": 0
-            },
-            {
-              "_id": "24.501@15.7.0#figure:9.11.3.39.4",
+              "_id": "24.301@16.9.0#figure:9.9.3.59.1",
               "gaps": 4,
               "outside": 0,
               "overlaps": 0
             },
             {
-              "_id": "24.501@15.7.0#figure:9.11.3.40.1",
-              "gaps": 2,
+              "_id": "24.301@16.9.0#table:9.9.4.5.1",
+              "gaps": 7,
               "outside": 0,
               "overlaps": 0
             },
             {
-              "_id": "24.501@15.7.0#figure:9.11.3.51.5",
-              "gaps": 2,
-              "outside": 0,
-              "overlaps": 0
-            },
-            {
-              "_id": "24.501@15.7.0#figure:9.11.3.53A.2",
-              "gaps": 8,
+              "_id": "24.301@16.9.0#table:D.1.1",
+              "gaps": 72,
               "outside": 0,
               "overlaps": 0
             }
           ],
-          "total": 167
+          "total": 16
         },
         "reference_share": {
           "24.301@16.9.0": 0.9745,
@@ -378,10 +370,25 @@
         },
         "references_resolve": false,
         "tables": 1198,
-        "tiles": 0.8606
+        "tiles": 0.9866
       }
     },
     "extra_held_out": {
+      "addressed_near_identical": {
+        "MRR@10": 0.0112,
+        "Success@1": 0.0042,
+        "Success@5": 0.0189,
+        "answerable": 0.0147,
+        "gold_above_twin": 0.0903,
+        "probes": 476
+      },
+      "addressed_probes": {
+        "MRR@10": 0.0145,
+        "Success@1": 0.0033,
+        "Success@5": 0.025,
+        "answerable": 0.0183,
+        "probes": 600
+      },
       "cost": {
         "median": 527,
         "p95": 13463,
@@ -578,6 +585,7 @@
         "Success@5": 0.1597,
         "answerable": 0.5588,
         "gold_above_twin": 0.395,
+        "identical_twin": 322,
         "probes": 476,
         "twin_on_top": 0.0231
       },
@@ -596,127 +604,85 @@
         "not_tiling": {
           "first": [
             {
-              "_id": "24.501@16.15.0#table:4.5.2.2",
-              "gaps": 16,
+              "_id": "24.301@15.8.0#table:8.2.15.1",
+              "gaps": 10,
               "outside": 0,
               "overlaps": 0
             },
             {
-              "_id": "24.501@16.15.0#table:8.2.6.1.1",
-              "gaps": 40,
-              "outside": 0,
-              "overlaps": 0
-            },
-            {
-              "_id": "24.501@16.15.0#table:8.2.9.1.1",
-              "gaps": 11,
-              "outside": 0,
-              "overlaps": 0
-            },
-            {
-              "_id": "24.501@16.15.0#table:8.3.1.1.1",
-              "gaps": 19,
-              "outside": 0,
-              "overlaps": 0
-            },
-            {
-              "_id": "24.501@16.15.0#table:8.3.2.1.1",
-              "gaps": 25,
-              "outside": 0,
-              "overlaps": 0
-            },
-            {
-              "_id": "24.501@16.15.0#table:8.3.9.1.1",
-              "gaps": 18,
-              "outside": 0,
-              "overlaps": 0
-            },
-            {
-              "_id": "24.501@16.15.0#table:9.7.1",
-              "gaps": 41,
-              "outside": 0,
-              "overlaps": 0
-            },
-            {
-              "_id": "24.501@16.15.0#table:9.11.2.1A.1",
-              "gaps": 4,
-              "outside": 0,
-              "overlaps": 0
-            },
-            {
-              "_id": "24.501@16.15.0#table:9.11.2.8.1",
-              "gaps": 14,
-              "outside": 0,
-              "overlaps": 0
-            },
-            {
-              "_id": "24.501@16.15.0#figure:9.11.2.9.1",
+              "_id": "24.301@15.8.0#table:8.2.24.1",
               "gaps": 8,
               "outside": 0,
               "overlaps": 0
             },
             {
-              "_id": "24.501@16.15.0#table:9.11.2.9.1",
-              "gaps": 18,
+              "_id": "24.301@15.8.0#table:8.2.25.1",
+              "gaps": 5,
               "outside": 0,
               "overlaps": 0
             },
             {
-              "_id": "24.501@16.15.0#figure:9.11.3.1.1",
-              "gaps": 16,
+              "_id": "24.301@15.8.0#table:8.2.28.1",
+              "gaps": 7,
               "outside": 0,
               "overlaps": 0
             },
             {
-              "_id": "24.501@16.15.0#table:9.11.3.1.1",
-              "gaps": 88,
+              "_id": "24.301@15.8.0#table:8.3.19.1",
+              "gaps": 11,
               "outside": 0,
               "overlaps": 0
             },
             {
-              "_id": "24.501@16.15.0#table:9.11.3.2.1",
-              "gaps": 49,
+              "_id": "24.301@15.8.0#figure:9.9.3.12A.1",
+              "gaps": 5,
               "outside": 0,
               "overlaps": 0
             },
             {
-              "_id": "24.501@16.15.0#table:9.11.3.4.1",
-              "gaps": 28,
+              "_id": "24.301@15.8.0#table:9.9.3.12A.1",
+              "gaps": 99,
               "outside": 0,
               "overlaps": 0
             },
             {
-              "_id": "24.501@16.15.0#table:9.11.3.5.1",
-              "gaps": 126,
+              "_id": "24.301@15.8.0#figure:9.9.3.34.1",
+              "gaps": 12,
               "outside": 0,
               "overlaps": 0
             },
             {
-              "_id": "24.501@16.15.0#figure:9.11.3.6.1",
-              "gaps": 4,
+              "_id": "24.301@15.8.0#figure:9.9.3.36.1",
+              "gaps": 8,
               "outside": 0,
               "overlaps": 0
             },
             {
-              "_id": "24.501@16.15.0#table:9.11.3.6.1",
-              "gaps": 62,
+              "_id": "24.301@15.8.0#figure:9.9.3.53.1",
+              "gaps": 7,
               "outside": 0,
               "overlaps": 0
             },
             {
-              "_id": "24.501@16.15.0#figure:9.11.3.9A.1",
-              "gaps": 4,
+              "_id": "24.301@15.8.0#table:9.9.3.56.1",
+              "gaps": 154,
               "outside": 0,
               "overlaps": 0
             },
             {
-              "_id": "24.501@16.15.0#table:9.11.3.9A.1",
-              "gaps": 37,
+              "_id": "24.301@15.8.0#table:9.9.4.5.1",
+              "gaps": 7,
+              "outside": 0,
+              "overlaps": 0
+            },
+            {
+              "_id": "24.301@15.8.0#table:D.1.1",
+              "gaps": 73,
               "outside": 0,
               "overlaps": 0
             }
           ],
-          "total": 100
+          "total": 13
         },
         "reference_share": {
           "24.301@15.8.0": 0.9733,
@@ -725,10 +691,25 @@
         },
         "references_resolve": false,
         "tables": 1107,
-        "tiles": 0.9097
+        "tiles": 0.9883
       }
     },
     "held_out": {
+      "addressed_near_identical": {
+        "MRR@10": 0.0056,
+        "Success@1": 0.0,
+        "Success@5": 0.0162,
+        "answerable": 0.0135,
+        "gold_above_twin": 0.0054,
+        "probes": 370
+      },
+      "addressed_probes": {
+        "MRR@10": 0.0057,
+        "Success@1": 0.0,
+        "Success@5": 0.0175,
+        "answerable": 0.0125,
+        "probes": 400
+      },
       "cost": {
         "median": 494.0,
         "p95": 12117,
@@ -924,6 +905,7 @@
         "Success@5": 0.1,
         "answerable": 0.5081,
         "gold_above_twin": 0.027,
+        "identical_twin": 238,
         "probes": 370,
         "twin_on_top": 0.027
       },
@@ -940,129 +922,8 @@
         "header_found": 0.6064,
         "nested": 11,
         "not_tiling": {
-          "first": [
-            {
-              "_id": "24.501@18.14.0#preamble/table~1/r6c1/table~1",
-              "gaps": 90,
-              "outside": 0,
-              "overlaps": 0
-            },
-            {
-              "_id": "24.501@18.14.0#figure:9.11.2.14.1",
-              "gaps": 3,
-              "outside": 0,
-              "overlaps": 0
-            },
-            {
-              "_id": "24.501@18.14.0#figure:9.11.2.18.1",
-              "gaps": 4,
-              "outside": 0,
-              "overlaps": 0
-            },
-            {
-              "_id": "24.501@18.14.0#figure:9.11.3.1.1",
-              "gaps": 14,
-              "outside": 0,
-              "overlaps": 0
-            },
-            {
-              "_id": "24.501@18.14.0#figure:9.11.3.6.1",
-              "gaps": 4,
-              "outside": 0,
-              "overlaps": 0
-            },
-            {
-              "_id": "24.501@18.14.0#table:9.11.3.6.1",
-              "gaps": 19,
-              "outside": 0,
-              "overlaps": 0
-            },
-            {
-              "_id": "24.501@18.14.0#figure:9.11.3.9A.1",
-              "gaps": 4,
-              "outside": 0,
-              "overlaps": 0
-            },
-            {
-              "_id": "24.501@18.14.0#figure:9.11.3.12.1",
-              "gaps": 4,
-              "outside": 0,
-              "overlaps": 0
-            },
-            {
-              "_id": "24.501@18.14.0#figure:9.11.3.18C.2",
-              "gaps": 26,
-              "outside": 0,
-              "overlaps": 0
-            },
-            {
-              "_id": "24.501@18.14.0#table:9.11.3.31.1",
-              "gaps": 15,
-              "outside": 0,
-              "overlaps": 0
-            },
-            {
-              "_id": "24.501@18.14.0#figure:9.11.3.40.1",
-              "gaps": 1,
-              "outside": 0,
-              "overlaps": 0
-            },
-            {
-              "_id": "24.501@18.14.0#figure:9.11.3.51.5",
-              "gaps": 2,
-              "outside": 0,
-              "overlaps": 0
-            },
-            {
-              "_id": "24.501@18.14.0#figure:9.11.3.51.10B",
-              "gaps": 7,
-              "outside": 0,
-              "overlaps": 0
-            },
-            {
-              "_id": "24.501@18.14.0#figure:9.11.3.51.11B",
-              "gaps": 5,
-              "outside": 0,
-              "overlaps": 0
-            },
-            {
-              "_id": "24.501@18.14.0#figure:9.11.3.51.11C",
-              "gaps": 7,
-              "outside": 0,
-              "overlaps": 0
-            },
-            {
-              "_id": "24.501@18.14.0#figure:9.11.3.51.11D",
-              "gaps": 6,
-              "outside": 0,
-              "overlaps": 0
-            },
-            {
-              "_id": "24.501@18.14.0#figure:9.11.3.51.11E",
-              "gaps": 5,
-              "outside": 0,
-              "overlaps": 0
-            },
-            {
-              "_id": "24.501@18.14.0#figure:9.11.3.51.11F",
-              "gaps": 6,
-              "outside": 0,
-              "overlaps": 0
-            },
-            {
-              "_id": "24.501@18.14.0#figure:9.11.3.51.11G",
-              "gaps": 6,
-              "outside": 0,
-              "overlaps": 0
-            },
-            {
-              "_id": "24.501@18.14.0#figure:9.11.3.51.11H",
-              "gaps": 3,
-              "outside": 0,
-              "overlaps": 0
-            }
-          ],
-          "total": 46
+          "first": [],
+          "total": 0
         },
         "reference_share": {
           "24.301@18.9.0": 0.976,
@@ -1070,7 +931,7 @@
         },
         "references_resolve": false,
         "tables": 808,
-        "tiles": 0.9431
+        "tiles": 1.0
       }
     }
   }
