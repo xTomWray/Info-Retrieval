@@ -1,5 +1,5 @@
 {
-  "clauses": 6613,
+  "clauses": 9469,
   "documents": [
     {
       "characters": 1354037,
@@ -9,6 +9,7 @@
         "24501-f70.docx"
       ],
       "other_files": [],
+      "parser": "docx",
       "repeated_numbers": 0,
       "spec": "24.501",
       "tables": 264,
@@ -22,6 +23,7 @@
         "24501-gf0.docx"
       ],
       "other_files": [],
+      "parser": "docx",
       "repeated_numbers": 0,
       "spec": "24.501",
       "tables": 323,
@@ -35,10 +37,25 @@
         "24501-hi1.docx"
       ],
       "other_files": [],
+      "parser": "docx",
       "repeated_numbers": 1,
       "spec": "24.501",
       "tables": 440,
       "version": "17.18.1"
+    },
+    {
+      "characters": 3841310,
+      "clauses": 1345,
+      "empty_clauses": 238,
+      "files": [
+        "24501-id0.docx"
+      ],
+      "other_files": [],
+      "parser": "docx",
+      "repeated_numbers": 1,
+      "spec": "24.501",
+      "tables": 542,
+      "version": "18.13.0"
     },
     {
       "characters": 3835386,
@@ -48,35 +65,42 @@
         "24501-ie0.docx"
       ],
       "other_files": [],
+      "parser": "docx",
       "repeated_numbers": 1,
       "spec": "24.501",
       "tables": 542,
       "version": "18.14.0"
     },
     {
-      "characters": 0,
-      "clauses": 0,
-      "empty_clauses": 0,
-      "files": [],
+      "characters": 764475,
+      "clauses": 295,
+      "empty_clauses": 53,
+      "files": [
+        "marked/Rel-15/24_series/24301/raw.md"
+      ],
       "other_files": [
         "24301-f80.doc"
       ],
-      "repeated_numbers": 0,
+      "parser": "gsma_md",
+      "repeated_numbers": 13,
       "spec": "24.301",
-      "tables": 0,
+      "tables": 28,
       "version": "15.8.0"
     },
     {
-      "characters": 0,
-      "clauses": 0,
-      "empty_clauses": 0,
-      "files": [],
+      "characters": 1768133,
+      "clauses": 1216,
+      "empty_clauses": 161,
+      "files": [
+        "marked/Rel-16/24_series/24301/raw.md"
+      ],
       "other_files": [
         "24301-g90.doc"
       ],
-      "repeated_numbers": 0,
+      "parser": "gsma_md",
+      "repeated_numbers": 40,
       "spec": "24.301",
-      "tables": 0,
+      "tables": 342,
       "version": "16.9.0"
     },
     {
@@ -87,6 +111,7 @@
         "24301-hc0.docx"
       ],
       "other_files": [],
+      "parser": "docx",
       "repeated_numbers": 0,
       "spec": "24.301",
       "tables": 241,
@@ -100,6 +125,7 @@
         "24301-i90.docx"
       ],
       "other_files": [],
+      "parser": "docx",
       "repeated_numbers": 0,
       "spec": "24.301",
       "tables": 251,
@@ -107,5 +133,5 @@
     }
   ],
   "kind": "tgpp",
-  "manifest sha256": "089758d0700fb7e59fe9843cdbe9b636609ec9ada4d22e68fbb9e37f458cccd7"
+  "manifest sha256": "31d1ad480300fb186d6b4c27f0b93989dbb83b36f59998f15bb18a28dc5de114"
 }

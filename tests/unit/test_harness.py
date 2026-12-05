@@ -250,6 +250,7 @@ def test_fetch_tgpp_source(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> N
         "spec": "24.501",
         "version": "15.7.0",
         "files": ["24501-f70.docx"],
+        "parser": "docx",
         "other_files": ["notes.txt"],
         "clauses": 6,
         "empty_clauses": 3,
@@ -259,3 +260,157 @@ def test_fetch_tgpp_source(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> N
     }
     corpus = collection.read_jsonl_texts(tmp_path / "data/nas/corpus.jsonl", ["text"])
     assert "24.501@15.7.0#A.1" in corpus
+
+
+SPEC_MD = """# Contents
+
+| 5 Procedures..... | 12 |
+|---|---|
+
+---
+
+## Foreword
+
+This Technical Specification has been produced by 3GPP.
+
+## 5 Procedures
+
+### 5.1 Registration
+
+The UE shall start timer T<sub>3510</sub>.
+
+| Timer | Value |
+|-------|-------|
+| T3510 | 15s<br>(default) |
+|       |       |
+
+### 5.1 Registration
+
+![](abc_img.jpg)
+
+## Annex A (informative): **Examples**
+
+### A.1 Example flow
+
+- An \\*example\\* &amp; more.
+
+### 5.2
+"""
+
+
+def test_specdoc_parses_gsma_markdown() -> None:
+    from info_retrieval import specdoc
+
+    clauses = {c["clause"]: c for c in specdoc.parse_markdown(SPEC_MD, "24.501", "15.7.0")}
+    assert list(clauses) == ["contents", "foreword", "5", "5.1", "5.1~2", "A", "A.1", "5.2"]
+    first = clauses["5.1"]
+    assert first["parser"] == "gsma_md" and first["path"] == ["Procedures", "Registration"]
+    assert first["text"] == (
+        "The UE shall start timer T3510.\n| Timer | Value |\n| T3510 | 15s (default) |"
+    )
+    assert first["tables"] == 1 and clauses["contents"]["tables"] == 1
+    assert clauses["5.1~2"]["text"] == "" and clauses["5.2"]["title"] == ""
+    assert clauses["A"]["title"] == "Annex A (informative): Examples"
+    assert clauses["A.1"]["text"] == "- An *example* & more."
+
+
+def test_specdoc_compare_and_sample() -> None:
+    from info_retrieval import specdoc
+
+    def clause(number: str, title: str, text: str, tables: int = 0) -> dict[str, object]:
+        address = f"24.501@15.7.0#{number}"
+        return {"_id": address, "clause": number, "title": title, "text": text, "tables": tables}
+
+    ours = [
+        clause("foreword", "Foreword", "x"),
+        clause("5", "Procedures", ""),
+        clause("5.1", "Registration", "a" * 100, 1),
+        clause("5.10", "Timers", "b" * 50),
+        clause("5.9", "Only ours", "c"),
+    ]
+    theirs = [
+        clause("5", "procedures ", ""),
+        clause("5.1", "Registration.", "a" * 90),
+        clause("5.10", "Timers", "b" * 100),
+        clause("5.2", "Only theirs", ""),
+        clause("contents", "Contents", ""),
+    ]
+    result = specdoc.compare(ours, theirs, (0.8, 1.25))
+    assert result["clauses"] == {"ours": 5, "theirs": 5}
+    assert result["matched"] == 3 and result["matched_share_of_ours"] == 0.75
+    assert result["only_ours"] == {"total": 1, "first": ["5.9"]}
+    assert result["only_theirs"] == {"total": 1, "first": ["5.2"]}
+    assert result["unnumbered"]["ours"] == {"total": 1, "first": ["foreword"]}
+    assert result["title_mismatches"]["first"] == [
+        {"clause": "5.1", "ours": "Registration", "theirs": "Registration."}
+    ]
+    ratio = result["length_ratio"]
+    assert ratio["distribution"]["min"] == 0.5 and ratio["distribution"]["max"] == 1.1111
+    assert ratio["both_empty"] == 1 and ratio["outside_band"] == 1
+    assert ratio["within_share"] == 0.6667
+    assert result["tables"]["matched_clauses_with_different_count"] == 1
+    assert specdoc.compare([], [], (0.8, 1.25))["length_ratio"]["distribution"] == {}
+    empty = specdoc.compare([clause("1", "t", "a")], [clause("1", "t", "")], (0.8, 1.25))
+    assert (
+        empty["length_ratio"]["one_side_empty"] == 1 and empty["length_ratio"]["within_share"] == 0
+    )
+    one = specdoc.compare(ours[2:3], theirs[1:2], (0.8, 1.25))["length_ratio"]["distribution"]
+    assert one["p5"] == one["p95"] == 1.1111
+    rows = specdoc.sample(list(zip(ours[1:4], theirs[:3], strict=True)), 2, 10)
+    assert len(rows) == 2 and all(len(row["ours"]) <= 10 for row in rows)
+
+
+def test_markdown_fallback_and_parse_check(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    import zipfile
+
+    remote = tmp_path / "remote"
+    folder = remote / "24_series" / "24.501"
+    folder.mkdir(parents=True)
+    _spec_docx(tmp_path / "24501-f70.docx")
+    with zipfile.ZipFile(folder / "24501-f70.zip", "w") as archive:
+        archive.write(tmp_path / "24501-f70.docx", "24501-f70.docx")
+    with zipfile.ZipFile(folder / "24501-f80.zip", "w") as archive:
+        archive.writestr("24501-f80.doc", "binary")
+    mirror = remote / "datasets" / "GSMA" / "3GPP" / "resolve" / "rev"
+    for release in ("Rel-15", "Rel-16"):
+        (mirror / release).mkdir(parents=True)
+        (mirror / release / "raw.md").write_text(SPEC_MD)
+    hub = {"base_url": remote.as_uri(), "repo": "GSMA/3GPP", "revision": "rev"}
+    files = {"24.501@15.7.0": "Rel-15/raw.md", "24.501@15.8.0": "Rel-16/raw.md"}
+    nas = {
+        "kind": "tgpp",
+        "base_url": remote.as_uri(),
+        "specs": {"24.501": ["15.7.0", "15.8.0"]},
+        "markdown": {**hub, "files": {"24.501@15.8.0": "Rel-16/raw.md"}},
+    }
+    check = {"against": "nas", "min_matched_share": 0.98, "min_within_band_share": 0.95}
+    check |= {"ratio_band": [0.8, 1.25], "sample_size": 3, "sample_chars": 20}
+    gsma = {"kind": "huggingface", **hub, "converter": "gsma_3gpp", "files": files}
+    params = {"sources": {"nas": nas, "gsma": gsma | {"check": check}}, "runs": {}}
+    monkeypatch.chdir(tmp_path)
+    (tmp_path / "params.yaml").write_text(json.dumps(params))
+    cli.main(["fetch", "nas"])
+    cli.main(["fetch", "gsma"])
+    documents = json.loads((tmp_path / "results/sources/nas.json").read_text())["documents"]
+    assert [(d["parser"], d["clauses"]) for d in documents] == [("docx", 6), ("gsma_md", 8)]
+    assert documents[1]["files"] == ["Rel-16/raw.md"]
+    gsma_record = json.loads((tmp_path / "results/sources/gsma.json").read_text())
+    assert gsma_record["clauses"] == 16 and gsma_record["commit"] == "rev"
+    cli.main(["check-parse", "gsma"])
+    report = json.loads((tmp_path / "results/sources/gsma_parse_check.json").read_text())
+    assert report["not_compared"] == {"24.501@15.8.0": "no docx parse in nas"}
+    result = report["documents"]["24.501@15.7.0"]
+    assert result["matched"] == 5 and result["only_theirs"]["first"] == ["5.2"]
+    assert result["passes"] is False
+    sample = (tmp_path / "results/sources/gsma_parse_sample.jsonl").read_text().splitlines()
+    assert len(sample) == 3 and json.loads(sample[0])["_id"].startswith("24.501@15.7.0#")
+    capsys.readouterr()
+    cli.cmd_status()
+    lines = capsys.readouterr().out.splitlines()
+    assert lines[:3] == [
+        "source gsma: 2 documents, 16 clauses",
+        "parse check gsma_parse_check: 0 of 1 documents pass",
+        "source nas: 2 documents, 14 clauses",
+    ]

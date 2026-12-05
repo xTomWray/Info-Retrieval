@@ -3,6 +3,10 @@
 Each source in params.yaml has a ``kind``: ``huggingface`` (a dataset repository, a
 revision and a converter) or ``tgpp`` (3GPP specifications at explicit versions, parsed
 into clauses). What was fetched is written to ``source.json`` next to the data.
+
+``files`` of a ``huggingface`` source is a list (each file is stored by its name) or a
+mapping from a label to a path (each file is stored at its path; the converter reads the
+labels). Only the named files are downloaded, never the whole repository.
 """
 
 import io
@@ -41,13 +45,19 @@ def resolve_commit(base_url: str, repo: str, revision: str) -> str:
         return revision
 
 
-def download(base_url: str, repo: str, revision: str, files: list[str], dest: Path) -> str:
-    """Fetch ``files`` into ``dest`` at one resolved commit and return that commit."""
-    dest.mkdir(parents=True, exist_ok=True)
+def download(
+    base_url: str, repo: str, revision: str, files: list[str] | dict[str, str], dest: Path
+) -> str:
+    """Fetch ``files`` into ``dest`` at one resolved commit and return that commit.
+
+    A list is stored flat by file name; the paths of a mapping are kept below ``dest``.
+    """
     commit = resolve_commit(base_url, repo, revision)
-    for name in files:
+    for name in files.values() if isinstance(files, dict) else files:
         url = f"{base_url}/datasets/{repo}/resolve/{commit}/{name}"
-        (dest / Path(name).name).write_bytes(_get(url))
+        target = dest / (name if isinstance(files, dict) else Path(name).name)
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes(_get(url))
     return commit
 
 
@@ -62,7 +72,7 @@ def _write_jsonl(rows: Rows, path: Path) -> None:
             handle.write(json.dumps(row, ensure_ascii=False, sort_keys=True) + "\n")
 
 
-def convert_telco_dpr(raw: Path, out: Path) -> dict[str, int]:
+def convert_telco_dpr(raw: Path, out: Path, _spec: dict[str, Any]) -> dict[str, Any]:
     """Telco-DPR: small + extended corpus, all queries, and qrels per split.
 
     Passage fields are kept apart (``text`` may be empty); runs choose which to index.
@@ -103,12 +113,43 @@ def convert_telco_dpr(raw: Path, out: Path) -> dict[str, int]:
     return counts
 
 
-CONVERTERS: dict[str, Callable[[Path, Path], dict[str, int]]] = {"telco_dpr": convert_telco_dpr}
+def _document(spec: str, version: str, files: list[str], parsed: Rows) -> dict[str, Any]:
+    """Summary of one parsed specification document for ``source.json``."""
+    return {
+        "spec": spec,
+        "version": version,
+        "files": files,
+        "parser": parsed[0]["parser"] if parsed else None,
+        "clauses": len(parsed),
+        "empty_clauses": sum(1 for c in parsed if not c["text"]),
+        "repeated_numbers": sum(1 for c in parsed if "~" in c["clause"]),
+        "tables": sum(c["tables"] for c in parsed),
+        "characters": sum(len(c["text"]) for c in parsed),
+    }
+
+
+def convert_gsma_3gpp(raw: Path, out: Path, spec: dict[str, Any]) -> dict[str, Any]:
+    """GSMA/3GPP mirror: parse each ``raw.md`` labelled ``<spec>@<version>`` into clauses."""
+    clauses: Rows = []
+    documents: Rows = []
+    for address, path in spec["files"].items():
+        number, version = address.split("@")
+        parsed = specdoc.parse_markdown((raw / path).read_text(encoding="utf-8"), number, version)
+        clauses += parsed
+        documents.append(_document(number, version, [path], parsed))
+    _write_jsonl(clauses, out / "corpus.jsonl")
+    return {"documents": documents, "clauses": len(clauses)}
+
+
+CONVERTERS: dict[str, Callable[[Path, Path, dict[str, Any]], dict[str, Any]]] = {
+    "telco_dpr": convert_telco_dpr,
+    "gsma_3gpp": convert_gsma_3gpp,
+}
 
 
 def _fetch_huggingface(spec: dict[str, Any], out: Path) -> dict[str, Any]:
     commit = download(spec["base_url"], spec["repo"], spec["revision"], spec["files"], out / "raw")
-    counts = CONVERTERS[spec["converter"]](out / "raw", out)
+    counts = CONVERTERS[spec["converter"]](out / "raw", out, spec)
     return {"repo": spec["repo"], "revision": spec["revision"], "commit": commit, **counts}
 
 
@@ -123,7 +164,13 @@ def tgpp_url(base_url: str, spec: str, version: str) -> str:
 
 
 def _fetch_tgpp(spec: dict[str, Any], out: Path) -> dict[str, Any]:
+    """Parse each version's ``.docx``. A version published only as ``.doc`` is parsed from the
+    Markdown listed for it under ``markdown`` (the GSMA/3GPP mirror), if any."""
     (out / "raw").mkdir(parents=True, exist_ok=True)
+    markdown: dict[str, Any] = spec.get("markdown") or {"files": {}}
+    if markdown["files"]:
+        args = (markdown["base_url"], markdown["repo"], markdown["revision"], markdown["files"])
+        download(*args, out / "raw" / "markdown")
     clauses: Rows = []
     documents: Rows = []
     for number, versions in spec["specs"].items():
@@ -136,19 +183,14 @@ def _fetch_tgpp(spec: dict[str, Any], out: Path) -> dict[str, Any]:
             parsed: Rows = []
             for member in members:
                 parsed += specdoc.parse(io.BytesIO(archive.read(member)), number, version)
+            fallback = markdown["files"].get(f"{number}@{version}")
+            if not members and fallback:
+                text = (out / "raw" / "markdown" / fallback).read_text(encoding="utf-8")
+                parsed, members = specdoc.parse_markdown(text, number, version), [fallback]
             clauses += parsed
             documents.append(
-                {
-                    "spec": number,
-                    "version": version,
-                    "files": members,
-                    "other_files": sorted(set(archive.namelist()) - set(members)),
-                    "clauses": len(parsed),
-                    "empty_clauses": sum(1 for c in parsed if not c["text"]),
-                    "repeated_numbers": sum(1 for c in parsed if "~" in c["clause"]),
-                    "tables": sum(c["tables"] for c in parsed),
-                    "characters": sum(len(c["text"]) for c in parsed),
-                }
+                _document(number, version, members, parsed)
+                | {"other_files": sorted(set(archive.namelist()) - set(members))}
             )
     _write_jsonl(clauses, out / "corpus.jsonl")
     return {"documents": documents, "clauses": len(clauses)}
