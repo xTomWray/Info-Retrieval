@@ -434,3 +434,32 @@ def test_markdown_fallback_and_parse_check(
         "parse check gsma_parse_check: 0 of 1 documents pass",
         "source nas: 2 documents, 14 clauses",
     ]
+
+
+def test_specdoc_reads_3gpp_h6_headings_and_audits(tmp_path: Path) -> None:
+    from docx import Document
+    from docx.enum.style import WD_STYLE_TYPE
+    from docx.oxml import parse_xml
+
+    from info_retrieval import specdoc
+
+    doc = Document()
+    doc.styles.add_style("H6", WD_STYLE_TYPE.PARAGRAPH)
+    doc.add_heading("5.4.1.2.2\tGeneral", level=5)
+    doc.add_paragraph("Parent text.")
+    doc.add_paragraph("5.4.1.2.2.1\tInitiation", style="H6")
+    doc.add_paragraph("Child text.")
+    heading = doc.add_heading("5.4.1.2.3\tDeleted ", level=5)
+    namespace = 'xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"'
+    heading._p.append(
+        parse_xml(f"<w:del {namespace}><w:r><w:delText>old</w:delText></w:r></w:del>")
+    )
+    doc.save(str(tmp_path / "h6.docx"))
+    clauses = {c["clause"]: c for c in specdoc.parse(tmp_path / "h6.docx", "24.501", "18.13.0")}
+    assert list(clauses) == ["5.4.1.2.2", "5.4.1.2.2.1", "5.4.1.2.3"]
+    assert clauses["5.4.1.2.2"]["text"] == "Parent text."
+    assert clauses["5.4.1.2.2.1"]["path"][-1] == "Initiation"
+    audit = specdoc.audit(tmp_path / "h6.docx")
+    assert audit["deep_numbered_styles"] == {"H6 (outline None)": 1}
+    assert audit["heading_deletions"] == [{"heading": "5.4.1.2.3\tDeleted ", "deleted": "old"}]
+    assert audit["heading_run_parts"]["t"] == 6 and audit["heading_run_parts"]["tab"] == 3

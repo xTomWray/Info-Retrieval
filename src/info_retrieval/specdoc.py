@@ -23,6 +23,7 @@ ANNEX = re.compile(r"^Annex\s+([A-Z]+)\b[\s:(]*(.*)$", re.DOTALL)
 # A clause number: digits or one capital (annex), then dot-separated parts such as 2A or 5B1.
 NUMBERED = re.compile(r"^(?:\d+|[A-Z])(?:\.\d+[A-Za-z0-9]*)*$")
 W = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
+HEADING_3GPP = re.compile(r"H\d")
 DEEP = re.compile(r"^\d+(?:\.\d+[A-Za-z0-9]*){5,}\s")  # used by audit only
 MD_HEADING = re.compile(r"^(#{1,6})\s+(.*?)\s*$")
 MD_SEPARATOR = re.compile(r"^\|?(\s*:?-+:?\s*\|)+\s*:?-*:?\s*$")
@@ -101,6 +102,11 @@ class _Builder:
         return self.clauses
 
 
+def _is_heading(style: str) -> bool:
+    """Word's ``Heading n`` styles and 3GPP's own ``Hn`` styles (``H6`` has no outline level)."""
+    return style.startswith("Heading") or HEADING_3GPP.fullmatch(style) is not None
+
+
 def parse(source: Path | IO[bytes], spec: str, version: str) -> list[Clause]:
     """Clauses of a ``.docx``: a heading is a paragraph whose style starts with ``Heading``."""
     out = _Builder(spec, version, "docx")
@@ -110,7 +116,7 @@ def parse(source: Path | IO[bytes], spec: str, version: str) -> list[Clause]:
             out.body(_table_text(block), table=True)
             continue
         style = block.style.name if block.style is not None else ""
-        if style.startswith("Heading") and block.text.strip():
+        if _is_heading(style) and block.text.strip():
             out.heading(*_split_heading(block.text))
         else:
             out.body(block.text.strip())
@@ -309,6 +315,8 @@ def audit(source: Path | IO[bytes]) -> dict[str, Any]:
     styles: Counter[str] = Counter()
     deep: Counter[str] = Counter()
     skipped: Counter[str] = Counter()
+    run_parts: Counter[str] = Counter()
+    deletions: list[dict[str, str]] = []
     for paragraph in document.paragraphs:
         full = "".join(t.text or "" for t in paragraph._p.iter(f"{W}t"))
         if not full.strip():
@@ -316,14 +324,22 @@ def audit(source: Path | IO[bytes]) -> dict[str, Any]:
         name = paragraph.style.name if paragraph.style is not None else ""
         label = f"{name} (outline {_outline(paragraph)})"
         styles[label] += 1
-        if DEEP.match(full):
+        if DEEP.match(paragraph.text):
             deep[label] += 1
         for child in paragraph._p:
             tag = child.tag.removeprefix(W)
             if tag not in {"r", "hyperlink", "pPr"} and any(child.iter(f"{W}t")):
                 skipped[tag] += 1
+        if _is_heading(name):
+            for part in paragraph._p.xpath(".//w:r/*"):
+                run_parts[part.tag.rsplit("}", 1)[-1]] += 1
+            deleted = "".join(d.text or "" for d in paragraph._p.iter(f"{W}delText"))
+            if deleted and len(deletions) < 10:
+                deletions.append({"heading": paragraph.text, "deleted": deleted})
     return {
         "styles": dict(styles),
         "deep_numbered_styles": dict(deep),
         "skipped_text": dict(skipped),
+        "heading_run_parts": dict(run_parts),
+        "heading_deletions": deletions,
     }
