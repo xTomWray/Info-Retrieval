@@ -453,13 +453,24 @@ def test_specdoc_reads_3gpp_h6_headings_and_audits(tmp_path: Path) -> None:
     doc.add_paragraph("Child text.")
     body = doc.add_paragraph("Shown ")
     namespace = 'xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"'
-    body._p.append(parse_xml(f"<w:ins {namespace}><w:r><w:t>inserted</w:t></w:r></w:ins>"))
-    doc.add_heading("5.4.1.2.3\tNext", level=5)
+    body._p.append(parse_xml(f"<w:moveFrom {namespace}><w:r><w:t>moved</w:t></w:r></w:moveFrom>"))
+    heading = doc.add_heading("5.4.1.2.3\tnot due to ", level=5)
+    for xml in (
+        "<w:smartTag><w:r><w:t>APN</w:t></w:r></w:smartTag>",
+        "<w:r><w:t xml:space='preserve'> based </w:t></w:r>",
+        "<w:sdt><w:sdtContent><w:r><w:t>congestion</w:t></w:r></w:sdtContent></w:sdt>",
+        "<w:ins><w:r><w:t> control</w:t></w:r></w:ins>",
+        "<w:del><w:r><w:delText> removed</w:delText></w:r></w:del>",
+    ):
+        heading._p.append(parse_xml(xml.replace(">", f" {namespace}>", 1)))
     doc.save(str(tmp_path / "h6.docx"))
     clauses = {c["clause"]: c for c in specdoc.parse(tmp_path / "h6.docx", "24.501", "18.13.0")}
     assert list(clauses) == ["5.4.1.2.2", "5.4.1.2.2.1", "5.4.1.2.3"]
     assert clauses["5.4.1.2.2"]["text"] == "Parent text."
     assert clauses["5.4.1.2.2.1"]["path"][-1] == "Initiation"
+    title = "not due to APN based congestion control"
+    assert clauses["5.4.1.2.3"]["title"] == title
+    assert clauses["5.4.1.2.2.1"]["text"] == "Child text.\nShown"
     audit = specdoc.audit(tmp_path / "h6.docx")
     assert audit["deep_numbered_styles"] == {"H6 (outline None)": 1}
-    assert audit["skipped_text"] == {"ins": 1}  # paragraph.text leaves tracked insertions out
+    assert audit["skipped_text"] == {"moveFrom": 1}  # moved-from text is not read

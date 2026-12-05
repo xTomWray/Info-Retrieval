@@ -52,10 +52,30 @@ def _cells_line(cells: list[str]) -> str:
     return "| " + " | ".join(kept) + " |"
 
 
+# Paragraph children whose runs are visible text. python-docx's paragraph.text reads only
+# w:r and w:hyperlink, and so drops e.g. "APN" held in a w:smartTag in 24.301 headings.
+TEXT_CONTAINERS = {"hyperlink", "smartTag", "sdt", "sdtContent", "ins", "fldSimple", "customXml"}
+
+
+def _text(element: Any) -> str:
+    """Visible text of a paragraph (or container): its runs, including runs inside smart tags,
+    content controls, simple fields, hyperlinks and tracked insertions; deletions excluded."""
+    parts = []
+    for child in element:
+        tag = child.tag.removeprefix(W)
+        if tag == "r":
+            parts.append(child.text)
+        elif tag in TEXT_CONTAINERS:
+            parts.append(_text(child))
+    return "".join(parts)
+
+
+def _cell_text(cell: Any) -> str:
+    return " ".join("\n".join(_text(p._p) for p in cell.paragraphs).split())
+
+
 def _table_text(table: Table) -> str:
-    return "\n".join(
-        _cells_line([" ".join(cell.text.split()) for cell in row.cells]) for row in table.rows
-    )
+    return "\n".join(_cells_line([_cell_text(cell) for cell in row.cells]) for row in table.rows)
 
 
 def _path(number: str, titles: dict[str, str]) -> list[str]:
@@ -117,10 +137,11 @@ def parse(source: Path | IO[bytes], spec: str, version: str) -> list[Clause]:
             out.body(_table_text(block), table=True)
             continue
         style = block.style.name if block.style is not None else ""
-        if _is_heading(style) and block.text.strip():
-            out.heading(*_split_heading(block.text))
+        text = _text(block._p)
+        if _is_heading(style) and text.strip():
+            out.heading(*_split_heading(text))
         else:
-            out.body(block.text.strip())
+            out.body(text.strip())
     return out.done()
 
 
@@ -311,7 +332,7 @@ def _outline(paragraph: Any) -> int | None:
 def audit(source: Path | IO[bytes]) -> dict[str, Any]:
     """Facts about a ``.docx`` that bear on parsing: paragraph styles (with outline level),
     styles of paragraphs that start with a clause number of depth 6 or more, and text that
-    ``paragraph.text`` leaves out, counted by the element that holds it."""
+    ``parse`` leaves out (outside runs and ``TEXT_CONTAINERS``), by the element holding it."""
     document = Document(str(source) if isinstance(source, Path) else source)
     styles: Counter[str] = Counter()
     deep: Counter[str] = Counter()
@@ -323,11 +344,14 @@ def audit(source: Path | IO[bytes]) -> dict[str, Any]:
         name = paragraph.style.name if paragraph.style is not None else ""
         label = f"{name} (outline {_outline(paragraph)})"
         styles[label] += 1
-        if DEEP.match(paragraph.text):
+        if DEEP.match(_text(paragraph._p)):
             deep[label] += 1
         for child in paragraph._p:
             tag = child.tag.removeprefix(W)
-            if tag not in {"r", "hyperlink", "pPr"} and next(child.iter(f"{W}t"), None) is not None:
+            if (
+                tag not in {"r", "pPr", *TEXT_CONTAINERS}
+                and next(child.iter(f"{W}t"), None) is not None
+            ):
                 skipped[f"{tag} in heading" if _is_heading(name) else tag] += 1
     return {
         "styles": dict(styles),
