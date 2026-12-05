@@ -294,8 +294,7 @@
         "colspan_cells": 1521,
         "header_rows_found": 138,
         "nested_tables": 0,
-        "rowspan_cells": 59,
-        "tiling": 208
+        "rowspan_cells": 59
       },
       "tables_by_kind": {
         "figure": 72,
@@ -620,8 +619,7 @@
         "colspan_cells": 1722,
         "header_rows_found": 141,
         "nested_tables": 0,
-        "rowspan_cells": 61,
-        "tiling": 216
+        "rowspan_cells": 61
       },
       "tables_by_kind": {
         "figure": 78,
@@ -681,8 +679,7 @@
         "colspan_cells": 11953,
         "header_rows_found": 146,
         "nested_tables": 0,
-        "rowspan_cells": 61,
-        "tiling": 243
+        "rowspan_cells": 61
       },
       "tables_by_kind": {
         "figure": 83,
@@ -920,8 +917,7 @@
         "colspan_cells": 2409,
         "header_rows_found": 156,
         "nested_tables": 0,
-        "rowspan_cells": 61,
-        "tiling": 253
+        "rowspan_cells": 61
       },
       "tables_by_kind": {
         "figure": 88,
@@ -1194,8 +1190,7 @@
         "colspan_cells": 2216,
         "header_rows_found": 158,
         "nested_tables": 1,
-        "rowspan_cells": 56,
-        "tiling": 267
+        "rowspan_cells": 56
       },
       "tables_by_kind": {
         "figure": 125,
@@ -1268,8 +1263,7 @@
         "colspan_cells": 5879,
         "header_rows_found": 188,
         "nested_tables": 6,
-        "rowspan_cells": 67,
-        "tiling": 331
+        "rowspan_cells": 67
       },
       "tables_by_kind": {
         "figure": 156,
@@ -1342,8 +1336,7 @@
         "colspan_cells": 6677,
         "header_rows_found": 251,
         "nested_tables": 14,
-        "rowspan_cells": 80,
-        "tiling": 456
+        "rowspan_cells": 80
       },
       "tables_by_kind": {
         "figure": 228,
@@ -1682,8 +1675,7 @@
         "colspan_cells": 5337,
         "header_rows_found": 335,
         "nested_tables": 11,
-        "rowspan_cells": 95,
-        "tiling": 555
+        "rowspan_cells": 95
       },
       "tables_by_kind": {
         "figure": 299,
@@ -1765,8 +1757,7 @@
         "colspan_cells": 5344,
         "header_rows_found": 334,
         "nested_tables": 11,
-        "rowspan_cells": 95,
-        "tiling": 555
+        "rowspan_cells": 95
       },
       "tables_by_kind": {
         "figure": 299,
