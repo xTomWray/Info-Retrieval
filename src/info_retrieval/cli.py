@@ -180,6 +180,14 @@ def cmd_check_tables(name: str) -> None:
         )
         resolved = sum(1 for label, _, _ in refs if label in known)
         share = round(resolved / len(refs), 4) if refs else 1.0
+        # Correction C3: a reference also resolves leniently when its clause owns exactly one
+        # Table (the specification mislabels that caption); a caption bound to nothing is a
+        # binding failure only if its clause holds an uncaptioned table.
+        owned = Counter(r["clause"] for r in top if r["kind"] == "table")
+        lenient = sum(1 for label, c, _ in refs if label in known or owned[c] == 1)
+        lenient_share = round(lenient / len(refs), 4) if refs else 1.0
+        loose = {r["clause"] for r in top if r["kind"] == "uncaptioned"}
+        failures = [u for u in summary.get("unbound_table_captions", []) if u["clause"] in loose]
         unbound = summary.get("unbound_table_captions", [])
         duplicates = sorted(label for label, n in labels.items() if n > 1)
         result: dict[str, Any] = {
@@ -195,7 +203,13 @@ def cmd_check_tables(name: str) -> None:
                 ]
             ),
             "duplicate_table_labels": _capped(duplicates),
-            "references": {"total": len(refs), "resolved": resolved, "share": share},
+            "references": {
+                "total": len(refs),
+                "resolved": resolved,
+                "share": share,
+                "lenient_share": lenient_share,
+            },
+            "binding_failures": _capped(failures),
             "dangling_references": _capped(dangling),
             "spans": {
                 "colspan_cells": sum(1 for r in mine for c in r["cells"] if c["colspan"] > 1),
@@ -396,6 +410,14 @@ def cmd_eval_tables(name: str) -> None:
                 ),
                 "references_resolve": all(
                     check["documents"][d]["passes"]["references_resolve"] for d in docs
+                ),
+                "lenient_captions_bound": not any(
+                    check["documents"][d]["binding_failures"]["total"] for d in docs
+                ),
+                "lenient_references_resolve": all(
+                    check["documents"][d]["references"]["lenient_share"]
+                    >= check["rule"]["min_reference_share"]
+                    for d in docs
                 ),
                 "reference_share": {d: check["documents"][d]["references"]["share"] for d in docs},
                 "not_tiling": _capped(

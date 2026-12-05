@@ -155,3 +155,41 @@ loops:
         records owned by such clauses (records stay stored and addressable). Row units kept.
       expected: >-
         answerable back above loop 0 and MRR@10 above loop 1 on dev; cost total down.
+    after:
+      run: 47553664175 (results at a81ce37)
+      dev: >-
+        Identical to loop 1 in every probe metric (MRR@10 0.1307, answerable 0.4587, cost
+        total 5753413): no unit was dropped.
+      examples: >-
+        The top-1 for 24.301@16.9.0#table:10.2.1/r11c3 is still 24.301@17.12.0#G/table~2. The
+        annex clause title is "Annex G (informative): Change history", and the option compared
+        whole titles, so it never matched. An implementation fault, not evidence on the idea.
+      verdict: revert the exact-title match; the idea is re-run correctly as loop 3.
+      c2_result: >-
+        From nas_specs_table_check.json at a81ce37: reference shares 1.0 for all four 24.301
+        documents (pass); 24.501 0.9763 (15.7.0), 0.9771 (16.15.0), 0.9817 (17.18.1), 0.9807
+        (18.13.0, 18.14.0), still below 0.99.
+  - id: C3
+    kind: correction
+    before:
+      evidence: >-
+        After C2 the remaining dangling references of 24.501@17.18.1 are all mislabelled
+        captions in the specification itself: "table 8.2.15.1.1" where the clause's only table
+        is captioned 8.2.15.1.1.1; 8.2.22.1 vs 8.2.22.1.1; 8.2.24.1.1 vs 8.2.2341.1;
+        9.11.3.18D.1 vs 9.9.3.18D.1. The one unbound Table caption (9.12.1.1, every 24.501
+        version) titles an ABNF listing written as paragraphs, so there is no table object to
+        bind. Rules (a) and (c) of p1 cannot pass for 24.501 by construction.
+      change: >-
+        The check also reports a lenient reference share (a dangling reference counts as
+        resolved when its clause owns exactly one Table) and binding_failures (unbound Table
+        captions in a clause that holds an uncaptioned table). The p1 rule is unchanged and
+        still reported.
+      restated_target: >-
+        Success needs lenient_captions_bound and lenient_references_resolve (>= 0.99) on dev
+        in place of the strict p1 flags. All other targets unchanged.
+  - id: loop3
+    before:
+      idea: Loop 2's idea done correctly - drop change-history tables from the units, matching the end of the clause title.
+      why: Loop 2 changed nothing because annex titles are "Annex G (informative): Change history".
+      change: tables.units matches skip_clause_titles as a title suffix. Row units kept.
+      expected: answerable back above loop 0 and MRR@10 above loop 1 on dev; cost total down.

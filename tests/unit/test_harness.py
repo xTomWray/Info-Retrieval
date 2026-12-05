@@ -678,6 +678,7 @@ def test_table_check_and_eval_end_to_end(
     doc = check["documents"]["24.301@18.9.0"]
     assert doc["tables_by_kind"] == {"figure": 1, "nested": 1, "table": 1, "uncaptioned": 1}
     assert doc["unbound_table_captions"]["first"][0]["label"] == "9.9.3.99"
+    assert doc["binding_failures"]["total"] == 1 and doc["references"]["lenient_share"] == 1.0
     assert doc["passes"] == {
         "captions_bound": False,
         "labels_unique": True,
@@ -733,6 +734,6 @@ def test_row_units_repeat_caption_and_header(tmp_path: Path) -> None:
         "| 0 0 0 | TA updated | TA updated |",
     ]
     assert len(tables.units(records, {})) == len(records)
-    history = {"24.301@18.9.0#9.9.3.13": "Change history"}
+    history = {"24.301@18.9.0#9.9.3.13": "Annex G (informative): Change history"}
     assert tables.units(records, {"skip_clause_titles": ["change history"]}, history) == []
     assert len(tables.units(records[2:3], {"unit": "row"})) == 1  # bit layout stays whole
