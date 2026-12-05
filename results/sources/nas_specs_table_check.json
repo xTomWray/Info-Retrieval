@@ -1,6 +1,10 @@
 {
   "documents": {
     "24.301@15.8.0": {
+      "binding_failures": {
+        "first": [],
+        "total": 0
+      },
       "bound_captions": 218,
       "dangling_references": {
         "first": [],
@@ -280,6 +284,7 @@
         "references_resolve": true
       },
       "references": {
+        "lenient_share": 1.0,
         "resolved": 145,
         "share": 1.0,
         "total": 145
@@ -321,6 +326,10 @@
       }
     },
     "24.301@16.9.0": {
+      "binding_failures": {
+        "first": [],
+        "total": 0
+      },
       "bound_captions": 229,
       "dangling_references": {
         "first": [],
@@ -601,6 +610,7 @@
         "references_resolve": true
       },
       "references": {
+        "lenient_share": 1.0,
         "resolved": 152,
         "share": 1.0,
         "total": 152
@@ -642,6 +652,10 @@
       }
     },
     "24.301@17.12.0": {
+      "binding_failures": {
+        "first": [],
+        "total": 0
+      },
       "bound_captions": 238,
       "dangling_references": {
         "first": [],
@@ -657,6 +671,7 @@
         "references_resolve": true
       },
       "references": {
+        "lenient_share": 1.0,
         "resolved": 162,
         "share": 1.0,
         "total": 162
@@ -706,6 +721,10 @@
       }
     },
     "24.301@18.9.0": {
+      "binding_failures": {
+        "first": [],
+        "total": 0
+      },
       "bound_captions": 248,
       "dangling_references": {
         "first": [],
@@ -891,6 +910,7 @@
         "references_resolve": true
       },
       "references": {
+        "lenient_share": 1.0,
         "resolved": 162,
         "share": 1.0,
         "total": 162
@@ -940,6 +960,10 @@
       }
     },
     "24.501@15.7.0": {
+      "binding_failures": {
+        "first": [],
+        "total": 0
+      },
       "bound_captions": 263,
       "dangling_references": {
         "first": [
@@ -1160,6 +1184,7 @@
         "references_resolve": false
       },
       "references": {
+        "lenient_share": 0.9941,
         "resolved": 165,
         "share": 0.9763,
         "total": 169
@@ -1208,6 +1233,10 @@
       }
     },
     "24.501@16.15.0": {
+      "binding_failures": {
+        "first": [],
+        "total": 0
+      },
       "bound_captions": 322,
       "dangling_references": {
         "first": [
@@ -1229,6 +1258,7 @@
         "references_resolve": false
       },
       "references": {
+        "lenient_share": 0.9954,
         "resolved": 213,
         "share": 0.9771,
         "total": 218
@@ -1277,6 +1307,10 @@
       }
     },
     "24.501@17.18.1": {
+      "binding_failures": {
+        "first": [],
+        "total": 0
+      },
       "bound_captions": 439,
       "dangling_references": {
         "first": [
@@ -1298,6 +1332,7 @@
         "references_resolve": false
       },
       "references": {
+        "lenient_share": 0.9963,
         "resolved": 268,
         "share": 0.9817,
         "total": 273
@@ -1346,6 +1381,10 @@
       }
     },
     "24.501@18.13.0": {
+      "binding_failures": {
+        "first": [],
+        "total": 0
+      },
       "bound_captions": 539,
       "dangling_references": {
         "first": [
@@ -1633,6 +1672,7 @@
         "references_resolve": false
       },
       "references": {
+        "lenient_share": 0.9968,
         "resolved": 305,
         "share": 0.9807,
         "total": 311
@@ -1689,6 +1729,10 @@
       }
     },
     "24.501@18.14.0": {
+      "binding_failures": {
+        "first": [],
+        "total": 0
+      },
       "bound_captions": 539,
       "dangling_references": {
         "first": [
@@ -1711,6 +1755,7 @@
         "references_resolve": false
       },
       "references": {
+        "lenient_share": 0.9968,
         "resolved": 305,
         "share": 0.9807,
         "total": 311
