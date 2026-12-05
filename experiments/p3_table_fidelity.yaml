@@ -1,0 +1,41 @@
+id: p3_table_fidelity
+title: Table records are lossless with respect to the source w:tbl
+status: registered
+hypothesis: >-
+  A table record (tables.jsonl) is lossless with respect to the source w:tbl: from the record
+  alone an agent can recover the table's grid, every cell's full visible text with its
+  paragraph and line structure, the inline formatting that changes meaning, notes, non-text
+  content (as located placeholders), nested tables, header cells, caption and locators.
+decision_rule: >-
+  For every .docx-parsed document of nas_specs, 100% of tables pass every inventory item and
+  the round trip, or each exception is listed by table address with its category. Every table
+  in every document; no sampling.
+# Registered before the first run of the fidelity check.
+inventory:
+  read_from: >-
+    The document XML, by a reader separate from the parser: every w:tbl of the document
+    (nested included), its w:tr / w:tc, and every descendant of each cell outside nested tables.
+  items:
+    grid: >-
+      rows, grid columns (w:tblGrid), every cell's row, col, rowspan, colspan from w:gridSpan,
+      w:vMerge, w:gridBefore / w:gridAfter; positions with no cell in short rows.
+    text: >-
+      every cell's visible text, exact: paragraph boundaries, w:br / w:cr line breaks, w:tab,
+      w:noBreakHyphen, w:softHyphen, w:sym characters, non-breaking spaces, and text inside the
+      containers the body parser reads (hyperlink, smartTag, sdt, ins, fldSimple, customXml).
+    inline: superscript, subscript, strikethrough (stored); bold and italic (counted).
+    notes: NOTE rows and TAN paragraphs; footnote and endnote references inside cells.
+    non_text: drawings / pictures, embedded objects, equations (OMML) inside cells.
+    nesting: nested tables, each with its own full record.
+    header: TAH header cells and rows marked w:tblHeader; categories of tables without header rows.
+    caption_and_locators: caption, label, owning clause, table and cell locators.
+    tracked_and_hidden: >-
+      insertions read, deletions (and moved-from text) excluded, inside cells too; hidden text
+      (w:vanish) counted and kept with a mark.
+  round_trip: >-
+    For every table: the grid positions and per-position cell texts rebuilt from the stored
+    record equal those read from the XML. Reported as exact-match share and failing addresses.
+  html: >-
+    One lossless reading form generated from the record (HTML table). record -> HTML -> parsed
+    back -> identical record, for every table; 100% required.
+outcome: pending
