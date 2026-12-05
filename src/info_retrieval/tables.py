@@ -310,15 +310,22 @@ def units(
     line, the header rows and that row, so each row can be found and read on its own; a bit
     layout or a table without data rows stays one unit. Tables owned by a clause whose title
     (``titles``: clause address -> title) ends with one of ``skip_clause_titles`` give no unit
-    (annex titles read "Annex G (informative): Change history")."""
+    (annex titles read "Annex G (informative): Change history"). ``address: true`` starts
+    every unit with "TS <spec> version <version> clause <number> <clause title>"."""
     skip = tuple(t.casefold() for t in options.get("skip_clause_titles", []))
     found = []
     for record in records:
         if skip and (titles or {}).get(record["clause"], "").casefold().endswith(skip):
             continue
         text = render(record)
+        if options.get("address"):
+            clause = record["clause"].split("#", 1)[1]
+            title = (titles or {}).get(record["clause"], "")
+            text = (
+                f"TS {record['spec']} version {record['version']} clause {clause} {title}\n{text}"
+            )
         lines = text.split("\n")
-        head = lines[: 1 + record["header_rows"]]
+        head = lines[: 1 + bool(options.get("address")) + record["header_rows"]]
         if options.get("unit") != "row" or record["layout"] != "grid" or len(lines) <= len(head):
             found.append((record["_id"], record["_id"], text))
             continue

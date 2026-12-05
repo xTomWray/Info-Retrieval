@@ -734,6 +734,13 @@ def test_row_units_repeat_caption_and_header(tmp_path: Path) -> None:
         "| 0 0 0 | TA updated | TA updated |",
     ]
     assert len(tables.units(records, {})) == len(records)
+    titled = {"24.301@18.9.0#9.9.3.13": "EPS update result"}
+    first = tables.units(records[:1], {"unit": "row", "address": True}, titled)[0][2].splitlines()
+    assert first[:2] == [
+        "TS 24.301 version 18.9.0 clause 9.9.3.13 EPS update result",
+        "Table 9.9.3.13.1: EPS update result",
+    ]
+    assert len(first) == 4
     history = {"24.301@18.9.0#9.9.3.13": "Annex G (informative): Change history"}
     assert tables.units(records, {"skip_clause_titles": ["change history"]}, history) == []
     assert len(tables.units(records[2:3], {"unit": "row"})) == 1  # bit layout stays whole

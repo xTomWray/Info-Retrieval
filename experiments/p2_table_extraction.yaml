@@ -195,3 +195,31 @@ loops:
         history" (with a colon), which the whole-title match missed.
       change: tables.units matches skip_clause_titles as a title suffix. Row units kept.
       expected: answerable back above loop 0 and MRR@10 above loop 1 on dev; cost total down.
+    after:
+      run: 47554681669 (results at 525c949); 47554662230 failed on the unparsable ledger line
+      dev: >-
+        probes: Success@1 0.0575, Success@5 0.2225, MRR@10 0.1306 (loop 1: 0.1307), answerable
+        0.4662 (+0.75 points over loop 1); near-identical: MRR@10 0.0803, gold_above_twin
+        0.2819; addressed: MRR@10 0.0163, near-identical gold_above_twin 0.0426; cost median
+        947, p95 13718, total 3959879 (-31%). C3: lenient_captions_bound and
+        lenient_references_resolve both true on dev; tiles 0.9866.
+      examples: >-
+        24.301@16.9.0#table:10.2.1/r12c2, r12c3, r13c4, r14c3: gold at rank 2 behind the
+        identical row of 24.301@15.8.0#table:10.2.1 (another version). r11c3 ("T3420 STATE")
+        now rank 8; top-1 24.501@16.15.0#table:9.11.4.2.1.
+      verdict: >-
+        Keep (smaller index at no loss), but no gain above 1 point: second loop in a row
+        without improvement (loops 2 and 3). The remaining ceiling is version twins.
+      next: Put the document address in every unit so versions differ lexically (loop 4).
+  - id: loop4
+    before:
+      idea: Start every unit with its address "TS <spec> version <version> clause <number> <clause title>".
+      why: >-
+        Loop 3: the gold row is at rank 2 behind the byte-identical row of another version
+        (e.g. 24.301@16.9.0#table:10.2.1 behind 24.301@15.8.0); 274 of 564 near-identical dev
+        probes have an identical twin, and address-qualified probes score MRR@10 0.0163 because
+        no unit carries an address. The clause title also adds the topic words.
+      change: params tables.render.address = true (tables.units). Row units, change history dropped.
+      expected: >-
+        Addressed probes and addressed near-identical gold_above_twin rise sharply; unqualified
+        MRR@10 may move little (no version in those questions); cost rises slightly.
