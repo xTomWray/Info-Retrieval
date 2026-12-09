@@ -34,7 +34,22 @@ CHARACTERS = {
 }
 OBJECTS = {"drawing": "image", "pict": "image", "object": "embedded", "AlternateContent": "image"}
 NOTES = {"footnoteReference": "footnote", "endnoteReference": "endnote"}
-MARK_TAGS = {"sup": "sup", "sub": "sub", "strike": "s", "hidden": "span"}
+MARK_TAGS = {
+    "bold": "b",
+    "italic": "i",
+    "sup": "sup",
+    "sub": "sub",
+    "strike": "s",
+    "hidden": "span",
+}
+HTML_MARKS = {
+    "b": "bold",
+    "i": "italic",
+    "sup": "sup",
+    "sub": "sub",
+    "s": "strike",
+    "span": "hidden",
+}
 # "Table 9.9.3.13.1: title" / "Figure 9.9.3.13.1: title". Bound by position, not by style:
 # 3GPP uses TH before a table and TF after a figure, but also TF and Normal (audit.tables).
 CAPTION = re.compile(r"^(Table|Figure)\s+([0-9A-Z][\w.\-]*\w)\s*:\s*(.*)$", re.DOTALL)
@@ -76,12 +91,14 @@ def _marks(run: Any) -> list[str]:
 
     align = run.xpath("./w:rPr/w:vertAlign/@w:val")
     kinds = {"superscript": ["sup"], "subscript": ["sub"]}.get(align[0] if align else "", [])
-    return kinds + ["strike"] * (on("strike") or on("dstrike")) + ["hidden"] * on("vanish")
+    kinds += ["strike"] * (on("strike") or on("dstrike")) + ["hidden"] * on("vanish")
+    return ["bold"] * on("b") + ["italic"] * on("i") + kinds
 
 
 def paragraph(p: Any) -> Record:
     """One paragraph: ``text``, and when present ``style``, ``marks`` ([start, end, kind],
-    kinds sup / sub / strike / hidden) and ``objects`` (``at`` an offset in ``text``)."""
+    kinds bold / italic / sup / sub / strike / hidden, from the run's direct formatting) and
+    ``objects`` (``at`` an offset in ``text``)."""
     text = ""
     marks: list[list[Any]] = []
     objects: list[Record] = []
@@ -475,8 +492,8 @@ class _Reader(HTMLParser):
         elif tag == "span" and found.get("class") == "object" and self.paragraph is not None:
             obj = json.loads(found["data-object"] or "{}")
             self.paragraph.setdefault("objects", []).append(obj)
-        elif self.paragraph is not None and tag in {"sup", "sub", "s", "span"}:
-            kind = {"sup": "sup", "sub": "sub", "s": "strike", "span": "hidden"}[tag]
+        elif self.paragraph is not None and tag in HTML_MARKS:
+            kind = HTML_MARKS[tag]
             self.open.append(kind)
             self.starts[kind] = len(self.paragraph["text"])
 
@@ -490,7 +507,7 @@ class _Reader(HTMLParser):
             if "marks" in self.paragraph:
                 self.paragraph["marks"].sort()
             self.paragraph = None
-        elif self.paragraph is not None and tag in {"sup", "sub", "s", "span"} and self.open:
+        elif self.paragraph is not None and tag in HTML_MARKS and self.open:
             kind = self.open.pop()
             start, end = self.starts.pop(kind), len(self.paragraph["text"])
             marks = self.paragraph.setdefault("marks", [])
@@ -599,8 +616,6 @@ def source_inventory(tbl: Any) -> dict[str, int]:
             n = len(_plain(e, set()))
             for kind in _marks(e):
                 count[f"{kind}_chars"] += n
-            count["bold_runs"] += e.find(f"{W}rPr/{W}b") is not None
-            count["italic_runs"] += e.find(f"{W}rPr/{W}i") is not None
             for part in e:
                 if _local(part) in OBJECTS:
                     count[OBJECTS[_local(part)]] += 1
@@ -623,13 +638,13 @@ INVENTORY = [
     *["cells", "paragraphs", "text_box_paragraphs", "br", "tab", "noBreakHyphen", "softHyphen"],
     *["sym", "nbsp", "sup_chars", "sub_chars", "strike_chars", "hidden_chars", "image"],
     *["embedded", "equation", "footnote", "endnote", "TAH_paragraphs", "TAN_paragraphs"],
-    *["header_rows_marked", "bold_runs", "italic_runs", "insertions", "deletions"],
+    *["header_rows_marked", "bold_chars", "italic_chars", "insertions", "deletions"],
     *["merged_away_paragraphs", "merged_away_chars"],
 ]
 # Counted in the source but deliberately not stored (or stored as their effect only).
 # merged_away_paragraphs: the empty paragraph every vMerge continuation cell holds; any text in
 # such a cell (merged_away_chars, which must stay 0) would be lost and is a mismatch.
-NOT_STORED = {"bold_runs", "italic_runs", "insertions", "deletions", "header_rows_marked"}
+NOT_STORED = {"insertions", "deletions", "header_rows_marked"}
 NOT_STORED |= {"merged_away_paragraphs"}
 
 
