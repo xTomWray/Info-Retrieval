@@ -563,6 +563,8 @@ def _tables_docx(path: Path) -> None:
         '<w:r><w:footnoteReference w:id="3"/></w:r>'
         "<w:r><w:rPr><w:strike/></w:rPr><w:t>old</w:t></w:r>"
         "<w:r><w:rPr><w:vanish/></w:rPr><w:t>hid</w:t></w:r>"
+        "<w:r><w:rPr><w:b/><w:i/></w:rPr><w:t>BI</w:t></w:r>"
+        '<w:r><w:rPr><w:b w:val="0"/></w:rPr><w:t>.</w:t></w:r>'
         '<w:ins w:id="1" w:author="x"><w:r><w:t>new</w:t></w:r></w:ins>'
         '<w:del w:id="2" w:author="x"><w:r><w:delText>gone</w:delText></w:r></w:del></w:p>',
         f'<w:p><w:r><w:drawing><wp:inline {wp}><wp:docPr id="1" name="Picture 1"/>'
@@ -681,9 +683,15 @@ def test_table_cells_are_lossless_and_html_round_trips(tmp_path: Path) -> None:
     rich = next(c for c in table["cells"] if (c["row"], c["col"]) == (4, 3))
     first, second, third = rich["paragraphs"]
     assert first == {
-        "text": "2n\na\u00a0b\t\u2011\uf0b3oldhidnew",
+        "text": "2n\na\u00a0b\t\u2011\uf0b3oldhidBI.new",
         "style": "TAL",
-        "marks": [[1, 2, "sup"], [9, 12, "strike"], [12, 15, "hidden"]],
+        "marks": [
+            [1, 2, "sup"],
+            [9, 12, "strike"],
+            [12, 15, "hidden"],
+            [15, 17, "bold"],
+            [15, 17, "italic"],
+        ],
         "objects": [
             {"at": 8, "kind": "symbol", "font": "Symbol"},
             {"at": 9, "kind": "footnote", "id": "3"},
@@ -710,6 +718,8 @@ def test_table_cells_are_lossless_and_html_round_trips(tmp_path: Path) -> None:
     assert (seen["sup_chars"], seen["footnote"], seen["image"], seen["equation"]) == (1, 1, 1, 1)
     assert (seen["insertions"], seen["deletions"], seen["TAN_paragraphs"]) == (1, 1, 1)
     assert "<sup>n</sup>" in tables.to_html(table, children)
+    assert "<b><i>BI</i></b>" in tables.to_html(table, children)
+    assert (seen["bold_chars"], seen["italic_chars"]) == (2, 2)
     broken = {**table, "cells": table["cells"][1:]}
     assert tables.round_trip(elements[0], broken) == ["grid", "text"]
 
@@ -805,3 +815,9 @@ def test_table_check_and_fidelity_end_to_end(
     out = capsys.readouterr().out
     assert "table check nas_table_check: 0 of 1 documents pass" in out
     assert "table fidelity nas_table_fidelity: 1 of 1 documents pass" in out
+
+
+def test_every_advertised_subcommand_has_a_handler() -> None:
+    actions = [a for a in cli.parser()._actions if a.dest == "command"]
+    advertised = set(actions[0].choices or {})
+    assert advertised == set(cli.COMMANDS) | {"status"}

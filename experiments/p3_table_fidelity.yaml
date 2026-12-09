@@ -74,3 +74,24 @@ outcome:
     first row in TAC 260 (bit layouts whose 8..1 row starts after a gridBefore cell, e.g.
     24.501@18.13.0#figure:9.11.3.12.1, so the 8..1 test fails); single row 136; two columns
     without header style 58 (cover-page tables); other 41.
+follow_up:
+  - id: F2
+    before:
+      change: >-
+        Bold and italic (a run's direct w:b / w:i formatting, honouring w:val="0") are stored as
+        marks `bold` / `italic` in table-cell paragraphs, written as <b> / <i> in the HTML form,
+        and compared in the inventory as bold_chars / italic_chars (previously bold_runs /
+        italic_runs, counted and not stored). Rule unchanged.
+      first_run: >-
+        48237072820 failed in fetch@telco_dpr with HTTP 429 (Too Many Requests) from Hugging
+        Face, before any table stage ran; this entry's commit triggers the re-run.
+    after:
+      run: 48238298779 (results at 799fbcb)
+      result: >-
+        PASS for all nine documents, 3113 tables: round trip exact 1.0 and HTML round trip
+        exact 1.0 in every document, no mismatching table. Bold characters source = stored =
+        2387 and italic characters source = stored = 874 over the nine documents (e.g.
+        24.501@18.13.0: 461 bold, 182 italic; 24.301@18.9.0: 264 bold, 82 italic). Of the
+        inventory, only the w:tblHeader flag (its effect is in header_rows), insertions and
+        deletions (applied, not stored as such) and the empty paragraphs of vertically merged
+        cells remain not stored.

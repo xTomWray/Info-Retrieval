@@ -70,11 +70,12 @@ the tuple: git commit, `dvc.lock`, and the files under `results/<experiment>/`.
   `text` (runs through smart tags, content controls, simple fields, hyperlinks and insertions;
   deletions excluded; `w:br`/`w:cr` as `\n`, `w:tab` as `\t`, `w:noBreakHyphen` as U+2011,
   `w:softHyphen` as U+00AD, `w:sym` as its character), optional `style` (TAH, TAL, TAC, TAN…),
-  `marks` (`[start, end, kind]`, kinds `sup`, `sub`, `strike`, `hidden`), `objects` (`at` an
+  `marks` (`[start, end, kind]`, kinds `bold`, `italic`, `sup`, `sub`, `strike`, `hidden`, from
+  the run's direct formatting), `objects` (`at` an
   offset in `text`; kinds `symbol` with its font, `image` / `embedded` with a name, `equation`
   with its text, `footnote` / `endnote` with the note id); a nested table stands as
   `{"table": "table~k"}`. `text` is the cell's paragraphs joined by newlines (a nested table as
-  `[table~k]`), kept for the lossy views. Bold and italic are not stored.
+  `[table~k]`), kept for the lossy views.
   Markdown records have every cell 1x1, `spans_known: false`, and `continuation` when the
   first row is empty (the converter splits a table at page breaks).
 - **Addresses and locators:** a cell is `<table address>/r<row>c<col>`. `source` is
@@ -90,7 +91,7 @@ the tuple: git commit, `dvc.lock`, and the files under `results/<experiment>/`.
 - **Views of a table:** the JSON record is canonical. `to_html` is the one lossless reading
   form: `<table id>` with the record's other fields in `data-record`, `<caption>`, one `<tr>`
   per grid row, `<th>`/`<td>` with `rowspan`/`colspan` and `id` = cell address, a `<p>` per
-  paragraph (class = style), `<br>`, `<sup>`/`<sub>`/`<s>`/`<span class="hidden">`, objects as
+  paragraph (class = style), `<br>`, `<b>`/`<i>`/`<sup>`/`<sub>`/`<s>`/`<span class="hidden">`, objects as
   empty `<span class="object" data-object>`, nested tables in place; `from_html` gives back the
   identical records. `render` is the LOSSY compact retrieval view used in clause text (spans
   repeated, whitespace collapsed, marks and objects dropped): a bit layout as

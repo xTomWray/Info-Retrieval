@@ -503,30 +503,29 @@ def cmd_status() -> None:
         )
 
 
-def main(argv: list[str] | None = None) -> None:
-    parser = argparse.ArgumentParser(prog="ir", description=__doc__)
-    sub = parser.add_subparsers(dest="command", required=True)
-    commands = (
-        "fetch",
-        "check-parse",
-        "check-tables",
-        "eval-tables",
-        "manifest",
-        "retrieve",
-        "evaluate",
-    )
-    for name in commands:
+COMMANDS = {
+    "fetch": cmd_fetch,
+    "check-parse": cmd_check_parse,
+    "check-tables": cmd_check_tables,
+    "manifest": cmd_manifest,
+    "retrieve": cmd_retrieve,
+    "evaluate": cmd_evaluate,
+}
+
+
+def parser() -> argparse.ArgumentParser:
+    """The ``ir`` parser: one subcommand per entry of ``COMMANDS``, plus ``status``."""
+    found = argparse.ArgumentParser(prog="ir", description=__doc__)
+    sub = found.add_subparsers(dest="command", required=True)
+    for name in COMMANDS:
         sub.add_parser(name).add_argument("run_id")
     sub.add_parser("status")
-    args = parser.parse_args(argv)
+    return found
+
+
+def main(argv: list[str] | None = None) -> None:
+    args = parser().parse_args(argv)
     if args.command == "status":
         cmd_status()
     else:
-        {
-            "fetch": cmd_fetch,
-            "check-parse": cmd_check_parse,
-            "check-tables": cmd_check_tables,
-            "manifest": cmd_manifest,
-            "retrieve": cmd_retrieve,
-            "evaluate": cmd_evaluate,
-        }[args.command](args.run_id)
+        COMMANDS[args.command](args.run_id)
