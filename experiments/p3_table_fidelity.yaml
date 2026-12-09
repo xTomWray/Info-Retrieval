@@ -74,3 +74,14 @@ outcome:
     first row in TAC 260 (bit layouts whose 8..1 row starts after a gridBefore cell, e.g.
     24.501@18.13.0#figure:9.11.3.12.1, so the 8..1 test fails); single row 136; two columns
     without header style 58 (cover-page tables); other 41.
+follow_up:
+  - id: F2
+    before:
+      change: >-
+        Bold and italic (a run's direct w:b / w:i formatting, honouring w:val="0") are stored as
+        marks `bold` / `italic` in table-cell paragraphs, written as <b> / <i> in the HTML form,
+        and compared in the inventory as bold_chars / italic_chars (previously bold_runs /
+        italic_runs, counted and not stored). Rule unchanged.
+      first_run: >-
+        48237072820 failed in fetch@telco_dpr with HTTP 429 (Too Many Requests) from Hugging
+        Face, before any table stage ran; this entry's commit triggers the re-run.
