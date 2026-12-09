@@ -42,6 +42,8 @@ the tuple: git commit, `dvc.lock`, and the files under `results/<experiment>/`.
 | `experiments/<id>.yaml` | The record for one experiment (`p0_*`: checks of the pipeline itself): hypothesis, decision rule, status, reference numbers, and the pre-registered `grid` when it has several runs. Run `<id>__<variant>` is a grid cell of `<id>` and uses this file. | `ir status`, people |
 | `tests/fixtures/toy/` | Five-document collection used by tests and the `smoke` run. | tests, `smoke` |
 | `notebooks/` | marimo notebooks for analysis. They read `results/`; they never produce it. | people |
+| `docs/model/` | SysML v2 textual model of the system (`InfoRetrieval.sysml`), its metadata conventions (`Conventions.sysml`: storage, status, implementation) and its declared views (`Views.sysml`). Short names such as `<'A3'>` are the ids of the hand-drawn diagrams. `VALIDATION.md` records what the validating tools reported. | `.github/workflows/model.yml`, people |
+| `.github/workflows/model.yml` | Validates `docs/model/*.sysml` with SysML2Tools and OpenSysML (pinned) on every pull request that touches it, and renders every declared view with both; outputs are a workflow artifact. | CI |
 
 ## Formats
 
@@ -138,6 +140,7 @@ the tuple: git commit, `dvc.lock`, and the files under `results/<experiment>/`.
 | A table layout or table field | Change `tables.py` (`from_docx`, `render`) and its test; the check and sample pick it up | Format tables anywhere else |
 | A pipeline step | Add an `ir` subcommand and a stage in `dvc.yaml` | Add a file under `scripts/` |
 | An analysis or figure | Add a marimo notebook that reads `results/` | Compute reported numbers in a notebook |
+| A module, stage, store or source | Update `docs/model/` in the same pull request: the model describes what exists at its commit (`@Status` marks what is only in an open pull request or planned) | Model components that do not exist as if they did |
 
 ## Rules
 
