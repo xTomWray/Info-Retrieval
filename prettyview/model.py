@@ -2,10 +2,12 @@
 
 from __future__ import annotations
 
+import re
 from typing import Any
 
 from prettyview.common import Element, PrettyViewError
 
+HASH = re.compile(r"[0-9a-f]{16,64}")  # a commit or content hash, shown git-style when asked
 KEYWORDS = {
     "Package": "package",
     "PartDefinition": "part def",
@@ -112,7 +114,7 @@ class Model:
                 return f"[{'..'.join(parts)}]" if parts else ""
         return ""
 
-    def _literal(self, e: Element | None) -> Any:
+    def _literal(self, e: Element | None, depth: int = 0) -> Any:
         if e is None:
             return None
         if e["@type"] == "LiteralInfinity":
@@ -120,8 +122,45 @@ class Model:
         if e["@type"].startswith("Literal"):
             return e.get("value")
         if e["@type"] == "FeatureReferenceExpression" and e.get("referent"):
+            referent = self.get(e["referent"])  # an attribute with a value stands for the value
+            if referent is not None and depth < 8:
+                for r in self.relationships(referent):
+                    if r["@type"] == "FeatureValue":
+                        return self._literal(self.get(r.get("value")), depth + 1)
             return self.ref_name(e["referent"])
         return None
+
+    def value_text(
+        self, feature: Element, max_chars: int = 0, short_hashes: bool = False
+    ) -> str | None:
+        """The value of a feature as written in a compartment: strings quoted, long ones cut."""
+        for r in self.relationships(feature):
+            if r["@type"] == "FeatureValue":
+                value = self._literal(self.get(r.get("value")))
+                if value is None:
+                    return None
+                if isinstance(value, bool):
+                    return str(value).lower()
+                if isinstance(value, str) and self._is_string(self.get(r.get("value"))):
+                    if short_hashes and HASH.fullmatch(value):
+                        value = value[:7] + "\u2026"
+                    if max_chars and len(value) > max_chars:
+                        value = value[: max_chars - 1] + "\u2026"
+                    return '"' + value + '"'
+                return str(value)
+        return None
+
+    def _is_string(self, e: Element | None, depth: int = 0) -> bool:
+        if e is None or depth > 8:
+            return False
+        if e["@type"] == "LiteralString":
+            return True
+        if e["@type"] == "FeatureReferenceExpression":
+            referent = self.get(e.get("referent"))
+            for r in self.relationships(referent) if referent else []:
+                if r["@type"] == "FeatureValue":
+                    return self._is_string(self.get(r.get("value")), depth + 1)
+        return False
 
     def value_of(self, feature: Element) -> Any:
         for r in self.relationships(feature):

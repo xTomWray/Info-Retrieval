@@ -1,4 +1,4 @@
-"""The SVG: print theme, notation, legend and provenance metadata."""
+"""The SVG: notation, legend and provenance metadata; every colour comes from the theme."""
 
 from __future__ import annotations
 
@@ -6,7 +6,6 @@ import json
 from typing import Any
 
 from prettyview.common import (
-    FONT_STACK,
     MARGIN,
     NAME,
     PAD,
@@ -21,6 +20,7 @@ from prettyview.diagram import Diagram, Edge, Node, Row
 from prettyview.model import Model
 from prettyview.routing import _pin_label_rect
 from prettyview.style import _Placeholder
+from prettyview.theme import FAMILY_OF, Theme, css, load_theme, markers
 
 
 def _f(v: float) -> str:
@@ -44,52 +44,41 @@ def _el(tag: str, attrs: dict[str, Any], text: str | None = None) -> str:
     return head + "/>" if text is None else f"{head}>{_esc(text)}</{tag}>"
 
 
-CSS = (
-    "text{fill:#000}.kw{font-size:7px;font-style:italic}.nm{font-size:8px;font-weight:700}"
-    ".rw{font-size:7px}.ct{font-size:7px;font-style:italic}.lb{font-size:7px}"
-    ".ttl{font-size:8px;font-weight:700}.pl{font-size:7px}"
-    ".bx{fill:#fff;stroke:#000;stroke-width:.75}.bx.light{fill:#e6e6e6}"
-    ".bx.dash{stroke-dasharray:3 2}.fr{fill:none;stroke:#000;stroke-width:.75}"
-    ".sep{stroke:#000;stroke-width:.5}.ln{fill:none;stroke:#000;stroke-width:.6}"
-    ".ln.dash{stroke-dasharray:2 1.5}.pin{fill:#fff;stroke:#000;stroke-width:.6}"
-    ".pill{fill:#fff;stroke:#000;stroke-width:.5}.lbg{fill:#fff}"
-    ".rowbox{fill:none;stroke:#000;stroke-width:.5;stroke-dasharray:2 1.5}.rowfill{fill:#e6e6e6}"
-)
-MARKERS = (
-    '<defs><marker id="fa" viewBox="0 0 8 6" refX="8" refY="3" markerWidth="8" '
-    'markerHeight="6" markerUnits="userSpaceOnUse" orient="auto">'
-    '<path d="M0,0 L8,3 L0,6 z"/></marker>'
-    '<marker id="oa" viewBox="0 0 8 6" refX="8" refY="3" markerWidth="8" markerHeight="6" '
-    'markerUnits="userSpaceOnUse" orient="auto">'
-    '<path d="M0,0 L8,3 L0,6" fill="none" stroke="#000" stroke-width=".6"/></marker>'
-    '<marker id="ht" viewBox="0 0 10 8" refX="10" refY="4" markerWidth="10" markerHeight="8" '
-    'markerUnits="userSpaceOnUse" orient="auto">'
-    '<path d="M0,0 L10,4 L0,8 z" fill="#fff" stroke="#000" stroke-width=".6"/></marker>'
-    '<marker id="fd" viewBox="0 0 12 6" refX="0" refY="3" markerWidth="12" markerHeight="6" '
-    'markerUnits="userSpaceOnUse" orient="auto"><path d="M0,3 L6,0 L12,3 L6,6 z"/></marker></defs>'
-)
-LINE_MARKERS = {
-    "composition": "url(#fd)",
-    "typing": "url(#ht)",
-    "flow": "url(#fa)",
-    "succession": "url(#oa)",
+MARKED = {
+    "flow": "marker-end",
+    "succession": "marker-end",
+    "typing": "marker-end",
+    "composition": "marker-start",
 }
 NOTATION = {  # edge kind -> legend text
+    "connection": "connection",
     "composition": "composite part (role name)",
     "typing": "defined by",
     "flow": "item flow, labelled with the item type",
     "succession": "succession (then)",
     "binding": "binding connector (=)",
 }
+FAMILY_NAMES = {
+    "structure": "structure",
+    "behaviour": "behaviour",
+    "item": "items",
+    "external": "external",
+    "store": "store",
+}
 
 
-def svg(diagram: Diagram, model: Model, config: dict[str, Any]) -> str:
+def family(node: Node) -> str:
+    return node.style.family or FAMILY_OF.get(node.element["@type"], "neutral")
+
+
+def svg(diagram: Diagram, model: Model, config: dict[str, Any], theme: Theme | None = None) -> str:
+    theme = theme or load_theme(config)
     ox, oy = MARGIN, MARGIN + 16
-    legend = _legend_entries(diagram, config)
+    legend = _legend_entries(diagram, model, config, theme)
     legend_h = 12.0 * len(legend) + (6 if legend else 0)
-    legend_w = max([34 + text_width(t, SMALL) for _, t in legend] or [0])
-    diagram.width = max(diagram.width, legend_w, text_width(diagram.title, 8, True) + 24)
-    width = diagram.width + 2 * MARGIN
+    legend_w = max([indent + text_width(t, SMALL) for _, t, indent in legend] or [0])
+    inner = max(diagram.width, legend_w, text_width(diagram.title, 8, True) + 24)
+    width = inner + 2 * MARGIN
     height = diagram.height + 16 + 2 * MARGIN + legend_h
     view = str(diagram.view.get("qualifiedName") or model.name(diagram.view))
     meta = {
@@ -98,23 +87,25 @@ def svg(diagram: Diagram, model: Model, config: dict[str, Any]) -> str:
         "export_sha256": model.stamp["export"]["sha256"],
         "sources": model.stamp["sources"],
         "view": view,
+        "theme": theme["name"],
     }
     root = {
         "xmlns": "http://www.w3.org/2000/svg",
         "width": f"{_f(width)}pt",
         "height": f"{_f(height)}pt",
         "viewBox": f"0 0 {_f(width)} {_f(height)}",
-        "font-family": FONT_STACK,
+        "font-family": theme["font"],
         "data-view": view,
         "data-kind": diagram.kind,
+        "data-theme": theme["name"],
     }
     out = [_el("svg", root)[:-2] + ">"]
     out.append(_el("title", {}, diagram.title))
     out.append(_el("metadata", {}, json.dumps(meta, sort_keys=True)))
-    out.append(f"<style>{CSS}</style>")
-    out.append(MARKERS)
+    out.append(f"<style>{css(theme)}</style>")
+    out.append(markers(theme))
     tab = text_width(diagram.title, 8, True) + 12
-    out.append(_el("rect", {"width": "100%", "height": "100%", "fill": "#fff"}))
+    out.append(_el("rect", {"class": "bg", "width": "100%", "height": "100%"}))
     out.append('<g class="view-frame">')
     out.append(
         _el("rect", {"class": "fr", "x": 0.5, "y": 0.5, "width": width - 1, "height": height - 1})
@@ -125,54 +116,111 @@ def svg(diagram: Diagram, model: Model, config: dict[str, Any]) -> str:
     out.append(f'<g transform="translate({_f(ox)},{_f(oy)})">')
     for top in diagram.roots:
         for node in top.walk():
-            out.append(_svg_node(node, model))
+            out.append(_svg_node(node, model, theme))
     for k, edge in enumerate(diagram.edges):
-        out.append(_svg_edge(edge, k, model))
+        out.append(_svg_edge(edge, k, model, float(theme["edge_radius"])))
+    if diagram.junctions:
+        out.append('<g class="junctions">')
+        for x, y in diagram.junctions:
+            kind = next((e.kind for e in diagram.edges if _passes(e, (x, y))), "binding")
+            out.append(
+                f'<g class="{kind}">'
+                + _el("circle", {"class": "jn", "cx": x, "cy": y, "r": 1.6})
+                + "</g>"
+            )
+        out.append("</g>")
     out.append("</g>")
     if legend:
         y = oy + diagram.height + MARGIN + 6
         out.append('<g class="legend">')
-        for sample, text in legend:
+        for sample, text, indent in legend:
             out.append(sample.format(x=_f(ox), y=_f(y), y2=_f(y + 4), x2=_f(ox + 20)))
-            out.append(_el("text", {"class": "lb", "x": ox + 34, "y": y + 6.5}, text))
+            out.append(_el("text", {"class": "lb", "x": ox + indent, "y": y + 6.5}, text))
             y += 12
         out.append("</g>")
     out.append("</svg>")
     return "\n".join(out) + "\n"
 
 
-def _legend_entries(diagram: Diagram, config: dict[str, Any]) -> list[tuple[str, str]]:
-    """Samples and texts for the mappings drawn in this view and the edge kinds it uses."""
-    entries = []
+def _passes(edge: Edge, p: tuple[float, float]) -> bool:
+    return any(
+        min(a[0], b[0]) - 0.02 <= p[0] <= max(a[0], b[0]) + 0.02
+        and min(a[1], b[1]) - 0.02 <= p[1] <= max(a[1], b[1]) + 0.02
+        for a, b in zip(edge.points, edge.points[1:], strict=False)
+    )
+
+
+def _swatch(family_name: str, cls: str, rx: float) -> str:
+    return (
+        f'<g class="f-{family_name}"><rect class="{cls}" x="{{x}}" y="{{y}}" width="20" '
+        f'height="9" rx="{_f(rx)}"/></g>'
+    )
+
+
+def _legend_entries(
+    diagram: Diagram, model: Model, config: dict[str, Any], theme: Theme
+) -> list[tuple[str, str, float]]:
+    """Samples and texts for what this view uses: the element families (when the theme
+    colours them), the metadata mappings, and the edge kinds."""
+    entries: list[tuple[str, str, float]] = []
     mappings = config.get("mappings", [])
+    nodes = [n for root in diagram.roots for n in root.walk()]
+    if theme.get("family_legend"):
+        by_family: dict[str, list[Node]] = {}
+        for n in nodes:
+            if not n.style.family:
+                by_family.setdefault(family(n), []).append(n)
+        for name in FAMILY_NAMES:
+            members = by_family.get(name, [])
+            if not members:
+                continue
+            kinds = sorted({model.keyword(n.element) for n in members}, key=len, reverse=True)
+            usage = next((n for n in members if not n.definition), None)
+            cls = "bx" if usage else "bx def"
+            rx = float(theme["radius"]) if usage else 0.0
+            text = f"{FAMILY_NAMES[name]}: {', '.join(kinds)}"
+            entries.append((_swatch(name, cls, rx), text, 34.0))
     for index in diagram.legend:
         look = mappings[index].get("style", {})
-        cls = "bx" + (" dash" if look.get("dash") else "") + (" light" if look.get("fill") else "")
+        drawn = [k for k in ("dash", "fill", "pill", "keyword") if look.get(k)]
+        if not drawn and not theme.get("family_legend"):
+            continue  # it only sets a family, and this theme does not colour families
+        fam = str(look.get("family") or "neutral")
+        cls = "bx" + (" dash" if look.get("dash") else "") + (" mark" if look.get("fill") else "")
         sample = ""
-        if look.get("dash") or look.get("fill") or not look.get("pill"):
-            sample = f'<rect class="{cls}" x="{{x}}" y="{{y}}" width="20" height="9" rx="2"/>'
+        if look.get("dash") or look.get("fill") or look.get("family") or not look.get("pill"):
+            sample = _swatch(fam, cls, float(theme["radius"]))
         if look.get("pill"):  # the pill as drawn, every {field} shown as "n"
             text = str(look["pill"]).format_map(_Placeholder())
             width = text_width(text, PIN_TEXT) + 6
             pill = _pill(0, 0, width, 9, text).replace("{", "{{").replace("}", "}}")
-            sample += f'<g transform="translate({{x}},{{y}})">{pill}</g>'
-        entries.append((sample, str(mappings[index]["legend"])))
-    kinds = {e.kind for e in diagram.edges}
+            at = 24.0 if sample else 0.0  # after the box sample, when there is one
+            sample += f'<g transform="translate({{x}},{{y}})"><g transform="translate({_f(at)},0)">'
+            sample += f"{pill}</g></g>"
+            indent = max(34.0, at + width + 10)
+        else:
+            indent = 34.0
+        entries.append((sample, str(mappings[index]["legend"]), indent))
+    used = {e.kind for e in diagram.edges}
     for kind, text in NOTATION.items():
-        if kind in kinds:
+        if kind in used:
             cls = "ln dash" if kind == "succession" else "ln"
-            marker = LINE_MARKERS.get(kind)
-            end = "marker-start" if kind == "composition" else "marker-end"
-            extra = f' {end}="{marker}"' if marker else ""
-            entries.append((f'<path class="{cls}" d="M{{x}},{{y2}} H{{x2}}"{extra}/>', text))
+            extra = f' {MARKED[kind]}="url(#m-{kind})"' if kind in MARKED else ""
+            entries.append(
+                (
+                    f'<g class="{kind}"><path class="{cls}" d="M{{x}},{{y2}} H{{x2}}"{extra}/></g>',
+                    text,
+                    34.0,
+                )
+            )
     return entries
 
 
-def _svg_node(node: Node, model: Model) -> str:
+def _svg_node(node: Node, model: Model, theme: Theme) -> str:
     e = node.element
     attrs = {
         "id": "pv-" + e["@id"],
-        "class": "node " + model.keyword(e).replace(" ", "-"),
+        "class": "node " + model.keyword(e).replace(" ", "-") + " f-" + family(node),
         "data-element": str(e.get("qualifiedName") or model.name(e)),
     }
     if model.short(e):
@@ -183,9 +231,19 @@ def _svg_node(node: Node, model: Model) -> str:
     tip = [x for x in [model.doc(e), *node.style.tooltip] if x.strip()]
     if tip:
         parts.append(_el("title", {}, " — ".join(tip)))
-    cls = "bx" + (" dash" if node.style.dash else "") + (" light" if node.style.fill else "")
+    cls = (
+        "bx"
+        + (" def" if node.definition else "")
+        + (" ctr" if node.children or node.frame else "")
+        + (" dash" if node.style.dash else "")
+        + (" mark" if node.style.fill else "")
+    )
+    rx = 0 if node.definition else float(theme["radius"])
+    if theme.get("shadow") and not (node.children or node.frame):
+        shade = {"class": "sh", "x": node.x + 0.6, "y": node.y + 0.8, "width": node.w}
+        parts.append(_el("rect", {**shade, "height": node.h, "rx": rx}))
     box = {"class": cls, "x": node.x, "y": node.y, "width": node.w, "height": node.h}
-    parts.append(_el("rect", {**box, "rx": 0 if node.definition else 4}))
+    parts.append(_el("rect", {**box, "rx": rx}))
     left = bool(node.frame or node.children)
     tx = node.x + PAD if left else node.x + node.w / 2
     anchor = {} if left else {"text-anchor": "middle"}
@@ -256,19 +314,17 @@ def _svg_row(node: Node, row: Row, y: float) -> list[str]:
     return out
 
 
-def _svg_edge(edge: Edge, k: int, model: Model) -> str:
+def _svg_edge(edge: Edge, k: int, model: Model, radius: float) -> str:
     attrs = {"id": f"pv-edge-{k}", "class": f"edge {edge.kind}"}
     if edge.element is not None:
         name = edge.element.get("qualifiedName") or model.name(edge.element) or edge.element["@id"]
         attrs["data-element"] = str(name)
     line = {
         "class": "ln dash" if edge.kind == "succession" else "ln",
-        "d": "M" + " L".join(f"{_f(x)},{_f(y)}" for x, y in edge.points),
+        "d": _path(edge.points, radius),
     }
-    if edge.kind in LINE_MARKERS:
-        line["marker-start" if edge.kind == "composition" else "marker-end"] = LINE_MARKERS[
-            edge.kind
-        ]
+    if edge.kind in MARKED:
+        line[MARKED[edge.kind]] = f"url(#m-{edge.kind})"
     parts = [_el("g", attrs)[:-2] + ">", _el("path", line)]
     if edge.label and edge.label_rect:
         r = edge.label_rect
@@ -277,3 +333,23 @@ def _svg_edge(edge: Edge, k: int, model: Model) -> str:
         parts.append(_el("text", {"class": "lb", "x": r[0] + 2, "y": r[3] - 2.2}, edge.label))
     parts.append("</g>")
     return "".join(parts)
+
+
+def _path(points: list[tuple[float, float]], radius: float) -> str:
+    """An orthogonal line, its corners rounded with the theme's radius (never more than half
+    of either segment)."""
+    if radius <= 0 or len(points) < 3:
+        return "M" + " L".join(f"{_f(x)},{_f(y)}" for x, y in points)
+    out = [f"M{_f(points[0][0])},{_f(points[0][1])}"]
+    for a, b, c in zip(points, points[1:], points[2:], strict=False):
+        la = abs(b[0] - a[0]) + abs(b[1] - a[1])
+        lc = abs(c[0] - b[0]) + abs(c[1] - b[1])
+        r = min(radius, la / 2, lc / 2)
+        if r <= 0:
+            out.append(f"L{_f(b[0])},{_f(b[1])}")
+            continue
+        p = (b[0] - (b[0] - a[0]) / la * r, b[1] - (b[1] - a[1]) / la * r)
+        q = (b[0] + (c[0] - b[0]) / lc * r, b[1] + (c[1] - b[1]) / lc * r)
+        out.append(f"L{_f(p[0])},{_f(p[1])} Q{_f(b[0])},{_f(b[1])} {_f(q[0])},{_f(q[1])}")
+    out.append(f"L{_f(points[-1][0])},{_f(points[-1][1])}")
+    return " ".join(out)

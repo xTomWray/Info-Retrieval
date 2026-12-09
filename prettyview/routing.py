@@ -1,4 +1,11 @@
-"""Orthogonal routing of edges and placement of their labels."""
+"""Orthogonal routing of edges and placement of their labels.
+
+Each edge leaves and reaches a box on the sides that face each other; parallel edges on one
+side are spread evenly; edges that share a pin may share a line (a trunk, with a junction dot
+where they part). A route is the cheapest path on a grid through the gaps between boxes, where
+a bend, a crossing and running along another line all cost extra. A label sits beside the
+middle of its edge's longest straight segment, touching no line.
+"""
 
 from __future__ import annotations
 
@@ -7,6 +14,18 @@ import math
 
 from prettyview.common import MARGIN, NAME, PAD, PIN, SMALL, Point, Rect, text_width
 from prettyview.diagram import Diagram, Edge, Node, Pin, _all_nodes
+
+CLEAR = MARGIN  # a line passes a box at least this far from it
+STUB = MARGIN + 3  # a line leaves its box straight for this long
+BEND = 24.0  # cost of a bend, in pt of length
+CROSS = 400.0  # cost of crossing another edge: worth a detour of this length
+ALONG = 1000.0  # cost of running along another edge or a container border: worse than a crossing
+OTHER_SIDE = 40.0  # cost of leaving by a side that does not face the other end
+SPACING = 10.0  # between parallel lines on one side of a box
+LABEL_GAP = 1.5  # between a label and its line
+
+Segment = tuple[Point, Point]
+Band = tuple[float, float, float, float]  # a line: its band across (lo, hi) and its extent along
 
 
 def _anchor(end: Node | Pin) -> Node:
@@ -17,47 +36,196 @@ def _inside(r: Rect, outer: Rect) -> bool:
     return r[0] >= outer[0] and r[1] >= outer[1] and r[2] <= outer[2] and r[3] <= outer[3]
 
 
+def _borders(n: Node) -> list[Segment]:
+    x0, y0, x1, y1 = n.rect()
+    return [((x0, y0), (x1, y0)), ((x1, y0), (x1, y1)), ((x0, y1), (x1, y1)), ((x0, y0), (x0, y1))]
+
+
+def _groups(edges: list[Edge]) -> list[int]:
+    """Edges that share a pin form a group: they may share a line."""
+    parent = list(range(len(edges)))
+
+    def find(k: int) -> int:
+        while parent[k] != k:
+            k = parent[k]
+        return k
+
+    first: dict[int, int] = {}
+    for k, e in enumerate(edges):
+        for end in (e.source, e.target):
+            if isinstance(end, Pin):
+                if id(end) in first:
+                    a, b = find(k), find(first[id(end)])
+                    parent[max(a, b)] = min(a, b)
+                else:
+                    first[id(end)] = k
+    return [find(k) for k in range(len(edges))]
+
+
 def route(diagram: Diagram) -> None:
+    """Route the edges in a few orders (shortest first, longest first, as declared) and keep
+    the result that crosses least, then bends least, then is shortest."""
+    best: tuple[tuple[int, int, float], list[list[Point]], list[Point], list[str]] | None = None
+    problems = list(diagram.problems)
+    for order_by in ("short", "long", "model"):
+        diagram.problems = list(problems)
+        _route(diagram, order_by)
+        group = _groups(diagram.edges)
+        shapes = [_shape(e.points) for e in diagram.edges]
+        score = (
+            sum(_crossings_of(k, diagram.edges, group) for k in range(len(diagram.edges))) // 2,
+            sum(b for b, _ in shapes),
+            round(sum(length for _, length in shapes), 2),
+        )
+        if best is None or score < best[0]:
+            best = (score, [e.points for e in diagram.edges], diagram.junctions, diagram.problems)
+    assert best is not None
+    for edge, points in zip(diagram.edges, best[1], strict=True):
+        edge.points = points
+    diagram.junctions, diagram.problems = best[2], best[3]
+
+
+def _route(diagram: Diagram, order_by: str) -> None:
+    """Route every edge in the given order; then reroute each edge that crosses another (with
+    the edges branching off it), all others in place, and keep the new routes when they cross
+    less (rip-up and reroute)."""
     nodes = _all_nodes(diagram)
+    edges = diagram.edges
     outer = diagram.roots[0] if len(diagram.roots) == 1 and diagram.roots[0].children else None
     frame_rect = (
         (outer.x + 3, outer.y + 3, outer.x + outer.w - 3, outer.y + outer.h - 3)
         if outer
         else (-MARGIN, -MARGIN, diagram.width + MARGIN, diagram.height + MARGIN)
     )
-    done: list[tuple[Point, Point]] = []
-    for n in nodes:  # container borders: a route should not run along them
-        if n.children:
-            x0, y0, x1, y1 = n.rect()
-            done += [
-                ((x0, y0), (x1, y0)),
-                ((x1, y0), (x1, y1)),
-                ((x0, y1), (x1, y1)),
-                ((x0, y0), (x0, y1)),
-            ]
+    group = _groups(edges)
+    borders: list[tuple[Point, Point, int]] = [
+        (p, q, -1) for n in nodes if n.children for p, q in _borders(n)
+    ]
+    labels = [_pin_label_rect(pin) for n in nodes for pin in n.pins]
     ports = _ports(diagram)
-    for edge in diagram.edges:
+
+    def estimate(k: int) -> float:
+        (sp, _), (tp, _) = ports[k][0]
+        return abs(sp[0] - tp[0]) + abs(sp[1] - tp[1])
+
+    if order_by == "short":
+        order = sorted(range(len(edges)), key=lambda k: (estimate(k), k))
+    elif order_by == "long":
+        order = sorted(range(len(edges)), key=lambda k: (-estimate(k), k))
+    else:
+        order = list(range(len(edges)))
+    stubs: list[tuple[int, tuple[Point, Point, int]]] = []  # where each line must leave a pin
+    for k, edge in enumerate(edges):
+        for end, (point, direction) in zip((edge.source, edge.target), ports[k][0], strict=True):
+            if isinstance(end, Pin):
+                tip = (point[0] + direction[0] * STUB, point[1] + direction[1] * STUB)
+                stubs.append((k, (point, tip, group[k])))
+    junction: dict[int, Point] = {}
+    onto: dict[int, int] = {}  # edge -> the edge whose line it branches from
+
+    def attempt(k: int, others: list[int]) -> tuple[list[Point], Point | None, int | None]:
+        edge = edges[k]
         a, b = _anchor(edge.source), _anchor(edge.target)
         keep = {id(x) for x in a.ancestors() + b.ancestors()}
-        blocks = [_grow(n.rect(), MARGIN) for n in nodes if id(n) not in keep]
-        for anc in {id(x): x for x in a.ancestors() + b.ancestors() + [a, b]}.values():
-            if anc.children and anc not in (a, b):
+        blocks = [_grow(n.rect(), CLEAR) for n in nodes if id(n) not in keep]
+        for anc in {id(x): x for x in a.ancestors() + b.ancestors()}.values():
+            if anc.children:
                 blocks.append(_grow(_header_rect(anc), 2))
-        for n in nodes:
-            for pin in n.pins:  # every pin label, the edge's own too: it sits above its line
-                blocks.append(_pin_label_rect(pin))
+        blocks += labels
+        done = borders + [
+            (p, q, group[j])
+            for j in others
+            for p, q in zip(edges[j].points, edges[j].points[1:], strict=False)
+        ]
+        done += [stub for j, stub in stubs if j != k and group[j] != group[k]]
+        siblings = [j for j in others if group[j] == group[k]]
+        joined = _join_trunk(edge, siblings, edges, ports[k][0], blocks, done, frame_rect, group[k])
+        if joined is not None:
+            return joined
         best: tuple[float, list[Point]] | None = None
-        for (sp, sd), (tp, td) in ports[id(edge)]:
-            path = _astar(sp, sd, tp, td, blocks, done, frame_rect)
-            if path and (best is None or path[0] < best[0]):
-                best = path
+        for index, ((sp, sd), (tp, td)) in enumerate(ports[k]):
+            path = _astar(sp, sd, tp, td, blocks, done, frame_rect, group[k])
+            if path and (best is None or path[0] + OTHER_SIDE * (index > 0) < best[0]):
+                best = (path[0] + OTHER_SIDE * (index > 0), path[1])
         if best is None:
-            sp, tp = ports[id(edge)][0][0][0], ports[id(edge)][0][1][0]
-            edge.points = [sp, (sp[0], tp[1]), tp]
+            sp, tp = ports[k][0][0][0], ports[k][0][1][0]
             diagram.problems.append(f"no route for {edge.kind} {edge.label!r}")
-        else:
-            edge.points = _simplify(best[1])
-        done += list(zip(edge.points, edge.points[1:], strict=False))
+            return [sp, (sp[0], tp[1]), tp], None, None
+        return _simplify(best[1]), None, None
+
+    def settle(k: int, result: tuple[list[Point], Point | None, int | None]) -> None:
+        edges[k].points, meet, trunk = result
+        junction.pop(k, None)
+        onto.pop(k, None)
+        if meet is not None and trunk is not None:
+            junction[k] = (round(meet[0], 2), round(meet[1], 2))
+            onto[k] = trunk
+
+    routed: list[int] = []
+    for k in order:
+        settle(k, attempt(k, routed))
+        routed.append(k)
+
+    def hanging(k: int) -> list[int]:
+        """The edges that branch off k, directly or through other branches, in route order."""
+        out: list[int] = []
+        for j in order:
+            chain, seen = j, set()
+            while chain in onto and chain not in seen:
+                seen.add(chain)
+                chain = onto[chain]
+                if chain == k:
+                    out.append(j)
+                    break
+        return out
+
+    for _ in range(2):
+        for k in order:
+            if not _crossings_of(k, edges, group):
+                continue
+            moved = [k, *hanging(k)]
+            rest = [j for j in order if j not in moved]
+
+            def quality(moved: list[int] = moved) -> tuple[int, int, float]:
+                shapes = [_shape(edges[j].points) for j in moved]
+                return (
+                    sum(_crossings_of(j, edges, group) for j in moved),
+                    sum(b for b, _ in shapes),
+                    round(sum(length for _, length in shapes), 2),
+                )
+
+            before = quality()
+            saved = {j: (edges[j].points, junction.get(j), onto.get(j)) for j in moved}
+            for j in moved:
+                edges[j].points = []
+            placed = list(rest)
+            for j in moved:
+                settle(j, attempt(j, placed))
+                placed.append(j)
+            if quality() >= before:
+                for j in moved:
+                    settle(j, saved[j])
+    diagram.junctions = sorted(set(junction.values()))
+
+
+def _crossings_of(k: int, edges: list[Edge], group: list[int]) -> int:
+    own = list(zip(edges[k].points, edges[k].points[1:], strict=False))
+    return sum(
+        1
+        for j, e in enumerate(edges)
+        if j != k and group[j] != group[k]
+        for a, b in zip(e.points, e.points[1:], strict=False)
+        for p, q in own
+        if _crosses(p, q, a, b)
+    )
+
+
+def _shape(points: list[Point]) -> tuple[int, float]:
+    """Bends, then length: the smaller the better."""
+    length = sum(
+        abs(p[0] - q[0]) + abs(p[1] - q[1]) for p, q in zip(points, points[1:], strict=False)
+    )
+    return max(0, len(points) - 2), round(length, 2)
 
 
 def _header_rect(n: Node) -> Rect:
@@ -72,69 +240,150 @@ def _grow(r: Rect, m: float) -> Rect:
     return (r[0] - m, r[1] - m, r[2] + m, r[3] + m)
 
 
-def _ports(diagram: Diagram) -> dict[int, list[tuple[tuple[Point, Point], tuple[Point, Point]]]]:
-    """Candidate start and end points for each edge, spread along the side they leave from."""
+def _lifted(a: Node, b: Node) -> tuple[Node, Node]:
+    """a and b, or their ancestors that are children of the same box."""
+    chain_a, chain_b = [a, *a.ancestors()], [b, *b.ancestors()]
+    ids_b = {id(x) for x in chain_b}
+    for k, x in enumerate(chain_a):
+        if id(x) in ids_b:
+            la = chain_a[k - 1] if k else x
+            lb = chain_b[[id(y) for y in chain_b].index(id(x)) - 1] if id(x) != id(b) else x
+            return la, lb
+    return chain_a[-1], chain_b[-1]
+
+
+def _facing(a: Node, b: Node, vertical_only: bool) -> list[tuple[str, str]]:
+    """The sides of a and b that face each other, then the next best pair."""
+    la, lb = _lifted(a, b)
+    A, B = la.rect(), lb.rect()
+    gx = max(B[0] - A[2], A[0] - B[2])
+    gy = max(B[1] - A[3], A[1] - B[3])
+    down = (B[1] + B[3]) > (A[1] + A[3])
+    right = (B[0] + B[2]) > (A[0] + A[2])
+    vertical = ("bottom", "top") if down else ("top", "bottom")
+    horizontal = ("right", "left") if right else ("left", "right")
+    if vertical_only:
+        return [vertical]
+    return [horizontal, vertical] if gx >= gy else [vertical, horizontal]
+
+
+def _side_range(node: Node, side: str) -> tuple[float, float]:
+    x0, y0, x1, y1 = node.rect()
+    if side in ("left", "right"):
+        if node.pins:  # an action's pins are below its header: other lines meet it above them
+            return y0 + 6, y0 + node.header - 4
+        if node.children:
+            return y0 + node.header + 2, y1 - 6
+        return y0 + 6, y1 - 6
+    if side == "top" and node.children:
+        return _header_rect(node)[2] + 8, x1 - 6
+    return x0 + 6, x1 - 6
+
+
+def _ports(diagram: Diagram) -> list[list[tuple[tuple[Point, Point], tuple[Point, Point]]]]:
+    """Start and end points (with directions) to try for each edge, the facing pair first;
+    lines on one side of a box are spread evenly, a bundle between two boxes kept straight."""
+    edges = diagram.edges
     choices: dict[int, list[tuple[str, str]]] = {}
-    for edge in diagram.edges:
-        if isinstance(edge.source, Pin) or isinstance(edge.target, Pin):
+    for k, edge in enumerate(edges):
+        if isinstance(edge.source, Pin) and isinstance(edge.target, Pin):
             continue
-        a, b = edge.source, edge.target
+        a, b = _anchor(edge.source), _anchor(edge.target)
         if a in b.ancestors() or b in a.ancestors():
-            choices[id(edge)] = [("right", "right")]
-            continue
-        acx, acy, bcx, bcy = a.x + a.w / 2, a.y + a.h / 2, b.x + b.w / 2, b.y + b.h / 2
-        if diagram.kind == "general":
-            choices[id(edge)] = [("bottom", "top")] if bcy > acy else [("top", "bottom")]
-        elif b.x >= a.x + a.w:
-            choices[id(edge)] = [("right", "left"), ("bottom", "left"), ("top", "left")]
-        elif a.x >= b.x + b.w:
-            choices[id(edge)] = [("left", "right"), ("bottom", "right"), ("top", "right")]
-        elif bcy > acy:
-            choices[id(edge)] = [("bottom", "top"), ("right", "right"), ("left", "left")]
+            choices[k] = [("right", "right")]
         else:
-            choices[id(edge)] = [("top", "bottom"), ("right", "right"), ("left", "left")]
-        del bcx, acx
-    slots: dict[tuple[int, str], list[tuple[float, int, int]]] = {}
-    number = {id(e): k for k, e in enumerate(diagram.edges)}
-    for edge in diagram.edges:
-        for which, end, other in (("s", edge.source, edge.target), ("t", edge.target, edge.source)):
-            if isinstance(end, Pin) or id(edge) not in choices:
+            choices[k] = _facing(a, b, diagram.kind == "general")
+    slots: dict[tuple[int, str], list[tuple[float, int, str]]] = {}
+    for k, pair in choices.items():
+        edge = edges[k]
+        for which, end, other, side in (
+            ("s", edge.source, edge.target, pair[0][0]),
+            ("t", edge.target, edge.source, pair[0][1]),
+        ):
+            if isinstance(end, Pin):
                 continue
-            side = choices[id(edge)][0][0 if which == "s" else 1]
-            o = _anchor(other)
-            key = o.y + o.h / 2 if side in ("left", "right") else o.x + o.w / 2
-            k = number[id(edge)]
-            slots.setdefault((id(end), side), []).append((key, k, k * 2 + (which == "t")))
-    position: dict[int, float] = {}
-    for group in slots.values():
-        group.sort()
-        for k, (_, _, token) in enumerate(group):
-            position[token] = (k + 1) / (len(group) + 1)
-    out: dict[int, list[tuple[tuple[Point, Point], tuple[Point, Point]]]] = {}
-    for edge in diagram.edges:
-        if id(edge) not in choices:
-            out[id(edge)] = [(_pin_port(edge.source), _pin_port(edge.target))]
+            slots.setdefault((id(end), side), []).append(
+                (_wanted(end, _anchor(other), side), k, which)
+            )
+    position: dict[tuple[int, str], float] = {}
+    nodes = {id(n): n for n in _all_nodes(diagram)}
+    for (node_id, side), group in slots.items():
+        lo, hi = _side_range(nodes[node_id], side)
+        for (k, which), value in _spread(sorted(group), lo, hi).items():
+            position[(k, which)] = value
+    out: list[list[tuple[tuple[Point, Point], tuple[Point, Point]]]] = []
+    for k, edge in enumerate(edges):
+        if k not in choices:
+            out.append([(_pin_port(edge.source), _pin_port(edge.target))])
             continue
         options = []
-        for k, (ss, ts) in enumerate(choices[id(edge)]):
-            fs = position.get(number[id(edge)] * 2, 0.5) if k == 0 else 0.5
-            ft = position.get(number[id(edge)] * 2 + 1, 0.5) if k == 0 else 0.5
-            options.append(
-                (_side_port(_anchor(edge.source), ss, fs), _side_port(_anchor(edge.target), ts, ft))
-            )
-        out[id(edge)] = options
+        for index, (ss, ts) in enumerate(choices[k]):
+            ends = []
+            for which, end, other, side in (
+                ("s", edge.source, edge.target, ss),
+                ("t", edge.target, edge.source, ts),
+            ):
+                if isinstance(end, Pin):
+                    ends.append(_pin_port(end))
+                    continue
+                at = position[(k, which)] if index == 0 else _wanted(end, _anchor(other), side)
+                ends.append(_side_port(end, side, at))
+            options.append((ends[0], ends[1]))
+        out.append(options)
     return out
+
+
+def _wanted(node: Node, other: Node, side: str) -> float:
+    """Where on a side a line to other would go: the middle of the stretch the two boxes
+    share across that side, else as near the other box as the side allows."""
+    lo, hi = _side_range(node, side)
+    olo, ohi = _side_range(other, OPPOSITE[side])
+    s0, s1 = max(lo, olo), min(hi, ohi)
+    if s1 - s0 >= 4:
+        return (s0 + s1) / 2
+    return min(max((olo + ohi) / 2, lo), hi)
+
+
+OPPOSITE = {"left": "right", "right": "left", "top": "bottom", "bottom": "top"}
+
+
+def _spread(
+    group: list[tuple[float, int, str]], lo: float, hi: float
+) -> dict[tuple[int, str], float]:
+    """Positions along a side: lines wanting the same place are centred on it, SPACING apart;
+    clusters are then pushed apart and kept within the side."""
+    clusters: list[list[tuple[float, int, str]]] = []
+    for item in group:
+        if clusters and abs(clusters[-1][0][0] - item[0]) < 1e-6:
+            clusters[-1].append(item)
+        else:
+            clusters.append([item])
+    places: list[float] = []
+    keys: list[tuple[int, str]] = []
+    for cluster in clusters:
+        start = cluster[0][0] - SPACING * (len(cluster) - 1) / 2
+        for m, (_, k, which) in enumerate(cluster):
+            places.append(start + SPACING * m)
+            keys.append((k, which))
+    for m in range(1, len(places)):
+        places[m] = max(places[m], places[m - 1] + SPACING)
+    if places and places[-1] > hi:
+        shift = places[-1] - hi
+        places = [p - shift for p in places]
+    if places and places[0] < lo:
+        shift = lo - places[0]
+        places = [p + shift for p in places]
+    return dict(zip(keys, places, strict=True))
 
 
 DIRS = {"left": (-1.0, 0.0), "right": (1.0, 0.0), "top": (0.0, -1.0), "bottom": (0.0, 1.0)}
 
 
-def _side_port(node: Node, side: str, f: float) -> tuple[Point, Point]:
+def _side_port(node: Node, side: str, at: float) -> tuple[Point, Point]:
     x0, y0, x1, y1 = node.rect()
-    top = y0 + (node.header if node.children else 0)
     if side in ("left", "right"):
-        return ((x0 if side == "left" else x1, top + (y1 - top) * f), DIRS[side])
-    return ((x0 + (x1 - x0) * f, y0 if side == "top" else y1), DIRS[side])
+        return ((x0 if side == "left" else x1, at), DIRS[side])
+    return ((at, y0 if side == "top" else y1), DIRS[side])
 
 
 def _pin_port(end: Node | Pin) -> tuple[Point, Point]:
@@ -143,7 +392,7 @@ def _pin_port(end: Node | Pin) -> tuple[Point, Point]:
         if end.frame:
             outward = not outward
         return ((end.x, end.y), DIRS["right" if outward else "left"])
-    return _side_port(end, "right", 0.5)
+    return _side_port(end, "right", end.y + end.h / 2)
 
 
 def _astar(
@@ -152,14 +401,20 @@ def _astar(
     tp: Point,
     td: Point,
     blocks: list[Rect],
-    done: list[tuple[Point, Point]],
+    done: list[tuple[Point, Point, int]],
     bounds: Rect,
+    group: int,
+    trunk: list[Point] | None = None,
 ) -> tuple[float, list[Point]] | None:
-    stub = MARGIN + 3
-    s1 = (sp[0] + sd[0] * stub, sp[1] + sd[1] * stub)
-    t1 = (tp[0] + td[0] * stub, tp[1] + td[1] * stub)
+    """Cheapest orthogonal path from a port to a port, or (with trunk) from a port to any
+    point of an existing line of the same group; returns its cost and its points."""
+    s1 = (sp[0] + sd[0] * STUB, sp[1] + sd[1] * STUB)
+    t1 = (tp[0] + td[0] * STUB, tp[1] + td[1] * STUB)
     xs = {s1[0], t1[0], bounds[0], bounds[2]}
     ys = {s1[1], t1[1], bounds[1], bounds[3]}
+    for p in trunk or []:
+        xs.add(p[0])
+        ys.add(p[1])
     for r in blocks:
         xs.update((r[0], r[2]))
         ys.update((r[1], r[3]))
@@ -170,6 +425,7 @@ def _astar(
     gy = sorted(y for y in ys if bounds[1] <= y <= bounds[3])
     xi = {x: i for i, x in enumerate(gx)}
     yi = {y: i for i, y in enumerate(gy)}
+    others = [(a, b) for a, b, g in done if g != group and g >= 0]
 
     def free(p: Point, q: Point) -> bool:
         for r in blocks:
@@ -180,54 +436,225 @@ def _astar(
                 return False
         return True
 
-    def penalty(p: Point, q: Point) -> float:
-        cost = 0.0
-        for a, b in done:
-            if p[1] == q[1] and a[1] == b[1] and abs(a[1] - p[1]) < 3:
-                if min(p[0], q[0]) < max(a[0], b[0]) and max(p[0], q[0]) > min(a[0], b[0]):
-                    cost += 60
-            elif p[0] == q[0] and a[0] == b[0] and abs(a[0] - p[0]) < 3:
-                if min(p[1], q[1]) < max(a[1], b[1]) and max(p[1], q[1]) > min(a[1], b[1]):
-                    cost += 60
-            elif (p[1] == q[1]) != (a[1] == b[1]):
-                h, v = ((p, q), (a, b)) if p[1] == q[1] else ((a, b), (p, q))
-                if min(h[0][0], h[1][0]) < v[0][0] < max(h[0][0], h[1][0]) and min(
-                    v[0][1], v[1][1]
-                ) < h[0][1] < max(v[0][1], v[1][1]):
-                    cost += 4
+    def split(segments: list[Segment], tol: float) -> tuple[list[Band], list[Band]]:
+        hs = [
+            (a[1] - tol, a[1] + tol, min(a[0], b[0]), max(a[0], b[0]))
+            for a, b in segments
+            if a[1] == b[1]
+        ]
+        vs = [
+            (a[0] - tol, a[0] + tol, min(a[1], b[1]), max(a[1], b[1]))
+            for a, b in segments
+            if a[0] == b[0]
+        ]
+        return hs, vs
+
+    border_h, border_v = split([(a, b) for a, b, g in done if g < 0], CLEAR)
+    other_h, other_v = split(others, 3.0)
+    line_h, line_v = split(others, 0.0)
+    memo: dict[tuple[Point, Point], float] = {}
+
+    def cost_of(p: Point, q: Point) -> float:
+        key = (p, q) if p <= q else (q, p)
+        if key in memo:
+            return memo[key]
+        cost = abs(q[0] - p[0]) + abs(q[1] - p[1])
+        if p[1] == q[1]:  # horizontal
+            y, x0, x1 = p[1], min(p[0], q[0]), max(p[0], q[0])
+            for lo, hi, a0, a1 in border_h:  # keep clear of a container's border
+                if lo < y < hi and min(x1, a1) > max(x0, a0):
+                    cost += ALONG
+            for lo, hi, a0, a1 in other_h:
+                if lo < y < hi and min(x1, a1) > max(x0, a0):
+                    cost += ALONG
+            for lo, _, a0, a1 in line_v:  # a vertical line at x = lo crossed
+                if x0 < lo < x1 and a0 < y < a1:
+                    cost += CROSS
+        else:
+            x, y0, y1 = p[0], min(p[1], q[1]), max(p[1], q[1])
+            for lo, hi, a0, a1 in border_v:
+                if lo < x < hi and min(y1, a1) > max(y0, a0):
+                    cost += ALONG
+            for lo, hi, a0, a1 in other_v:
+                if lo < x < hi and min(y1, a1) > max(y0, a0):
+                    cost += ALONG
+            for lo, _, a0, a1 in line_h:
+                if y0 < lo < y1 and a0 < x < a1:
+                    cost += CROSS
+        memo[key] = cost
         return cost
 
-    if s1[0] not in xi or s1[1] not in yi or t1[0] not in xi or t1[1] not in yi:
+    if s1[0] not in xi or s1[1] not in yi:
+        return None
+    if not trunk and (t1[0] not in xi or t1[1] not in yi):
         return None
     start = (xi[s1[0]], yi[s1[1]], sd)
-    goal = (xi[t1[0]], yi[t1[1]])
-    heap: list[tuple[float, float, int, tuple[int, int, Point], list[Point]]] = []
+    goals: dict[tuple[int, int], Point] = {}
+    if trunk:
+        ends = (trunk[0], trunk[-1])
+
+        def clear_of_ends(p: Point) -> bool:
+            return all(abs(p[0] - e[0]) + abs(p[1] - e[1]) >= STUB - 0.01 for e in ends)
+
+        for a, b in zip(trunk, trunk[1:], strict=False):
+            if a[1] == b[1]:
+                cells = [(x, a[1]) for x in gx if min(a[0], b[0]) <= x <= max(a[0], b[0])]
+            else:
+                cells = [(a[0], y) for y in gy if min(a[1], b[1]) <= y <= max(a[1], b[1])]
+            for c in cells:
+                if c[0] in xi and c[1] in yi and clear_of_ends(c):
+                    goals.setdefault((xi[c[0]], yi[c[1]]), c)
+        t1 = trunk[0]
+    else:
+        goals[(xi[t1[0]], yi[t1[1]])] = t1
+    gbox = (
+        (
+            min(p[0] for p in goals.values()),
+            min(p[1] for p in goals.values()),
+            max(p[0] for p in goals.values()),
+            max(p[1] for p in goals.values()),
+        )
+        if goals
+        else (t1[0], t1[1], t1[0], t1[1])
+    )
+    State = tuple[int, int, Point]
+    heap: list[tuple[float, float, int, State]] = []
     counter = 0
-    heapq.heappush(heap, (0.0, 0.0, counter, start, [sp, s1]))
-    best: dict[tuple[int, int, Point], float] = {}
+    heapq.heappush(heap, (0.0, 0.0, counter, start))
+    best: dict[State, float] = {}
+    parent: dict[State, State | None] = {start: None}
+    pushed: dict[State, float] = {start: 0.0}
+    passable: dict[tuple[int, int, int, int], bool] = {}
+
+    def walk(state: State) -> list[Point]:
+        cells: list[Point] = []
+        cur: State | None = state
+        while cur is not None:
+            cells.append((gx[cur[0]], gy[cur[1]]))
+            cur = parent[cur]
+        return [sp, *cells[::-1]]
+
     while heap:
-        _, cost, _, (i, j, d), path = heapq.heappop(heap)
-        if (i, j) == goal:
+        _, cost, _, state = heapq.heappop(heap)
+        i, j, d = state
+        if (i, j) in goals and trunk:
+            return cost, walk(state)
+        if (i, j) in goals:
             final = (-td[0], -td[1])
-            extra = 0.0 if d == final else 14.0
-            return cost + extra, [*path, tp]
-        if best.get((i, j, d), math.inf) <= cost:
+            extra = (
+                0.0 if d == final else BEND if d[0] * final[0] + d[1] * final[1] == 0 else 3 * BEND
+            )
+            return cost + extra, [*walk(state), tp]
+        if best.get(state, math.inf) <= cost:
             continue
-        best[(i, j, d)] = cost
+        best[state] = cost
         p = (gx[i], gy[j])
         for nd in (d, (d[1], d[0]), (-d[1], -d[0])):
             ni, nj = i + int(nd[0]), j + int(nd[1])
             if not (0 <= ni < len(gx) and 0 <= nj < len(gy)):
                 continue
             q = (gx[ni], gy[nj])
-            if not free(p, q):
+            key = (i, j, ni, nj)
+            if key not in passable:
+                passable[key] = free(p, q)
+            if not passable[key]:
                 continue
-            step = abs(q[0] - p[0]) + abs(q[1] - p[1]) + (0 if nd == d else 12.0) + penalty(p, q)
-            nc = cost + step
-            h = abs(gx[ni] - t1[0]) + abs(gy[nj] - t1[1])
+            nc = cost + cost_of(p, q) + (0 if nd == d else BEND)
+            nxt = (ni, nj, nd)
+            if best.get(nxt, math.inf) <= nc or pushed.get(nxt, math.inf) <= nc:
+                continue
+            pushed[nxt] = nc
+            h = max(gbox[0] - gx[ni], 0.0, gx[ni] - gbox[2]) + max(
+                gbox[1] - gy[nj], 0.0, gy[nj] - gbox[3]
+            )
             counter += 1
-            heapq.heappush(heap, (nc + h, nc, counter, (ni, nj, nd), [*path, q]))
+            heapq.heappush(heap, (nc + h, nc, counter, nxt))
+            parent[nxt] = state
     return None
+
+
+def _join_trunk(
+    edge: Edge,
+    siblings: list[int],
+    edges: list[Edge],
+    port: tuple[tuple[Point, Point], tuple[Point, Point]],
+    blocks: list[Rect],
+    done: list[tuple[Point, Point, int]],
+    bounds: Rect,
+    group: int,
+) -> tuple[list[Point], Point | None, int | None] | None:
+    """Route an edge that shares a pin with one already routed as a branch of that line:
+    from its other end to the nearest point of the line, which becomes a junction."""
+    for j in siblings:
+        other = edges[j]
+        for pin in (edge.source, edge.target):
+            if not isinstance(pin, Pin) or pin not in (other.source, other.target):
+                continue
+            line = other.points if pin is other.source else other.points[::-1]
+            if len(line) < 2:
+                continue
+            start = port[1] if pin is edge.source else port[0]
+            found = _astar(
+                start[0], start[1], line[0], (0.0, 0.0), blocks, done, bounds, group, trunk=line
+            )
+            if found is None:
+                continue
+            path = found[1]
+            meet = path[-1]
+            prefix = _prefix(line, meet)
+            if pin is edge.source:
+                return _simplify(prefix + path[::-1][1:]), meet, j
+            return _simplify(path + prefix[::-1][1:]), meet, j
+    return None
+
+
+def _prefix(line: list[Point], meet: Point) -> list[Point]:
+    """The line from its start up to a point on it."""
+    out = [line[0]]
+    for a, b in zip(line, line[1:], strict=False):
+        if _between(a, meet, b) or meet == a:
+            if meet != a:
+                out.append(meet)
+            return out
+        out.append(b)
+    return out
+
+
+def _shared(p: Point, q: Point, a: Point, b: Point, tol: float = 0.01) -> float:
+    """Length two segments run along each other (collinear within tol)."""
+    if p[1] == q[1] and a[1] == b[1] and abs(p[1] - a[1]) < tol:
+        lo, hi = max(min(p[0], q[0]), min(a[0], b[0])), min(max(p[0], q[0]), max(a[0], b[0]))
+        return max(0.0, hi - lo)
+    if p[0] == q[0] and a[0] == b[0] and abs(p[0] - a[0]) < tol:
+        lo, hi = max(min(p[1], q[1]), min(a[1], b[1])), min(max(p[1], q[1]), max(a[1], b[1]))
+        return max(0.0, hi - lo)
+    return 0.0
+
+
+def _crosses(p: Point, q: Point, a: Point, b: Point) -> bool:
+    if (p[1] == q[1]) == (a[1] == b[1]):
+        return False
+    h, v = ((p, q), (a, b)) if p[1] == q[1] else ((a, b), (p, q))
+    return min(h[0][0], h[1][0]) < v[0][0] < max(h[0][0], h[1][0]) and min(v[0][1], v[1][1]) < h[0][
+        1
+    ] < max(v[0][1], v[1][1])
+
+
+def _on(p: Point, segments: list[Segment]) -> bool:
+    return any(
+        min(a[0], b[0]) - 0.01 <= p[0] <= max(a[0], b[0]) + 0.01
+        and min(a[1], b[1]) - 0.01 <= p[1] <= max(a[1], b[1]) + 0.01
+        for a, b in segments
+    )
+
+
+def _between(a: Point, m: Point, b: Point) -> bool:
+    """m lies on the segment from a to b, beyond a."""
+    return (
+        min(a[0], b[0]) - 0.01 <= m[0] <= max(a[0], b[0]) + 0.01
+        and min(a[1], b[1]) - 0.01 <= m[1] <= max(a[1], b[1]) + 0.01
+        and (abs(m[0] - a[0]) + abs(m[1] - a[1])) > 0.01
+    )
 
 
 def _simplify(points: list[Point]) -> list[Point]:
@@ -255,64 +682,61 @@ def _segment_rect(p: Point, q: Point, m: float = 0.5) -> Rect:
 
 
 def place_labels(diagram: Diagram) -> None:
+    """Each label beside the middle of its edge's longest straight segment (above a
+    horizontal one, beside a vertical one), touching no box, label or line."""
     nodes = _all_nodes(diagram)
     taken: list[Rect] = []
     for n in nodes:
-        if n.children:
-            taken.append(_header_rect(n))
-        else:
-            taken.append(n.rect())
+        taken.append(_header_rect(n) if n.children else n.rect())
         for pin in n.pins:
             taken.append(_grow(pin.rect(), 1))
             taken.append(_pin_label_rect(pin))
-    segments: list[tuple[Edge | None, tuple[Point, Point]]] = [
-        (e, s) for e in diagram.edges for s in zip(e.points, e.points[1:], strict=False)
+    lines: list[Segment] = [
+        s for e in diagram.edges for s in zip(e.points, e.points[1:], strict=False)
     ]
-    for n in nodes:  # the borders of containers, which a label background would hide
-        if n.children:
-            x0, y0, x1, y1 = n.rect()
-            for border in (
-                ((x0, y0), (x1, y0)),
-                ((x1, y0), (x1, y1)),
-                ((x0, y1), (x1, y1)),
-                ((x0, y0), (x0, y1)),
-            ):
-                segments.append((None, border))
+    lines += [b for n in nodes if n.children for b in _borders(n)]
     for edge in diagram.edges:
         if not edge.label:
             continue
         w = text_width(edge.label, SMALL) + 4
         h = SMALL * 1.25 + 1
         own = list(zip(edge.points, edge.points[1:], strict=False))
-        order = sorted(
+
+        def length(s: Segment) -> float:
+            return abs(s[0][0] - s[1][0]) + abs(s[0][1] - s[1][1])
+
+        def fits(s: Segment, w: float = w, h: float = h) -> bool:
+            return length(s) >= (w if s[0][1] == s[1][1] else h) + 2 * STUB
+
+        ranked = sorted(
             range(len(own)),
-            key=lambda k: (
-                -(abs(own[k][0][0] - own[k][1][0]) + abs(own[k][0][1] - own[k][1][1])),
-                k,
-            ),
+            key=lambda k: (not fits(own[k]), own[k][0][1] != own[k][1][1], -length(own[k]), k),
         )
         candidates = []
-        for k in order:
+        for k in ranked:
             p, q = own[k]
-            for t in (0.5, 0.35, 0.65, 0.2, 0.8, 0.05, 0.95):
+            for t in (0.5, 0.4, 0.6, 0.3, 0.7, 0.2, 0.8):
                 mx, my = p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t
                 if p[1] == q[1]:
-                    candidates += [(mx - w / 2, my - h - 1.5), (mx - w / 2, my + 1.5)]
+                    candidates += [(mx - w / 2, my - h - LABEL_GAP), (mx - w / 2, my + LABEL_GAP)]
                 else:
-                    candidates += [(mx + 3, my - h / 2), (mx - 3 - w, my - h / 2)]
+                    candidates += [
+                        (mx + LABEL_GAP + 1, my - h / 2),
+                        (mx - LABEL_GAP - 1 - w, my - h / 2),
+                    ]
         chosen = None
         for x, y in candidates:
             r = (x, y, x + w, y + h)
             if any(_overlap(r, t) for t in taken):
                 continue
-            if any(_overlap(r, _segment_rect(*s)) for e, s in segments if e is not edge):
+            if any(_overlap(r, _segment_rect(a, b, 1.0)) for a, b in lines):
                 continue
             chosen = r
             break
         if chosen is None:
             x, y = candidates[0]
             chosen = (x, y, x + w, y + h)
-            diagram.problems.append(f"label {edge.label!r} overlaps")
+            diagram.problems.append(f"no free place for the label {edge.label!r}")
         edge.label_rect = chosen
         taken.append(chosen)
 

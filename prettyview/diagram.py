@@ -87,6 +87,7 @@ class Diagram:
     width: float = 0.0
     height: float = 0.0
     problems: list[str] = field(default_factory=list)
+    junctions: list[Point] = field(default_factory=list)
 
 
 def _all_nodes(diagram: Diagram) -> list[Node]:

@@ -1,17 +1,17 @@
 {
   "export": {
     "file": "tiny.json",
-    "sha256": "e7dc93b9a22ae7ac271cad7f4018bb20391b6b13b96dbd45a5ae7ca241c2d6fd"
+    "sha256": "f37f03fab6f41d4defe325f44d5d7398326536e5de62402b338146e4b774eaee"
   },
   "format": "prettyview-stamp/1",
   "library_references": {
     "file": "tiny.library.json",
-    "sha256": "7b43856e6bee9c67b5974c266d02d9fb7d3d823aa1c8527e2ded12793c0101af"
+    "sha256": "e1160177d8b324e3bc1eb4d9c26a4d6f577cd3c21d5fdac7a4c015f6b9acf169"
   },
   "sources": [
     {
       "path": "tests/fixtures/prettyview/tiny.sysml",
-      "sha256": "76d9fb2184314824d43f62685c297d7410343d76dc97d4a78fbcd2f2a127f594"
+      "sha256": "04a8069a5ea4bbaaf5f1fc808fcf978823abb87f0a45eb770cd23e730da9a782"
     }
   ],
   "validator": {

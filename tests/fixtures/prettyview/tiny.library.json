@@ -36,6 +36,11 @@
     "qualifiedName": "Items::Item::isSolid"
   },
   {
+    "@id": "14c0aa22-5489-59b5-b438-ded26e83ba31",
+    "@type": "DataType",
+    "qualifiedName": "ScalarValues::Real"
+  },
+  {
     "@id": "16aa2a60-b053-5142-81ee-166a3a807774",
     "@type": "SuccessionAsUsage",
     "qualifiedName": "",
@@ -299,6 +304,11 @@
     "qualifiedName": "Actions::Action::subactions::this"
   },
   {
+    "@id": "c9261f5d-4fea-5fcf-b59e-2f7b275f5d4e",
+    "@type": "Feature",
+    "qualifiedName": "Performances::LiteralRationalEvaluation::result"
+  },
+  {
     "@id": "cc4c79d3-fa74-57bd-af0c-bb7db1a78f06",
     "@type": "ItemUsage",
     "qualifiedName": "Items::Item::voids"
@@ -307,6 +317,11 @@
     "@id": "d3721e64-9fd6-57e5-bfa9-6c83d47ef278",
     "@type": "SatisfyRequirementUsage",
     "qualifiedName": "Views::View::viewpointConformance"
+  },
+  {
+    "@id": "d7051940-f4e0-57bb-a80a-686a73df19ce",
+    "@type": "Function",
+    "qualifiedName": "Performances::LiteralRationalEvaluation"
   },
   {
     "@id": "dd677401-a352-5fe3-846a-dad08d3eab06",
@@ -347,6 +362,11 @@
     "@id": "f22b1a27-60ea-5c53-9741-b40f5e5b2798",
     "@type": "ItemUsage",
     "qualifiedName": "Items::Item::shape"
+  },
+  {
+    "@id": "f2350199-2ab1-5258-8514-58812ef25dc6",
+    "@type": "DataType",
+    "qualifiedName": "ScalarValues::Integer"
   },
   {
     "@id": "f313febd-5e7b-56b8-9cbb-9b9ec53e9e71",

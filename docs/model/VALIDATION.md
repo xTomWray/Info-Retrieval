@@ -106,3 +106,9 @@ same command run from the same directory. Two runs of the same command give iden
 Reading the export showed a mistake in the model: the `doc` comments of `Conventions.sysml` were
 written before each `enum def`/`metadata def` and so documented the package, not the definition.
 They are now inside each definition.
+
+Attribute values: a redefinition such as `attribute :>> k1 = InfoRetrievalConfig::baselineK1;`
+is exported as an `AttributeUsage` with a `Redefinition` (its name and type are the derived
+`name` and `type`) and a `FeatureValue` whose value is a `FeatureReferenceExpression` to the
+attribute in `Config.sysml`; that attribute's own `FeatureValue` holds the literal. PrettyView
+follows such a reference to the literal it stands for.

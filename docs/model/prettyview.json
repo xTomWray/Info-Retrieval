@@ -1,25 +1,91 @@
 {
+  "theme": "modern",
   "short_names": true,
   "preset": "double",
+  "compartments": {
+    "interconnection": [
+      "attributes"
+    ],
+    "action": [
+      "attributes"
+    ]
+  },
+  "compartment_lines": {
+    "interconnection": 6,
+    "action": 6
+  },
+  "attribute_types": false,
+  "short_hashes": true,
+  "max_row_width": 110,
   "mappings": [
     {
-      "when": {"metadata": "Storage", "feature": "store", "equals": "bucket"},
-      "style": {"dash": true},
+      "when": {
+        "typed_by": [
+          "ExternalSource"
+        ]
+      },
+      "style": {
+        "family": "external"
+      },
+      "legend": "external: a pinned source outside the repository"
+    },
+    {
+      "when": {
+        "typed_by": [
+          "GitRepository",
+          "PrivateBucket"
+        ]
+      },
+      "style": {
+        "family": "store"
+      },
+      "legend": "store: where code, records and data are kept"
+    },
+    {
+      "when": {
+        "metadata": "Storage",
+        "feature": "store",
+        "equals": "bucket"
+      },
+      "style": {
+        "dash": true
+      },
       "legend": "dashed: kept in the private bucket"
     },
     {
-      "when": {"metadata": "Status", "feature": "kind", "equals": "inOpenPR"},
-      "style": {"pill": "PR #{pr}"},
+      "when": {
+        "metadata": "Status",
+        "feature": "kind",
+        "equals": "inOpenPR"
+      },
+      "style": {
+        "pill": "PR #{pr}"
+      },
       "legend": "in an open pull request, not merged"
     },
     {
-      "when": {"metadata": "Status", "feature": "kind", "equals": "planned"},
-      "style": {"fill": true, "keyword": "planned"},
+      "when": {
+        "metadata": "Status",
+        "feature": "kind",
+        "equals": "planned"
+      },
+      "style": {
+        "fill": true,
+        "keyword": "planned"
+      },
       "legend": "planned: no code yet"
     },
     {
-      "when": {"metadata": "Implementation"},
-      "style": {"data": {"file": "{file}", "function": "{function}"}, "tooltip": "{file} {function}"}
+      "when": {
+        "metadata": "Implementation"
+      },
+      "style": {
+        "data": {
+          "file": "{file}",
+          "function": "{function}"
+        },
+        "tooltip": "{file} {function}"
+      }
     }
   ]
 }

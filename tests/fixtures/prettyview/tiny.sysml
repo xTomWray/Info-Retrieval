@@ -13,10 +13,15 @@ package Tiny {
         attribute note : String [0..1];
     }
 
+    attribute maxPower : Real = 2.2;  // stands for a value generated from a config file
+
     item def Water;
     item def Steam;
 
-    part def Heater;
+    part def Heater {
+        attribute power : Real;
+        attribute label : String;
+    }
     part def Tank {
         @Mark { level = Level::low; }
     }
@@ -24,6 +29,8 @@ package Tiny {
         doc /* Heats water. */
         part <'H1'> heater : Heater {
             @Mark { level = Level::high; note = "hot"; }
+            attribute :>> power = maxPower;
+            attribute :>> label = "0123456789abcdef0123456789abcdef01234567";
         }
         part <'T1'> tank : Tank;
         connection pipe connect heater to tank;
@@ -34,6 +41,7 @@ package Tiny {
         out item full : Water;
     }
     action def Boil {
+        attribute minutes : Integer;
         in item water : Water;
         out item steam : Steam;
     }
@@ -41,7 +49,9 @@ package Tiny {
         in item water : Water;
         out item steam : Steam;
         action fill : Fill;
-        action boil : Boil;
+        action boil : Boil {
+            attribute :>> minutes = 4;
+        }
         bind fill.water = water;
         flow fill.full to boil.water;
         first fill then boil;

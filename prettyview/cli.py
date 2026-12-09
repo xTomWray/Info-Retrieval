@@ -8,20 +8,23 @@ import sys
 from pathlib import Path
 from typing import Any
 
-from prettyview.check import check
+from prettyview.check import check, crossings
 from prettyview.common import MARGIN, PRESETS, PrettyViewError
 from prettyview.diagram import Diagram
 from prettyview.draw import svg
 from prettyview.export import _read_json, load, make_stamp
 from prettyview.model import Model
+from prettyview.theme import THEMES, load_theme
 from prettyview.views import build
 
 DESCRIPTION = "PrettyView: print-quality SVG diagrams of the views of a validated SysML v2 model."
 
 
-def render(model: Model, view_name: str, config: dict[str, Any]) -> tuple[str, Diagram]:
+def render(
+    model: Model, view_name: str, config: dict[str, Any], theme: str | None = None
+) -> tuple[str, Diagram]:
     diagram = build(model, model.view(view_name), config)
-    return svg(diagram, model, config), diagram
+    return svg(diagram, model, config, load_theme(config, theme)), diagram
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -47,6 +50,12 @@ def main(argv: list[str] | None = None) -> int:
         "-o", "--output", type=Path, help="SVG file (with --view) or directory (with --all)"
     )
     rd.add_argument("--preset", choices=sorted(PRESETS), default=None)
+    rd.add_argument(
+        "--theme",
+        help=f"{', '.join(sorted(THEMES))} or a theme file (default: the config's); with --all, "
+        "several separated by commas: the first is written as <view>.svg, each other as "
+        "<view>.<theme>.svg",
+    )
     rd.add_argument("--check", action="store_true", help="fail on overlaps, crossings or size")
     args = parser.parse_args(argv)
     try:
@@ -63,21 +72,33 @@ def main(argv: list[str] | None = None) -> int:
         preset = args.preset or config.get("preset")
         names = [model.name(v) for v in model.views()] if args.all else [args.view]
         failed = False
+        themes = (args.theme or "").split(",") if args.all else [args.theme]
         for name in names:
-            text, diagram = render(model, name, config)
-            if args.output:
-                target = args.output / f"{name}.svg" if args.all else args.output
-                target.parent.mkdir(parents=True, exist_ok=True)
-                target.write_text(text, encoding="utf-8")
-            elif not args.check:
-                sys.stdout.write(text)
+            diagram = build(model, model.view(name), config)
+            text = ""
+            for k, theme_name in enumerate(themes):
+                theme = load_theme(config, theme_name or None)
+                text = svg(diagram, model, config, theme)
+                if args.output:
+                    stem = name if k == 0 else f"{name}.{theme['name']}"
+                    target = args.output / f"{stem}.svg" if args.all else args.output
+                    target.parent.mkdir(parents=True, exist_ok=True)
+                    target.write_text(text, encoding="utf-8")
+                elif not args.check:
+                    sys.stdout.write(text)
             if args.check:
                 problems = check(diagram, preset)
                 for problem in problems:
                     print(f"{name}: {problem}", file=sys.stderr)
+                if problems:
+                    print(f"{name}: {crossings(diagram)} crossings", file=sys.stderr)
                 failed |= bool(problems)
                 if not problems:
-                    print(f"{name}: ok ({diagram.width + 2 * MARGIN:.0f} pt wide)", file=sys.stderr)
+                    width = diagram.width + 2 * MARGIN
+                    print(
+                        f"{name}: ok ({width:.0f} pt wide, {crossings(diagram)} crossings)",
+                        file=sys.stderr,
+                    )
         return 1 if failed else 0
     except PrettyViewError as error:
         print(f"prettyview: {error}", file=sys.stderr)
