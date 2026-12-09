@@ -1,0 +1,91 @@
+name: Model
+
+# Validates the SysML v2 model in docs/model/ with two independent tools and renders every
+# declared view with each. Runs on every pull request that touches the model, whatever its base
+# branch (ci.yml only runs on pull requests into main), and on demand.
+on:
+  pull_request:
+    paths: ["docs/model/**", ".github/workflows/model.yml"]
+  push:
+    branches: [main]
+    paths: ["docs/model/**", ".github/workflows/model.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: model-${{ github.head_ref || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  sysml:
+    name: Validate and render the SysML v2 model
+    runs-on: ubuntu-latest
+    env:
+      # Pinned tool versions. SysML2Tools from NuGet; OpenSysML from its GitHub release,
+      # checked against the sha256 of the release's SHA256SUMS.txt.
+      SYSML2TOOLS_VERSION: "0.3.0"
+      OPENSYSML_VERSION: "v0.13.0"
+      OPENSYSML_SHA256: "d7042ec89002c08e1b8103dcd0092f5d9040a882c1255091ed46f30fa7dfa45c"
+      MODEL: "docs/model/*.sysml"
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: "10.0.x"
+      - name: Install SysML2Tools
+        run: |
+          dotnet tool install -g DemaConsulting.SysML2Tools.Tool --version "$SYSML2TOOLS_VERSION"
+          mkdir -p out
+          sysml2tools --version | tee out/sysml2tools-version.txt
+      - name: Install OpenSysML
+        run: |
+          curl -fsSL -o /tmp/opensysml.tar.gz \
+            "https://github.com/Open-MBEE/OpenSysML/releases/download/$OPENSYSML_VERSION/opensysml-linux-amd64.tar.gz"
+          echo "$OPENSYSML_SHA256  /tmp/opensysml.tar.gz" | sha256sum -c -
+          tar -xzf /tmp/opensysml.tar.gz -C /tmp sysml
+          sudo install /tmp/sysml /usr/local/bin/sysml
+          sysml -version | tee out/opensysml-version.txt
+      - name: Install Graphviz
+        run: sudo apt-get install -y --no-install-recommends graphviz
+
+      # Validation: each tool's exit status decides; its full output is kept as an artifact.
+      - name: Validate with SysML2Tools (lint --strict-unresolved)
+        id: lint_sysml2tools
+        continue-on-error: true
+        run: sysml2tools lint --strict-unresolved "$MODEL" 2>&1 | tee out/sysml2tools-lint.txt
+      - name: Validate with OpenSysML (-strict -validate)
+        id: lint_opensysml
+        continue-on-error: true
+        run: sysml -strict -validate $MODEL 2>&1 | tee out/opensysml-validate.txt
+
+      # Rendering: every declared view, with each tool.
+      - name: Render with SysML2Tools (SVG and PNG)
+        continue-on-error: true
+        run: |
+          sysml2tools render "$MODEL" --output out/render/sysml2tools --format svg 2>&1 \
+            | tee out/sysml2tools-render.txt
+          sysml2tools render "$MODEL" --output out/render/sysml2tools --format png 2>&1 \
+            | tee -a out/sysml2tools-render.txt
+      - name: Render with OpenSysML (Mermaid and DOT; DOT laid out to SVG by Graphviz)
+        continue-on-error: true
+        run: |
+          for form in mermaid dot; do
+            sysml $MODEL -render-all "out/render/opensysml/$form" -render-form "$form" \
+              -render-show typings 2>&1 | tee -a out/opensysml-render.txt
+          done
+          for f in out/render/opensysml/dot/*; do dot -Tsvg "$f" -o "$f.svg"; done
+          ls -l out/render/opensysml/*/ | tee -a out/opensysml-render.txt
+
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: sysml-model-${{ github.sha }}
+          path: out/
+      - name: Fail if either tool reported an error
+        if: steps.lint_sysml2tools.outcome != 'success' || steps.lint_opensysml.outcome != 'success'
+        run: |
+          echo "SysML2Tools lint: ${{ steps.lint_sysml2tools.outcome }}"
+          echo "OpenSysML validate: ${{ steps.lint_opensysml.outcome }}"
+          exit 1
