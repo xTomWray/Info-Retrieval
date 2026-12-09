@@ -43,6 +43,8 @@ the tuple: git commit, `dvc.lock`, and the files under `results/<experiment>/`.
 | `tests/fixtures/toy/` | Five-document collection used by tests and the `smoke` run. | tests, `smoke` |
 | `notebooks/` | marimo notebooks for analysis. They read `results/`; they never produce it. | people |
 | `docs/model/` | SysML v2 textual model of the system (`InfoRetrieval.sysml`), its metadata conventions (`Conventions.sysml`: storage, status, implementation) and its declared views (`Views.sysml`). Short names such as `<'A3'>` are the ids of the hand-drawn diagrams. `VALIDATION.md` records what the validating tools reported. | `.github/workflows/model.yml`, people |
+| `prettyview/` | PrettyView, a standalone renderer kept apart from this project (no import from `info_retrieval`, no knowledge of the model): draws the model's own `view` usages as print-quality SVG from a validator's JSON export, its library-references file and a stamp (`python -m prettyview stamp`) binding them to the validator and the sha256 of the `.sysml` sources. User metadata is drawn through the mappings of a JSON config (`docs/model/prettyview.json`). Standard library only. | `.github/workflows/model.yml`, people |
+| `docs/model/views/` | The figures of the model's views, as PrettyView draws them from the validated export. CI fails when they differ from a fresh rendering. | people, papers |
 | `.github/workflows/model.yml` | Validates `docs/model/*.sysml` with SysML2Tools and OpenSysML (pinned) on every pull request that touches it, and renders every declared view with both; outputs are a workflow artifact. | CI |
 
 ## Formats
@@ -139,6 +141,8 @@ the tuple: git commit, `dvc.lock`, and the files under `results/<experiment>/`.
 | A table layout or table field | Change `tables.py` (`from_docx`, `render`) and its test; the check and sample pick it up | Format tables anywhere else |
 | A pipeline step | Add an `ir` subcommand and a stage in `dvc.yaml` | Add a file under `scripts/` |
 | An analysis or figure | Add a marimo notebook that reads `results/` | Compute reported numbers in a notebook |
+| A figure of the model | Declare a `view` in `docs/model/Views.sysml` (its `expose`, `filter` and view kind decide what is drawn), render it with `python -m prettyview render <export> --all --config docs/model/prettyview.json -o docs/model/views --check`, and commit the SVG. For a PDF: `rsvg-convert -f pdf view.svg -o view.pdf` (CI writes these to its artifact) | Draw or edit a figure by hand, or add a layout file |
+| A drawing convention for metadata | Add a mapping to `docs/model/prettyview.json` | Write it into PrettyView |
 | A module, stage, store or source | Update `docs/model/` in the same pull request: the model describes what exists at its commit (`@Status` marks what is only in an open pull request or planned) | Model components that do not exist as if they did |
 
 ## Rules

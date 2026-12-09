@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="237.02pt" height="120.5pt" viewBox="0 0 237.02 120.5" font-family="Helvetica, Arial, 'Liberation Sans', 'Nimbus Sans', sans-serif" data-view="Tiny::kettleParts" data-kind="interconnection">
+<title>interconnection view  kettleParts</title>
+<metadata>{&quot;export_sha256&quot;: &quot;e7dc93b9a22ae7ac271cad7f4018bb20391b6b13b96dbd45a5ae7ca241c2d6fd&quot;, &quot;generator&quot;: &quot;PrettyView 0.1.0&quot;, &quot;sources&quot;: [{&quot;path&quot;: &quot;tests/fixtures/prettyview/tiny.sysml&quot;, &quot;sha256&quot;: &quot;76d9fb2184314824d43f62685c297d7410343d76dc97d4a78fbcd2f2a127f594&quot;}], &quot;validator&quot;: {&quot;name&quot;: &quot;OpenSysML&quot;, &quot;version&quot;: &quot;v0.13.0&quot;}, &quot;view&quot;: &quot;Tiny::kettleParts&quot;}</metadata>
+<style>text{fill:#000}.kw{font-size:7px;font-style:italic}.nm{font-size:8px;font-weight:700}.rw{font-size:7px}.ct{font-size:7px;font-style:italic}.lb{font-size:7px}.ttl{font-size:8px;font-weight:700}.pl{font-size:7px}.bx{fill:#fff;stroke:#000;stroke-width:.75}.bx.light{fill:#e6e6e6}.bx.dash{stroke-dasharray:3 2}.fr{fill:none;stroke:#000;stroke-width:.75}.sep{stroke:#000;stroke-width:.5}.ln{fill:none;stroke:#000;stroke-width:.6}.ln.dash{stroke-dasharray:2 1.5}.pin{fill:#fff;stroke:#000;stroke-width:.6}.pill{fill:#fff;stroke:#000;stroke-width:.5}.lbg{fill:#fff}.rowbox{fill:none;stroke:#000;stroke-width:.5;stroke-dasharray:2 1.5}.rowfill{fill:#e6e6e6}</style>
+<defs><marker id="fa" viewBox="0 0 8 6" refX="8" refY="3" markerWidth="8" markerHeight="6" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L8,3 L0,6 z"/></marker><marker id="oa" viewBox="0 0 8 6" refX="8" refY="3" markerWidth="8" markerHeight="6" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L8,3 L0,6" fill="none" stroke="#000" stroke-width=".6"/></marker><marker id="ht" viewBox="0 0 10 8" refX="10" refY="4" markerWidth="10" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#fff" stroke="#000" stroke-width=".6"/></marker><marker id="fd" viewBox="0 0 12 6" refX="0" refY="3" markerWidth="12" markerHeight="6" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,3 L6,0 L12,3 L6,6 z"/></marker></defs>
+<rect width="100%" height="100%" fill="#fff"/>
+<g class="view-frame">
+<rect class="fr" x="0.5" y="0.5" width="236.02" height="119.5"/>
+<path class="fr" d="M.5,14 H140.68 L145.68,9 V.5"/>
+<text class="ttl" x="5" y="10">interconnection view  kettleParts</text>
+</g>
+<g transform="translate(6,22)">
+<g id="pv-Tiny__Kettle" class="node part-def" data-element="Tiny::Kettle"><title>Heats water.</title><rect class="bx" x="0" y="0" width="225.02" height="74.5" rx="0"/><text class="kw" x="5" y="12">«part def»</text><text class="nm" x="5" y="21.6">Kettle</text></g>
+<g id="pv-Tiny__Kettle__heater" class="node part" data-element="Tiny::Kettle::heater" data-short-name="H1"><rect class="bx dash" x="9" y="37.75" width="94.06" height="27.75" rx="4"/><text class="kw" x="56.03" y="49.75" text-anchor="middle">«part»</text><text class="nm" x="56.03" y="59.35" text-anchor="middle">&lt;'H1'&gt; heater : Heater</text><rect class="pill" x="84.01" y="40.25" width="16.05" height="9" rx="4.5"/><text class="pl" x="92.04" y="47.65" text-anchor="middle">hot</text></g>
+<g id="pv-Tiny__Kettle__tank" class="node part" data-element="Tiny::Kettle::tank" data-short-name="T1"><rect class="bx" x="137.06" y="37.75" width="78.95" height="27.75" rx="4"/><text class="kw" x="176.54" y="49.75" text-anchor="middle">«part»</text><text class="nm" x="176.54" y="59.35" text-anchor="middle">&lt;'T1'&gt; tank : Tank</text></g>
+<g id="pv-edge-0" class="edge connection" data-element="Tiny::Kettle::pipe"><path class="ln" d="M103.06,51.62 L137.06,51.62"/><rect class="lbg" x="111.25" y="40.38" width="17.63" height="9.75"/><text class="lb" x="113.25" y="47.92">pipe</text></g>
+</g>
+<g class="legend">
+<rect class="bx dash" x="6" y="108.5" width="20" height="9" rx="2"/><g transform="translate(6,108.5)"><rect class="pill" x="0" y="0" width="10.02" height="9" rx="4.5"/><text class="pl" x="5.01" y="7.4" text-anchor="middle">n</text></g>
+<text class="lb" x="40" y="115">dashed: level high</text>
+</g>
+</svg>

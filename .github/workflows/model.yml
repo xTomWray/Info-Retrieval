@@ -5,10 +5,10 @@ name: Model
 # branch (ci.yml only runs on pull requests into main), and on demand.
 on:
   pull_request:
-    paths: ["docs/model/**", ".github/workflows/model.yml"]
+    paths: ["docs/model/**", "prettyview/**", ".github/workflows/model.yml"]
   push:
     branches: [main]
-    paths: ["docs/model/**", ".github/workflows/model.yml"]
+    paths: ["docs/model/**", "prettyview/**", ".github/workflows/model.yml"]
   workflow_dispatch:
 
 permissions:
@@ -52,8 +52,8 @@ jobs:
           tar -xzf /tmp/opensysml.tar.gz -C /tmp sysml
           sudo install /tmp/sysml /usr/local/bin/sysml
           sysml -version | tee out/opensysml-version.txt
-      - name: Install Graphviz
-        run: sudo apt-get install -y --no-install-recommends graphviz
+      - name: Install Graphviz and rsvg-convert (layout of OpenSysML's DOT; PDF copies of figures)
+        run: sudo apt-get install -y --no-install-recommends graphviz librsvg2-bin
 
       # Validation: each tool's exit status decides; its full output is kept as an artifact.
       - name: Validate with SysML2Tools (lint --strict-unresolved)
@@ -64,6 +64,31 @@ jobs:
         id: lint_opensysml
         continue-on-error: true
         run: sysml -strict -validate $MODEL 2>&1 | tee out/opensysml-validate.txt
+
+      # PrettyView: export the validated model, stamp it, draw every declared view, check the
+      # figures, and fail if the committed figures differ from the ones drawn here.
+      - name: Export the validated model (OpenSysML api-json) and stamp it
+        if: steps.lint_opensysml.outcome == 'success'
+        run: |
+          mkdir -p out/export
+          sysml $MODEL -convert api-json -library-references out/export/model.library.json \
+            -o out/export/model.json
+          python3 -m prettyview stamp --export out/export/model.json \
+            --library out/export/model.library.json --validator OpenSysML \
+            --validator-version "$(sysml -version | head -1 | sed 's/^sysml //')" \
+            -o out/export/model.stamp.json $MODEL
+      - name: PrettyView tests (golden files, determinism, checks, refusal)
+        run: pip install pytest && python3 -m pytest tests/unit/test_prettyview.py
+      - name: Render the views with PrettyView and check them
+        id: prettyview
+        if: steps.lint_opensysml.outcome == 'success'
+        run: |
+          python3 -m prettyview render out/export/model.json --all \
+            --config docs/model/prettyview.json -o out/render/prettyview --check
+          for f in out/render/prettyview/*.svg; do rsvg-convert -f pdf "$f" -o "${f%.svg}.pdf"; done
+      - name: The committed figures are those of the validated model
+        if: steps.prettyview.outcome == 'success'
+        run: diff -r docs/model/views out/render/prettyview --exclude '*.pdf'
 
       # Rendering: every declared view, with each tool.
       - name: Render with SysML2Tools (SVG and PNG)

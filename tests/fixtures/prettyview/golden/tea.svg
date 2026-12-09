@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="304.69pt" height="162.5pt" viewBox="0 0 304.69 162.5" font-family="Helvetica, Arial, 'Liberation Sans', 'Nimbus Sans', sans-serif" data-view="Tiny::tea" data-kind="action">
+<title>action view  tea</title>
+<metadata>{&quot;export_sha256&quot;: &quot;e7dc93b9a22ae7ac271cad7f4018bb20391b6b13b96dbd45a5ae7ca241c2d6fd&quot;, &quot;generator&quot;: &quot;PrettyView 0.1.0&quot;, &quot;sources&quot;: [{&quot;path&quot;: &quot;tests/fixtures/prettyview/tiny.sysml&quot;, &quot;sha256&quot;: &quot;76d9fb2184314824d43f62685c297d7410343d76dc97d4a78fbcd2f2a127f594&quot;}], &quot;validator&quot;: {&quot;name&quot;: &quot;OpenSysML&quot;, &quot;version&quot;: &quot;v0.13.0&quot;}, &quot;view&quot;: &quot;Tiny::tea&quot;}</metadata>
+<style>text{fill:#000}.kw{font-size:7px;font-style:italic}.nm{font-size:8px;font-weight:700}.rw{font-size:7px}.ct{font-size:7px;font-style:italic}.lb{font-size:7px}.ttl{font-size:8px;font-weight:700}.pl{font-size:7px}.bx{fill:#fff;stroke:#000;stroke-width:.75}.bx.light{fill:#e6e6e6}.bx.dash{stroke-dasharray:3 2}.fr{fill:none;stroke:#000;stroke-width:.75}.sep{stroke:#000;stroke-width:.5}.ln{fill:none;stroke:#000;stroke-width:.6}.ln.dash{stroke-dasharray:2 1.5}.pin{fill:#fff;stroke:#000;stroke-width:.6}.pill{fill:#fff;stroke:#000;stroke-width:.5}.lbg{fill:#fff}.rowbox{fill:none;stroke:#000;stroke-width:.5;stroke-dasharray:2 1.5}.rowfill{fill:#e6e6e6}</style>
+<defs><marker id="fa" viewBox="0 0 8 6" refX="8" refY="3" markerWidth="8" markerHeight="6" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L8,3 L0,6 z"/></marker><marker id="oa" viewBox="0 0 8 6" refX="8" refY="3" markerWidth="8" markerHeight="6" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L8,3 L0,6" fill="none" stroke="#000" stroke-width=".6"/></marker><marker id="ht" viewBox="0 0 10 8" refX="10" refY="4" markerWidth="10" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#fff" stroke="#000" stroke-width=".6"/></marker><marker id="fd" viewBox="0 0 12 6" refX="0" refY="3" markerWidth="12" markerHeight="6" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,3 L6,0 L12,3 L6,6 z"/></marker></defs>
+<rect width="100%" height="100%" fill="#fff"/>
+<g class="view-frame">
+<rect class="fr" x="0.5" y="0.5" width="303.69" height="161.5"/>
+<path class="fr" d="M.5,14 H72.91 L77.91,9 V.5"/>
+<text class="ttl" x="5" y="10">action view  tea</text>
+</g>
+<g transform="translate(6,22)">
+<g id="pv-Tiny__MakeTea" class="node action-def" data-element="Tiny::MakeTea" data-short-name="M1"><rect class="bx" x="0" y="0" width="292.69" height="92.5" rx="0"/><text class="kw" x="5" y="12">«action def»</text><text class="nm" x="5" y="21.6">&lt;'M1'&gt; MakeTea</text><rect class="pin" x="-2.5" y="72" width="5" height="5"/><text class="lb" x="5" y="72">water : Water</text><rect class="pin" x="290.19" y="72" width="5" height="5"/><text class="lb" x="241.2" y="72">steam : Steam</text></g>
+<g id="pv-Tiny__MakeTea__fill" class="node action" data-element="Tiny::MakeTea::fill"><rect class="bx" x="66.87" y="35.75" width="52.84" height="42.75" rx="4"/><text class="kw" x="93.29" y="47.75" text-anchor="middle">«action»</text><text class="nm" x="93.29" y="57.35" text-anchor="middle">fill : Fill</text><rect class="pin" x="64.37" y="72" width="5" height="5"/><text class="lb" x="71.87" y="72">water</text><rect class="pin" x="117.21" y="72" width="5" height="5"/><text class="lb" x="105.5" y="72">full</text></g>
+<g id="pv-Tiny__MakeTea__boil" class="node action" data-element="Tiny::MakeTea::boil"><rect class="bx" x="158.94" y="35.75" width="63.26" height="42.75" rx="4"/><text class="kw" x="190.57" y="47.75" text-anchor="middle">«action»</text><text class="nm" x="190.57" y="57.35" text-anchor="middle">boil : Boil</text><rect class="pin" x="156.44" y="72" width="5" height="5"/><text class="lb" x="163.94" y="72">water</text><rect class="pin" x="219.7" y="72" width="5" height="5"/><text class="lb" x="197.57" y="72">steam</text></g>
+<g id="pv-edge-0" class="edge binding" data-element="Tiny__MakeTea___404"><path class="ln" d="M0,74.5 L66.87,74.5"/></g>
+<g id="pv-edge-1" class="edge flow" data-element="Tiny__MakeTea___405"><path class="ln" d="M119.71,74.5 L158.94,74.5" marker-end="url(#fa)"/><rect class="lbg" x="127.71" y="63.25" width="23.23" height="9.75"/><text class="lb" x="129.71" y="70.8">Water</text></g>
+<g id="pv-edge-2" class="edge succession" data-element="Tiny__MakeTea___406"><path class="ln dash" d="M119.71,57.12 L158.94,57.12" marker-end="url(#oa)"/></g>
+<g id="pv-edge-3" class="edge binding" data-element="Tiny__MakeTea___407"><path class="ln" d="M222.2,74.5 L292.69,74.5"/></g>
+</g>
+<g class="legend">
+<path class="ln" d="M6,130.5 H26" marker-end="url(#fa)"/>
+<text class="lb" x="40" y="133">item flow, labelled with the item type</text>
+<path class="ln dash" d="M6,142.5 H26" marker-end="url(#oa)"/>
+<text class="lb" x="40" y="145">succession (then)</text>
+<path class="ln" d="M6,154.5 H26"/>
+<text class="lb" x="40" y="157">binding connector (=)</text>
+</g>
+</svg>

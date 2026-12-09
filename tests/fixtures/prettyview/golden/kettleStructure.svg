@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="148.2pt" height="195.9pt" viewBox="0 0 148.2 195.9" font-family="Helvetica, Arial, 'Liberation Sans', 'Nimbus Sans', sans-serif" data-view="Tiny::kettleStructure" data-kind="general">
+<title>general view  kettleStructure</title>
+<metadata>{&quot;export_sha256&quot;: &quot;e7dc93b9a22ae7ac271cad7f4018bb20391b6b13b96dbd45a5ae7ca241c2d6fd&quot;, &quot;generator&quot;: &quot;PrettyView 0.1.0&quot;, &quot;sources&quot;: [{&quot;path&quot;: &quot;tests/fixtures/prettyview/tiny.sysml&quot;, &quot;sha256&quot;: &quot;76d9fb2184314824d43f62685c297d7410343d76dc97d4a78fbcd2f2a127f594&quot;}], &quot;validator&quot;: {&quot;name&quot;: &quot;OpenSysML&quot;, &quot;version&quot;: &quot;v0.13.0&quot;}, &quot;view&quot;: &quot;Tiny::kettleStructure&quot;}</metadata>
+<style>text{fill:#000}.kw{font-size:7px;font-style:italic}.nm{font-size:8px;font-weight:700}.rw{font-size:7px}.ct{font-size:7px;font-style:italic}.lb{font-size:7px}.ttl{font-size:8px;font-weight:700}.pl{font-size:7px}.bx{fill:#fff;stroke:#000;stroke-width:.75}.bx.light{fill:#e6e6e6}.bx.dash{stroke-dasharray:3 2}.fr{fill:none;stroke:#000;stroke-width:.75}.sep{stroke:#000;stroke-width:.5}.ln{fill:none;stroke:#000;stroke-width:.6}.ln.dash{stroke-dasharray:2 1.5}.pin{fill:#fff;stroke:#000;stroke-width:.6}.pill{fill:#fff;stroke:#000;stroke-width:.5}.lbg{fill:#fff}.rowbox{fill:none;stroke:#000;stroke-width:.5;stroke-dasharray:2 1.5}.rowfill{fill:#e6e6e6}</style>
+<defs><marker id="fa" viewBox="0 0 8 6" refX="8" refY="3" markerWidth="8" markerHeight="6" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L8,3 L0,6 z"/></marker><marker id="oa" viewBox="0 0 8 6" refX="8" refY="3" markerWidth="8" markerHeight="6" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L8,3 L0,6" fill="none" stroke="#000" stroke-width=".6"/></marker><marker id="ht" viewBox="0 0 10 8" refX="10" refY="4" markerWidth="10" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#fff" stroke="#000" stroke-width=".6"/></marker><marker id="fd" viewBox="0 0 12 6" refX="0" refY="3" markerWidth="12" markerHeight="6" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,3 L6,0 L12,3 L6,6 z"/></marker></defs>
+<rect width="100%" height="100%" fill="#fff"/>
+<g class="view-frame">
+<rect class="fr" x="0.5" y="0.5" width="147.2" height="194.9"/>
+<path class="fr" d="M.5,14 H124.2 L129.2,9 V.5"/>
+<text class="ttl" x="5" y="10">general view  kettleStructure</text>
+</g>
+<g transform="translate(6,22)">
+<g id="pv-Tiny__Heater" class="node part-def" data-element="Tiny::Heater"><rect class="bx" x="0" y="98.15" width="42.47" height="27.75" rx="0"/><text class="kw" x="21.23" y="110.15" text-anchor="middle">«part def»</text><text class="nm" x="21.23" y="119.75" text-anchor="middle">Heater</text></g>
+<g id="pv-Tiny__Tank" class="node part-def" data-element="Tiny::Tank"><rect class="bx light" x="66.47" y="98.15" width="63.3" height="27.75" rx="0"/><text class="kw" x="98.12" y="110.15" text-anchor="middle">«low» «part def»</text><text class="nm" x="98.12" y="119.75" text-anchor="middle">Tank</text></g>
+<g id="pv-Tiny__Kettle" class="node part-def" data-element="Tiny::Kettle"><title>Heats water.</title><rect class="bx" x="10.62" y="0" width="108.54" height="64.15" rx="0"/><text class="kw" x="64.89" y="12" text-anchor="middle">«part def»</text><text class="nm" x="64.89" y="21.6" text-anchor="middle">Kettle</text><line class="sep" x1="10.62" x2="119.16" y1="27.75" y2="27.75"/><text class="ct" x="64.89" y="38.75" text-anchor="middle">parts</text><rect class="rowbox" x="13.62" y="43" width="74.48" height="10.5" rx="1.5"/><text class="rw" id="pv-Tiny__Kettle__heater" x="15.62" y="51">&lt;'H1'&gt; heater : Heater</text><rect class="pill" x="92.1" y="44" width="16.05" height="8.5" rx="4.25"/><text class="pl" x="100.13" y="50.9" text-anchor="middle">hot</text><text class="rw" id="pv-Tiny__Kettle__tank" x="15.62" y="61.15">&lt;'T1'&gt; tank : Tank</text></g>
+<g id="pv-edge-0" class="edge composition" data-element="Tiny::Kettle::heater"><path class="ln" d="M46.8,64.15 L46.8,89.15 L21.23,89.15 L21.23,98.15" marker-start="url(#fd)"/><rect class="lbg" x="21.79" y="77.9" width="24.44" height="9.75"/><text class="lb" x="23.79" y="85.45">heater</text></g>
+<g id="pv-edge-1" class="edge composition" data-element="Tiny::Kettle::tank"><path class="ln" d="M82.98,64.15 L82.98,89.15 L98.12,89.15 L98.12,98.15" marker-start="url(#fd)"/><rect class="lbg" x="85.98" y="71.78" width="17.63" height="9.75"/><text class="lb" x="87.98" y="79.33">tank</text></g>
+</g>
+<g class="legend">
+<rect class="bx dash" x="6" y="159.9" width="20" height="9" rx="2"/><g transform="translate(6,159.9)"><rect class="pill" x="0" y="0" width="10.02" height="9" rx="4.5"/><text class="pl" x="5.01" y="7.4" text-anchor="middle">n</text></g>
+<text class="lb" x="40" y="166.4">dashed: level high</text>
+<rect class="bx light" x="6" y="171.9" width="20" height="9" rx="2"/>
+<text class="lb" x="40" y="178.4">grey and «low»: level low</text>
+<path class="ln" d="M6,187.9 H26" marker-start="url(#fd)"/>
+<text class="lb" x="40" y="190.4">composite part (role name)</text>
+</g>
+</svg>

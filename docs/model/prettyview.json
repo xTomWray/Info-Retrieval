@@ -1,0 +1,25 @@
+{
+  "short_names": true,
+  "preset": "double",
+  "mappings": [
+    {
+      "when": {"metadata": "Storage", "feature": "store", "equals": "bucket"},
+      "style": {"dash": true},
+      "legend": "dashed: kept in the private bucket"
+    },
+    {
+      "when": {"metadata": "Status", "feature": "kind", "equals": "inOpenPR"},
+      "style": {"pill": "PR #{pr}"},
+      "legend": "in an open pull request, not merged"
+    },
+    {
+      "when": {"metadata": "Status", "feature": "kind", "equals": "planned"},
+      "style": {"fill": true, "keyword": "planned"},
+      "legend": "planned: no code yet"
+    },
+    {
+      "when": {"metadata": "Implementation"},
+      "style": {"data": {"file": "{file}", "function": "{function}"}, "tooltip": "{file} {function}"}
+    }
+  ]
+}

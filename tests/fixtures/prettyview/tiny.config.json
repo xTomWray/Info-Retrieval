@@ -1,0 +1,7 @@
+{
+  "short_names": true,
+  "mappings": [
+    {"when": {"metadata": "Mark", "feature": "level", "equals": "high"}, "style": {"dash": true, "pill": "{note}"}, "legend": "dashed: level high"},
+    {"when": {"metadata": "Mark", "feature": "level", "equals": "low"}, "style": {"fill": true, "keyword": "low"}, "legend": "grey and «low»: level low"}
+  ]
+}

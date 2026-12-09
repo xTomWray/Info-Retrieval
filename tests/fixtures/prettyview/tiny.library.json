@@ -1,0 +1,366 @@
+[
+  {
+    "@id": "02911600-e0a4-5839-b555-6cf43c11e57b",
+    "@type": "ReferenceUsage",
+    "qualifiedName": "Flows::Message::payload"
+  },
+  {
+    "@id": "03904fdf-d6f2-57b1-92d5-95d36b8208dc",
+    "@type": "ViewDefinition",
+    "qualifiedName": "StandardViewDefinitions::GeneralView"
+  },
+  {
+    "@id": "0813bc82-6ac1-5653-af87-7f1e5265d3ff",
+    "@type": "ActionUsage",
+    "qualifiedName": "Actions::Action::self"
+  },
+  {
+    "@id": "0856ed9f-5115-58b3-a51f-ba54aca3dce5",
+    "@type": "ActionUsage",
+    "qualifiedName": "Parts::Part::performedActions"
+  },
+  {
+    "@id": "0aee126e-fbfd-51c6-9aaa-d948801d2167",
+    "@type": "SuccessionAsUsage",
+    "qualifiedName": "",
+    "libraryPath": "Flows::Message/SuccessionAsUsage[0]"
+  },
+  {
+    "@id": "0cdc3cd3-b06c-5c32-beda-0cf4ba164a64",
+    "@type": "ActionUsage",
+    "qualifiedName": "Actions::Action::done"
+  },
+  {
+    "@id": "115ed418-9939-5597-8350-60412dc2b5cc",
+    "@type": "AttributeUsage",
+    "qualifiedName": "Items::Item::isSolid"
+  },
+  {
+    "@id": "16aa2a60-b053-5142-81ee-166a3a807774",
+    "@type": "SuccessionAsUsage",
+    "qualifiedName": "",
+    "libraryPath": "Flows::Message/SuccessionAsUsage[1]"
+  },
+  {
+    "@id": "16b30aad-3b50-5168-b25a-cbbbe705b7af",
+    "@type": "ActionUsage",
+    "qualifiedName": "Actions::Action::whileLoops"
+  },
+  {
+    "@id": "175c7980-47e6-5cb6-9aec-d8c25829ac40",
+    "@type": "Function",
+    "qualifiedName": "Performances::LiteralIntegerEvaluation"
+  },
+  {
+    "@id": "17db8ca4-96fa-5f0b-b171-9ea88d737788",
+    "@type": "EventOccurrenceUsage",
+    "qualifiedName": "Flows::Message::sourceEvent"
+  },
+  {
+    "@id": "1857138d-05fc-5cd2-bcb1-10546541a5ae",
+    "@type": "ItemUsage",
+    "qualifiedName": "Items::Item::boundingShapes"
+  },
+  {
+    "@id": "18d95656-b8e7-5a9d-95bb-0e3e20f1e2c0",
+    "@type": "ActionUsage",
+    "qualifiedName": "Actions::Action::joins"
+  },
+  {
+    "@id": "1c853803-8234-517a-a2b4-79c16eb457bc",
+    "@type": "RenderingUsage",
+    "qualifiedName": "Views::asInterconnectionDiagram"
+  },
+  {
+    "@id": "1dbda423-60fc-5a7e-b2f7-ee2fc3f25a8b",
+    "@type": "Function",
+    "qualifiedName": "Performances::LiteralStringEvaluation"
+  },
+  {
+    "@id": "1df597b5-4e2e-552f-9ad8-0f00a34b1673",
+    "@type": "ConnectionUsage",
+    "qualifiedName": "",
+    "libraryPath": "Flows::Message/ConnectionUsage[0]"
+  },
+  {
+    "@id": "1f8424a7-2500-583d-a15a-494fbec0beef",
+    "@type": "ActionUsage",
+    "qualifiedName": "Actions::Action::acceptSubactions"
+  },
+  {
+    "@id": "26297152-4a25-5d69-9f32-7468a3e2ad75",
+    "@type": "MetadataDefinition",
+    "qualifiedName": "SysML::Systems::PartDefinition"
+  },
+  {
+    "@id": "26df1f3f-ffd6-50da-827b-81ed024ae4d8",
+    "@type": "EventOccurrenceUsage",
+    "qualifiedName": "Flows::Message::targetEvent"
+  },
+  {
+    "@id": "2f728323-282c-50cf-9d4f-31a8519efb01",
+    "@type": "ActionUsage",
+    "qualifiedName": "Actions::Action::merges"
+  },
+  {
+    "@id": "32bcda27-a6a9-5c17-8df9-2e781bc7473b",
+    "@type": "ItemUsage",
+    "qualifiedName": "Items::Item::done"
+  },
+  {
+    "@id": "384046fe-8dea-5263-bce6-36dd9a023111",
+    "@type": "ActionUsage",
+    "qualifiedName": "Actions::Action::decisionTransitions"
+  },
+  {
+    "@id": "3cd3b18a-02fd-5ca8-908a-9acac924a5b3",
+    "@type": "ActionUsage",
+    "qualifiedName": "Actions::Action::subactions"
+  },
+  {
+    "@id": "3e0dc934-f25c-5dea-988f-15724c029d88",
+    "@type": "ActionUsage",
+    "qualifiedName": "Actions::Action::sendSubactions"
+  },
+  {
+    "@id": "40bb440c-5036-58e1-8675-5afccb8b8f1d",
+    "@type": "LibraryPackage",
+    "qualifiedName": "ScalarValues"
+  },
+  {
+    "@id": "4261a3d0-3ba0-58d3-a37e-6e379253214f",
+    "@type": "ViewpointUsage",
+    "qualifiedName": "Views::View::viewpointSatisfactions"
+  },
+  {
+    "@id": "466488bb-11ee-51bb-8f20-4e3bff091536",
+    "@type": "ActionUsage",
+    "qualifiedName": "Actions::Action::terminateSubactions"
+  },
+  {
+    "@id": "485c46e5-be88-5a4d-ba9b-239271c7dd53",
+    "@type": "Function",
+    "qualifiedName": ""
+  },
+  {
+    "@id": "4c3297cf-b89c-57eb-afd0-97f5d45823c8",
+    "@type": "Feature",
+    "qualifiedName": "Performances::LiteralIntegerEvaluation::result"
+  },
+  {
+    "@id": "4c5ab59a-f19f-561e-b7be-b5c43c8f8e48",
+    "@type": "ItemUsage",
+    "qualifiedName": "Items::Item::envelopingShapes"
+  },
+  {
+    "@id": "4e03b9fa-285a-54dd-8378-40c5e90d0e00",
+    "@type": "StateUsage",
+    "qualifiedName": "Parts::Part::exhibitedStates"
+  },
+  {
+    "@id": "54b73776-2051-5b62-9f65-b6beb4bbf084",
+    "@type": "ViewUsage",
+    "qualifiedName": "Views::View::self"
+  },
+  {
+    "@id": "550f9923-23f8-5142-aa06-d7ff476876d7",
+    "@type": "MetadataDefinition",
+    "qualifiedName": "SysML::Systems::PartUsage"
+  },
+  {
+    "@id": "5540acce-64df-5ee7-8698-98d49dc63b88",
+    "@type": "ActionUsage",
+    "qualifiedName": "Actions::Action::assignments"
+  },
+  {
+    "@id": "59f10437-9c21-5c9f-bcb4-71e2b5c1eecc",
+    "@type": "ActionUsage",
+    "qualifiedName": "Actions::Action::ifSubactions"
+  },
+  {
+    "@id": "6362a0e5-3e1d-5646-85f5-69e3ae6bd653",
+    "@type": "ActionUsage",
+    "qualifiedName": "Actions::Action::forks"
+  },
+  {
+    "@id": "6518462a-2f51-5276-b95e-69ee5193db38",
+    "@type": "ViewDefinition",
+    "qualifiedName": "StandardViewDefinitions::InterconnectionView"
+  },
+  {
+    "@id": "65787029-c7c2-5cb6-9baa-d428f18e225f",
+    "@type": "Function",
+    "qualifiedName": "Performances::Evaluation"
+  },
+  {
+    "@id": "6bbdab4b-9599-5ed8-8f98-56a0c1b4e3f7",
+    "@type": "ConnectionUsage",
+    "qualifiedName": "",
+    "libraryPath": "Flows::Message/ConnectionUsage[1]"
+  },
+  {
+    "@id": "70bbca8b-7db0-513c-b32d-ff973a8da51e",
+    "@type": "LibraryPackage",
+    "qualifiedName": "StandardViewDefinitions"
+  },
+  {
+    "@id": "73fde21b-008c-55ab-91a7-a20beafa76a1",
+    "@type": "ReferenceUsage",
+    "qualifiedName": "Parts::Part::self"
+  },
+  {
+    "@id": "76028d3d-69a4-5e12-9002-ce403e0244bd",
+    "@type": "DataType",
+    "qualifiedName": "ScalarValues::String"
+  },
+  {
+    "@id": "7c45e930-5326-55e0-a1d8-f8618fdfc605",
+    "@type": "ActionUsage",
+    "qualifiedName": "Actions::Action::transitions"
+  },
+  {
+    "@id": "8072011e-ebf8-53d1-99ec-61905909e2fe",
+    "@type": "LibraryPackage",
+    "qualifiedName": "Views"
+  },
+  {
+    "@id": "86a8855c-2565-5ec1-ac5a-2f4c8d5420fe",
+    "@type": "ReferenceUsage",
+    "qualifiedName": "Metadata::MetadataItem::self"
+  },
+  {
+    "@id": "8917eb36-28b8-5dfe-8880-663f5bc02c10",
+    "@type": "StateUsage",
+    "qualifiedName": "Parts::Part::ownedStates"
+  },
+  {
+    "@id": "8a42a2ed-85ee-5e20-8e96-78dac2820bb5",
+    "@type": "RenderingUsage",
+    "qualifiedName": "Views::Rendering::self"
+  },
+  {
+    "@id": "8b18711a-0270-5a2d-95e9-9fc8ca0af484",
+    "@type": "ViewUsage",
+    "qualifiedName": "Views::View::subviews"
+  },
+  {
+    "@id": "98cc9490-19cd-5e83-b383-40ba79f48baf",
+    "@type": "RenderingUsage",
+    "qualifiedName": "Views::Rendering::subrenderings"
+  },
+  {
+    "@id": "9a0d2905-0f9c-5bb4-af74-9780d6db1817",
+    "@type": "ActionUsage",
+    "qualifiedName": "Actions::Action::start"
+  },
+  {
+    "@id": "9d658bdc-b049-55e6-9cab-6ed7d571965e",
+    "@type": "ActionUsage",
+    "qualifiedName": "Actions::Action::incomingTransfers"
+  },
+  {
+    "@id": "9efdba4a-ed23-5509-815f-cc72d0d4f9c1",
+    "@type": "RenderingUsage",
+    "qualifiedName": "Views::View::viewRendering"
+  },
+  {
+    "@id": "a44baa93-a4d0-535d-b879-44a30575f348",
+    "@type": "PartUsage",
+    "qualifiedName": "Items::Item::subparts"
+  },
+  {
+    "@id": "a4893e36-2d2d-531d-8571-742237854c23",
+    "@type": "ReferenceUsage",
+    "qualifiedName": "Items::Item::self"
+  },
+  {
+    "@id": "a7d12274-f267-52af-8db8-83266e0d5d94",
+    "@type": "Feature",
+    "qualifiedName": "Performances::LiteralStringEvaluation::result"
+  },
+  {
+    "@id": "aea32338-bcd5-5a21-a428-1d91f8619a95",
+    "@type": "Function",
+    "qualifiedName": "ControlFunctions::or"
+  },
+  {
+    "@id": "b9de2d54-eb04-56e5-b91d-132ed541134e",
+    "@type": "ActionUsage",
+    "qualifiedName": "Actions::Action::decisions"
+  },
+  {
+    "@id": "bfd5fb0e-e87b-51ea-a438-6a93d18b05a1",
+    "@type": "ActionUsage",
+    "qualifiedName": "Parts::Part::ownedActions"
+  },
+  {
+    "@id": "c1d6be22-568f-5adf-9394-b44a46b02243",
+    "@type": "OccurrenceUsage",
+    "qualifiedName": "Actions::Action::subactions::this"
+  },
+  {
+    "@id": "cc4c79d3-fa74-57bd-af0c-bb7db1a78f06",
+    "@type": "ItemUsage",
+    "qualifiedName": "Items::Item::voids"
+  },
+  {
+    "@id": "d3721e64-9fd6-57e5-bfa9-6c83d47ef278",
+    "@type": "SatisfyRequirementUsage",
+    "qualifiedName": "Views::View::viewpointConformance"
+  },
+  {
+    "@id": "dd677401-a352-5fe3-846a-dad08d3eab06",
+    "@type": "PartUsage",
+    "qualifiedName": "Parts::Part::done"
+  },
+  {
+    "@id": "e1e8729f-a571-520c-b3f8-1b8dcdf5014d",
+    "@type": "ViewDefinition",
+    "qualifiedName": "StandardViewDefinitions::ActionFlowView"
+  },
+  {
+    "@id": "e6f154ee-5b28-5e45-93be-649e39e7c684",
+    "@type": "ItemUsage",
+    "qualifiedName": "Items::Item::start"
+  },
+  {
+    "@id": "e9ae3b91-2c54-544b-bbd3-8b7512a92238",
+    "@type": "ConstraintUsage",
+    "qualifiedName": "Items::Item::checkedConstraints"
+  },
+  {
+    "@id": "ebe22fe0-ea08-54d3-84e5-95e16b0f41c8",
+    "@type": "ActionUsage",
+    "qualifiedName": "Actions::Action::loops"
+  },
+  {
+    "@id": "ec247891-201e-5122-b55b-8e1ed43fc6e8",
+    "@type": "ActionUsage",
+    "qualifiedName": "Actions::Action::forLoops"
+  },
+  {
+    "@id": "ed80d442-d498-5236-96ae-71a8a52531d2",
+    "@type": "PartUsage",
+    "qualifiedName": "Parts::Part::start"
+  },
+  {
+    "@id": "f22b1a27-60ea-5c53-9741-b40f5e5b2798",
+    "@type": "ItemUsage",
+    "qualifiedName": "Items::Item::shape"
+  },
+  {
+    "@id": "f313febd-5e7b-56b8-9cbb-9b9ec53e9e71",
+    "@type": "ActionUsage",
+    "qualifiedName": "Actions::Action::controls"
+  },
+  {
+    "@id": "f369e0d6-4bba-5d84-8d3c-abda5e337f89",
+    "@type": "PortUsage",
+    "qualifiedName": "Parts::Part::ownedPorts"
+  },
+  {
+    "@id": "f6f04e9e-c8f9-5a8e-8e4b-a4504ca2bf85",
+    "@type": "ItemUsage",
+    "qualifiedName": "Items::Item::subitems"
+  }
+]

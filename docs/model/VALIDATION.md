@@ -73,3 +73,36 @@ Neither tool shows the applied `@Storage`, `@Status` or `@Implementation` metada
 view, including OpenSysML with `-render-show all`. Neither draws stores as dashed or marks
 pull-request work. None of the three renderings matches the hand-drawn System view for
 reading.
+
+## The export PrettyView reads
+
+`sysml docs/model/*.sysml -convert api-json -library-references model.library.json -o
+model.json` (OpenSysML v0.13.0) writes 1,494 elements in the API's JSON element form (the tool
+calls it experimental). Checked against what a renderer needs:
+
+| Needed | In the export |
+|---|---|
+| Element kinds, names, short names | `@type`, `declaredName`/`name`, `declaredShortName`/`shortName` |
+| Nesting | `owner`, `ownedMember` (in declaration order), `ownedRelationship` |
+| Typing | `FeatureTyping` relationships, and the derived `type` |
+| Connections and their ends | `connectorEnd` → `ReferenceSubsetting` → the part, or a `chainingFeature` list for `ir.sources` |
+| Flows with item types | `FlowUsage` with `sourceOutputFeature`/`targetInputFeature`, whose `type` is the item definition (`TrecRun`) |
+| Successions | `SuccessionAsUsage` with `sourceFeature`/`targetFeature` |
+| Parameters and directions | `direction` (`in`/`out`) on the parameters of each action def |
+| `doc` text | `Documentation` with `body` and `documentedElement` |
+| Metadata and values | `MetadataUsage` owned by the element, typed by our `metadata def`; each value a `FeatureValue` with a literal or a `FeatureReferenceExpression` to the enum literal |
+| Views | `ViewUsage` with `MembershipExpose` (`isRecursive`), `ElementFilterMembership` (the filter as an `OperatorExpression` tree; `@` operands typed by `SysML::PartUsage` etc.), `ViewRenderingMembership` and the view definition it is typed by |
+
+Library elements (`GeneralView`, `SysML::Systems::PartUsage`, `ScalarValues::String`) appear in
+the export only as ids; their names are in the `-library-references` side file, which PrettyView
+needs as well.
+
+What the export does not carry: the validator's name and version, and a hash of the sources.
+`python -m prettyview stamp` records both beside the export, and PrettyView refuses an export
+whose bytes do not match its stamp. `sysx:sourceDocument` (the source path, as given on the command
+line) appears only when several files are loaded, so the export is byte-identical only for the
+same command run from the same directory. Two runs of the same command give identical bytes.
+
+Reading the export showed a mistake in the model: the `doc` comments of `Conventions.sysml` were
+written before each `enum def`/`metadata def` and so documented the package, not the definition.
+They are now inside each definition.
