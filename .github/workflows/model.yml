@@ -105,8 +105,8 @@ jobs:
       - name: Print renderings to the log (temporary)
         run: |
           find out/render -type f -printf '%s bytes  %p\n' | sort -k3
-          for f in out/render/sysml2tools/*.png out/render/opensysml/dot/*.svg out/render/opensysml/mermaid/*.mmd; do
-            echo "BEGIN-FILE $f"; gzip -9c "$f" | base64 -w 0; echo; echo "END-FILE $f"
+          for f in out/render/sysml2tools/*.svg out/render/opensysml/dot/*.svg out/render/opensysml/mermaid/*.mmd; do
+            echo "BEGIN-FILE $f"; gzip -9c "$f" | base64 -w 100; echo "END-FILE $f"
           done
       - uses: actions/upload-artifact@v6
         if: always()
