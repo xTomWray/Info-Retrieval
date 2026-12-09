@@ -85,3 +85,13 @@ follow_up:
       first_run: >-
         48237072820 failed in fetch@telco_dpr with HTTP 429 (Too Many Requests) from Hugging
         Face, before any table stage ran; this entry's commit triggers the re-run.
+    after:
+      run: 48238298779 (results at 799fbcb)
+      result: >-
+        PASS for all nine documents, 3113 tables: round trip exact 1.0 and HTML round trip
+        exact 1.0 in every document, no mismatching table. Bold characters source = stored =
+        2387 and italic characters source = stored = 874 over the nine documents (e.g.
+        24.501@18.13.0: 461 bold, 182 italic; 24.301@18.9.0: 264 bold, 82 italic). Of the
+        inventory, only the w:tblHeader flag (its effect is in header_rows), insertions and
+        deletions (applied, not stored as such) and the empty paragraphs of vertically merged
+        cells remain not stored.
