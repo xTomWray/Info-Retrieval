@@ -100,6 +100,8 @@ jobs:
           probe unresolved 's/manifest : BuildManifest;/manifest : BuildManifestX;/' "unresolved type"
           probe mismatch 's/flow retrieve.run to evaluate.run;/flow retrieve.run to evaluate.collection;/' "flow between mismatched item types"
           probe duplicate 's/^    item def <.I7.> PerQueryScores {/    item def Metrics;\n&/' "duplicate name"
+          probe reserved 's/runMetadata/metadata/g' "reserved keyword 'metadata' used as a name"
+          probe stdlib 's/^    private import InfoRetrievalConventions::\*;/&\n    private import ScalarValues::Strin;/' "unresolved standard-library member"
       # TEMPORARY (trial only): the artifact host is unreachable from the reviewing session,
       # so the renderings are also written to the log, gzip+base64, to be looked at there.
       - name: Print renderings to the log (temporary)
