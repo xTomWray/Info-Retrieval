@@ -11,9 +11,9 @@
           "source": 51,
           "stored": 51
         },
-        "bold_runs": {
-          "source": 36,
-          "stored": 0
+        "bold_chars": {
+          "source": 222,
+          "stored": 222
         },
         "br": {
           "source": 193,
@@ -59,9 +59,9 @@
           "source": 0,
           "stored": 0
         },
-        "italic_runs": {
-          "source": 3,
-          "stored": 0
+        "italic_chars": {
+          "source": 56,
+          "stored": 56
         },
         "merged_away_chars": {
           "source": 0,
@@ -114,11 +114,9 @@
       },
       "mismatches": {},
       "not_stored": [
-        "bold_runs",
         "deletions",
         "header_rows_marked",
         "insertions",
-        "italic_runs",
         "merged_away_paragraphs"
       ],
       "passes": true,
@@ -136,9 +134,9 @@
           "source": 55,
           "stored": 55
         },
-        "bold_runs": {
-          "source": 141,
-          "stored": 0
+        "bold_chars": {
+          "source": 222,
+          "stored": 222
         },
         "br": {
           "source": 194,
@@ -184,9 +182,9 @@
           "source": 0,
           "stored": 0
         },
-        "italic_runs": {
-          "source": 3,
-          "stored": 0
+        "italic_chars": {
+          "source": 56,
+          "stored": 56
         },
         "merged_away_chars": {
           "source": 0,
@@ -239,11 +237,9 @@
       },
       "mismatches": {},
       "not_stored": [
-        "bold_runs",
         "deletions",
         "header_rows_marked",
         "insertions",
-        "italic_runs",
         "merged_away_paragraphs"
       ],
       "passes": true,
@@ -261,9 +257,9 @@
           "source": 69,
           "stored": 69
         },
-        "bold_runs": {
-          "source": 145,
-          "stored": 0
+        "bold_chars": {
+          "source": 253,
+          "stored": 253
         },
         "br": {
           "source": 202,
@@ -309,9 +305,9 @@
           "source": 0,
           "stored": 0
         },
-        "italic_runs": {
-          "source": 6,
-          "stored": 0
+        "italic_chars": {
+          "source": 82,
+          "stored": 82
         },
         "merged_away_chars": {
           "source": 0,
@@ -364,11 +360,9 @@
       },
       "mismatches": {},
       "not_stored": [
-        "bold_runs",
         "deletions",
         "header_rows_marked",
         "insertions",
-        "italic_runs",
         "merged_away_paragraphs"
       ],
       "passes": true,
@@ -386,9 +380,9 @@
           "source": 71,
           "stored": 71
         },
-        "bold_runs": {
-          "source": 148,
-          "stored": 0
+        "bold_chars": {
+          "source": 264,
+          "stored": 264
         },
         "br": {
           "source": 220,
@@ -434,9 +428,9 @@
           "source": 0,
           "stored": 0
         },
-        "italic_runs": {
-          "source": 6,
-          "stored": 0
+        "italic_chars": {
+          "source": 82,
+          "stored": 82
         },
         "merged_away_chars": {
           "source": 0,
@@ -489,11 +483,9 @@
       },
       "mismatches": {},
       "not_stored": [
-        "bold_runs",
         "deletions",
         "header_rows_marked",
         "insertions",
-        "italic_runs",
         "merged_away_paragraphs"
       ],
       "passes": true,
@@ -511,9 +503,9 @@
           "source": 72,
           "stored": 72
         },
-        "bold_runs": {
-          "source": 12,
-          "stored": 0
+        "bold_chars": {
+          "source": 77,
+          "stored": 77
         },
         "br": {
           "source": 100,
@@ -559,9 +551,9 @@
           "source": 0,
           "stored": 0
         },
-        "italic_runs": {
-          "source": 3,
-          "stored": 0
+        "italic_chars": {
+          "source": 26,
+          "stored": 26
         },
         "merged_away_chars": {
           "source": 0,
@@ -614,11 +606,9 @@
       },
       "mismatches": {},
       "not_stored": [
-        "bold_runs",
         "deletions",
         "header_rows_marked",
         "insertions",
-        "italic_runs",
         "merged_away_paragraphs"
       ],
       "passes": true,
@@ -636,9 +626,9 @@
           "source": 125,
           "stored": 125
         },
-        "bold_runs": {
-          "source": 23,
-          "stored": 0
+        "bold_chars": {
+          "source": 109,
+          "stored": 109
         },
         "br": {
           "source": 138,
@@ -684,9 +674,9 @@
           "source": 0,
           "stored": 0
         },
-        "italic_runs": {
-          "source": 3,
-          "stored": 0
+        "italic_chars": {
+          "source": 26,
+          "stored": 26
         },
         "merged_away_chars": {
           "source": 0,
@@ -739,11 +729,9 @@
       },
       "mismatches": {},
       "not_stored": [
-        "bold_runs",
         "deletions",
         "header_rows_marked",
         "insertions",
-        "italic_runs",
         "merged_away_paragraphs"
       ],
       "passes": true,
@@ -761,9 +749,9 @@
           "source": 176,
           "stored": 176
         },
-        "bold_runs": {
-          "source": 204,
-          "stored": 0
+        "bold_chars": {
+          "source": 342,
+          "stored": 342
         },
         "br": {
           "source": 174,
@@ -809,9 +797,9 @@
           "source": 0,
           "stored": 0
         },
-        "italic_runs": {
-          "source": 15,
-          "stored": 0
+        "italic_chars": {
+          "source": 182,
+          "stored": 182
         },
         "merged_away_chars": {
           "source": 0,
@@ -864,11 +852,9 @@
       },
       "mismatches": {},
       "not_stored": [
-        "bold_runs",
         "deletions",
         "header_rows_marked",
         "insertions",
-        "italic_runs",
         "merged_away_paragraphs"
       ],
       "passes": true,
@@ -886,9 +872,9 @@
           "source": 202,
           "stored": 202
         },
-        "bold_runs": {
-          "source": 283,
-          "stored": 0
+        "bold_chars": {
+          "source": 461,
+          "stored": 461
         },
         "br": {
           "source": 200,
@@ -934,9 +920,9 @@
           "source": 0,
           "stored": 0
         },
-        "italic_runs": {
-          "source": 14,
-          "stored": 0
+        "italic_chars": {
+          "source": 182,
+          "stored": 182
         },
         "merged_away_chars": {
           "source": 0,
@@ -989,11 +975,9 @@
       },
       "mismatches": {},
       "not_stored": [
-        "bold_runs",
         "deletions",
         "header_rows_marked",
         "insertions",
-        "italic_runs",
         "merged_away_paragraphs"
       ],
       "passes": true,
@@ -1011,9 +995,9 @@
           "source": 203,
           "stored": 203
         },
-        "bold_runs": {
-          "source": 176,
-          "stored": 0
+        "bold_chars": {
+          "source": 437,
+          "stored": 437
         },
         "br": {
           "source": 200,
@@ -1059,9 +1043,9 @@
           "source": 0,
           "stored": 0
         },
-        "italic_runs": {
-          "source": 14,
-          "stored": 0
+        "italic_chars": {
+          "source": 182,
+          "stored": 182
         },
         "merged_away_chars": {
           "source": 0,
@@ -1114,11 +1098,9 @@
       },
       "mismatches": {},
       "not_stored": [
-        "bold_runs",
         "deletions",
         "header_rows_marked",
         "insertions",
-        "italic_runs",
         "merged_away_paragraphs"
       ],
       "passes": true,
