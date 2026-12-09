@@ -214,12 +214,18 @@ def test_specdoc_parses_clauses_tables_and_paths(tmp_path: Path) -> None:
     from info_retrieval import specdoc
 
     _spec_docx(tmp_path / "spec.docx")
-    clauses = {c["clause"]: c for c in specdoc.parse(tmp_path / "spec.docx", "24.501", "15.7.0")}
+    clauses = {
+        c["clause"]: c for c in specdoc.parse(tmp_path / "spec.docx", "24.501", "15.7.0").clauses
+    }
     assert list(clauses) == ["foreword", "5", "5.1", "5.1~2", "A", "A.1"]
     first = clauses["5.1"]
     assert first["_id"] == "24.501@15.7.0#5.1" and first["release"] == 15
     assert first["path"] == ["Procedures", "Registration"]
-    assert first["text"] == "The UE shall start timer T3510.\n| Timer | Value |\n| T3510 | 15s |"
+    assert first["text"] == (
+        "The UE shall start timer T3510.\n[24.501@15.7.0#5.1/table~1]\n"
+        "Uncaptioned table in 24.501@15.7.0#5.1\n| Timer | Value |\n| T3510 | 15s |"
+    )
+    assert first["table_ids"] == ["24.501@15.7.0#5.1/table~1"]
     assert first["tables"] == 1 and clauses["5"]["text"] == ""
     assert clauses["A.1"]["path"] == ["Annex A (informative): Examples", "Example flow"]
 
@@ -250,7 +256,10 @@ def test_fetch_tgpp_source(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> N
     assert document.pop("origin").endswith("24_series/24.501/24501-f70.zip")
     styles = document.pop("audit")["24501-f70.docx"]["styles"]
     assert styles["Heading 2 (outline 1)"] == 2
+    assert len(document.pop("sha256")["24501-f70.docx"]) == 64
     assert document == {
+        "table_records": 1,
+        "unbound_table_captions": [],
         "spec": "24.501",
         "version": "15.7.0",
         "files": ["24501-f70.docx"],
@@ -260,7 +269,7 @@ def test_fetch_tgpp_source(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> N
         "empty_clauses": 3,
         "repeated_numbers": 1,
         "tables": 1,
-        "characters": 131,
+        "characters": 198,
     }
     corpus = collection.read_jsonl_texts(tmp_path / "data/nas/corpus.jsonl", ["text"])
     assert "24.501@15.7.0#A.1" in corpus
@@ -307,12 +316,24 @@ The UE shall start timer T<sub>3510</sub>.
 def test_specdoc_parses_gsma_markdown() -> None:
     from info_retrieval import specdoc
 
-    clauses = {c["clause"]: c for c in specdoc.parse_markdown(SPEC_MD, "24.501", "15.7.0")}
+    clauses = {c["clause"]: c for c in specdoc.parse_markdown(SPEC_MD, "24.501", "15.7.0").clauses}
     assert list(clauses) == ["contents", "foreword", "5", "5.1", "5.1~2", "A", "A.1", "5.2", "6"]
     first = clauses["5.1"]
     assert first["parser"] == "gsma_md" and first["path"] == ["Procedures", "Registration"]
+    parsed = specdoc.parse_markdown(SPEC_MD, "24.501", "15.7.0", "Rel-15/raw.md")
+    lines = SPEC_MD.splitlines()
+    clause = next(c for c in parsed.clauses if c["clause"] == "5.1")
+    assert clause["source"] == {"file": "Rel-15/raw.md"}
+    start, end = clause["locator"]["lines"]
+    assert lines[start - 1] == "### 5.1 Registration" and lines[end].startswith("### 5.1")
+    table = next(t for t in parsed.tables if t["clause"].endswith("#5.1"))
+    first_line, last_line = table["locator"]["lines"]
+    assert lines[first_line - 1].startswith("| Timer") and lines[last_line - 1].startswith("|  ")
+    assert table["spans_known"] is False and table["cells"][2]["text"] == "T3510"
     assert first["text"] == (
-        "The UE shall start timer T3510.\n| Timer | Value |\n| T3510 | 15s (default) |"
+        "The UE shall start timer T3510.\n[24.501@15.7.0#5.1/table~1]\n"
+        "Uncaptioned table in 24.501@15.7.0#5.1\n| Timer | Value |\n"
+        "| T3510 | 15s (default) |\n|  |  |"
     )
     assert first["tables"] == 1 and clauses["contents"]["tables"] == 1
     assert clauses["5.1~2"]["text"] == "" and clauses["5.2"]["title"] == ""
@@ -406,6 +427,16 @@ def test_markdown_fallback_and_parse_check(
         "base_url": remote.as_uri(),
         "specs": {"24.501": ["15.7.0", "15.8.0"]},
         "mirror": {**hub, "files": {"24.501@15.8.0": "Rel-16/raw.md"}},
+        "table_check": {
+            "mirror": "gsma",
+            "rule": {"min_reference_share": 0.99},
+            "sample": {
+                "per_type": 1,
+                "rows": 2,
+                "chars": 50,
+                "include": ["24.501@15.7.0#5.1/table~1"],
+            },
+        },
     }
     check = {"against": "nas", "min_matched_share": 0.98, "min_within_band_share": 0.95}
     check |= {"ratio_band": [0.8, 1.25], "sample_size": 3, "sample_chars": 20}
@@ -428,13 +459,26 @@ def test_markdown_fallback_and_parse_check(
     assert result["passes"] is False
     sample = (tmp_path / "results/sources/gsma_parse_sample.jsonl").read_text().splitlines()
     assert len(sample) == 3 and json.loads(sample[0])["_id"].startswith("24.501@15.7.0#")
+    cli.main(["check-tables", "nas"])
+    tables_report = json.loads((tmp_path / "results/sources/nas_table_check.json").read_text())
+    doc = tables_report["documents"]["24.501@15.7.0"]
+    assert doc["tables_by_kind"] == {"uncaptioned": 1} and doc["references"]["share"] == 1.0
+    assert doc["mirror"]["clauses_that_differ"]["total"] == 1
+    assert tables_report["documents"]["24.501@15.8.0"]["mirror"]["mirror_continuations"] == 0
+    picked = [
+        json.loads(x)
+        for x in (tmp_path / "results/sources/nas_table_sample.jsonl").read_text().splitlines()
+    ]
+    chosen = {row["_id"]: row for row in picked}
+    assert chosen["24.501@15.7.0#5.1/table~1"]["rendered_before"].startswith("| Timer | Value |")
     capsys.readouterr()
     cli.cmd_status()
     lines = capsys.readouterr().out.splitlines()
-    assert lines[:3] == [
+    assert lines[:4] == [
         "source gsma: 2 documents, 18 clauses",
         "parse check gsma_parse_check: 0 of 1 documents pass",
         "source nas: 2 documents, 15 clauses",
+        "table check nas_table_check: 2 of 2 documents pass",
     ]
 
 
@@ -464,7 +508,9 @@ def test_specdoc_reads_3gpp_h6_headings_and_audits(tmp_path: Path) -> None:
     ):
         heading._p.append(parse_xml(xml.replace(">", f" {namespace}>", 1)))
     doc.save(str(tmp_path / "h6.docx"))
-    clauses = {c["clause"]: c for c in specdoc.parse(tmp_path / "h6.docx", "24.501", "18.13.0")}
+    clauses = {
+        c["clause"]: c for c in specdoc.parse(tmp_path / "h6.docx", "24.501", "18.13.0").clauses
+    }
     assert list(clauses) == ["5.4.1.2.2", "5.4.1.2.2.1", "5.4.1.2.3"]
     assert clauses["5.4.1.2.2"]["text"] == "Parent text."
     assert clauses["5.4.1.2.2.1"]["path"][-1] == "Initiation"
@@ -474,3 +520,304 @@ def test_specdoc_reads_3gpp_h6_headings_and_audits(tmp_path: Path) -> None:
     audit = specdoc.audit(tmp_path / "h6.docx")
     assert audit["deep_numbered_styles"] == {"H6 (outline None)": 1}
     assert audit["skipped_text"] == {"moveFrom": 1}  # moved-from text is not read
+
+
+def _tables_docx(path: Path) -> None:
+    """Caption before a table (gridSpan, vMerge, nested table), a bit-layout figure with its
+    caption after it, and an uncaptioned table."""
+    from docx import Document
+    from docx.enum.style import WD_STYLE_TYPE
+    from docx.oxml import parse_xml
+
+    from info_retrieval.tables import W
+
+    W = W[1:-1]
+    doc = Document()
+    for name in ("TH", "TF", "TAH", "TAL", "TAN"):
+        doc.styles.add_style(name, WD_STYLE_TYPE.PARAGRAPH)
+    doc.add_heading("9.9.3.13\tEPS update result", level=4)
+    doc.add_paragraph("See table 9.9.3.13.1 and table 5.1 of 3GPP TS 24.008.")
+    doc.add_paragraph("Table 9.9.3.13.1: EPS update result", style="TH")
+    table = doc.add_table(rows=4, cols=3)
+    for cell, value in zip(table.rows[0].cells, ["Value", "Meaning", "Note"], strict=True):
+        cell.text = value
+        cell.paragraphs[0].style = doc.styles["TAH"]
+    table.cell(1, 0).text = "0 0 0"
+    table.cell(1, 1).merge(table.cell(1, 2)).text = "TA updated"
+    merged = table.cell(2, 0).merge(table.cell(3, 0))
+    merged.text = "0 0 1"
+    table.cell(2, 1).text = "combined"
+    table.cell(3, 1).text = "other"
+    table.cell(2, 2).add_table(rows=1, cols=2).cell(0, 1).text = "inner"
+    namespace = 'xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"'
+    rich = table.cell(3, 2)._tc
+    rich.remove(rich.find(f"{{{W}}}p"))
+    m = 'xmlns:m="http://schemas.openxmlformats.org/officeDocument/2006/math"'
+    wp = 'xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing"'
+    for xml in (
+        '<w:p><w:pPr><w:pStyle w:val="TAL"/><w:tabs><w:tab w:val="left" w:pos="720"/></w:tabs>'
+        '</w:pPr><w:r><w:t xml:space="preserve">2</w:t></w:r>'
+        '<w:r><w:rPr><w:vertAlign w:val="superscript"/></w:rPr><w:t>n</w:t></w:r>'
+        "<w:r><w:br/><w:t>a\u00a0b</w:t><w:tab/><w:noBreakHyphen/>"
+        '<w:sym w:font="Symbol" w:char="F0B3"/></w:r>'
+        '<w:r><w:footnoteReference w:id="3"/></w:r>'
+        "<w:r><w:rPr><w:strike/></w:rPr><w:t>old</w:t></w:r>"
+        "<w:r><w:rPr><w:vanish/></w:rPr><w:t>hid</w:t></w:r>"
+        "<w:r><w:rPr><w:b/><w:i/></w:rPr><w:t>BI</w:t></w:r>"
+        '<w:r><w:rPr><w:b w:val="0"/></w:rPr><w:t>.</w:t></w:r>'
+        '<w:ins w:id="1" w:author="x"><w:r><w:t>new</w:t></w:r></w:ins>'
+        '<w:del w:id="2" w:author="x"><w:r><w:delText>gone</w:delText></w:r></w:del></w:p>',
+        f'<w:p><w:r><w:drawing><wp:inline {wp}><wp:docPr id="1" name="Picture 1"/>'
+        "</wp:inline></w:drawing></w:r>"
+        f"<m:oMath {m}><m:r><m:t>x=1</m:t></m:r></m:oMath></w:p>",
+        '<w:p><w:pPr><w:pStyle w:val="TAN"/></w:pPr>'
+        "<w:r><w:t>NOTE: second paragraph</w:t></w:r></w:p>",
+    ):
+        rich.append(
+            parse_xml(
+                xml.replace("<w:p>", f"<w:p {namespace}>", 1).replace(
+                    "<w:p><w:pPr>", f"<w:p {namespace}><w:pPr>", 1
+                )
+            )
+        )
+    bits = doc.add_table(rows=2, cols=9)
+    for k, cell in enumerate(bits.rows[0].cells[:8]):
+        cell.text = str(8 - k)
+    bits.cell(1, 0).merge(bits.cell(1, 3)).text = "IEI"
+    bits.cell(1, 4).text = "0 spare"
+    bits.cell(1, 5).merge(bits.cell(1, 7)).text = "EPS update result value"
+    bits.cell(1, 8).text = "octet 1"
+    doc.add_paragraph("Figure 9.9.3.13.1: EPS update result IE", style="TF")
+    doc.add_paragraph("Table 9.9.3.99: caption of a figure drawn as an image", style="TH")
+    doc.add_paragraph("")
+    doc.add_paragraph("text between")
+    loose = doc.add_table(rows=1, cols=1)
+    loose.cell(0, 0).text = "loose"
+    loose._tbl.tblGrid.append(parse_xml(f'<w:gridCol {namespace} w:w="100"/>'))
+    row = loose.rows[0]._tr
+    row.insert(0, parse_xml(f'<w:trPr {namespace}><w:gridAfter w:val="1"/></w:trPr>'))
+    short = loose.add_row()
+    short.cells[0].text = "short row"
+    short._tr.remove(short._tr.tc_lst[1])  # one cell, no gridAfter: (2, 2) has no cell
+    doc.save(str(path))
+
+
+def test_tables_are_structured_bound_addressed_and_located(tmp_path: Path) -> None:
+    from info_retrieval import specdoc, tables
+
+    _tables_docx(tmp_path / "t.docx")
+    parsed = specdoc.parse(tmp_path / "t.docx", "24.301", "18.9.0", "t.docx")
+    records = {r["_id"]: r for r in parsed.tables}
+    prefix = "24.301@18.9.0#"
+    assert list(records) == [
+        f"{prefix}table:9.9.3.13.1",
+        f"{prefix}table:9.9.3.13.1/r3c3/table~1",
+        f"{prefix}figure:9.9.3.13.1",
+        f"{prefix}9.9.3.13/table~1",
+    ]
+    table = records[f"{prefix}table:9.9.3.13.1"]
+    assert (table["n_rows"], table["n_cols"], table["header_rows"], table["absent"]) == (
+        4,
+        3,
+        1,
+        [],
+    )
+    spans = {(c["row"], c["col"]): (c["rowspan"], c["colspan"]) for c in table["cells"]}
+    assert spans[(2, 2)] == (1, 2) and spans[(3, 1)] == (2, 1) and (4, 1) not in spans
+    assert table["locator"] == {
+        "block": 3,
+        "table_index": 0,
+        "caption_block": 2,
+        "clause": f"{prefix}9.9.3.13",
+    }
+    assert table["source"]["file"] == "t.docx" and len(table["source"]["sha256"]) == 64
+    nested = records[f"{prefix}table:9.9.3.13.1/r3c3/table~1"]
+    assert nested["parent"] == table["_id"] and nested["locator"]["table_index"] == 1
+    nested_cell = next(c for c in table["cells"] if (c["row"], c["col"]) == (3, 3))
+    assert (
+        nested_cell["text"] == "\n[table~1]\n"
+    )  # python-docx keeps an empty paragraph on each side
+    assert tables.render(table).splitlines()[:3] == [
+        "Table 9.9.3.13.1: EPS update result",
+        "| Value | Meaning | Note |",
+        "| 0 0 0 | TA updated | TA updated |",
+    ]
+    figure = records[f"{prefix}figure:9.9.3.13.1"]
+    assert figure["layout"] == "bits" and figure["locator"]["caption_block"] == 5
+    assert tables.render(figure).splitlines()[1] == (
+        "octet 1: bits 8–5: IEI; bit 4: 0 spare; bits 3–1: EPS update result value"
+    )
+    loose = records[f"{prefix}9.9.3.13/table~1"]
+    assert loose["kind"] == "uncaptioned" and loose["absent"] == [[1, 2], [2, 2]]
+    assert parsed.unbound_captions == [
+        {"label": "9.9.3.99", "block": 6, "clause": f"{prefix}9.9.3.13"}
+    ]
+    clause = parsed.clauses[0]
+    assert clause["locator"] == {"block": 0, "bookmarks": [], "blocks": [0, 9]}
+    assert clause["table_ids"] == list(records) and clause["tables"] == 3
+    assert "Figure 9.9.3.13.1: EPS" not in clause["text"].replace(
+        "Figure 9.9.3.13.1: EPS update result IE\noctet", ""
+    )
+    assert tables.references(clause["text"]) == ["9.9.3.13.1"]
+    external = (
+        "table 10.5.118/3GPP TS 24.008, table 11.2.3 defined in 3GPP TS 24.008, "
+        "table 11.2.3(see 3GPP TS 24.008), see 3GPP TS 23.501 [8] table 5.7.4-1, "
+        "Table 9.11.4.34-1: caption, table 9.11.4.34-2 and table A.1-1."
+    )
+    assert tables.references(external) == ["9.11.4.34-2", "A.1-1"]
+    wanted = [
+        (r["locator"]["table_index"], c["row"], c["col"], c["text"])
+        for r in parsed.tables
+        for c in r["cells"]
+    ]  # every cell reads back from the file through its locator
+    got = specdoc.read_cells(tmp_path / "t.docx", [w[:3] for w in wanted])
+    assert got == [w[3] for w in wanted]
+
+
+def test_table_cells_are_lossless_and_html_round_trips(tmp_path: Path) -> None:
+    from info_retrieval import specdoc, tables
+
+    _tables_docx(tmp_path / "t.docx")
+    parsed = specdoc.parse(tmp_path / "t.docx", "24.301", "18.9.0", "t.docx")
+    table = parsed.tables[0]
+    rich = next(c for c in table["cells"] if (c["row"], c["col"]) == (4, 3))
+    first, second, third = rich["paragraphs"]
+    assert first == {
+        "text": "2n\na\u00a0b\t\u2011\uf0b3oldhidBI.new",
+        "style": "TAL",
+        "marks": [
+            [1, 2, "sup"],
+            [9, 12, "strike"],
+            [12, 15, "hidden"],
+            [15, 17, "bold"],
+            [15, 17, "italic"],
+        ],
+        "objects": [
+            {"at": 8, "kind": "symbol", "font": "Symbol"},
+            {"at": 9, "kind": "footnote", "id": "3"},
+        ],
+    }
+    assert second["objects"] == [
+        {"at": 0, "kind": "image", "name": "Picture 1"},
+        {"at": 0, "kind": "equation", "text": "x=1"},
+    ]
+    assert third == {"text": "NOTE: second paragraph", "style": "TAN"}
+    children = {r["_id"]: r for r in parsed.tables if r["parent"]}
+    elements = specdoc.table_elements(tmp_path / "t.docx")
+    for record in parsed.tables:
+        html = tables.to_html(record, children)
+        back = tables.from_html(html)
+        assert back[0] == record and all(r == children[r["_id"]] for r in back[1:])
+        tbl = elements[record["locator"]["table_index"]]
+        assert tables.round_trip(tbl, record) == []
+        seen, kept = tables.source_inventory(tbl), tables.stored_inventory(record)
+        assert {k: v for k, v in seen.items() if k not in tables.NOT_STORED} == {
+            k: v for k, v in kept.items() if k not in tables.NOT_STORED
+        }
+    seen = tables.source_inventory(elements[0])
+    assert (seen["sup_chars"], seen["footnote"], seen["image"], seen["equation"]) == (1, 1, 1, 1)
+    assert (seen["insertions"], seen["deletions"], seen["TAN_paragraphs"]) == (1, 1, 1)
+    assert "<sup>n</sup>" in tables.to_html(table, children)
+    assert "<b><i>BI</i></b>" in tables.to_html(table, children)
+    assert (seen["bold_chars"], seen["italic_chars"]) == (2, 2)
+    broken = {**table, "cells": table["cells"][1:]}
+    assert tables.round_trip(elements[0], broken) == ["grid", "text"]
+
+
+def test_table_sample_types() -> None:
+    def record(**fields: object) -> dict[str, object]:
+        cell = {"header": True, "colspan": 1, "text": "x"}
+        base = {"title": "", "parent": None, "layout": "grid", "kind": "table", "n_rows": 2}
+        base |= {"header_rows": 1, "parser": "docx"}
+        return {**base, "cells": [cell], **fields}
+
+    assert cli._table_type(record(parent="p")) == "nested"
+    assert cli._table_type(record(layout="bits")) == "bit_layout"
+    assert cli._table_type(record(title="Timers of 5GMM")) == "timer"
+    assert cli._table_type(record(title="EMM cause")) == "cause_values"
+    iei = [{"header": True, "colspan": 1, "text": "IEI"}]
+    assert cli._table_type(record(cells=iei, n_rows=12)) == "message_content"
+    wide = [{"header": True, "colspan": 2, "text": "Bits"}]
+    assert cli._table_type(record(cells=wide)) == "merged_header"
+    assert cli._table_type(record(kind="uncaptioned")) == "uncaptioned"
+    assert cli._table_type(record()) == "other"
+
+    def headerless(styles: list[str], n_cols: int = 3, rows: int = 2) -> dict[str, object]:
+        cells = [
+            {"row": r, "col": 1, "paragraphs": [{"text": "x", "style": styles[r - 1]}]}
+            for r in range(1, rows + 1)
+        ]
+        return {"n_rows": rows, "n_cols": n_cols, "cells": cells}
+
+    assert cli._header_miss(headerless(["TAL"], rows=1)) == "single row"
+    assert cli._header_miss(headerless(["TH", "TAL"])) == "caption row (TH) inside the table"
+    assert cli._header_miss(headerless(["TAL", "TAH"])) == "TAH only below the first row"
+    assert (
+        cli._header_miss(headerless(["TAC", "TAC"])) == "first row in TAC (header styled as data)"
+    )
+    assert (
+        cli._header_miss(headerless(["TAL", "TAL"], n_cols=2))
+        == "two columns, no header style (key-value)"
+    )
+    assert cli._header_miss(headerless(["TAL", "TAL"])) == "first row in TAL (no header style)"
+    assert cli._header_miss(headerless(["Normal", "TAL"])) == "other: Normal"
+    assert cli._header_miss(headerless(["", "TAL"])) == "other: no style"
+    nested = {"header_rows": 0, "parser": "docx", "parent": None, **headerless(["TAC", "TAL"])}
+    assert cli._table_type(nested) == "no header: first row in TAC (header styled as data)"
+
+
+def test_table_check_and_fidelity_end_to_end(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    import zipfile
+
+    folder = tmp_path / "remote" / "24_series" / "24.301"
+    folder.mkdir(parents=True)
+    _tables_docx(tmp_path / "24301-i90.docx")
+    with zipfile.ZipFile(folder / "24301-i90.zip", "w") as archive:
+        archive.write(tmp_path / "24301-i90.docx", "24301-i90.docx")
+    sample = {"per_type": 2, "rows": 3, "chars": 80, "html_chars": 200, "include": []}
+    nas = {
+        "kind": "tgpp",
+        "base_url": (tmp_path / "remote").as_uri(),
+        "specs": {"24.301": ["18.9.0"]},
+        "table_check": {"rule": {"min_reference_share": 0.99}, "sample": sample},
+    }
+    monkeypatch.chdir(tmp_path)
+    (tmp_path / "params.yaml").write_text(json.dumps({"sources": {"nas": nas}, "runs": {}}))
+    for command in ("fetch", "check-tables"):
+        cli.main([command, "nas"])
+    check = json.loads((tmp_path / "results/sources/nas_table_check.json").read_text())
+    doc = check["documents"]["24.301@18.9.0"]
+    assert doc["tables_by_kind"] == {"figure": 1, "nested": 1, "table": 1, "uncaptioned": 1}
+    assert doc["unbound_table_captions"]["first"][0]["label"] == "9.9.3.99"
+    assert doc["binding_failures"]["total"] == 1 and doc["references"]["lenient_share"] == 1.0
+    assert doc["passes"] == {
+        "captions_bound": False,
+        "labels_unique": True,
+        "references_resolve": True,
+    }
+    fidelity = json.loads((tmp_path / "results/sources/nas_table_fidelity.json").read_text())
+    one = fidelity["documents"]["24.301@18.9.0"]
+    assert (one["tables"], one["round_trip_exact"], one["html_exact"], one["passes"]) == (
+        4,
+        1.0,
+        1.0,
+        True,
+    )
+    assert one["inventory"]["deletions"] == {"source": 1, "stored": 0}
+    assert fidelity["header_missing"]["without_header"] == 2
+    rows = (tmp_path / "results/sources/nas_table_sample.jsonl").read_text().splitlines()
+    assert all(json.loads(row)["html"].startswith("<table id=") for row in rows)
+    assert not any("data-record" in json.loads(row)["html"] for row in rows)
+    capsys.readouterr()
+    cli.cmd_status()
+    out = capsys.readouterr().out
+    assert "table check nas_table_check: 0 of 1 documents pass" in out
+    assert "table fidelity nas_table_fidelity: 1 of 1 documents pass" in out
+
+
+def test_every_advertised_subcommand_has_a_handler() -> None:
+    actions = [a for a in cli.parser()._actions if a.dest == "command"]
+    advertised = set(actions[0].choices or {})
+    assert advertised == set(cli.COMMANDS) | {"status"}
