@@ -1,6 +1,6 @@
 id: p0_parser_check
 title: Check our .docx specification parser against the GSMA/3GPP Markdown mirror
-status: run
+status: run twice
 hypothesis: >-
   Our .docx parser (specdoc.parse) finds the same numbered clauses, with the same titles and
   about the same amount of text, as the independent Markdown rendering of the same document
@@ -60,3 +60,59 @@ outcome:
   mirror_coverage: >-
     The mirror's 24.301@15.8.0 raw.md stops in clause 5.6.2.2.1.1 (295 clauses vs 1216 for
     16.9.0), so nas_specs holds only a partial 15.8.0.
+# Second measurement (PR #8, feature/parser-fix). Rule and thresholds unchanged.
+corrections_to_the_instrument:
+  numbered_pattern: >-
+    The clause-number pattern used by compare is corrected: a number is digits or one capital,
+    then dot-separated parts that may end in letters and digits. Cover-page headings "3GPP",
+    "3rd" and "5G" no longer count; 5.5.1.2.5B1 does. Numbered counts ours / theirs before
+    (f7f558c) -> after this change alone (7ee9e78): 24.501@15.7.0 861/852 -> 861/849;
+    24.301@18.9.0 1039/1039 -> 1040/1037; 24.501@18.13.0 1344/1323 -> 1344/1320. No verdict
+    changed.
+  markdown_ruled_headings: >-
+    The mirror's 24.301@16.9.0 raw.md writes top-level and annex headings as "# --- 7 ...";
+    parse_markdown read them as unnumbered slugs. Fixed: numbered theirs 970 -> 985 (1d2a3a0).
+  placement_fields: >-
+    only_ours / only_theirs now give, per clause, the matched clause before it, what the other
+    parse has next, and heading_in_other_text: the clause of the other parse whose body holds
+    "<number> <title>", i.e. a heading the other parse read as body text.
+outcome_2:
+  source: >-
+    results/sources/gsma_3gpp_parse_check.json at 8477e86 (pipeline run 47494868625).
+    Five documents are compared now: 24.301 15.8.0 and 16.9.0 are parsed by our .docx parser
+    from the mirror's original .docx.
+  "24.501@15.7.0": >-
+    PASS. Numbered 861 ours / 849 theirs, matched 848 (0.9849 of ours, 0.9988 of theirs);
+    within band 0.9517.
+  "24.301@18.9.0": >-
+    PASS. Numbered 1047 / 1037, matched 1037 (0.9904 of ours, 1.0 of theirs); within band
+    0.9566.
+  "24.501@18.13.0": >-
+    FAIL on matched share of ours only. Numbered 1372 / 1320, matched 1319 (0.9614 of ours,
+    0.9992 of theirs); within band 0.9500. Of the first 50 of 53 only-ours clauses, 38 have
+    heading_in_other_text set: the mirror's Markdown has their heading as body text (e.g.
+    9.11.3.58-69 inside 9.11.3.57, 8.2.6.31-41 inside 8.2.6.30). The mirror is wrong there.
+  "24.301@16.9.0": >-
+    FAIL on the length band only. Numbered 986 / 985, matched 985 (0.999 / 1.0); within band
+    0.9391 (60 outside). The mirror has 231 unnumbered headings in this document (cause values
+    and abnormal-case items rendered as headings), which cut the text of numbered clauses
+    short in the mirror; not separated further.
+  "24.301@15.8.0": >-
+    FAIL, mirror truncated. Numbered 945 / 258, matched 258 (0.273 of ours, 1.0 of theirs);
+    the mirror's raw.md stops in clause 5.6.2.2.1.1.
+  causes_confirmed:
+    six_level_clauses: >-
+      Ours was wrong. audit.deep_numbered_styles in results/sources/nas_specs.json shows the
+      missing headings use the custom style H6 (outline level 9); H2 is also used (2 paragraphs
+      in 24.501 Rel-17/18). parse took
+      only styles named Heading*. Fixed: Hn styles are headings. only_theirs for
+      24.501@18.13.0 went from 32 to 1 (8.2.27.1 vs our 8.6.27.1, the number printed in the
+      .docx).
+    runs_only_in_ours: >-
+      The mirror was wrong (heading_in_other_text, above). Ours unchanged.
+    title_text_loss: >-
+      Ours was wrong. audit.skipped_text showed w:smartTag holding text in 5 headings of 24.301
+      17.12.0 and 18.9.0 and w:sdt in 24.501 Rel-18; python-docx paragraph.text reads only
+      w:r and w:hyperlink. Fixed: runs inside smart tags, content controls, simple fields,
+      hyperlinks and insertions are read; skipped_text is now empty for all nine documents,
+      and 24.301@18.9.0 6.3.6 reads "not due to APN based congestion control".

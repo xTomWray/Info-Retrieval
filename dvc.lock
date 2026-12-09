@@ -108,12 +108,12 @@ stages:
     deps:
     - path: src/info_retrieval/sources.py
       hash: md5
-      md5: d38f4a899e412e1a91ba6f1742b14d79
-      size: 8820
+      md5: 485dc53cfd194bcd237b1c74a2f7fd99
+      size: 9370
     - path: src/info_retrieval/specdoc.py
       hash: md5
-      md5: 4b4d0867e366dd50a54d6b37d645a5ae
-      size: 9982
+      md5: cc8e39fcb70c03638353b6b060c98510
+      size: 14846
     params:
       params.yaml:
         sources.telco_dpr:
@@ -245,12 +245,12 @@ stages:
     deps:
     - path: src/info_retrieval/sources.py
       hash: md5
-      md5: d38f4a899e412e1a91ba6f1742b14d79
-      size: 8820
+      md5: 485dc53cfd194bcd237b1c74a2f7fd99
+      size: 9370
     - path: src/info_retrieval/specdoc.py
       hash: md5
-      md5: 4b4d0867e366dd50a54d6b37d645a5ae
-      size: 9982
+      md5: cc8e39fcb70c03638353b6b060c98510
+      size: 14846
     params:
       params.yaml:
         sources.nas_specs:
@@ -268,23 +268,23 @@ stages:
             - 16.9.0
             - 17.12.0
             - 18.9.0
-          markdown:
+          mirror:
             base_url: https://huggingface.co
             repo: GSMA/3GPP
             revision: a056f6018a7e8e67052aa68a702e272d0ae95d75
             files:
-              24.301@15.8.0: marked/Rel-15/24_series/24301/raw.md
-              24.301@16.9.0: marked/Rel-16/24_series/24301/raw.md
+              24.301@15.8.0: original/Rel-15/24_series/24301-f80.docx
+              24.301@16.9.0: original/Rel-16/24_series/24301-g90.docx
     outs:
     - path: data/nas_specs
       hash: md5
-      md5: 8f30903480fdd599d58ec29451e0e5d5.dir
-      size: 55811639
+      md5: 42f34d36e8cc8d9c9449be4d6dce84f2.dir
+      size: 56831762
       nfiles: 13
     - path: results/sources/nas_specs.json
       hash: md5
-      md5: c42e464b27eca4e23d5a677a5b5b9391
-      size: 2901
+      md5: a35041ea93abdcb328992aae20fbc09b
+      size: 16339
   manifest@e0_telco_dpr_bm25__stem:
     cmd: ir manifest e0_telco_dpr_bm25__stem
     deps:
@@ -2868,12 +2868,12 @@ stages:
     deps:
     - path: src/info_retrieval/sources.py
       hash: md5
-      md5: d38f4a899e412e1a91ba6f1742b14d79
-      size: 8820
+      md5: 485dc53cfd194bcd237b1c74a2f7fd99
+      size: 9370
     - path: src/info_retrieval/specdoc.py
       hash: md5
-      md5: 4b4d0867e366dd50a54d6b37d645a5ae
-      size: 9982
+      md5: cc8e39fcb70c03638353b6b060c98510
+      size: 14846
     params:
       params.yaml:
         sources.gsma_3gpp:
@@ -2900,32 +2900,32 @@ stages:
     outs:
     - path: data/gsma_3gpp
       hash: md5
-      md5: 73d912c14fce694a533d1c0c494e0afe.dir
-      size: 24737305
+      md5: a8def7b49555b505ec6f0840dc4b72b0.dir
+      size: 24763804
       nfiles: 7
     - path: results/sources/gsma_3gpp.json
       hash: md5
-      md5: cc9d1e78de44074f860ae23354225dee
+      md5: c5ca79f275554dcab8fccb6450e1e9c5
       size: 1758
   check_parse:
     cmd: ir check-parse gsma_3gpp
     deps:
     - path: data/gsma_3gpp/corpus.jsonl
       hash: md5
-      md5: 75c412441a7669b0eeb59355b44d1c51
-      size: 11669296
+      md5: 529428ea6bd171dbad7b305eec96ebff
+      size: 11695795
     - path: data/nas_specs/corpus.jsonl
       hash: md5
-      md5: 48876bb4357b74cc229a9e50e0ad115e
-      size: 24371500
+      md5: 531e65c53d42661cabc275b8e68961d2
+      size: 25280331
     - path: src/info_retrieval/cli.py
       hash: md5
       md5: 274af7c658c3f0cd2b9298bee7a0d4c6
       size: 9855
     - path: src/info_retrieval/specdoc.py
       hash: md5
-      md5: 4b4d0867e366dd50a54d6b37d645a5ae
-      size: 9982
+      md5: cc8e39fcb70c03638353b6b060c98510
+      size: 14846
     params:
       params.yaml:
         sources.gsma_3gpp.check:
@@ -2940,9 +2940,9 @@ stages:
     outs:
     - path: results/sources/gsma_3gpp_parse_check.json
       hash: md5
-      md5: abb9cf1101e42274312a2979307dd140
-      size: 15507
+      md5: 3b3d613d20cd39da235e643347e1fae8
+      size: 54894
     - path: results/sources/gsma_3gpp_parse_sample.jsonl
       hash: md5
-      md5: cce7afdaca8e76b1019faf77116bce36
-      size: 8348
+      md5: 1c0550a45af3ee885de86377938ed96e
+      size: 8476

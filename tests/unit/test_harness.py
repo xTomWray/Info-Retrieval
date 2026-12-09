@@ -246,7 +246,11 @@ def test_fetch_tgpp_source(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> N
     cli.main(["fetch", "nas"])
     record = json.loads((tmp_path / "results/sources/nas.json").read_text())
     assert record["clauses"] == 6 and len(record["manifest sha256"]) == 64
-    assert record["documents"][0] == {
+    document = record["documents"][0]
+    assert document.pop("origin").endswith("24_series/24.501/24501-f70.zip")
+    styles = document.pop("audit")["24501-f70.docx"]["styles"]
+    assert styles["Heading 2 (outline 1)"] == 2
+    assert document == {
         "spec": "24.501",
         "version": "15.7.0",
         "files": ["24501-f70.docx"],
@@ -295,6 +299,8 @@ The UE shall start timer T<sub>3510</sub>.
 - An \\*example\\* &amp; more.
 
 ### 5.2
+
+# --- 6 Ruled heading
 """
 
 
@@ -302,7 +308,7 @@ def test_specdoc_parses_gsma_markdown() -> None:
     from info_retrieval import specdoc
 
     clauses = {c["clause"]: c for c in specdoc.parse_markdown(SPEC_MD, "24.501", "15.7.0")}
-    assert list(clauses) == ["contents", "foreword", "5", "5.1", "5.1~2", "A", "A.1", "5.2"]
+    assert list(clauses) == ["contents", "foreword", "5", "5.1", "5.1~2", "A", "A.1", "5.2", "6"]
     first = clauses["5.1"]
     assert first["parser"] == "gsma_md" and first["path"] == ["Procedures", "Registration"]
     assert first["text"] == (
@@ -338,8 +344,24 @@ def test_specdoc_compare_and_sample() -> None:
     result = specdoc.compare(ours, theirs, (0.8, 1.25))
     assert result["clauses"] == {"ours": 5, "theirs": 5}
     assert result["matched"] == 3 and result["matched_share_of_ours"] == 0.75
-    assert result["only_ours"] == {"total": 1, "first": ["5.9"]}
-    assert result["only_theirs"] == {"total": 1, "first": ["5.2"]}
+    assert result["only_ours"]["first"] == [
+        {
+            "clause": "5.9",
+            "title": "Only ours",
+            "after": "5.10",
+            "other_next": {"clause": "5.2", "title": "Only theirs"},
+            "heading_in_other_text": None,
+        }
+    ]
+    assert result["only_theirs"]["first"][0]["after"] == "5.10"
+    folded = specdoc.compare(
+        [clause("1", "a", "x"), clause("1.1", "Sub", "y")],
+        [clause("1", "a", "x\n1.1\tSub\ny")],
+        (0.8, 1.25),
+    )
+    assert folded["only_ours"]["first"][0]["heading_in_other_text"] == "1"
+    first = specdoc.compare([clause("2", "b", "")], [clause("1", "a", "")], (0.8, 1.25))
+    assert first["only_ours"]["first"][0]["other_next"] == {"clause": "1", "title": "a"}
     assert result["unnumbered"]["ours"] == {"total": 1, "first": ["foreword"]}
     assert result["title_mismatches"]["first"] == [
         {"clause": "5.1", "ours": "Registration", "theirs": "Registration."}
@@ -383,7 +405,7 @@ def test_markdown_fallback_and_parse_check(
         "kind": "tgpp",
         "base_url": remote.as_uri(),
         "specs": {"24.501": ["15.7.0", "15.8.0"]},
-        "markdown": {**hub, "files": {"24.501@15.8.0": "Rel-16/raw.md"}},
+        "mirror": {**hub, "files": {"24.501@15.8.0": "Rel-16/raw.md"}},
     }
     check = {"against": "nas", "min_matched_share": 0.98, "min_within_band_share": 0.95}
     check |= {"ratio_band": [0.8, 1.25], "sample_size": 3, "sample_chars": 20}
@@ -394,15 +416,15 @@ def test_markdown_fallback_and_parse_check(
     cli.main(["fetch", "nas"])
     cli.main(["fetch", "gsma"])
     documents = json.loads((tmp_path / "results/sources/nas.json").read_text())["documents"]
-    assert [(d["parser"], d["clauses"]) for d in documents] == [("docx", 6), ("gsma_md", 8)]
+    assert [(d["parser"], d["clauses"]) for d in documents] == [("docx", 6), ("gsma_md", 9)]
     assert documents[1]["files"] == ["Rel-16/raw.md"]
     gsma_record = json.loads((tmp_path / "results/sources/gsma.json").read_text())
-    assert gsma_record["clauses"] == 16 and gsma_record["commit"] == "rev"
+    assert gsma_record["clauses"] == 18 and gsma_record["commit"] == "rev"
     cli.main(["check-parse", "gsma"])
     report = json.loads((tmp_path / "results/sources/gsma_parse_check.json").read_text())
     assert report["not_compared"] == {"24.501@15.8.0": "no docx parse in nas"}
     result = report["documents"]["24.501@15.7.0"]
-    assert result["matched"] == 5 and result["only_theirs"]["first"] == ["5.2"]
+    assert result["matched"] == 5 and result["only_theirs"]["first"][0]["clause"] == "5.2"
     assert result["passes"] is False
     sample = (tmp_path / "results/sources/gsma_parse_sample.jsonl").read_text().splitlines()
     assert len(sample) == 3 and json.loads(sample[0])["_id"].startswith("24.501@15.7.0#")
@@ -410,7 +432,45 @@ def test_markdown_fallback_and_parse_check(
     cli.cmd_status()
     lines = capsys.readouterr().out.splitlines()
     assert lines[:3] == [
-        "source gsma: 2 documents, 16 clauses",
+        "source gsma: 2 documents, 18 clauses",
         "parse check gsma_parse_check: 0 of 1 documents pass",
-        "source nas: 2 documents, 14 clauses",
+        "source nas: 2 documents, 15 clauses",
     ]
+
+
+def test_specdoc_reads_3gpp_h6_headings_and_audits(tmp_path: Path) -> None:
+    from docx import Document
+    from docx.enum.style import WD_STYLE_TYPE
+    from docx.oxml import parse_xml
+
+    from info_retrieval import specdoc
+
+    doc = Document()
+    doc.styles.add_style("H6", WD_STYLE_TYPE.PARAGRAPH)
+    doc.add_heading("5.4.1.2.2\tGeneral", level=5)
+    doc.add_paragraph("Parent text.")
+    doc.add_paragraph("5.4.1.2.2.1\tInitiation", style="H6")
+    doc.add_paragraph("Child text.")
+    body = doc.add_paragraph("Shown ")
+    namespace = 'xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"'
+    body._p.append(parse_xml(f"<w:moveFrom {namespace}><w:r><w:t>moved</w:t></w:r></w:moveFrom>"))
+    heading = doc.add_heading("5.4.1.2.3\tnot due to ", level=5)
+    for xml in (
+        "<w:smartTag><w:r><w:t>APN</w:t></w:r></w:smartTag>",
+        "<w:r><w:t xml:space='preserve'> based </w:t></w:r>",
+        "<w:sdt><w:sdtContent><w:r><w:t>congestion</w:t></w:r></w:sdtContent></w:sdt>",
+        "<w:ins><w:r><w:t> control</w:t></w:r></w:ins>",
+        "<w:del><w:r><w:delText> removed</w:delText></w:r></w:del>",
+    ):
+        heading._p.append(parse_xml(xml.replace(">", f" {namespace}>", 1)))
+    doc.save(str(tmp_path / "h6.docx"))
+    clauses = {c["clause"]: c for c in specdoc.parse(tmp_path / "h6.docx", "24.501", "18.13.0")}
+    assert list(clauses) == ["5.4.1.2.2", "5.4.1.2.2.1", "5.4.1.2.3"]
+    assert clauses["5.4.1.2.2"]["text"] == "Parent text."
+    assert clauses["5.4.1.2.2.1"]["path"][-1] == "Initiation"
+    title = "not due to APN based congestion control"
+    assert clauses["5.4.1.2.3"]["title"] == title
+    assert clauses["5.4.1.2.2.1"]["text"] == "Child text.\nShown"
+    audit = specdoc.audit(tmp_path / "h6.docx")
+    assert audit["deep_numbered_styles"] == {"H6 (outline None)": 1}
+    assert audit["skipped_text"] == {"moveFrom": 1}  # moved-from text is not read

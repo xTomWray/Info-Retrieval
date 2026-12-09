@@ -1,9 +1,600 @@
 {
   "against": "nas_specs",
   "documents": {
+    "24.301@15.8.0": {
+      "clauses": {
+        "ours": 946,
+        "theirs": 295
+      },
+      "length_ratio": {
+        "band": [
+          0.8,
+          1.25
+        ],
+        "both_empty": 51,
+        "distribution": {
+          "max": 13.2372,
+          "median": 1.0,
+          "min": 0.1096,
+          "p5": 0.8926,
+          "p95": 1.1815
+        },
+        "one_side_empty": 0,
+        "outside_band": 19,
+        "within_share": 0.9264
+      },
+      "matched": 258,
+      "matched_share_of_ours": 0.273,
+      "matched_share_of_theirs": 1.0,
+      "numbered": {
+        "ours": 945,
+        "theirs": 258
+      },
+      "only_ours": {
+        "first": [
+          {
+            "after": "4.3.2.1",
+            "clause": "4.3.2.2",
+            "heading_in_other_text": "4.3.2.1",
+            "other_next": {
+              "clause": "4.3.2.3",
+              "title": "Change of voice domain preference for E-UTRAN"
+            },
+            "title": "Change of UE's usage setting"
+          },
+          {
+            "after": "5.5.1.2.6",
+            "clause": "5.5.1.2.6A",
+            "heading_in_other_text": null,
+            "other_next": {
+              "clause": "5-5-1-2-6-a-abnormal-cases-in-the-ue-sms-services-not-accepted",
+              "title": "5.5.1.2.6.A Abnormal cases in the UE, SMS services not accepted"
+            },
+            "title": "Abnormal cases in the UE, SMS services not accepted"
+          },
+          {
+            "after": "5.5.3.2.5",
+            "clause": "5.5.3.2.5A",
+            "heading_in_other_text": null,
+            "other_next": {
+              "clause": "22-congestion~4",
+              "title": "#22 (Congestion);"
+            },
+            "title": "Tracking area updating procedure for initiating a PDN connection for emergency bearer services not accepted by the network"
+          },
+          {
+            "after": "5.6.2.2.1.1",
+            "clause": "5.6.2.2.1.2",
+            "heading_in_other_text": null,
+            "other_next": null,
+            "title": "Abnormal cases on the network side"
+          },
+          {
+            "after": "5.6.2.2.1.1",
+            "clause": "5.6.2.2.2",
+            "heading_in_other_text": null,
+            "other_next": null,
+            "title": "Paging for EPS services through E-UTRAN using IMSI"
+          },
+          {
+            "after": "5.6.2.2.1.1",
+            "clause": "5.6.2.3",
+            "heading_in_other_text": null,
+            "other_next": null,
+            "title": "Paging for CS fallback to A/Gb or Iu mode"
+          },
+          {
+            "after": "5.6.2.2.1.1",
+            "clause": "5.6.2.3.1",
+            "heading_in_other_text": null,
+            "other_next": null,
+            "title": "General"
+          },
+          {
+            "after": "5.6.2.2.1.1",
+            "clause": "5.6.2.3.2",
+            "heading_in_other_text": null,
+            "other_next": null,
+            "title": "Abnormal cases in the UE"
+          },
+          {
+            "after": "5.6.2.2.1.1",
+            "clause": "5.6.2.3.3",
+            "heading_in_other_text": null,
+            "other_next": null,
+            "title": "Abnormal cases on the network side"
+          },
+          {
+            "after": "5.6.2.2.1.1",
+            "clause": "5.6.2.4",
+            "heading_in_other_text": null,
+            "other_next": null,
+            "title": "Paging for SMS"
+          },
+          {
+            "after": "5.6.2.2.1.1",
+            "clause": "5.6.3",
+            "heading_in_other_text": null,
+            "other_next": null,
+            "title": "Transport of NAS messages procedure"
+          },
+          {
+            "after": "5.6.2.2.1.1",
+            "clause": "5.6.3.1",
+            "heading_in_other_text": null,
+            "other_next": null,
+            "title": "General"
+          },
+          {
+            "after": "5.6.2.2.1.1",
+            "clause": "5.6.3.2",
+            "heading_in_other_text": null,
+            "other_next": null,
+            "title": "UE initiated transport of NAS messages"
+          },
+          {
+            "after": "5.6.2.2.1.1",
+            "clause": "5.6.3.3",
+            "heading_in_other_text": null,
+            "other_next": null,
+            "title": "Network initiated transport of NAS messages"
+          },
+          {
+            "after": "5.6.2.2.1.1",
+            "clause": "5.6.3.4",
+            "heading_in_other_text": null,
+            "other_next": null,
+            "title": "Abnormal cases in the UE"
+          },
+          {
+            "after": "5.6.2.2.1.1",
+            "clause": "5.6.3.5",
+            "heading_in_other_text": null,
+            "other_next": null,
+            "title": "Abnormal cases on the network side"
+          },
+          {
+            "after": "5.6.2.2.1.1",
+            "clause": "5.6.4",
+            "heading_in_other_text": null,
+            "other_next": null,
+            "title": "Generic transport of NAS messages procedure"
+          },
+          {
+            "after": "5.6.2.2.1.1",
+            "clause": "5.6.4.1",
+            "heading_in_other_text": null,
+            "other_next": null,
+            "title": "General"
+          },
+          {
+            "after": "5.6.2.2.1.1",
+            "clause": "5.6.4.2",
+            "heading_in_other_text": null,
+            "other_next": null,
+            "title": "UE initiated generic transport of NAS messages"
+          },
+          {
+            "after": "5.6.2.2.1.1",
+            "clause": "5.6.4.3",
+            "heading_in_other_text": null,
+            "other_next": null,
+            "title": "Network initiated transport of NAS messages"
+          },
+          {
+            "after": "5.6.2.2.1.1",
+            "clause": "5.6.4.4",
+            "heading_in_other_text": null,
+            "other_next": null,
+            "title": "Abnormal cases in the UE"
+          },
+          {
+            "after": "5.6.2.2.1.1",
+            "clause": "5.6.4.5",
+            "heading_in_other_text": null,
+            "other_next": null,
+            "title": "Abnormal cases on the network side"
+          },
+          {
+            "after": "5.6.2.2.1.1",
+            "clause": "5.7",
+            "heading_in_other_text": null,
+            "other_next": null,
+            "title": "Reception of an EMM STATUS message by an EMM entity"
+          },
+          {
+            "after": "5.6.2.2.1.1",
+            "clause": "6",
+            "heading_in_other_text": null,
+            "other_next": null,
+            "title": "Elementary procedures for EPS session management"
+          },
+          {
+            "after": "5.6.2.2.1.1",
+            "clause": "6.1",
+            "heading_in_other_text": null,
+            "other_next": null,
+            "title": "Overview"
+          },
+          {
+            "after": "5.6.2.2.1.1",
+            "clause": "6.1.1",
+            "heading_in_other_text": null,
+            "other_next": null,
+            "title": "General"
+          },
+          {
+            "after": "5.6.2.2.1.1",
+            "clause": "6.1.2",
+            "heading_in_other_text": null,
+            "other_next": null,
+            "title": "Types of ESM procedures"
+          },
+          {
+            "after": "5.6.2.2.1.1",
+            "clause": "6.1.3",
+            "heading_in_other_text": null,
+            "other_next": null,
+            "title": "ESM sublayer states"
+          },
+          {
+            "after": "5.6.2.2.1.1",
+            "clause": "6.1.3.1",
+            "heading_in_other_text": null,
+            "other_next": null,
+            "title": "General"
+          },
+          {
+            "after": "5.6.2.2.1.1",
+            "clause": "6.1.3.2",
+            "heading_in_other_text": null,
+            "other_next": null,
+            "title": "ESM sublayer states in the UE"
+          },
+          {
+            "after": "5.6.2.2.1.1",
+            "clause": "6.1.3.2.1",
+            "heading_in_other_text": null,
+            "other_next": null,
+            "title": "BEARER CONTEXT INACTIVE"
+          },
+          {
+            "after": "5.6.2.2.1.1",
+            "clause": "6.1.3.2.2",
+            "heading_in_other_text": null,
+            "other_next": null,
+            "title": "BEARER CONTEXT ACTIVE"
+          },
+          {
+            "after": "5.6.2.2.1.1",
+            "clause": "6.1.3.2.3",
+            "heading_in_other_text": null,
+            "other_next": null,
+            "title": "PROCEDURE TRANSACTION INACTIVE"
+          },
+          {
+            "after": "5.6.2.2.1.1",
+            "clause": "6.1.3.2.4",
+            "heading_in_other_text": null,
+            "other_next": null,
+            "title": "PROCEDURE TRANSACTION PENDING"
+          },
+          {
+            "after": "5.6.2.2.1.1",
+            "clause": "6.1.3.3",
+            "heading_in_other_text": null,
+            "other_next": null,
+            "title": "ESM sublayer states in the MME"
+          },
+          {
+            "after": "5.6.2.2.1.1",
+            "clause": "6.1.3.3.1",
+            "heading_in_other_text": null,
+            "other_next": null,
+            "title": "BEARER CONTEXT INACTIVE"
+          },
+          {
+            "after": "5.6.2.2.1.1",
+            "clause": "6.1.3.3.2",
+            "heading_in_other_text": null,
+            "other_next": null,
+            "title": "BEARER CONTEXT ACTIVE PENDING"
+          },
+          {
+            "after": "5.6.2.2.1.1",
+            "clause": "6.1.3.3.3",
+            "heading_in_other_text": null,
+            "other_next": null,
+            "title": "BEARER CONTEXT ACTIVE"
+          },
+          {
+            "after": "5.6.2.2.1.1",
+            "clause": "6.1.3.3.4",
+            "heading_in_other_text": null,
+            "other_next": null,
+            "title": "BEARER CONTEXT INACTIVE PENDING"
+          },
+          {
+            "after": "5.6.2.2.1.1",
+            "clause": "6.1.3.3.5",
+            "heading_in_other_text": null,
+            "other_next": null,
+            "title": "BEARER CONTEXT MODIFY PENDING"
+          },
+          {
+            "after": "5.6.2.2.1.1",
+            "clause": "6.1.3.3.6",
+            "heading_in_other_text": null,
+            "other_next": null,
+            "title": "PROCEDURE TRANSACTION INACTIVE"
+          },
+          {
+            "after": "5.6.2.2.1.1",
+            "clause": "6.1.3.3.7",
+            "heading_in_other_text": null,
+            "other_next": null,
+            "title": "PROCEDURE TRANSACTION PENDING"
+          },
+          {
+            "after": "5.6.2.2.1.1",
+            "clause": "6.1.4",
+            "heading_in_other_text": null,
+            "other_next": null,
+            "title": "Coordination between ESM and SM"
+          },
+          {
+            "after": "5.6.2.2.1.1",
+            "clause": "6.1.4A",
+            "heading_in_other_text": null,
+            "other_next": null,
+            "title": "Coordination between ESM and 5GSM"
+          },
+          {
+            "after": "5.6.2.2.1.1",
+            "clause": "6.1.5",
+            "heading_in_other_text": null,
+            "other_next": null,
+            "title": "Coordination between ESM and EMM for supporting ISR"
+          },
+          {
+            "after": "5.6.2.2.1.1",
+            "clause": "6.2",
+            "heading_in_other_text": null,
+            "other_next": null,
+            "title": "IP address allocation"
+          },
+          {
+            "after": "5.6.2.2.1.1",
+            "clause": "6.2.1",
+            "heading_in_other_text": null,
+            "other_next": null,
+            "title": "General"
+          },
+          {
+            "after": "5.6.2.2.1.1",
+            "clause": "6.2.2",
+            "heading_in_other_text": null,
+            "other_next": null,
+            "title": "IP address allocation via NAS signalling"
+          },
+          {
+            "after": "5.6.2.2.1.1",
+            "clause": "6.2A",
+            "heading_in_other_text": null,
+            "other_next": null,
+            "title": "IP header compression"
+          },
+          {
+            "after": "5.6.2.2.1.1",
+            "clause": "6.3",
+            "heading_in_other_text": null,
+            "other_next": null,
+            "title": "General on elementary ESM procedures"
+          }
+        ],
+        "total": 687
+      },
+      "only_theirs": {
+        "first": [],
+        "total": 0
+      },
+      "passes": false,
+      "tables": {
+        "matched_clauses_with_different_count": 2,
+        "ours": 221,
+        "theirs": 28
+      },
+      "title_mismatches": {
+        "first": [],
+        "total": 0
+      },
+      "unnumbered": {
+        "ours": {
+          "first": [
+            "foreword"
+          ],
+          "total": 1
+        },
+        "theirs": {
+          "first": [
+            "2-emm-specific-procedures",
+            "2-imsi-unknown-in-hss",
+            "2-imsi-unknown-in-hss~2",
+            "3-emm-connection-management-procedures-s1-mode-only",
+            "5-5-1-2-6-a-abnormal-cases-in-the-ue-sms-services-not-accepted",
+            "5-5-3-2-5-a-tracking-area-updating-procedure-for-initiating-a-pdn-connection-for-emergency-bearer-services-not-accepted-by-the-network",
+            "7-eps-services-not-allowed",
+            "9-ue-identity-cannot-be-derived-by-the-network",
+            "14-eps-services-not-allowed-in-this-plmn",
+            "15-no-suitable-cells-in-tracking-area",
+            "16-msc-temporarily-not-reachable-or",
+            "16-msc-temporarily-not-reachable-or~2",
+            "17-network-failure",
+            "17-network-failure~2",
+            "18-cs-domain-not-available",
+            "18-cs-domain-not-available~2",
+            "22-congestion",
+            "22-congestion~2",
+            "22-congestion~3",
+            "22-congestion~4",
+            "22-congestion~5",
+            "25-not-authorized-for-this-csg",
+            "25-not-authorized-for-this-csg~2",
+            "25-not-authorized-for-this-csg~3",
+            "42-severe-network-failure",
+            "42-severe-network-failure~2",
+            "congestion",
+            "congestion~2",
+            "contents",
+            "eu1-updated",
+            "eu2-not-updated",
+            "eu3-roaming-not-allowed",
+            "foreword",
+            "network-failure",
+            "network-failure~2",
+            "sms-services-not-available",
+            "sms-services-not-available-in-this-plmn"
+          ],
+          "total": 37
+        }
+      }
+    },
+    "24.301@16.9.0": {
+      "clauses": {
+        "ours": 987,
+        "theirs": 1216
+      },
+      "length_ratio": {
+        "band": [
+          0.8,
+          1.25
+        ],
+        "both_empty": 144,
+        "distribution": {
+          "max": 108.6809,
+          "median": 1.0,
+          "min": 0.0961,
+          "p5": 0.9526,
+          "p95": 1.0457
+        },
+        "one_side_empty": 5,
+        "outside_band": 60,
+        "within_share": 0.9391
+      },
+      "matched": 985,
+      "matched_share_of_ours": 0.999,
+      "matched_share_of_theirs": 1.0,
+      "numbered": {
+        "ours": 986,
+        "theirs": 985
+      },
+      "only_ours": {
+        "first": [
+          {
+            "after": "4.3.2.1",
+            "clause": "4.3.2.2",
+            "heading_in_other_text": "4.3.2.1",
+            "other_next": {
+              "clause": "4.3.2.3",
+              "title": "Change of voice domain preference for E-UTRAN"
+            },
+            "title": "Change of UE's usage setting"
+          }
+        ],
+        "total": 1
+      },
+      "only_theirs": {
+        "first": [],
+        "total": 0
+      },
+      "passes": false,
+      "tables": {
+        "matched_clauses_with_different_count": 22,
+        "ours": 232,
+        "theirs": 342
+      },
+      "title_mismatches": {
+        "first": [
+          {
+            "clause": "7.6.1",
+            "ours": "IEIs unknown in the message",
+            "theirs": "IEs unknown in the message"
+          },
+          {
+            "clause": "8.3.3",
+            "ours": "Activate dedicated EPS bearer context request",
+            "theirs": ""
+          }
+        ],
+        "total": 2
+      },
+      "unnumbered": {
+        "ours": {
+          "first": [
+            "foreword"
+          ],
+          "total": 1
+        },
+        "theirs": {
+          "first": [
+            "1-procedures-related-to-eps-bearer-contexts",
+            "2-imsi-unknown-in-hss",
+            "2-imsi-unknown-in-hss~2",
+            "2-transaction-related-procedures",
+            "3-emm-connection-management-procedures-s1-mode-only",
+            "5gs-encryption-algorithms-supported-octet-3-note-1",
+            "5gs-encryption-algorithms-supported-octet-4",
+            "12-tracking-area-not-allowed",
+            "12-tracking-area-not-allowed~2",
+            "13-roaming-not-allowed-in-this-tracking-area",
+            "13-roaming-not-allowed-in-this-tracking-area~2",
+            "14-eps-services-not-allowed-in-this-plmn",
+            "16-msc-temporarily-not-reachable-or",
+            "17-network-failure",
+            "18-cs-domain-not-available",
+            "22-congestion",
+            "31-redirection-to-5gcn-required",
+            "36-iab-node-operation-not-authorized",
+            "36-iab-node-operation-not-authorized~2",
+            "a-dedicated-eps-bearer-context-activation-request-for-an-already-activated-default-eps-bearer-context",
+            "a-expiry-of-timer-t3486",
+            "a-expiry-of-timer-t3489",
+            "a-expiry-of-timer-t3492",
+            "a-expiry-of-timer-t3493",
+            "a-lower-layer-indication-of-non-delivered-nas-pdu",
+            "a-no-pdn-connection-with-the-linked-eps-bearer-identity-activated",
+            "a-semantic-errors-in-tft-operations",
+            "a-semantic-errors-in-tft-operations~2",
+            "a-t3422-time-out",
+            "a-timer-t3346-is-running",
+            "activate-dedicated-eps-bearer-context-request",
+            "apn-rate-control-status",
+            "b-collision-of-ue-requested-pdn-disconnect-procedure-and-dedicated-eps-bearer-context-activation-procedure",
+            "b-collision-of-ue-requested-pdn-disconnect-procedure-and-eps-bearer-context-modification",
+            "b-dedicated-eps-bearer-context-activation-request-for-an-already-activated-dedicated-eps-bearer-context",
+            "b-lower-layer-failure",
+            "b-syntactical-errors-in-tft-operations",
+            "b-syntactical-errors-in-tft-operations~2",
+            "b-syntactical-errors-in-tft-operations~3",
+            "b-syntactical-errors-in-tft-operations~4",
+            "b-timer-t3447-is-running",
+            "bit",
+            "bits",
+            "bit~2",
+            "bit~3",
+            "bit~4",
+            "bit~5",
+            "bit~6",
+            "bit~7",
+            "bit~8"
+          ],
+          "total": 231
+        }
+      }
+    },
     "24.301@18.9.0": {
       "clauses": {
-        "ours": 1045,
+        "ours": 1048,
         "theirs": 1125
       },
       "length_ratio": {
@@ -11,54 +602,133 @@
           0.8,
           1.25
         ],
-        "both_empty": 147,
+        "both_empty": 148,
         "distribution": {
           "max": 108.6596,
           "median": 1.0,
           "min": 0.1004,
-          "p5": 0.9666,
-          "p95": 1.0503
+          "p5": 0.9694,
+          "p95": 1.05
         },
-        "one_side_empty": 5,
-        "outside_band": 46,
-        "within_share": 0.9553
+        "one_side_empty": 4,
+        "outside_band": 45,
+        "within_share": 0.9566
       },
-      "matched": 1029,
+      "matched": 1037,
       "matched_share_of_ours": 0.9904,
-      "matched_share_of_theirs": 0.9904,
+      "matched_share_of_theirs": 1.0,
       "numbered": {
-        "ours": 1039,
-        "theirs": 1039
+        "ours": 1047,
+        "theirs": 1037
       },
       "only_ours": {
         "first": [
-          "8.2.1.29",
-          "8.2.20.8",
-          "8.2.21.5",
-          "8.2.26.34",
-          "8.2.29.37",
-          "9.9.3.20",
-          "9.9.3.20A",
-          "9.9.3.21",
-          "9.9.3.71",
-          "9.9.3.72"
+          {
+            "after": "8.2.1.28",
+            "clause": "8.2.1.29",
+            "heading_in_other_text": null,
+            "other_next": {
+              "clause": "8.2.2",
+              "title": "Attach complete"
+            },
+            "title": "Unavailability configuration"
+          },
+          {
+            "after": "8.2.20.7",
+            "clause": "8.2.20.8",
+            "heading_in_other_text": null,
+            "other_next": {
+              "clause": "8.2.21",
+              "title": "Security mode complete"
+            },
+            "title": "UE coarse location information request"
+          },
+          {
+            "after": "8.2.21.4",
+            "clause": "8.2.21.5",
+            "heading_in_other_text": null,
+            "other_next": {
+              "clause": "8.2.22",
+              "title": "Security mode reject"
+            },
+            "title": "UE coarse location information"
+          },
+          {
+            "after": "8.2.26.33",
+            "clause": "8.2.26.34",
+            "heading_in_other_text": null,
+            "other_next": {
+              "clause": "8.2.27",
+              "title": "Tracking area update complete"
+            },
+            "title": "Unavailability configuration"
+          },
+          {
+            "after": "8.2.29.36",
+            "clause": "8.2.29.37",
+            "heading_in_other_text": null,
+            "other_next": {
+              "clause": "8.2.30",
+              "title": "Uplink NAS Transport"
+            },
+            "title": "Unavailability information"
+          },
+          {
+            "after": "9.9.3.19",
+            "clause": "9.9.3.20",
+            "heading_in_other_text": "9.9.3.19",
+            "other_next": {
+              "clause": "9.9.3.22",
+              "title": "NAS message container"
+            },
+            "title": "MS network capability"
+          },
+          {
+            "after": "9.9.3.19",
+            "clause": "9.9.3.20A",
+            "heading_in_other_text": "9.9.3.19",
+            "other_next": {
+              "clause": "9.9.3.22",
+              "title": "NAS message container"
+            },
+            "title": "MS network feature support"
+          },
+          {
+            "after": "9.9.3.19",
+            "clause": "9.9.3.21",
+            "heading_in_other_text": "9.9.3.19",
+            "other_next": {
+              "clause": "9.9.3.22",
+              "title": "NAS message container"
+            },
+            "title": "NAS key set identifier"
+          },
+          {
+            "after": "9.9.3.70",
+            "clause": "9.9.3.71",
+            "heading_in_other_text": null,
+            "other_next": {
+              "clause": "9.9.4",
+              "title": "EPS Session Management (ESM) information elements"
+            },
+            "title": "UE information request"
+          },
+          {
+            "after": "9.9.3.70",
+            "clause": "9.9.3.72",
+            "heading_in_other_text": null,
+            "other_next": {
+              "clause": "9.9.4",
+              "title": "EPS Session Management (ESM) information elements"
+            },
+            "title": "UE coarse location information"
+          }
         ],
         "total": 10
       },
       "only_theirs": {
-        "first": [
-          "3GPP",
-          "3GPP~2",
-          "3rd",
-          "5.2.3.2.8",
-          "5.6.2.2.1.1",
-          "5.6.2.2.1.2",
-          "5.6.2.2.1.3",
-          "8.2.4.14",
-          "8.2.24.3",
-          "9.9.3.39"
-        ],
-        "total": 10
+        "first": [],
+        "total": 0
       },
       "passes": true,
       "tables": {
@@ -74,29 +744,19 @@
             "theirs": "Core Network selection and redirection for UEs using C IoT optimizations"
           },
           {
-            "clause": "6.3.6",
-            "ours": "Handling of network rejection not due to based congestion control",
-            "theirs": "Handling of network rejection not due to APN based congestion control"
-          },
-          {
             "clause": "7.6.1",
             "ours": "IEIs unknown in the message",
             "theirs": "IEs unknown in the message"
           }
         ],
-        "total": 3
+        "total": 2
       },
       "unnumbered": {
         "ours": {
           "first": [
-            "5.5.1.2.5B1",
-            ".2.8",
-            ".3",
-            ".14",
-            ".39",
             "foreword"
           ],
-          "total": 6
+          "total": 1
         },
         "theirs": {
           "first": [
@@ -106,7 +766,9 @@
             "2-ims-unknown-in-hss",
             "2-transaction-related-procedures",
             "3-emm-connection-management-procedures-s1-mode-only",
-            "5-5-1-2-5b1-attach-by-a-ue-transferring-an-emergency-pdu-session-using-a-standalone-pdn-connectivity-request-message",
+            "3gpp",
+            "3gpp-ts-24-301-v18-5-0-2023-12",
+            "3rd-generation-partnership-project-technical-specification-group-core-network-and-terminals-non-access-stratum-nas-protocol-for-evolved-packet-system-eps-stage-3-release-18",
             "31-redirection-to-5gcn-required",
             "36-iab-node-operation-not-authorized",
             "42-severe-network-failure",
@@ -147,11 +809,9 @@
             "cause-34-service-option-temporarily-out-of-order",
             "cause-35-pti-already-in-use",
             "cause-36-regular-deactivation",
-            "cause-95-semantically-incorrect-message",
-            "cause-96-invalid-mandatory-information",
-            "cause-97-message-type-non-existent-or-not-implemented"
+            "cause-95-semantically-incorrect-message"
           ],
-          "total": 86
+          "total": 88
         }
       }
     },
@@ -179,37 +839,160 @@
       },
       "matched": 848,
       "matched_share_of_ours": 0.9849,
-      "matched_share_of_theirs": 0.9953,
+      "matched_share_of_theirs": 0.9988,
       "numbered": {
         "ours": 861,
-        "theirs": 852
+        "theirs": 849
       },
       "only_ours": {
         "first": [
-          "8.6.27.1",
-          "9.11.2.8",
-          "9.11.3.21",
-          "9.11.3.22",
-          "9.11.3.23",
-          "9.11.3.23A",
-          "9.11.3.24",
-          "9.11.3.25",
-          "9.11.3.26",
-          "9.11.3.27",
-          "9.11.3.28",
-          "9.11.3.29",
-          "9.11.3.30"
+          {
+            "after": "8.2.27",
+            "clause": "8.6.27.1",
+            "heading_in_other_text": null,
+            "other_next": {
+              "clause": "8.2.27.1",
+              "title": "Message definition"
+            },
+            "title": "Message definition"
+          },
+          {
+            "after": "9.11.2.7",
+            "clause": "9.11.2.8",
+            "heading_in_other_text": "9.11.2.7",
+            "other_next": {
+              "clause": "9.11.2.9",
+              "title": "S1 mode to N1 mode NAS transparent container"
+            },
+            "title": "S-NSSAI"
+          },
+          {
+            "after": "9.11.3.20",
+            "clause": "9.11.3.21",
+            "heading_in_other_text": "9.11.3.20",
+            "other_next": {
+              "clause": "9.11.3.31",
+              "title": "MICO indication"
+            },
+            "title": "Void"
+          },
+          {
+            "after": "9.11.3.20",
+            "clause": "9.11.3.22",
+            "heading_in_other_text": "9.11.3.20",
+            "other_next": {
+              "clause": "9.11.3.31",
+              "title": "MICO indication"
+            },
+            "title": "Void"
+          },
+          {
+            "after": "9.11.3.20",
+            "clause": "9.11.3.23",
+            "heading_in_other_text": "9.11.3.20",
+            "other_next": {
+              "clause": "9.11.3.31",
+              "title": "MICO indication"
+            },
+            "title": "Emergency number list"
+          },
+          {
+            "after": "9.11.3.20",
+            "clause": "9.11.3.23A",
+            "heading_in_other_text": "9.11.3.20",
+            "other_next": {
+              "clause": "9.11.3.31",
+              "title": "MICO indication"
+            },
+            "title": "EPS bearer context status"
+          },
+          {
+            "after": "9.11.3.20",
+            "clause": "9.11.3.24",
+            "heading_in_other_text": "9.11.3.20",
+            "other_next": {
+              "clause": "9.11.3.31",
+              "title": "MICO indication"
+            },
+            "title": "EPS NAS message container"
+          },
+          {
+            "after": "9.11.3.20",
+            "clause": "9.11.3.25",
+            "heading_in_other_text": "9.11.3.20",
+            "other_next": {
+              "clause": "9.11.3.31",
+              "title": "MICO indication"
+            },
+            "title": "EPS NAS security algorithms"
+          },
+          {
+            "after": "9.11.3.20",
+            "clause": "9.11.3.26",
+            "heading_in_other_text": "9.11.3.20",
+            "other_next": {
+              "clause": "9.11.3.31",
+              "title": "MICO indication"
+            },
+            "title": "Extended emergency number list"
+          },
+          {
+            "after": "9.11.3.20",
+            "clause": "9.11.3.27",
+            "heading_in_other_text": "9.11.3.20",
+            "other_next": {
+              "clause": "9.11.3.31",
+              "title": "MICO indication"
+            },
+            "title": "Void"
+          },
+          {
+            "after": "9.11.3.20",
+            "clause": "9.11.3.28",
+            "heading_in_other_text": "9.11.3.20",
+            "other_next": {
+              "clause": "9.11.3.31",
+              "title": "MICO indication"
+            },
+            "title": "IMEISV request"
+          },
+          {
+            "after": "9.11.3.20",
+            "clause": "9.11.3.29",
+            "heading_in_other_text": "9.11.3.20",
+            "other_next": {
+              "clause": "9.11.3.31",
+              "title": "MICO indication"
+            },
+            "title": "LADN indication"
+          },
+          {
+            "after": "9.11.3.20",
+            "clause": "9.11.3.30",
+            "heading_in_other_text": "9.11.3.20",
+            "other_next": {
+              "clause": "9.11.3.31",
+              "title": "MICO indication"
+            },
+            "title": "LADN information"
+          }
         ],
         "total": 13
       },
       "only_theirs": {
         "first": [
-          "3GPP",
-          "3GPP~2",
-          "3rd",
-          "8.2.27.1"
+          {
+            "after": "8.2.27",
+            "clause": "8.2.27.1",
+            "heading_in_other_text": null,
+            "other_next": {
+              "clause": "8.6.27.1",
+              "title": "Message definition"
+            },
+            "title": "Message definition"
+          }
         ],
-        "total": 4
+        "total": 1
       },
       "passes": true,
       "tables": {
@@ -238,6 +1021,9 @@
           "first": [
             "2-syntactical-errors-in-tft-operations",
             "3-semantic-errors-in-packet-filters",
+            "3gpp",
+            "3gpp-ts-24-501-v15-7-0-2022-06",
+            "3rd-generation-partnership-project-technical-specification-group-core-network-and-terminals-non-access-stratum-nas-protocol-for-5g-system-5gs-stage-3-release-15",
             "4-syntactical-errors-in-packet-filters",
             "5g-tmsi-octet-11-to-14",
             "5u1-updated",
@@ -282,18 +1068,15 @@
             "cause-10-implicitly-de-registered",
             "cause-11-plmn-not-allowed",
             "cause-12-tracking-area-not-allowed",
-            "cause-13-roaming-not-allowed-in-this-tracking-area",
-            "cause-15-no-suitable-cells-in-tracking-area",
-            "cause-26-insufficient-resources",
-            "cause-27-missing-or-unknown-dnn"
+            "cause-13-roaming-not-allowed-in-this-tracking-area"
           ],
-          "total": 75
+          "total": 78
         }
       }
     },
     "24.501@18.13.0": {
       "clauses": {
-        "ours": 1345,
+        "ours": 1373,
         "theirs": 1517
       },
       "length_ratio": {
@@ -301,116 +1084,544 @@
           0.8,
           1.25
         ],
-        "both_empty": 220,
+        "both_empty": 228,
         "distribution": {
           "max": 244.1277,
           "median": 1.0,
           "min": 0.0918,
-          "p5": 0.9501,
-          "p95": 1.103
+          "p5": 0.9396,
+          "p95": 1.1008
         },
-        "one_side_empty": 11,
-        "outside_band": 72,
-        "within_share": 0.9442
+        "one_side_empty": 4,
+        "outside_band": 66,
+        "within_share": 0.95
       },
-      "matched": 1291,
-      "matched_share_of_ours": 0.9606,
-      "matched_share_of_theirs": 0.9758,
+      "matched": 1319,
+      "matched_share_of_ours": 0.9614,
+      "matched_share_of_theirs": 0.9992,
       "numbered": {
-        "ours": 1344,
-        "theirs": 1323
+        "ours": 1372,
+        "theirs": 1320
       },
       "only_ours": {
         "first": [
-          "4.9.4",
-          "6.2.20",
-          "8.2.6.31",
-          "8.2.6.32",
-          "8.2.6.33",
-          "8.2.6.34",
-          "8.2.6.35",
-          "8.2.6.35~2",
-          "8.2.6.36",
-          "8.2.6.37",
-          "8.2.6.38",
-          "8.2.6.39",
-          "8.2.6.40",
-          "8.2.6.41",
-          "8.2.9.15",
-          "8.2.35.2",
-          "8.3.1.20",
-          "8.3.2.22",
-          "8.3.7.17",
-          "8.3.9.20",
-          "8.3.20.2",
-          "8.3.20.3",
-          "8.3.20.4",
-          "8.6.27.1",
-          "9.11.2.3",
-          "9.11.2.4",
-          "9.11.2.5",
-          "9.11.2.6",
-          "9.11.3.21",
-          "9.11.3.22",
-          "9.11.3.23",
-          "9.11.3.23A",
-          "9.11.3.24",
-          "9.11.3.58",
-          "9.11.3.59",
-          "9.11.3.60",
-          "9.11.3.61",
-          "9.11.3.62",
-          "9.11.3.63",
-          "9.11.3.64",
-          "9.11.3.65",
-          "9.11.3.66",
-          "9.11.3.67",
-          "9.11.3.68",
-          "9.11.3.69",
-          "9.11.3.109",
-          "9.11.4.6",
-          "9.11.4.7",
-          "9.11.4.35",
-          "9.11.4.36"
+          {
+            "after": "4.9.3",
+            "clause": "4.9.4",
+            "heading_in_other_text": null,
+            "other_next": {
+              "clause": "4.10",
+              "title": "Interworking with ePDG connected to EPC"
+            },
+            "title": "Disabling and re-enabling of UE's satellite NG-RAN capability"
+          },
+          {
+            "after": "6.2.19",
+            "clause": "6.2.20",
+            "heading_in_other_text": null,
+            "other_next": {
+              "clause": "6.3",
+              "title": "Network-requested 5GSM procedures"
+            },
+            "title": "Support of UL PDU set handling"
+          },
+          {
+            "after": "8.2.6.30",
+            "clause": "8.2.6.31",
+            "heading_in_other_text": "8.2.6.30",
+            "other_next": {
+              "clause": "8.2.6.42",
+              "title": "AUN3 indication"
+            },
+            "title": "Void"
+          },
+          {
+            "after": "8.2.6.30",
+            "clause": "8.2.6.32",
+            "heading_in_other_text": "8.2.6.30",
+            "other_next": {
+              "clause": "8.2.6.42",
+              "title": "AUN3 indication"
+            },
+            "title": "N5GC indication"
+          },
+          {
+            "after": "8.2.6.30",
+            "clause": "8.2.6.33",
+            "heading_in_other_text": "8.2.6.30",
+            "other_next": {
+              "clause": "8.2.6.42",
+              "title": "AUN3 indication"
+            },
+            "title": "Requested NB-N1 mode DRX parameters"
+          },
+          {
+            "after": "8.2.6.30",
+            "clause": "8.2.6.34",
+            "heading_in_other_text": "8.2.6.30",
+            "other_next": {
+              "clause": "8.2.6.42",
+              "title": "AUN3 indication"
+            },
+            "title": "UE request type"
+          },
+          {
+            "after": "8.2.6.30",
+            "clause": "8.2.6.35",
+            "heading_in_other_text": "8.2.6.30",
+            "other_next": {
+              "clause": "8.2.6.42",
+              "title": "AUN3 indication"
+            },
+            "title": "Paging restriction"
+          },
+          {
+            "after": "8.2.6.30",
+            "clause": "8.2.6.35~2",
+            "heading_in_other_text": null,
+            "other_next": {
+              "clause": "8.2.6.42",
+              "title": "AUN3 indication"
+            },
+            "title": "Service-level-AA container"
+          },
+          {
+            "after": "8.2.6.30",
+            "clause": "8.2.6.36",
+            "heading_in_other_text": "8.2.6.30",
+            "other_next": {
+              "clause": "8.2.6.42",
+              "title": "AUN3 indication"
+            },
+            "title": "NID"
+          },
+          {
+            "after": "8.2.6.30",
+            "clause": "8.2.6.37",
+            "heading_in_other_text": null,
+            "other_next": {
+              "clause": "8.2.6.42",
+              "title": "AUN3 indication"
+            },
+            "title": "UE determined PLMN with disaster condition"
+          },
+          {
+            "after": "8.2.6.30",
+            "clause": "8.2.6.38",
+            "heading_in_other_text": "8.2.6.30",
+            "other_next": {
+              "clause": "8.2.6.42",
+              "title": "AUN3 indication"
+            },
+            "title": "Requested PEIPS assistance information"
+          },
+          {
+            "after": "8.2.6.30",
+            "clause": "8.2.6.39",
+            "heading_in_other_text": "8.2.6.30",
+            "other_next": {
+              "clause": "8.2.6.42",
+              "title": "AUN3 indication"
+            },
+            "title": "Requested T3512 value"
+          },
+          {
+            "after": "8.2.6.30",
+            "clause": "8.2.6.40",
+            "heading_in_other_text": "8.2.6.30",
+            "other_next": {
+              "clause": "8.2.6.42",
+              "title": "AUN3 indication"
+            },
+            "title": "Unavailability information"
+          },
+          {
+            "after": "8.2.6.30",
+            "clause": "8.2.6.41",
+            "heading_in_other_text": "8.2.6.30",
+            "other_next": {
+              "clause": "8.2.6.42",
+              "title": "AUN3 indication"
+            },
+            "title": "Non-3GPP path switching information"
+          },
+          {
+            "after": "8.2.9.14",
+            "clause": "8.2.9.15",
+            "heading_in_other_text": null,
+            "other_next": {
+              "clause": "8.2.10",
+              "title": "UL NAS transport"
+            },
+            "title": "Extended 5GMM cause"
+          },
+          {
+            "after": "8.2.35.1",
+            "clause": "8.2.35.2",
+            "heading_in_other_text": null,
+            "other_next": {
+              "clause": "8.2.36",
+              "title": "Relay key reject"
+            },
+            "title": "EAP message"
+          },
+          {
+            "after": "8.3.1.19",
+            "clause": "8.3.1.20",
+            "heading_in_other_text": null,
+            "other_next": {
+              "clause": "8.3.2",
+              "title": "PDU session establishment accept"
+            },
+            "title": "URSP rule enforcement reports"
+          },
+          {
+            "after": "8.3.2.21",
+            "clause": "8.3.2.22",
+            "heading_in_other_text": null,
+            "other_next": {
+              "clause": "8.3.3",
+              "title": "PDU session establishment reject"
+            },
+            "title": "Protocol description"
+          },
+          {
+            "after": "8.3.7.16",
+            "clause": "8.3.7.17",
+            "heading_in_other_text": null,
+            "other_next": {
+              "clause": "8.3.8",
+              "title": "PDU session modification reject"
+            },
+            "title": "URSP rule enforcement reports"
+          },
+          {
+            "after": "8.3.9.19",
+            "clause": "8.3.9.20",
+            "heading_in_other_text": null,
+            "other_next": {
+              "clause": "8.3.10",
+              "title": "PDU session modification complete"
+            },
+            "title": "Protocol description"
+          },
+          {
+            "after": "8.3.20.1",
+            "clause": "8.3.20.2",
+            "heading_in_other_text": "8.3.20.1",
+            "other_next": {
+              "clause": "9",
+              "title": "General message format and information elements coding"
+            },
+            "title": "Void"
+          },
+          {
+            "after": "8.3.20.1",
+            "clause": "8.3.20.3",
+            "heading_in_other_text": "8.3.20.1",
+            "other_next": {
+              "clause": "9",
+              "title": "General message format and information elements coding"
+            },
+            "title": "Void"
+          },
+          {
+            "after": "8.3.20.1",
+            "clause": "8.3.20.4",
+            "heading_in_other_text": "8.3.20.1",
+            "other_next": {
+              "clause": "9",
+              "title": "General message format and information elements coding"
+            },
+            "title": "Void"
+          },
+          {
+            "after": "8.2.27",
+            "clause": "8.6.27.1",
+            "heading_in_other_text": null,
+            "other_next": {
+              "clause": "8.2.27.1",
+              "title": "Message definition"
+            },
+            "title": "Message definition"
+          },
+          {
+            "after": "9.11.2.2",
+            "clause": "9.11.2.3",
+            "heading_in_other_text": "9.11.2.2",
+            "other_next": {
+              "clause": "9.11.2.7",
+              "title": "N1 mode to S1 mode NAS transparent container"
+            },
+            "title": "GPRS timer"
+          },
+          {
+            "after": "9.11.2.2",
+            "clause": "9.11.2.4",
+            "heading_in_other_text": "9.11.2.2",
+            "other_next": {
+              "clause": "9.11.2.7",
+              "title": "N1 mode to S1 mode NAS transparent container"
+            },
+            "title": "GPRS timer 2"
+          },
+          {
+            "after": "9.11.2.2",
+            "clause": "9.11.2.5",
+            "heading_in_other_text": "9.11.2.2",
+            "other_next": {
+              "clause": "9.11.2.7",
+              "title": "N1 mode to S1 mode NAS transparent container"
+            },
+            "title": "GPRS timer 3"
+          },
+          {
+            "after": "9.11.2.2",
+            "clause": "9.11.2.6",
+            "heading_in_other_text": "9.11.2.2",
+            "other_next": {
+              "clause": "9.11.2.7",
+              "title": "N1 mode to S1 mode NAS transparent container"
+            },
+            "title": "Intra N1 mode NAS transparent container"
+          },
+          {
+            "after": "9.11.3.20",
+            "clause": "9.11.3.21",
+            "heading_in_other_text": "9.11.3.20",
+            "other_next": {
+              "clause": "9.11.3.25",
+              "title": "EPS NAS security algorithms"
+            },
+            "title": "Void"
+          },
+          {
+            "after": "9.11.3.20",
+            "clause": "9.11.3.22",
+            "heading_in_other_text": "9.11.3.20",
+            "other_next": {
+              "clause": "9.11.3.25",
+              "title": "EPS NAS security algorithms"
+            },
+            "title": "Void"
+          },
+          {
+            "after": "9.11.3.20",
+            "clause": "9.11.3.23",
+            "heading_in_other_text": "9.11.3.20",
+            "other_next": {
+              "clause": "9.11.3.25",
+              "title": "EPS NAS security algorithms"
+            },
+            "title": "Emergency number list"
+          },
+          {
+            "after": "9.11.3.20",
+            "clause": "9.11.3.23A",
+            "heading_in_other_text": "9.11.3.20",
+            "other_next": {
+              "clause": "9.11.3.25",
+              "title": "EPS NAS security algorithms"
+            },
+            "title": "EPS bearer context status"
+          },
+          {
+            "after": "9.11.3.20",
+            "clause": "9.11.3.24",
+            "heading_in_other_text": "9.11.3.20",
+            "other_next": {
+              "clause": "9.11.3.25",
+              "title": "EPS NAS security algorithms"
+            },
+            "title": "EPS NAS message container"
+          },
+          {
+            "after": "9.11.3.57",
+            "clause": "9.11.3.58",
+            "heading_in_other_text": "9.11.3.57",
+            "other_next": {
+              "clause": "9.11.3.70",
+              "title": "Truncated 5G-S-TMSI configuration"
+            },
+            "title": "Void"
+          },
+          {
+            "after": "9.11.3.57",
+            "clause": "9.11.3.59",
+            "heading_in_other_text": "9.11.3.57",
+            "other_next": {
+              "clause": "9.11.3.70",
+              "title": "Truncated 5G-S-TMSI configuration"
+            },
+            "title": "Void"
+          },
+          {
+            "after": "9.11.3.57",
+            "clause": "9.11.3.60",
+            "heading_in_other_text": "9.11.3.57",
+            "other_next": {
+              "clause": "9.11.3.70",
+              "title": "Truncated 5G-S-TMSI configuration"
+            },
+            "title": "Void"
+          },
+          {
+            "after": "9.11.3.57",
+            "clause": "9.11.3.61",
+            "heading_in_other_text": "9.11.3.57",
+            "other_next": {
+              "clause": "9.11.3.70",
+              "title": "Truncated 5G-S-TMSI configuration"
+            },
+            "title": "Void"
+          },
+          {
+            "after": "9.11.3.57",
+            "clause": "9.11.3.62",
+            "heading_in_other_text": "9.11.3.57",
+            "other_next": {
+              "clause": "9.11.3.70",
+              "title": "Truncated 5G-S-TMSI configuration"
+            },
+            "title": "Void"
+          },
+          {
+            "after": "9.11.3.57",
+            "clause": "9.11.3.63",
+            "heading_in_other_text": "9.11.3.57",
+            "other_next": {
+              "clause": "9.11.3.70",
+              "title": "Truncated 5G-S-TMSI configuration"
+            },
+            "title": "Void"
+          },
+          {
+            "after": "9.11.3.57",
+            "clause": "9.11.3.64",
+            "heading_in_other_text": "9.11.3.57",
+            "other_next": {
+              "clause": "9.11.3.70",
+              "title": "Truncated 5G-S-TMSI configuration"
+            },
+            "title": "Void"
+          },
+          {
+            "after": "9.11.3.57",
+            "clause": "9.11.3.65",
+            "heading_in_other_text": "9.11.3.57",
+            "other_next": {
+              "clause": "9.11.3.70",
+              "title": "Truncated 5G-S-TMSI configuration"
+            },
+            "title": "Void"
+          },
+          {
+            "after": "9.11.3.57",
+            "clause": "9.11.3.66",
+            "heading_in_other_text": "9.11.3.57",
+            "other_next": {
+              "clause": "9.11.3.70",
+              "title": "Truncated 5G-S-TMSI configuration"
+            },
+            "title": "Void"
+          },
+          {
+            "after": "9.11.3.57",
+            "clause": "9.11.3.67",
+            "heading_in_other_text": "9.11.3.57",
+            "other_next": {
+              "clause": "9.11.3.70",
+              "title": "Truncated 5G-S-TMSI configuration"
+            },
+            "title": "Void"
+          },
+          {
+            "after": "9.11.3.57",
+            "clause": "9.11.3.68",
+            "heading_in_other_text": "9.11.3.57",
+            "other_next": {
+              "clause": "9.11.3.70",
+              "title": "Truncated 5G-S-TMSI configuration"
+            },
+            "title": "UE radio capability ID"
+          },
+          {
+            "after": "9.11.3.57",
+            "clause": "9.11.3.69",
+            "heading_in_other_text": "9.11.3.57",
+            "other_next": {
+              "clause": "9.11.3.70",
+              "title": "Truncated 5G-S-TMSI configuration"
+            },
+            "title": "UE radio capability ID deletion indication"
+          },
+          {
+            "after": "9.11.3.108",
+            "clause": "9.11.3.109",
+            "heading_in_other_text": null,
+            "other_next": {
+              "clause": "9.11.4",
+              "title": "5GS session management (5GSM) information elements"
+            },
+            "title": "Extended 5GMM cause"
+          },
+          {
+            "after": "9.11.4.5",
+            "clause": "9.11.4.6",
+            "heading_in_other_text": "9.11.4.5",
+            "other_next": {
+              "clause": "9.11.4.8",
+              "title": "Mapped EPS bearer contexts"
+            },
+            "title": "Extended protocol configuration options"
+          },
+          {
+            "after": "9.11.4.5",
+            "clause": "9.11.4.7",
+            "heading_in_other_text": "9.11.4.5",
+            "other_next": {
+              "clause": "9.11.4.8",
+              "title": "Mapped EPS bearer contexts"
+            },
+            "title": "Integrity protection maximum data rate"
+          },
+          {
+            "after": "9.11.4.34",
+            "clause": "9.11.4.35",
+            "heading_in_other_text": "9.11.4.34",
+            "other_next": {
+              "clause": "number-of-qfis-octet-4",
+              "title": "Number of QFIs (octet 4)"
+            },
+            "title": "Void"
+          },
+          {
+            "after": "9.11.4.34",
+            "clause": "9.11.4.36",
+            "heading_in_other_text": "9.11.4.34",
+            "other_next": {
+              "clause": "number-of-qfis-octet-4",
+              "title": "Number of QFIs (octet 4)"
+            },
+            "title": "N3QAI"
+          }
         ],
         "total": 53
       },
       "only_theirs": {
         "first": [
-          "3GPP",
-          "3rd",
-          "4.21",
-          "4.22",
-          "5.4.1.2.2.1",
-          "5.4.1.2.2.2",
-          "5.4.1.2.2.3",
-          "5.4.1.2.2.4",
-          "5.4.1.2.2.5",
-          "5.4.1.2.2.6",
-          "5.4.1.2.2.6A",
-          "5.4.1.2.2.6B",
-          "5.4.1.2.2.7",
-          "5.4.1.2.2.8",
-          "5.4.1.2.2.9",
-          "5.4.1.2.2.10",
-          "5.4.1.2.2.11",
-          "5.4.1.2.2.12",
-          "5.4.1.2.3.1",
-          "5.4.1.2.3A.1",
-          "5.4.1.2.3A.2",
-          "5.4.1.2.3B.1",
-          "5.4.1.2.3C.1",
-          "5.4.1.2.4.1",
-          "5.4.1.2.4.2",
-          "5.4.1.2.4.3",
-          "5.4.1.2.4.4",
-          "5.4.1.2.4.5",
-          "5.4.1.2.5.1",
-          "5.4.1.2.5.2",
-          "5G",
-          "8.2.27.1"
+          {
+            "after": "8.2.27",
+            "clause": "8.2.27.1",
+            "heading_in_other_text": null,
+            "other_next": {
+              "clause": "8.6.27.1",
+              "title": "Message definition"
+            },
+            "title": "Message definition"
+          }
         ],
-        "total": 32
+        "total": 1
       },
       "passes": false,
       "tables": {
@@ -457,6 +1668,9 @@
         },
         "theirs": {
           "first": [
+            "3gpp",
+            "3rd-generation-partnership-project-technical-specification-group-core-network-and-terminals-non-access-stratum-nas-protocol-for-5g-system-5gs-stage-3-release-18",
+            "5g-prose-layer-2-ue-to-ue-relay-5g-prose-i2u2u-relay-octet-9-bit-7",
             "5g-srvcc-from-ng-ran-to-utran-5gsrvcc-capability-octet-4-bit-1",
             "5g-tmsi-octet-7-to-10",
             "5g-tmsi-octet-11-to-14",
@@ -503,19 +1717,14 @@
             "bit~8",
             "bit~9",
             "bit~10",
-            "bit~11",
-            "c0-length-octet-19-bits-5-to-1",
-            "c0-octets-20-to-k",
-            "c-collision-of-ue-requested-pdu-session-release-procedure-and-network-requested-pdu-session-release-procedure"
+            "bit~11"
           ],
-          "total": 194
+          "total": 197
         }
       }
     }
   },
   "not_compared": {
-    "24.301@15.8.0": "no docx parse in nas_specs",
-    "24.301@16.9.0": "no docx parse in nas_specs",
     "24.301@17.12.0": "not in gsma_3gpp",
     "24.501@16.15.0": "not in gsma_3gpp",
     "24.501@17.18.1": "not in gsma_3gpp",

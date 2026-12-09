@@ -10,6 +10,7 @@ import hashlib
 import html
 import re
 import statistics
+from collections import Counter
 from pathlib import Path
 from typing import IO, Any
 
@@ -19,10 +20,15 @@ from docx.table import Table
 Clause = dict[str, Any]
 
 ANNEX = re.compile(r"^Annex\s+([A-Z]+)\b[\s:(]*(.*)$", re.DOTALL)
-NUMBERED = re.compile(r"^(?:\d+[A-Za-z]*|[A-Z])(?:\.\d+[A-Za-z]*)*$")
+# A clause number: digits or one capital (annex), then dot-separated parts such as 2A or 5B1.
+NUMBERED = re.compile(r"^(?:\d+|[A-Z])(?:\.\d+[A-Za-z0-9]*)*$")
+W = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
+HEADING_3GPP = re.compile(r"H\d")
+DEEP = re.compile(r"^\d+(?:\.\d+[A-Za-z0-9]*){5,}\s")  # used by audit only
 MD_HEADING = re.compile(r"^(#{1,6})\s+(.*?)\s*$")
 MD_SEPARATOR = re.compile(r"^\|?(\s*:?-+:?\s*\|)+\s*:?-*:?\s*$")
 MD_MARKUP = re.compile(r"<[^>]+>|\*\*|__|!\[[^\]]*\]\([^)]*\)")
+MD_RULE = re.compile(r"^-{3,}\s*")
 MD_ESCAPE = re.compile(r"\\([\\`*_{}\[\]()#+\-.!|<>])")
 
 
@@ -46,10 +52,30 @@ def _cells_line(cells: list[str]) -> str:
     return "| " + " | ".join(kept) + " |"
 
 
+# Paragraph children whose runs are visible text. python-docx's paragraph.text reads only
+# w:r and w:hyperlink, and so drops e.g. "APN" held in a w:smartTag in 24.301 headings.
+TEXT_CONTAINERS = {"hyperlink", "smartTag", "sdt", "sdtContent", "ins", "fldSimple", "customXml"}
+
+
+def _text(element: Any) -> str:
+    """Visible text of a paragraph (or container): its runs, including runs inside smart tags,
+    content controls, simple fields, hyperlinks and tracked insertions; deletions excluded."""
+    parts = []
+    for child in element:
+        tag = child.tag.removeprefix(W)
+        if tag == "r":
+            parts.append(child.text)
+        elif tag in TEXT_CONTAINERS:
+            parts.append(_text(child))
+    return "".join(parts)
+
+
+def _cell_text(cell: Any) -> str:
+    return " ".join("\n".join(_text(p._p) for p in cell.paragraphs).split())
+
+
 def _table_text(table: Table) -> str:
-    return "\n".join(
-        _cells_line([" ".join(cell.text.split()) for cell in row.cells]) for row in table.rows
-    )
+    return "\n".join(_cells_line([_cell_text(cell) for cell in row.cells]) for row in table.rows)
 
 
 def _path(number: str, titles: dict[str, str]) -> list[str]:
@@ -97,6 +123,11 @@ class _Builder:
         return self.clauses
 
 
+def _is_heading(style: str) -> bool:
+    """Word's ``Heading n`` styles and 3GPP's own ``Hn`` styles (``H6`` has no outline level)."""
+    return style.startswith("Heading") or HEADING_3GPP.fullmatch(style) is not None
+
+
 def parse(source: Path | IO[bytes], spec: str, version: str) -> list[Clause]:
     """Clauses of a ``.docx``: a heading is a paragraph whose style starts with ``Heading``."""
     out = _Builder(spec, version, "docx")
@@ -106,10 +137,11 @@ def parse(source: Path | IO[bytes], spec: str, version: str) -> list[Clause]:
             out.body(_table_text(block), table=True)
             continue
         style = block.style.name if block.style is not None else ""
-        if style.startswith("Heading") and block.text.strip():
-            out.heading(*_split_heading(block.text))
+        text = _text(block._p)
+        if _is_heading(style) and text.strip():
+            out.heading(*_split_heading(text))
         else:
-            out.body(block.text.strip())
+            out.body(text.strip())
     return out.done()
 
 
@@ -129,7 +161,7 @@ def _md_row(line: str) -> str | None:
 
 def _md_heading(text: str) -> tuple[str, str]:
     """(clause number, title): a leading clause number, else as for a ``.docx`` heading."""
-    text = " ".join(_md_text(text).split())
+    text = MD_RULE.sub("", " ".join(_md_text(text).split()))  # some headings start with "--- "
     number, _, title = text.partition(" ")
     return (number, title) if NUMBERED.match(number) else _split_heading(text)
 
@@ -165,6 +197,40 @@ def _norm(title: str) -> str:
 
 def _capped(values: set[str], cap: int) -> dict[str, Any]:
     return {"total": len(values), "first": sorted(values, key=_clause_key)[:cap]}
+
+
+def _placed(
+    numbers: set[str], side: list[Clause], other: list[Clause], matched: set[str], cap: int
+) -> dict[str, Any]:
+    """Unmatched clauses of ``side`` with where they would sit in ``other``: the matched clause
+    before them (``after``), the next clause ``other`` has there, and which clause of ``other``
+    holds the text "<number> <title>" in its body, if any (a heading read as body text)."""
+    order = [c["clause"] for c in side]
+    other_order = [c["clause"] for c in other]
+    rows = []
+    for number in sorted(numbers, key=_clause_key)[:cap]:
+        clause = side[order.index(number)]
+        before = [n for n in order[: order.index(number)] if n in matched]
+        after = before[-1] if before else None
+        start = other_order.index(after) if after else -1
+        stretch = other[max(start, 0) : start + 1] if after else []
+        for record in other[start + 1 :]:
+            if record["clause"] in matched:
+                break
+            stretch.append(record)
+        nxt = other[start + 1] if start + 1 < len(other) else None
+        needle = _norm(f"{number} {clause['title']}")
+        holder = next((r["clause"] for r in stretch if needle in _norm(r["text"])), None)
+        rows.append(
+            {
+                "clause": number,
+                "title": clause["title"],
+                "after": after,
+                "other_next": {"clause": nxt["clause"], "title": nxt["title"]} if nxt else None,
+                "heading_in_other_text": holder,
+            }
+        )
+    return {"total": len(numbers), "first": rows}
 
 
 def _distribution(values: list[float]) -> dict[str, float]:
@@ -217,8 +283,8 @@ def compare(
         "matched": len(matched),
         "matched_share_of_ours": round(len(matched) / max(len(numbered_mine), 1), 4),
         "matched_share_of_theirs": round(len(matched) / max(len(numbered_other), 1), 4),
-        "only_ours": _capped(numbered_mine - numbered_other, cap),
-        "only_theirs": _capped(numbered_other - numbered_mine, cap),
+        "only_ours": _placed(numbered_mine - numbered_other, ours, theirs, set(matched), cap),
+        "only_theirs": _placed(numbered_other - numbered_mine, theirs, ours, set(matched), cap),
         "title_mismatches": {"total": len(titles), "first": titles[:cap]},
         "length_ratio": {
             "band": list(band),
@@ -251,3 +317,44 @@ def sample(pairs: list[tuple[Clause, Clause]], size: int, chars: int) -> list[di
         }
         for a, b in chosen[:size]
     ]
+
+
+def _outline(paragraph: Any) -> int | None:
+    """Outline level of a paragraph: its own ``w:outlineLvl``, else its style chain's."""
+    levels = paragraph._p.xpath("./w:pPr/w:outlineLvl/@w:val")
+    style = paragraph.style
+    while not levels and style is not None:
+        levels = style.element.xpath("./w:pPr/w:outlineLvl/@w:val")
+        style = style.base_style
+    return int(levels[0]) if levels else None
+
+
+def audit(source: Path | IO[bytes]) -> dict[str, Any]:
+    """Facts about a ``.docx`` that bear on parsing: paragraph styles (with outline level),
+    styles of paragraphs that start with a clause number of depth 6 or more, and text that
+    ``parse`` leaves out (outside runs and ``TEXT_CONTAINERS``), by the element holding it."""
+    document = Document(str(source) if isinstance(source, Path) else source)
+    styles: Counter[str] = Counter()
+    deep: Counter[str] = Counter()
+    skipped: Counter[str] = Counter()
+    for paragraph in document.paragraphs:
+        full = "".join(t.text or "" for t in paragraph._p.iter(f"{W}t"))
+        if not full.strip():
+            continue
+        name = paragraph.style.name if paragraph.style is not None else ""
+        label = f"{name} (outline {_outline(paragraph)})"
+        styles[label] += 1
+        if DEEP.match(_text(paragraph._p)):
+            deep[label] += 1
+        for child in paragraph._p:
+            tag = child.tag.removeprefix(W)
+            if (
+                tag not in {"r", "pPr", *TEXT_CONTAINERS}
+                and next(child.iter(f"{W}t"), None) is not None
+            ):
+                skipped[f"{tag} in heading" if _is_heading(name) else tag] += 1
+    return {
+        "styles": dict(styles),
+        "deep_numbered_styles": dict(deep),
+        "skipped_text": dict(skipped),
+    }
