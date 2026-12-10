@@ -34,4 +34,17 @@ design:
     recorded hash, fails listing expected and observed hashes; `ir lock-hashes <source>`
     records the files of the last fetch, deliberately, as a reviewed diff. The first run of
     this branch is expected to fail on hashes, since none are recorded yet.
+corrections_to_the_instrument:
+  - id: T1
+    evidence: >-
+      First check_toc run 48455319892 (results at 75687a7) reported 7 documents, not 9:
+      24.301@15.8.0 and 16.9.0 (the mirror's .docx) give no contents entry, although their
+      audit shows 19 + 50 + ... "TOC n" paragraphs; their table of contents sits inside a
+      content control (w:sdt) and the reader took only direct children of the body. Its
+      "clause not in toc" exceptions (3 per 24.301 Rel-17/18 document, 24 to 26 per 24.501
+      Rel-17/18 document) are all headings in 3GPP's H6 style, which has no outline level.
+    change: >-
+      Contents entries are read from every paragraph outside tables, content controls
+      included. Clause locators record the heading style, and "clause not in toc" is split into
+      "clause not in toc" and "clause not in toc, style H6". Rule unchanged.
 outcome: pending

@@ -520,7 +520,9 @@ def cmd_check_toc(name: str) -> None:
             while n in contents:  # a repeated number gets ~2, like clause numbers
                 n, k = f"{e['number']}~{k}", k + 1
             contents[n] = e["title"]
-        ours = {c["clause"]: c["title"] for c in clauses if f"{c['spec']}@{c['version']}" == key}
+        mine = [c for c in clauses if f"{c['spec']}@{c['version']}" == key]
+        ours = {c["clause"]: c["title"] for c in mine}
+        style = {c["clause"]: c["locator"].get("style", "") for c in mine}
         numbered = [n for n in contents if specdoc.NUMBERED.match(n.split("~")[0])]
         depth = max((_toc_key(n.split("~")[0]) for n in numbered), default=0)
         scope = {n for n in ours if _toc_key(n.split("~")[0]) <= depth}
@@ -540,7 +542,12 @@ def cmd_check_toc(name: str) -> None:
             "title differs": [
                 f"{key}#{n}: toc {contents[n]!r} / clause {ours[n]!r}" for n in titles
             ],
-            "clause not in toc": [f"{key}#{n}: {ours[n]}" for n in absent],
+            "clause not in toc": [f"{key}#{n}: {ours[n]}" for n in absent if style[n] != "H6"],
+            # 3GPP's H6 style has no outline level, so a contents field built from outline
+            # levels leaves such headings out by construction.
+            "clause not in toc, style H6": [
+                f"{key}#{n}: {ours[n]}" for n in absent if style[n] == "H6"
+            ],
         }
         matched = len(set(contents) & set(ours)) - len(titles)
         report["documents"][key] = {

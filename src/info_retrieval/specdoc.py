@@ -208,9 +208,11 @@ def parse(source: Path | IO[bytes], spec: str, version: str, file: str = "") -> 
             continue
         if (found := tables.caption(text)) and found[0] == "table":
             unbound.append({"label": found[1], "block": i, "clause": clause})
-        style = Paragraph(block, document._body).style
-        if _is_heading(style.name if style is not None else "") and text.strip():
-            out.heading(*_split_heading(text), {"block": i, "bookmarks": _bookmarks(block)})
+        found_style = Paragraph(block, document._body).style
+        style = found_style.name if found_style is not None else ""
+        if _is_heading(style) and text.strip():
+            locator = {"block": i, "bookmarks": _bookmarks(block), "style": style}
+            out.heading(*_split_heading(text), locator)
         else:
             out.body(text.strip())
     return Parsed(out.done(len(blocks) - 1), records, unbound)
@@ -223,12 +225,14 @@ def table_elements(source: Path | IO[bytes]) -> list[Any]:
 
 
 def toc(source: IO[bytes], spec: str, version: str) -> list[dict[str, Any]]:
-    """Entries of the document's own table of contents: body paragraphs (not table cells) in a
+    """Entries of the document's own table of contents: paragraphs outside tables in a
     ``toc n`` / ``TOC n`` style, as ``level``, ``number``, ``title`` (numbered like headings;
     the trailing page number dropped)."""
     document = Document(source)
     found = []
-    for block in document.element.body.iterchildren(f"{W}p"):
+    for block in document.element.body.iter(f"{W}p"):  # also inside a content control (sdt)
+        if next(block.iterancestors(f"{W}tc"), None) is not None:
+            continue
         style = Paragraph(block, document._body).style
         name = (style.name if style is not None else "").lower()
         if not re.fullmatch(r"toc \d", name) or not _text(block).strip():

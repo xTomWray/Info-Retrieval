@@ -698,7 +698,12 @@ def test_tables_are_structured_bound_addressed_and_located(tmp_path: Path) -> No
         {"label": "9.9.3.99", "block": 6, "clause": f"{prefix}9.9.3.13"}
     ]
     clause = parsed.clauses[0]
-    assert clause["locator"] == {"block": 0, "bookmarks": [], "blocks": [0, 9]}
+    assert clause["locator"] == {
+        "block": 0,
+        "bookmarks": [],
+        "blocks": [0, 9],
+        "style": "Heading 4",
+    }
     assert clause["table_ids"] == list(records) and clause["tables"] == 3
     assert "Figure 9.9.3.13.1: EPS" not in clause["text"].replace(
         "Figure 9.9.3.13.1: EPS update result IE\noctet", ""
