@@ -19,7 +19,7 @@ from prettyview.common import (
     text_width,
 )
 from prettyview.diagram import Diagram, Edge, Node, Pin, Row, _all_nodes
-from prettyview.layout import _layout_action, _layout_container, _measure, _place_layers
+from prettyview.layout import _layout_action, _layout_container, _measure, _offset, _place_layers
 from prettyview.model import COMPARTMENTS, Model
 from prettyview.routing import place_labels, route
 from prettyview.style import Style, style_of
@@ -117,6 +117,8 @@ TITLES = {
 
 
 def build(model: Model, view: Element, config: dict[str, Any]) -> Diagram:
+    own = config.get("views", {}).get(model.name(view), {})  # settings for this view only
+    config = {**config, **own}
     kind = model.view_kind(view)
     exposed = model.exposed(view)
     title = f"{TITLES[kind]}  {model.name(view)}"
@@ -171,6 +173,12 @@ def _general(
                         edges.append(Edge("composition", node, target, model.name(m), m))
                         pairs.append((index, nodes.index(target)))
         node.compartments = _compartments(groups, "general", config)
+        for r in model.relationships(node.element):  # specialization: a def's general defs
+            if r["@type"] == "Subclassification":
+                general = by_id.get((r.get("superclassifier") or {}).get("@id", ""))
+                if general is not None and general is not node:
+                    edges.append(Edge("specialization", node, general, "", r))
+                    pairs.append((index, nodes.index(general)))
         if not node.definition:
             for t in model.types(node.element):
                 target = by_id.get(t.get("@id"))
@@ -199,6 +207,9 @@ def _end_path(model: Model, end: Element) -> list[Element]:
 def _interconnection(
     model: Model, view: Element, exposed: list[Element], config: dict[str, Any]
 ) -> Diagram:
+    """One part def as a frame around its parts; or, when the view exposes part usages and no
+    part def, each of those usages as a root of its own, placed as one diagram."""
+    ids = {e["@id"] for e in exposed}
     roots = [e for e in exposed if e["@type"] == "PartDefinition"]
     roots = [
         r
@@ -207,21 +218,64 @@ def _interconnection(
             model.get(t) is r for e in roots for m in model.members(e) for t in model.types(m)
         )
     ] or roots[:1]
-    frame, edges = _frame_of_parts(model, roots[0], config)
-    return Diagram(view, "interconnection", "", [frame], edges, width=frame.w, height=frame.h)
+    if roots:
+        frame, edges = _frame_of_parts(model, roots[0], config)
+        return Diagram(view, "interconnection", "", [frame], edges, width=frame.w, height=frame.h)
+    usages = [
+        e for e in exposed if e["@type"] == "PartUsage" and e.get("owner", {}).get("@id") not in ids
+    ]
+    if not usages:
+        raise PrettyViewError(
+            f"view {model.name(view)}: an interconnection view must expose a part def or parts"
+        )
+    holder = Node(view, "", [], False, Style())
+    owners = []
+    for u in usages:
+        owner = model.get(u.get("owner"))
+        if owner is not None and owner not in owners:
+            owners.append(owner)
+    edges = _grow_parts(model, holder, usages, owners, config)
+    _layout_container(holder, edges, float(config.get("max_width", PRESETS["double"])) - 2 * MARGIN)
+    tops = list(holder.children)
+    x0 = min(n.x for n in tops)
+    y0 = min(n.y for n in tops)
+    for n in tops:
+        n.parent = None
+        _offset(n, -x0, -y0)
+    width = max(n.x + n.w for n in tops)
+    height = max(n.y + n.h for n in tops)
+    return Diagram(view, "interconnection", "", tops, edges, width=width, height=height)
 
 
-def _parts(model: Model, e: Element) -> list[Element]:
-    return [m for m in model.members(e) if m["@type"] in ("PartUsage", "PortUsage")]
+def _parts(model: Model, e: Element, items: bool = False) -> list[Element]:
+    kinds = ("PartUsage", "PortUsage", "ItemUsage") if items else ("PartUsage", "PortUsage")
+    return [m for m in model.members(e) if m["@type"] in kinds]
 
 
 def _frame_of_parts(model: Model, root: Element, config: dict[str, Any]) -> tuple[Node, list[Edge]]:
     frame = _node(model, root, config)
     frame.frame = True
+    edges = _grow_parts(
+        model, frame, _parts(model, root, bool(config.get("show_items"))), [root], config
+    )
+    _layout_container(frame, edges, float(config.get("max_width", PRESETS["double"])) - 2 * MARGIN)
+    return frame, edges
+
+
+def _grow_parts(
+    model: Model,
+    holder: Node,
+    tops: list[Element],
+    owners: list[Element],
+    config: dict[str, Any],
+) -> list[Edge]:
+    """The parts (and, with show_items, the items) below each of tops, nested as their
+    definitions nest them; and the connections the owners declare between drawn parts."""
+    items = bool(config.get("show_items"))
     usage_nodes: dict[tuple[str, ...], Node] = {}
 
-    def grow(parent: Node, owner: Element, path: tuple[str, ...], depth: int) -> None:
-        for m in _parts(model, owner):
+    def grow(parent: Node, members: list[Element], path: tuple[str, ...], depth: int) -> None:
+        for m in members:
             node = _node(model, m, config)
             node.compartments = _compartments(
                 _own_rows(model, m, config), "interconnection", config
@@ -230,29 +284,30 @@ def _frame_of_parts(model: Model, root: Element, config: dict[str, Any]) -> tupl
             parent.children.append(node)
             key = (*path, m["@id"])
             usage_nodes[key] = node
-            typed = [model.get(t) for t in model.types(m)]
-            inner = [t for t in typed if t is not None and _parts(model, t)]
-            if depth < 4 and (inner or _parts(model, m)):
-                grow(node, inner[0] if inner else m, key, depth + 1)
+            if m["@type"] != "ItemUsage":  # an item is drawn as a leaf
+                typed = [model.get(t) for t in model.types(m)]
+                inner = [t for t in typed if t is not None and _parts(model, t, items)]
+                below = _parts(model, inner[0] if inner else m, items)
+                if depth < 4 and below:
+                    grow(node, below, key, depth + 1)
             if not node.children:
                 _measure(node)
 
-    grow(frame, root, (), 0)
+    grow(holder, tops, (), 0)
     edges: list[Edge] = []
-    for c in model.members(root):
-        if c["@type"] in (
-            "ConnectionUsage",
-            "InterfaceUsage",
-            "FlowUsage",
-            "BindingConnectorAsUsage",
-        ):
-            ends = [model.get(x) for x in c.get("connectorEnd", [])]
-            nodes = [_resolve(usage_nodes, model, e) for e in ends if e is not None]
-            if len(nodes) == 2 and nodes[0] and nodes[1]:
-                label = model.name(c)
-                edges.append(Edge("connection", nodes[0], nodes[1], label, c))
-    _layout_container(frame, edges, float(config.get("max_width", PRESETS["double"])) - 2 * MARGIN)
-    return frame, edges
+    for owner in owners:
+        for c in model.members(owner):
+            if c["@type"] in (
+                "ConnectionUsage",
+                "InterfaceUsage",
+                "FlowUsage",
+                "BindingConnectorAsUsage",
+            ):
+                ends = [model.get(x) for x in c.get("connectorEnd", [])]
+                nodes = [_resolve(usage_nodes, model, e) for e in ends if e is not None]
+                if len(nodes) == 2 and nodes[0] and nodes[1]:
+                    edges.append(Edge("connection", nodes[0], nodes[1], model.name(c), c))
+    return edges
 
 
 def _resolve(usage_nodes: dict[tuple[str, ...], Node], model: Model, end: Element) -> Node | None:
@@ -269,76 +324,137 @@ def _resolve(usage_nodes: dict[tuple[str, ...], Node], model: Model, end: Elemen
     return best[1] if best else None
 
 
+ACTIONS = ("ActionUsage", "PerformActionUsage")
+CONTROL = {"DecisionNode": "decision", "MergeNode": "merge", "ForkNode": "fork", "JoinNode": "join"}
+
+
 def _action(model: Model, view: Element, exposed: list[Element], config: dict[str, Any]) -> Diagram:
+    """The exposed action def as a frame with its parameters as pins; its actions, control
+    nodes (start, done, decide, merge, fork, join) and, where the view exposes them, the actions
+    nested in an action, drawn inside it. Flows, bindings, successions and guarded successions
+    (transitions) are drawn at every level."""
     defs = [e for e in exposed if e["@type"] == "ActionDefinition"]
     if not defs:
         raise PrettyViewError(
             f"view {model.name(view)}: an action flow view must expose an action def"
         )
     root = defs[0]
+    shown = {e["@id"] for e in exposed}
     frame = _node(model, root, config)
     frame.frame = True
     pins: dict[tuple[str, str], Pin] = {}
     for p in _params(model, root):
-        pin = Pin(
-            frame,
-            model.name(p),
-            str(p.get("direction")),
-            _param_label(model, p),
-            "left" if p.get("direction") == "in" else "right",
-            frame=True,
-        )
+        side = "left" if p.get("direction") == "in" else "right"
+        pin = Pin(frame, model.name(p), str(p.get("direction")), _param_label(model, p), side)
+        pin.frame = True
         frame.pins.append(pin)
         pins[(root["@id"], pin.name)] = pin
-    actions = [
-        m for m in model.members(root) if m["@type"] in ("ActionUsage", "PerformActionUsage")
-    ]
-    for a in actions:
-        node = _node(model, a, config)
-        node.compartments = _compartments(_own_rows(model, a, config), "action", config)
-        node.parent = frame
-        frame.children.append(node)
-        typed = [model.get(t) for t in model.types(a)]
-        for p in _params(model, typed[0]) if typed and typed[0] else []:
-            pin = Pin(
-                node,
-                model.name(p),
-                str(p.get("direction")),
-                model.name(p),
-                "left" if p.get("direction") == "in" else "right",
-            )
-            node.pins.append(pin)
-            pins[(a["@id"], pin.name)] = pin
-        _measure(node)
-        node.w += (
-            max([text_width(p.label, SMALL) for p in node.pins] or [0]) * 0
-        )  # labels sit outside
+    nodes: dict[str, Node] = {}
     edges: list[Edge] = []
-    by_id = {n.element["@id"]: n for n in frame.children}
-    for m in model.members(root):
-        ends = [model.get(x) for x in m.get("connectorEnd", [])]
-        if m["@type"] == "FlowUsage":
-            fa, fb = (_flow_end(model, e, pins) for e in ends)
-            item = (
-                model.type_label(model.get(m.get("sourceOutputFeature")) or {})
-                if m.get("sourceOutputFeature")
-                else ""
-            )
-            if fa and fb:
-                edges.append(Edge("flow", fa, fb, item, m))
-        elif m["@type"] == "BindingConnectorAsUsage":
-            ba, bb = (_bind_end(model, e, pins, root) for e in ends)
-            if ba and bb:
-                if ba.frame and ba.direction == "out" or (not ba.frame and ba.direction == "in"):
-                    ba, bb = bb, ba
-                edges.append(Edge("binding", ba, bb, "", m))
-        elif m["@type"] == "SuccessionAsUsage":
-            a2 = by_id.get((m.get("sourceFeature") or {}).get("@id", ""))
-            b2 = by_id.get(((m.get("targetFeature") or [{}])[0]).get("@id", ""))
-            if a2 and b2:
-                edges.append(Edge("succession", a2, b2, "", m))
-    _layout_action(frame, edges)
+
+    def fill(container: Node, owner: Element) -> None:
+        for m in model.members(owner):
+            if m["@type"] in ACTIONS:
+                node = _node(model, m, config)
+                node.compartments = _compartments(_own_rows(model, m, config), "action", config)
+                node.parent = container
+                container.children.append(node)
+                nodes[m["@id"]] = node
+                typed = [model.get(t) for t in model.types(m)]
+                params = _params(model, m)
+                names = {model.name(p) for p in params}
+                if typed and typed[0] is not None:
+                    params += [p for p in _params(model, typed[0]) if model.name(p) not in names]
+                for p in params:
+                    side = "left" if p.get("direction") == "in" else "right"
+                    pin = Pin(node, model.name(p), str(p.get("direction")), model.name(p), side)
+                    node.pins.append(pin)
+                    pins[(m["@id"], pin.name)] = pin
+                inner = [
+                    x
+                    for x in model.members(m)
+                    if (x["@type"] in ACTIONS or x["@type"] in CONTROL) and x["@id"] in shown
+                ]
+                if inner:
+                    fill(node, m)
+                else:
+                    _measure(node)
+            elif m["@type"] in CONTROL:
+                nodes[m["@id"]] = _control(container, m, CONTROL[m["@type"]])
+        for m in model.members(owner):
+            _connect(model, m, owner, container, nodes, pins, edges)
+
+    fill(frame, root)
+    _layout_action(
+        frame, edges, max_width=float(config.get("max_width", PRESETS["double"])) - 2 * MARGIN
+    )
     return Diagram(view, "action", "", [frame], edges, width=frame.w, height=frame.h)
+
+
+def _control(container: Node, element: Element, shape: str) -> Node:
+    node = Node(element, "", [], False, Style(), shape=shape)
+    node.parent = container
+    container.children.append(node)
+    _measure(node)
+    return node
+
+
+def _connect(
+    model: Model,
+    m: Element,
+    owner: Element,
+    container: Node,
+    nodes: dict[str, Node],
+    pins: dict[tuple[str, str], Pin],
+    edges: list[Edge],
+) -> None:
+    """The edge an owned flow, binding, succession or transition draws, if its ends are drawn."""
+    ends = [model.get(x) for x in m.get("connectorEnd", [])]
+
+    def step(ref: Any) -> Node | None:
+        """A drawn action or control node; ``start`` and ``done`` of the owner are made when
+        first used."""
+        if isinstance(ref, list):
+            ref = ref[0] if ref else None
+        key = ref.get("@id") if isinstance(ref, dict) else None
+        if key in nodes:
+            return nodes[key]
+        name = model.library_name(ref) if key else ""
+        for shape in ("start", "done"):
+            if name == f"Actions::Action::{shape}":
+                own = f"{owner['@id']}::{shape}"
+                if own not in nodes:
+                    synthetic = {"@id": own, "@type": shape.capitalize() + "Node", "owner": owner}
+                    nodes[own] = _control(container, synthetic, shape)
+                return nodes[own]
+        return None
+
+    if m["@type"] == "FlowUsage":
+        fa, fb = (_flow_end(model, e, pins) for e in ends)
+        source = model.get(m.get("sourceOutputFeature"))
+        item = model.type_label(source) if source else ""
+        if fa and fb:
+            edges.append(Edge("flow", fa, fb, item, m))
+    elif m["@type"] == "BindingConnectorAsUsage":
+        ba, bb = (_bind_end(model, e, pins, owner) for e in ends)
+        if ba and bb:
+            if (ba.frame and ba.direction == "out") or (not ba.frame and ba.direction == "in"):
+                ba, bb = bb, ba
+            edges.append(Edge("binding", ba, bb, "", m))
+    elif m["@type"] == "SuccessionAsUsage":
+        a, b = step(m.get("sourceFeature")), step(m.get("targetFeature"))
+        if a and b:
+            edges.append(Edge("succession", a, b, "", m))
+    elif m["@type"] == "TransitionUsage":
+        a, b = step(m.get("source")), step(m.get("target"))
+        if m.get("sysx:isElse"):
+            label = "[else]"
+        elif m.get("guardExpression"):
+            label = f"[{model.expression_text(model.get(m['guardExpression'][0]))}]"
+        else:
+            label = ""
+        if a and b:
+            edges.append(Edge("succession", a, b, label, m))
 
 
 def _params(model: Model, definition: Element) -> list[Element]:
@@ -357,7 +473,7 @@ def _flow_end(model: Model, end: Element | None, pins: dict[tuple[str, str], Pin
     feature = next((model.get(f) for f in end.get("ownedFeature", [])), None)
     if not owner or feature is None:
         return None
-    return pins.get((owner[0]["@id"], model.name(feature)))
+    return pins.get((owner[-1]["@id"], model.name(feature)))
 
 
 def _bind_end(
@@ -366,9 +482,9 @@ def _bind_end(
     if end is None:
         return None
     path = _end_path(model, end)
-    if len(path) == 2:
-        return pins.get((path[0]["@id"], model.name(path[1])))
-    if len(path) == 1:
+    if len(path) >= 2:  # a parameter of an action, nested as deep as the chain goes
+        return pins.get((path[-2]["@id"], model.name(path[-1])))
+    if len(path) == 1:  # a parameter of the owner itself
         return pins.get((root["@id"], model.name(path[0])))
     return None
 
@@ -405,6 +521,8 @@ def _order_by_routes(diagram: Diagram) -> None:
             node.pins = [*order, *rest] if side == "left" else [*rest, *order]
 
     start = [options[0] for _, _, options in sides]
+    if math.prod(len(o) for _, _, o in sides) > 16 or any(c.children for c in frame.children):
+        return  # too many to route each; the barycentre order stands
     if math.prod(len(o) for _, _, o in sides) <= 64:
         combos = [list(c) for c in itertools.product(*(o for _, _, o in sides))]
     else:

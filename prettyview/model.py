@@ -162,6 +162,52 @@ class Model:
                     return self._is_string(self.get(r.get("value")), depth + 1)
         return False
 
+    def expression_text(self, e: Element | None, depth: int = 0) -> str:
+        """An expression as SysML text: literals, feature references and chains, and operator
+        expressions (unary and binary, nested ones in parentheses). Anything else is refused
+        rather than drawn wrongly."""
+        if e is None or depth > 12:
+            raise PrettyViewError("an expression PrettyView cannot read")
+        kind = e["@type"]
+        if kind == "LiteralString":
+            return '"' + str(e.get("value", "")) + '"'
+        if kind == "LiteralBoolean":
+            return "true" if e.get("value") else "false"
+        if kind == "LiteralInfinity":
+            return "*"
+        if kind.startswith("Literal"):
+            return str(e.get("value"))
+        if kind == "FeatureReferenceExpression":
+            return self.ref_name(e.get("referent"))
+        if kind == "FeatureChainExpression":
+            parts = [self.expression_text(v, depth + 1) for v in self._operand_values(e)]
+            target = self.ref_name(e.get("targetFeature")) if e.get("targetFeature") else ""
+            return ".".join([*parts, target] if target else parts)
+        if kind == "OperatorExpression":
+            operator = str(e.get("operator"))
+            values = self._operand_values(e)
+            mine = _precedence(operator, len(values))
+            args = []
+            for v in values:
+                text = self.expression_text(v, depth + 1)
+                if v and v["@type"] == "OperatorExpression":
+                    theirs = _precedence(str(v.get("operator")), len(self._operand_values(v)))
+                    if theirs < mine or (theirs == mine and v.get("operator") != operator):
+                        text = f"({text})"
+                args.append(text)
+            if len(args) == 1:
+                return f"{operator} {args[0]}" if operator.isalpha() else f"{operator}{args[0]}"
+            return f" {operator} ".join(args)
+        raise PrettyViewError(f"expressions of kind {kind} are not supported in labels")
+
+    def _operand_values(self, expression: Element) -> list[Element | None]:
+        return [
+            self.get(r.get("value"))
+            for f in self._operands(expression)
+            for r in self.relationships(f)
+            if r["@type"] == "FeatureValue"
+        ]
+
     def value_of(self, feature: Element) -> Any:
         for r in self.relationships(feature):
             if r["@type"] == "FeatureValue":
@@ -282,3 +328,27 @@ class Model:
             f"filter operator {operator!r} is not supported; "
             "PrettyView evaluates @, and, or, not, xor"
         )
+
+
+_BINARY = [  # SysML v2 operator precedence, lowest first
+    ("??",),
+    ("implies",),
+    ("or", "|"),
+    ("xor",),
+    ("and", "&"),
+    ("==", "!=", "===", "!=="),
+    ("<", ">", "<=", ">="),
+    ("..",),
+    ("+", "-"),
+    ("*", "/", "%"),
+    ("^", "**"),
+]
+
+
+def _precedence(operator: str, arity: int) -> float:
+    if arity == 1:
+        return 4.5 if operator == "not" else len(_BINARY)  # `not` binds tighter than `and`
+    for level, operators in enumerate(_BINARY):
+        if operator in operators:
+            return level
+    return len(_BINARY)

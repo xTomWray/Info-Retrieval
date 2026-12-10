@@ -48,5 +48,10 @@
       },
       "legend": "marked and «low»: level low"
     }
-  ]
+  ],
+  "views": {
+    "kitchen": {
+      "show_items": true
+    }
+  }
 }

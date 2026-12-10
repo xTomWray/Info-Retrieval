@@ -154,7 +154,16 @@ def _route(diagram: Diagram, order_by: str) -> None:
         return _simplify(best[1]), None, None
 
     def settle(k: int, result: tuple[list[Point], Point | None, int | None]) -> None:
-        edges[k].points, meet, trunk = result
+        points, meet, trunk = result
+        snapped: list[Point] = []
+        for x, y in points:  # rounded, and level with the previous point when within 0.001
+            x, y = round(x, 4), round(y, 4)
+            if snapped:
+                px, py = snapped[-1]
+                x = px if abs(x - px) < 1e-3 else x
+                y = py if abs(y - py) < 1e-3 else y
+            snapped.append((x, y))
+        edges[k].points = snapped
         junction.pop(k, None)
         onto.pop(k, None)
         if meet is not None and trunk is not None:
@@ -267,14 +276,37 @@ def _facing(a: Node, b: Node, vertical_only: bool) -> list[tuple[str, str]]:
     return [horizontal, vertical] if gx >= gy else [vertical, horizontal]
 
 
+def _backwards(a: Node, b: Node) -> bool:
+    """A succession back to an earlier step: its target lies wholly above or wholly to the
+    left of its source."""
+    la, lb = _lifted(a, b)
+    return lb.y + lb.h <= la.y or (lb.x + lb.w <= la.x and not lb.y >= la.y + la.h)
+
+
 def _side_range(node: Node, side: str) -> tuple[float, float]:
     x0, y0, x1, y1 = node.rect()
+    if node.shape:  # a control node: lines meet its tip, or spread along a fork's bar
+        cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
+        bar = node.shape in ("fork", "join")
+        if side in ("left", "right"):
+            return (y0 + 3, y1 - 3) if bar and node.h > node.w else (cy, cy)
+        return (x0 + 3, x1 - 3) if bar and node.w > node.h else (cx, cx)
     if side in ("left", "right"):
         if node.pins:  # an action's pins are below its header: other lines meet it above them
             return y0 + 6, y0 + node.header - 4
         if node.children:
             return y0 + node.header + 2, y1 - 6
         return y0 + 6, y1 - 6
+    across = [p for p in node.pins if p.side == side]
+    if across:  # pins on this side (a top-down layout): other lines meet the other end
+        if side in node.pins_right:
+            hi = min(
+                [min(_pin_label_rect(p)[0], p.x - PIN) for p in across] + [x0 + 0.4 * (x1 - x0)]
+            )
+            hi -= 6
+            return (x0 + 6, hi) if hi > x0 + 6 else (x0 + 6, x0 + 6)
+        lo = max([_pin_label_rect(p)[2] for p in across] + [x0 + 0.6 * (x1 - x0)]) + 6
+        return (lo, x1 - 6) if lo < x1 - 6 else (x1 - 6, x1 - 6)
     if side == "top" and node.children:
         return _header_rect(node)[2] + 8, x1 - 6
     return x0 + 6, x1 - 6
@@ -291,8 +323,21 @@ def _ports(diagram: Diagram) -> list[list[tuple[tuple[Point, Point], tuple[Point
         a, b = _anchor(edge.source), _anchor(edge.target)
         if a in b.ancestors() or b in a.ancestors():
             choices[k] = [("right", "right")]
+        elif edge.kind == "succession" and _backwards(a, b):
+            la, lb = _lifted(a, b)
+            up = lb.y + lb.h <= la.y  # a loop upwards goes round the right; leftwards, below
+            choices[k] = (
+                [("right", "right"), ("left", "left")]
+                if up
+                else [
+                    ("bottom", "bottom"),
+                    ("top", "top"),
+                ]
+            )
         else:
             choices[k] = _facing(a, b, diagram.kind == "general")
+    _relieve(edges, choices)
+    _fan_tips(edges, choices)
     slots: dict[tuple[int, str], list[tuple[float, int, str]]] = {}
     for k, pair in choices.items():
         edge = edges[k]
@@ -308,13 +353,20 @@ def _ports(diagram: Diagram) -> list[list[tuple[tuple[Point, Point], tuple[Point
     position: dict[tuple[int, str], float] = {}
     nodes = {id(n): n for n in _all_nodes(diagram)}
     for (node_id, side), group in slots.items():
-        lo, hi = _side_range(nodes[node_id], side)
-        for (k, which), value in _spread(sorted(group), lo, hi).items():
+        node = nodes[node_id]
+        lo, hi = _side_range(node, side)
+        spacing = SPACING
+        labelled = sum(1 for _, k, _ in group if edges[k].label)
+        if side in ("left", "right") and labelled > 1:  # a label must fit between the lines
+            spacing = SMALL * 1.25 + 2 * LABEL_GAP + 1.75
+            if not node.shape and not node.pins and not node.children:
+                lo, hi = min(lo, node.y + 3), max(hi, node.y + node.h - 3)
+        for (k, which), value in _spread(sorted(group), lo, hi, spacing).items():
             position[(k, which)] = value
     out: list[list[tuple[tuple[Point, Point], tuple[Point, Point]]]] = []
     for k, edge in enumerate(edges):
         if k not in choices:
-            out.append([(_pin_port(edge.source), _pin_port(edge.target))])
+            out.append([(_pin_port(edge.source, edge.target), _pin_port(edge.target, edge.source))])
             continue
         options = []
         for index, (ss, ts) in enumerate(choices[k]):
@@ -324,13 +376,75 @@ def _ports(diagram: Diagram) -> list[list[tuple[tuple[Point, Point], tuple[Point
                 ("t", edge.target, edge.source, ts),
             ):
                 if isinstance(end, Pin):
-                    ends.append(_pin_port(end))
+                    ends.append(_pin_port(end, other))
                     continue
                 at = position[(k, which)] if index == 0 else _wanted(end, _anchor(other), side)
                 ends.append(_side_port(end, side, at))
             options.append((ends[0], ends[1]))
         out.append(options)
     return out
+
+
+def _fan_tips(edges: list[Edge], choices: dict[int, list[tuple[str, str]]]) -> None:
+    """Lines that would share one tip of a decision, merge, fork or join spread over its tips:
+    the one most directly across keeps it, the others take the side tips facing their ends."""
+    tips: dict[tuple[int, str, int], list[int]] = {}
+    for k, pair in choices.items():
+        for which, end in ((0, edges[k].source), (1, edges[k].target)):
+            if isinstance(end, Node) and end.shape in ("decision", "merge"):
+                tips.setdefault((id(end), pair[0][which], which), []).append(k)
+    for (_, side, which), ks in tips.items():
+        if len(ks) < 2:
+            continue
+        node = edges[ks[0]].source if which == 0 else edges[ks[0]].target
+        assert isinstance(node, Node)
+        along = 0 if side in ("top", "bottom") else 1
+        centre = (node.x + node.w / 2, node.y + node.h / 2)[along]
+
+        def offset(k: int, which: int = which, along: int = along, centre: float = centre) -> float:
+            other = _anchor(edges[k].target if which == 0 else edges[k].source)
+            o = (other.x + other.w / 2, other.y + other.h / 2)[along]
+            return o - centre
+
+        keep = min(ks, key=lambda k: (abs(offset(k)), k))
+        for k in ks:
+            if k == keep:
+                continue
+            if along == 0:
+                turn = "right" if offset(k) > 0 else "left"
+            else:
+                turn = "bottom" if offset(k) > 0 else "top"
+            first = choices[k][0]
+            new = (turn, first[1]) if which == 0 else (first[0], turn)
+            choices[k] = [new, *choices[k]]
+
+
+def _relieve(edges: list[Edge], choices: dict[int, list[tuple[str, str]]]) -> None:
+    """A side of a box with more labelled lines than fit on it gives some up: the edges whose
+    other end lies most nearly across from another side take their next best pair of sides."""
+    pitch = SMALL * 1.25 + 2 * LABEL_GAP + 1.75
+    for _ in range(len(edges)):
+        load: dict[tuple[int, str], list[int]] = {}
+        for k, pair in choices.items():
+            for end, side in ((edges[k].source, pair[0][0]), (edges[k].target, pair[0][1])):
+                if not isinstance(end, Pin):
+                    load.setdefault((id(end), side), []).append(k)
+        nodes = {id(_anchor(e)): _anchor(e) for edge in edges for e in (edge.source, edge.target)}
+        moved = False
+        for (node_id, side), ks in sorted(load.items(), key=lambda item: (item[0][1], item[1])):
+            node = nodes[node_id]
+            if node.shape:  # a control node's lines meet at its tip by design
+                continue
+            room = node.h if side in ("left", "right") else node.w
+            labelled = [k for k in ks if edges[k].label and len(choices[k]) > 1]
+            if (len(labelled) - 1) * pitch <= room - 6 or not labelled:
+                continue
+            k = labelled[-1]  # the last declared gives way
+            choices[k] = choices[k][1:] + choices[k][:1]
+            moved = True
+            break
+        if not moved:
+            return
 
 
 def _wanted(node: Node, other: Node, side: str) -> float:
@@ -348,9 +462,9 @@ OPPOSITE = {"left": "right", "right": "left", "top": "bottom", "bottom": "top"}
 
 
 def _spread(
-    group: list[tuple[float, int, str]], lo: float, hi: float
+    group: list[tuple[float, int, str]], lo: float, hi: float, spacing: float = SPACING
 ) -> dict[tuple[int, str], float]:
-    """Positions along a side: lines wanting the same place are centred on it, SPACING apart;
+    """Positions along a side: lines wanting the same place are centred on it, spacing apart;
     clusters are then pushed apart and kept within the side."""
     clusters: list[list[tuple[float, int, str]]] = []
     for item in group:
@@ -361,12 +475,15 @@ def _spread(
     places: list[float] = []
     keys: list[tuple[int, str]] = []
     for cluster in clusters:
-        start = cluster[0][0] - SPACING * (len(cluster) - 1) / 2
+        start = cluster[0][0] - spacing * (len(cluster) - 1) / 2
         for m, (_, k, which) in enumerate(cluster):
-            places.append(start + SPACING * m)
+            places.append(start + spacing * m)
             keys.append((k, which))
+    step = spacing if len(places) < 2 else min(spacing, (hi - lo) / (len(places) - 1))
+    if step < spacing:  # no room on this side (a control node's tip): lines meet, evenly
+        return {key: lo + step * m for m, key in enumerate(keys)}
     for m in range(1, len(places)):
-        places[m] = max(places[m], places[m - 1] + SPACING)
+        places[m] = max(places[m], places[m - 1] + spacing)
     if places and places[-1] > hi:
         shift = places[-1] - hi
         places = [p - shift for p in places]
@@ -386,10 +503,14 @@ def _side_port(node: Node, side: str, at: float) -> tuple[Point, Point]:
     return ((at, y0 if side == "top" else y1), DIRS[side])
 
 
-def _pin_port(end: Node | Pin) -> tuple[Point, Point]:
+def _pin_port(end: Node | Pin, other: Node | Pin | None = None) -> tuple[Point, Point]:
     if isinstance(end, Pin):
         outward = end.side == "right"
-        if end.frame:
+        inside = end.frame or (other is not None and end.owner in _anchor(other).ancestors())
+        if end.side in ("top", "bottom"):
+            down = (end.side == "bottom") != inside
+            return ((end.x, end.y), DIRS["bottom" if down else "top"])
+        if end.frame or inside:  # a line from within the box leaves the pin inwards
             outward = not outward
         return ((end.x, end.y), DIRS["right" if outward else "left"])
     return _side_port(end, "right", end.y + end.h / 2)
@@ -698,54 +819,94 @@ def place_labels(diagram: Diagram) -> None:
     for edge in diagram.edges:
         if not edge.label:
             continue
-        w = text_width(edge.label, SMALL) + 4
-        h = SMALL * 1.25 + 1
-        own = list(zip(edge.points, edge.points[1:], strict=False))
-
-        def length(s: Segment) -> float:
-            return abs(s[0][0] - s[1][0]) + abs(s[0][1] - s[1][1])
-
-        def fits(s: Segment, w: float = w, h: float = h) -> bool:
-            return length(s) >= (w if s[0][1] == s[1][1] else h) + 2 * STUB
-
-        ranked = sorted(
-            range(len(own)),
-            key=lambda k: (not fits(own[k]), own[k][0][1] != own[k][1][1], -length(own[k]), k),
-        )
-        candidates = []
-        for k in ranked:
-            p, q = own[k]
-            for t in (0.5, 0.4, 0.6, 0.3, 0.7, 0.2, 0.8):
-                mx, my = p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t
-                if p[1] == q[1]:
-                    candidates += [(mx - w / 2, my - h - LABEL_GAP), (mx - w / 2, my + LABEL_GAP)]
-                else:
-                    candidates += [
-                        (mx + LABEL_GAP + 1, my - h / 2),
-                        (mx - LABEL_GAP - 1 - w, my - h / 2),
-                    ]
+        layouts = [[edge.label]]
+        words = edge.label.split(" ")
+        if len(words) > 1:  # a long label may also go on two lines, broken near its middle
+            cut = min(
+                range(1, len(words)),
+                key=lambda k: abs(len(" ".join(words[:k])) - len(" ".join(words[k:]))),
+            )
+            layouts.append([" ".join(words[:cut]), " ".join(words[cut:])])
         chosen = None
-        for x, y in candidates:
-            r = (x, y, x + w, y + h)
-            if any(_overlap(r, t) for t in taken):
-                continue
-            if any(_overlap(r, _segment_rect(a, b, 1.0)) for a, b in lines):
-                continue
-            chosen = r
-            break
+        first: Rect | None = None
+        for text in layouts:
+            found, fallback = _label_place(edge, text, taken, lines)
+            first = first or fallback
+            if found is not None:
+                chosen, edge.label_lines = found, text
+                break
         if chosen is None:
-            x, y = candidates[0]
-            chosen = (x, y, x + w, y + h)
+            assert first is not None
+            chosen, edge.label_lines = first, layouts[0]
             diagram.problems.append(f"no free place for the label {edge.label!r}")
         edge.label_rect = chosen
         taken.append(chosen)
 
 
+def _label_place(
+    edge: Edge, text: list[str], taken: list[Rect], lines: list[Segment]
+) -> tuple[Rect | None, Rect]:
+    """The first free place for a label of these lines beside its edge, and the place it would
+    take if none is free."""
+    w = max(text_width(t, SMALL) for t in text) + 4
+    h = SMALL * 1.25 * len(text) + 1
+    own = list(zip(edge.points, edge.points[1:], strict=False))
+
+    def length(s: Segment) -> float:
+        return abs(s[0][0] - s[1][0]) + abs(s[0][1] - s[1][1])
+
+    def fits(s: Segment) -> bool:
+        return length(s) >= (w if s[0][1] == s[1][1] else h) + 2 * STUB
+
+    ranked = sorted(
+        range(len(own)),
+        key=lambda k: (not fits(own[k]), own[k][0][1] != own[k][1][1], -length(own[k]), k),
+    )
+    candidates = []
+    for k in ranked:
+        p, q = own[k]
+        for t in (0.5, 0.4, 0.6, 0.3, 0.7, 0.2, 0.8, 0.1, 0.9, 0.05, 0.95):
+            mx, my = p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t
+            if p[1] == q[1]:
+                candidates += [(mx - w / 2, my - h - LABEL_GAP), (mx - w / 2, my + LABEL_GAP)]
+            else:
+                candidates += [
+                    (mx + LABEL_GAP + 1, my - h / 2),
+                    (mx - LABEL_GAP - 1 - w, my - h / 2),
+                ]
+    for k in ranked:  # then anchored at a segment's ends, running past them
+        p, q = own[k]
+        if p[1] == q[1]:
+            for x0 in (
+                p[0] + 2 if q[0] > p[0] else p[0] - 2 - w,
+                q[0] - 2 - w if q[0] > p[0] else q[0] + 2,
+            ):
+                candidates += [(x0, p[1] - h - LABEL_GAP), (x0, p[1] + LABEL_GAP)]
+        else:
+            for y0 in (
+                p[1] + 2 if q[1] > p[1] else p[1] - 2 - h,
+                q[1] - 2 - h if q[1] > p[1] else q[1] + 2,
+            ):
+                candidates += [(p[0] + LABEL_GAP + 1, y0), (p[0] - LABEL_GAP - 1 - w, y0)]
+    for x, y in candidates:
+        r = (x, y, x + w, y + h)
+        if any(_overlap(r, t) for t in taken):
+            continue
+        if any(_overlap(r, _segment_rect(a, b, 1.0)) for a, b in lines):
+            continue
+        return r, (candidates[0][0], candidates[0][1], candidates[0][0] + w, candidates[0][1] + h)
+    x, y = candidates[0]
+    return None, (x, y, x + w, y + h)
+
+
 def _pin_label_rect(p: Pin) -> Rect:
     w = text_width(p.label, SMALL)
     h = SMALL * 1.25
-    inward = p.side == "left" if p.frame else p.side == "right"
-    del inward
+    if p.side in ("top", "bottom"):  # outside, beside the pin, toward the box's middle
+        x = p.x + PIN / 2 + 1.5 if p.side not in p.owner.pins_right else p.x - PIN / 2 - 1.5 - w
+        above = (p.side == "top") != p.frame  # a frame's labels are inside it
+        y = p.y - PIN / 2 - h if above else p.y + PIN / 2
+        return (x, y, x + w, y + h)
     # inside the frame or the action box, beside the pin, above the line that meets it
     x = p.x + PIN if p.side == "left" else p.x - PIN - w
     return (x, p.y - h - 1, x + w, p.y - 1)

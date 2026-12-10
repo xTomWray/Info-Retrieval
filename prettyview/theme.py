@@ -46,10 +46,24 @@ FAMILY_OF = {  # element kind -> family; config mappings may set "external" or "
     "ActionUsage": "behaviour",
     "ActionDefinition": "behaviour",
     "PerformActionUsage": "behaviour",
+    "DecisionNode": "behaviour",
+    "MergeNode": "behaviour",
+    "ForkNode": "behaviour",
+    "JoinNode": "behaviour",
+    "StartNode": "behaviour",
+    "DoneNode": "behaviour",
     "ItemUsage": "item",
     "ItemDefinition": "item",
 }
-EDGE_KINDS = ("connection", "flow", "succession", "binding", "composition", "typing")
+EDGE_KINDS = (
+    "connection",
+    "flow",
+    "succession",
+    "binding",
+    "composition",
+    "typing",
+    "specialization",
+)
 
 _MONO_FAMILY = {"stroke": "#000000", "fill": "#FFFFFF", "fill_def": "#FFFFFF"}
 
@@ -93,6 +107,7 @@ THEMES: dict[str, Theme] = {
             "binding": "#5F6B7A",
             "composition": "#3D4754",
             "typing": "#3D4754",
+            "specialization": "#3D4754",
         },
         "stroke": {"box": 0.8, "frame": 0.75, "edge": 0.7, "thin": 0.5},
         "radius": 4.0,
@@ -123,6 +138,7 @@ THEMES: dict[str, Theme] = {
             "binding": "#8F9AA6",
             "composition": "#9AA5B1",
             "typing": "#9AA5B1",
+            "specialization": "#9AA5B1",
         },
         "stroke": {"box": 0.8, "frame": 0.75, "edge": 0.7, "thin": 0.5},
         "radius": 4.0,
@@ -286,6 +302,9 @@ def css(theme: Theme) -> str:
             f".f-{name} .bx.ctr{{fill:{theme['surface']}}}"
             f".f-{name} .bx.mark{{fill:{theme['mark']}}}"
             f".f-{name} .sep,.f-{name} .pin{{stroke:{f['stroke']}}}"
+            f".f-{name} .solid{{fill:{f['stroke']};stroke:none}}"
+            f".f-{name} .ring{{fill:{theme['surface']};stroke:{f['stroke']};"
+            f"stroke-width:{s['box']}}}"
         )
     for kind, colour in theme["edges"].items():
         rules.append(f".{kind} .ln{{stroke:{colour}}}.{kind} .jn{{fill:{colour}}}")
@@ -327,6 +346,21 @@ def markers(theme: Theme) -> str:
             'markerWidth="10" markerHeight="8"',
             f'<path d="M0,0 L10,4 L0,8 z" fill="{surface}" stroke="{e["typing"]}" '
             f'stroke-width="{w}"/>',
+        )
+        + marker(
+            "m-specialization",
+            "0 0 10 8",
+            'refX="10" refY="4"',
+            'markerWidth="10" markerHeight="8"',
+            f'<path d="M0,0 L10,4 L0,8 z" fill="{surface}" stroke="{e["specialization"]}" '
+            f'stroke-width="{w}"/>',
+        )
+        + marker(
+            "m-typing-dot",
+            "0 0 6 6",
+            'refX="3" refY="3"',
+            'markerWidth="6" markerHeight="6"',
+            f'<circle cx="3" cy="3" r="1.8" fill="{e["typing"]}"/>',
         )
         + marker(
             "m-composition",

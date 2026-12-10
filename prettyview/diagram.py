@@ -47,6 +47,8 @@ class Node:
     h: float = 0.0
     header: float = 0.0
     frame: bool = False
+    shape: str = ""  # a control node: start, done, decision, merge, fork or join
+    pins_right: set[str] = field(default_factory=set)  # top/bottom sides whose pins sit right
 
     def rect(self) -> Rect:
         return (self.x, self.y, self.x + self.w, self.y + self.h)
@@ -74,6 +76,7 @@ class Edge:
     element: Element | None = None
     points: list[Point] = field(default_factory=list)
     label_rect: Rect | None = None
+    label_lines: list[str] = field(default_factory=list)
 
 
 @dataclass

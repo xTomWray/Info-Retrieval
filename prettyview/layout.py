@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import itertools
 import math
+from collections.abc import Callable
 
 from prettyview.common import (
     GAP_X,
@@ -27,6 +28,10 @@ from prettyview.diagram import Edge, Node, Pin, Row
 
 def _measure(node: Node) -> None:
     """Size of a node without children: keyword, name lines, compartments, pins."""
+    if node.shape:
+        node.w, node.h = SHAPES[node.shape]
+        node.header = 0.0
+        return
     widths = [text_width(node.keyword, SMALL)] + [text_width(t, NAME, True) for t in node.lines]
     if node.style.pills:  # the pills sit top right; keep them clear of the centred keyword
         pills = sum(text_width(p, PIN_TEXT) + 8 for p in node.style.pills)
@@ -41,7 +46,13 @@ def _measure(node: Node) -> None:
     pins_in = [p for p in node.pins if p.side == "left"]
     pins_out = [p for p in node.pins if p.side == "right"]
     node.w = max(widths) + 2 * PAD
-    if node.pins:
+    across = [p for p in node.pins if p.side in ("top", "bottom")]
+    if across:  # in a top-down layout: inputs on the top side, outputs on the bottom
+        for side in ("top", "bottom"):
+            spans = [text_width(p.label, SMALL) + PIN + 12 for p in node.pins if p.side == side]
+            node.w = max(node.w, sum(spans) + 8)
+        node.h = height
+    elif node.pins:
         labels = max([text_width(p.label, SMALL) for p in pins_in] or [0]) + max(
             [text_width(p.label, SMALL) for p in pins_out] or [0]
         )
@@ -132,10 +143,11 @@ def _place_layers(
     nodes: list[Node],
     edges: list[tuple[int, int]],
     horizontal: bool,
-    gap_main: float,
+    gap_main: float | Callable[[list[Node], list[Node]], float],
     gap_cross: float,
 ) -> tuple[float, float]:
-    """Place nodes in layers (left to right when horizontal, else top to bottom); return size."""
+    """Place nodes in layers (left to right when horizontal, else top to bottom); return size.
+    The gap between two layers is a number, or a function of the two layers' nodes."""
     order = _order(_ranks(nodes, edges), edges)
     main = 0.0
     sizes = []
@@ -146,7 +158,11 @@ def _place_layers(
         )
         sizes.append((thickness, length))
     span = max(length for _, length in sizes)
-    for layer, (thickness, length) in zip(order, sizes, strict=True):
+    gaps = [
+        gap_main([nodes[i] for i in a], [nodes[i] for i in b]) if callable(gap_main) else gap_main
+        for a, b in zip(order, order[1:], strict=False)
+    ]
+    for k, (layer, (thickness, length)) in enumerate(zip(order, sizes, strict=True)):
         cross = (span - length) / 2
         for i in layer:
             node = nodes[i]
@@ -154,10 +170,9 @@ def _place_layers(
                 _move(node, main + (thickness - node.w) / 2, cross)
                 cross += node.h + gap_cross
             else:
-                _move(node, cross, main)
+                _move(node, cross, main + (thickness - node.h) / 2)
                 cross += node.w + gap_cross
-        main += thickness + gap_main
-    main -= gap_main
+        main += thickness + (gaps[k] if k < len(gaps) else 0.0)
     return (main, span) if horizontal else (span, main)
 
 
@@ -193,6 +208,9 @@ def _offset(node: Node, dx: float, dy: float) -> None:
     for n in node.walk():
         n.x += dx
         n.y += dy
+        for pin in n.pins:
+            pin.x += dx
+            pin.y += dy
 
 
 INSET = PAD + 4  # a container's children keep this far from its border
@@ -346,8 +364,8 @@ def _place_free(children: list[Node], links: list[Link], room: float) -> tuple[f
         pos[k] = best[1]
     total = sum(
         _link_cost(
-            _at(a, pos[i], origin[i]),
-            _at(b, pos[j], origin[j]),
+            _end(a, pos[i], origin[i]),
+            _end(b, pos[j], origin[j]),
             _obstacles(i, j, a, b, pos, children, origin),
         )
         for i, j, a, b, _ in links
@@ -359,6 +377,12 @@ def _place_free(children: list[Node], links: list[Link], room: float) -> tuple[f
     for i, c in enumerate(children):
         _move(c, pos[i][0] - x0, pos[i][1] - y0)
     return total + WIDE * (x1 - x0) + TALL * (y1 - y0), (x1 - x0, y1 - y0)
+
+
+def _end(box: Node, p: Point, origin: Point) -> Rect:
+    """Where a connection can meet a box: below a container's header."""
+    r = _at(box, p, origin)
+    return (r[0], r[1] + box.header, r[2], r[3]) if box.children else r
 
 
 def _at(box: Node, p: Point, origin: Point) -> Rect:
@@ -373,6 +397,8 @@ def _gap(k: int, p: int, links: list[Link], horizontal: bool) -> float:
         return MIN_GAP * 1.5 if horizontal else MIN_GAP
     if horizontal:
         return max(GAP_X, max(labels) + 2 * CLEAR + 10)
+    if sum(1 for w in labels if w) > 2:  # labels of a vertical bundle sit on its two outsides
+        return 1e6
     return max(30.0, 2 * CLEAR + SMALL * 1.25 + 8) if any(labels) else 2 * CLEAR + 8
 
 
@@ -454,8 +480,8 @@ def _cost(
     for i, j, a, b, _ in links:
         if k in (i, j) and i in trial and j in trial:
             cost += _link_cost(
-                _at(a, trial[i], origin[i]),
-                _at(b, trial[j], origin[j]),
+                _end(a, trial[i], origin[i]),
+                _end(b, trial[j], origin[j]),
                 _obstacles(i, j, a, b, trial, children, origin),
             )
 
@@ -557,43 +583,210 @@ def _measure_header(node: Node) -> None:
     )
 
 
-def _layout_action(frame: Node, edges: list[Edge], keep_order: bool = False) -> None:
-    """Actions in layers by data dependency, left to right; then each side's pins ordered by
-    where their other ends are (fewer crossings), later actions moved so their incoming flows
-    run straight, and the frame's parameters placed level with what they bind to."""
+SHAPES = {  # control nodes: width, height (fork and join turn across a top-down layout)
+    "start": (10.0, 10.0),
+    "done": (12.0, 12.0),
+    "decision": (18.0, 18.0),
+    "merge": (18.0, 18.0),
+    "fork": (5.0, 30.0),
+    "join": (5.0, 30.0),
+}
+ROOM = 503.5  # the double-column preset less the margins
+
+
+def _layout_action(
+    frame: Node,
+    edges: list[Edge],
+    keep_order: bool = False,
+    max_width: float = ROOM,
+    nested: bool = False,
+) -> None:
+    """Actions and control nodes in layers by data dependency and succession, left to right
+    (top to bottom when that is too wide); an action with a nested body is laid out first, then
+    placed as one box. Then each side's pins are ordered by where their other ends are, later
+    actions moved so their incoming flows run straight, and the frame's parameters placed level
+    with what they bind to."""
+    for c in frame.children:
+        if c.children:
+            _layout_action(c, edges, keep_order, max_width * 0.92, nested=True)
     children = frame.children
     index = {id(c): i for i, c in enumerate(children)}
+
+    def lift(end: Node | Pin) -> Node | None:
+        node: Node | None = _box(end)
+        while node is not None and id(node) not in index:
+            node = node.parent
+        return node
+
     pairs = []
+    here = []  # the edges between this level's boxes
     for e in edges:
-        a, b = _box(e.source), _box(e.target)
-        if id(a) in index and id(b) in index and a is not b:
+        a, b = lift(e.source), lift(e.target)
+        if a is not None and b is not None and a is not b:
             pairs.append((index[id(a)], index[id(b)]))
-    labels = max([text_width(e.label, SMALL) for e in edges if e.kind == "flow"] or [0])
+            here.append(e)
+    labels = max([text_width(e.label, SMALL) for e in here if e.label] or [0])
     gap = max(GAP_X, labels + 2 * CLEAR + 16)
+    if nested:
+        _measure(frame)  # header with the action's own compartments
+    else:
+        _measure_header(frame)
+    side_labels = {
+        side: [text_width(p.label, SMALL) for p in frame.pins if p.side == side]
+        for side in ("left", "right")
+    }
+    left = max(side_labels["left"] or [0]) + 24 if side_labels["left"] else 12
+    right = max(side_labels["right"] or [0]) + 24 if side_labels["right"] else 12
+    top = frame.header + (8 if nested else 10)
     width, height = _place_layers(
         children, pairs, horizontal=True, gap_main=gap, gap_cross=GAP_Y * 2
     )
-    _measure_header(frame)
-    left = max([text_width(p.label, SMALL) for p in frame.pins if p.side == "left"] or [0]) + 24
-    right = max([text_width(p.label, SMALL) for p in frame.pins if p.side == "right"] or [0]) + 24
-    top = frame.header + 10
+    snaked = False
+    if width > max_width - left - right and len(children) >= 4:
+        snake = _snake(children, pairs, max_width - left - right, gap)
+        if snake is not None:
+            width, height = snake
+            snaked = True
+    downward = width > max_width - left - right and len(children) > 1 and not snaked
+    if downward and not nested:  # the frame's inputs go to its top border, outputs to its bottom
+        for p in frame.pins:
+            p.side = "top" if p.direction == "in" else "bottom"
+        left = right = 12.0
+    if downward:  # top to bottom: bars lie across, pins move to the top and bottom sides
+        for c in children:
+            if c.shape in ("fork", "join"):
+                c.w, c.h = SHAPES[c.shape][1], SHAPES[c.shape][0]
+            if c.pins and not c.shape:
+                for p in c.pins:
+                    p.side = "top" if p.direction == "in" else "bottom"
+                if c.children:
+                    _layout_action(c, edges, keep_order, c.w, nested=True)
+                else:
+                    _measure(c)
+
+        def vertical_gap(above: list[Node], below: list[Node]) -> float:
+            """Room for the line stubs and arrowhead, and for pin labels that sit there."""
+            label = SMALL * 1.25 + 2
+            out = any(p.side == "bottom" for n in above for p in n.pins)
+            into = any(p.side == "top" for n in below for p in n.pins)
+            guards = any(n.shape == "decision" for n in above)  # room for guards below it
+            return 2 * CLEAR + 8 + label * (out + into + 2 * guards)
+
+        def place_down() -> tuple[float, float]:
+            return _place_layers(
+                children,
+                pairs,
+                horizontal=False,
+                gap_main=vertical_gap,
+                gap_cross=max(GAP_X, labels + 2 * CLEAR + 8),
+            )
+
+        width, height = place_down()
+        # still too wide: the widest nested bodies are laid out narrower, one at a time
+        for c in sorted(children, key=lambda n: -n.w):
+            if width <= max_width - left - right:
+                break
+            if c.children and len(c.children) > 1:
+                x, y = c.x, c.y
+                _layout_action(c, edges, keep_order, c.w * 0.6, nested=True)
+                _move(c, x, y)
+                width, height = place_down()
     for c in children:
         _offset(c, frame.x + left, frame.y + top)
     frame.w = max(frame.w, left + width + right)
     for c in children:
         _place_pins(c)
     for _ in range(3):
-        _frame_pins(frame, edges, frame.y + top)
+        if not nested:
+            _frame_pins(frame, edges, frame.y + top)
         if keep_order:
             break
         for c in children:
             _order_pins(c, edges)
             _place_pins(c)
-    _straighten(frame, edges, frame.y + top)
+    if not downward and not snaked:
+        _straighten(frame, edges, frame.y + top)
+    else:
+        _straighten_down(frame, edges)
     bottom = max([c.y + c.h for c in children] or [frame.y + top])
-    frame.h = bottom - frame.y + 14
-    _frame_pins(frame, edges, frame.y + top)
-    frame.h = max(frame.h, max([p.y - frame.y + 14 for p in frame.pins] or [0]))
+    frame.h = bottom - frame.y + (10 if nested else 14)
+    if nested:
+        _place_pins(frame)
+        sideways = [p for p in frame.pins if p.side in ("left", "right")]
+        frame.h = max(frame.h, frame.header + PIN_STEP * len(sideways) + 6)
+    elif downward:
+        if any(p.side == "bottom" for p in frame.pins):
+            frame.h += SMALL * 1.25 + 8  # room for the labels of the outputs, inside
+        _frame_pins_across(frame, edges)
+    else:
+        _frame_pins(frame, edges, frame.y + top)
+        frame.h = max(frame.h, max([p.y - frame.y + 14 for p in frame.pins] or [0]))
+        if _narrow(frame):
+            _frame_pins(frame, edges, frame.y + top)
+
+
+def _frame_pins_across(frame: Node, edges: list[Edge]) -> None:
+    """A top-down frame's inputs on its top border, outputs on its bottom border, each above
+    or below the nearest pin it binds to; top pins keep clear of the frame's name."""
+    name = max(
+        [text_width(frame.keyword, SMALL)] + [text_width(t, NAME, True) for t in frame.lines]
+    )
+    for side in ("top", "bottom"):
+        group = [p for p in frame.pins if p.side == side]
+        y = frame.y if side == "top" else frame.y + frame.h
+        lo = frame.x + (2 * PAD + name + 10 if side == "top" else 12)
+        wanted = []
+        for k, p in enumerate(group):
+            ends = sorted((abs(q.y - y), q.x) for q in _others(p, edges))
+            wanted.append((ends[0][1] if ends else lo, k, p))
+        x_prev = lo - 1e9
+        last = None
+        for want, _, p in sorted(wanted):
+            x = max(want, lo, x_prev)
+            p.x, p.y = x, y
+            x_prev = x + text_width(p.label, SMALL) + PIN + 12
+            last = p
+        if last is not None:  # keep the last label inside the frame
+            over = last.x + text_width(last.label, SMALL) + PIN + 8 - (frame.x + frame.w)
+            if over > 0:
+                frame.w += over
+
+
+def _narrow(frame: Node) -> bool:
+    """Give back the margins kept for the frame's parameter labels where no label is beside a
+    box: move the boxes left and the right border in, as far as the labels beside them allow."""
+    from prettyview.routing import _pin_label_rect
+
+    boxes = frame.children
+    if not boxes:
+        return False
+
+    def beside(label: tuple[float, float, float, float], n: Node) -> bool:
+        return label[3] > n.y - 6 and label[1] < n.y + n.h + 6
+
+    left_pins = [p for p in frame.pins if p.side == "left"]
+    right_pins = [p for p in frame.pins if p.side == "right"]
+    shift = min(
+        n.x
+        - max(
+            [frame.x + 12.0] + [r[2] + 10 for r in map(_pin_label_rect, left_pins) if beside(r, n)]
+        )
+        for n in boxes
+    )
+    if shift > 0.5:
+        for n in boxes:
+            _offset(n, -shift, 0.0)
+    end = frame.x + frame.w
+    trim = min(
+        end
+        - (n.x + n.w)
+        - max([12.0] + [end - r[0] + 10 for r in map(_pin_label_rect, right_pins) if beside(r, n)])
+        for n in boxes
+    )
+    frame.w -= max(trim, 0.0)  # measured after the shift, which it already includes
+    head = text_width(frame.keyword, SMALL), *[text_width(t, NAME, True) for t in frame.lines]
+    frame.w = max(frame.w, max(head) + 2 * PAD)
+    return shift > 0.5 or trim > 0.5
 
 
 def _others(pin: Pin, edges: list[Edge]) -> list[Pin]:
@@ -607,14 +800,19 @@ def _others(pin: Pin, edges: list[Edge]) -> list[Pin]:
 
 
 def _order_pins(node: Node, edges: list[Edge]) -> None:
-    """Each side's pins in the order of the heights of what they connect to."""
-    for side in ("left", "right"):
+    """Each side's pins in the order of where what they connect to lies along that side."""
+    for side in ("left", "right", "top", "bottom"):
         group = [p for p in node.pins if p.side == side]
         keys = []
+        along = side in ("top", "bottom")
         for k, p in enumerate(group):
-            ys = [q.y for q in _others(p, edges)]
-            keys.append((sum(ys) / len(ys) if ys else p.y, k))
+            at = [q.x if along else q.y for q in _others(p, edges)]
+            keys.append((sum(at) / len(at) if at else (p.x if along else p.y), k))
         ordered = [group[k] for _, k in sorted(keys)]
+        if along and group:  # gather the pins at the end of the side facing their other ends
+            node.pins_right.discard(side)
+            if sum(v for v, _ in keys) / len(keys) > node.x + node.w / 2:
+                node.pins_right.add(side)
         rest = [p for p in node.pins if p.side != side]
         node.pins = (ordered + rest) if side == "left" else (rest + ordered)
 
@@ -627,7 +825,15 @@ def _frame_pins(frame: Node, edges: list[Edge], top: float) -> None:
         side_pins = [p for p in frame.pins if p.side == side]
         wanted = []
         for p in side_pins:
-            ends = sorted((abs(q.x - x), q.y, q.x) for q in _others(p, edges))
+            # a pin on a top or bottom side is met from above or below: level just outside it
+            ends = sorted(
+                (
+                    abs(q.x - x),
+                    q.y - 14 if q.side == "top" else q.y + 14 if q.side == "bottom" else q.y,
+                    q.x,
+                )
+                for q in _others(p, edges)
+            )
             if not ends:
                 wanted.append(top)
                 continue
@@ -674,6 +880,8 @@ def _straighten(frame: Node, edges: list[Edge], top: float) -> None:
                 continue
             if not isinstance(e.source, Pin) or e.source.owner.x >= node.x:
                 continue
+            if e.source.owner.parent is not frame or node.parent is not frame:
+                continue
             dy = e.source.y - e.target.y
             # move the target to the source's height, or else the source to the target's
             for mover, shift in ((node, dy), (e.source.owner, -dy)):
@@ -693,7 +901,77 @@ def _straighten(frame: Node, edges: list[Edge], top: float) -> None:
             break
 
 
+def _snake(
+    nodes: list[Node], pairs: list[tuple[int, int]], room: float, gap: float
+) -> tuple[float, float] | None:
+    """A chain (one box per layer, no pins) too long for one row: rows of as many as fit, every
+    other row running right to left, so that each row turns down at its end."""
+    order = _order(_ranks(nodes, pairs), pairs)
+    if any(len(layer) != 1 for layer in order) or any(n.pins for n in nodes):
+        return None
+    chain = [nodes[layer[0]] for layer in order]
+    for per_row in range(len(chain) - 1, 1, -1):
+        rows = [chain[i : i + per_row] for i in range(0, len(chain), per_row)]
+        columns = [
+            max(
+                row[j if r % 2 == 0 else len(row) - 1 - j].w if j < len(row) else 0.0
+                for r, row in enumerate(rows)
+            )
+            for j in range(per_row)
+        ]
+        if sum(columns) + gap * (per_row - 1) <= room:
+            break
+    else:
+        return None
+    xs = [sum(columns[:j]) + gap * j for j in range(per_row)]
+    y = 0.0
+    for r, row in enumerate(rows):
+        for j, node in enumerate(row):
+            col = j if r % 2 == 0 else per_row - 1 - j
+            _move(node, xs[col] + (columns[col] - node.w) / 2, y)
+        y += max(n.h for n in row) + 2 * CLEAR + 18
+    return sum(columns) + gap * (per_row - 1), y - (2 * CLEAR + 18)
+
+
+def _straighten_down(frame: Node, edges: list[Edge]) -> None:
+    """In a top-down layout: move an action sideways so the first flow into it from an action
+    above runs straight down, when that overlaps nothing and stays in the frame."""
+    for node in sorted(frame.children, key=lambda n: (n.y, n.x)):
+        for e in edges:
+            if e.kind != "flow" or not isinstance(e.target, Pin) or e.target.owner is not node:
+                continue
+            if not isinstance(e.source, Pin) or e.source.owner.parent is not frame:
+                continue
+            if node.parent is not frame or e.source.owner.y >= node.y:
+                continue
+            x = node.x + e.source.x - e.target.x
+            clash = any(
+                o is not node
+                and o.x < x + node.w + GAP_Y
+                and x < o.x + o.w + GAP_Y
+                and o.y < node.y + node.h + GAP_Y
+                and node.y < o.y + o.h + GAP_Y
+                for o in frame.children
+            )
+            right = max(o.x + o.w for o in frame.children)  # never wider than it is
+            if not clash and x >= frame.x + 12 and x + node.w <= right:
+                _offset(node, x - node.x, 0.0)
+            break
+
+
 def _place_pins(node: Node) -> None:
+    for side in ("top", "bottom"):
+        group = [p for p in node.pins if p.side == side]
+        if side in node.pins_right:  # gathered at the right end, labels to their left
+            x = node.x + node.w - 8 - PIN / 2
+            for p in reversed(group):
+                p.x, p.y = x, node.y if side == "top" else node.y + node.h
+                x -= text_width(p.label, SMALL) + PIN + 12
+            continue
+        x = node.x + 8 + PIN / 2
+        for p in group:
+            p.x, p.y = x, node.y if side == "top" else node.y + node.h
+            x += text_width(p.label, SMALL) + PIN + 12
     for side in ("left", "right"):
         group = [p for p in node.pins if p.side == side]
         for k, p in enumerate(group):

@@ -29,7 +29,7 @@ def check(diagram: Diagram, preset: str | None) -> list[str]:
         a, b = _anchor(edge.source), _anchor(edge.target)
         keep = {id(a), id(b)} | {id(x) for x in a.ancestors() + b.ancestors()}
         for p, q in zip(edge.points, edge.points[1:], strict=False):
-            if p[0] != q[0] and p[1] != q[1]:
+            if abs(p[0] - q[0]) > 1e-6 and abs(p[1] - q[1]) > 1e-6:
                 problems.append(f"{edge.kind} {edge.label!r}: segment not orthogonal")
             for n in nodes:
                 if id(n) not in keep and _overlap(_segment_rect(p, q, 0), n.rect(), 0.5):
