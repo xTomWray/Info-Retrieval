@@ -76,6 +76,16 @@ package InfoRetrieval {
         doc /* One specification version as .docx: a member of its archive zip, or the GSMA/3GPP
              * mirror's original .docx (its raw.md only where no .docx exists). */
     }
+    item def SourcesLock {
+        doc /* sources.lock.json: the sha256 of every downloaded file, per source; a download
+             * that differs fails fetch. Recorded deliberately with ir lock-hashes. */
+        @Storage { store = Store::git; }
+    }
+    item def TocCheckReport {
+        doc /* results/sources/nas_specs_toc_check.json: clauses against each document's
+             * table of contents, both ways. */
+        @Storage { store = Store::git; }
+    }
     item def Environment {
         doc /* uv.lock: the exact Python environment, installed with uv sync --locked. */
         @Storage { store = Store::git; }
@@ -88,11 +98,12 @@ package InfoRetrieval {
     // ---- The stages (dvc.yaml) ----------------------------------------------------------------
 
     action def Fetch {
-        doc /* ir fetch <source>: sources.fetch, one stage fetch@<source> per source. Nothing
-             * checks a download against an expected hash; the hash of what arrived is recorded. */
+        doc /* ir fetch <source>: sources.fetch, one stage fetch@<source> per source. Every
+             * download is checked against sources.lock.json; a mismatch fails the stage. */
         @Implementation { file = "src/info_retrieval/cli.py"; function = "cmd_fetch"; }
         in item spec : SourceSpec;
         in item files : SourceFile [1..*];
+        in item lock : SourcesLock;
         out item collection : Collection;
         out item record : SourceRecord;
         attribute fromHuggingface : Boolean;  // spec.kind == "huggingface"
@@ -197,6 +208,7 @@ package InfoRetrieval {
         attribute k : Integer;
         in item params : RunParameters;
         in item collection : Collection;
+        in item manifest : DataManifest;  // checked against the collection before retrieving
         out item run : TrecRun;
         out item runMetadata : RunMetadata;
     }
@@ -401,6 +413,7 @@ package InfoRetrieval {
         bind retrieve.collection = collection;
         bind evaluate.collection = collection;
         flow retrieve.run to evaluate.run;
+        flow manifest.manifest to retrieve.manifest;
         first retrieve then evaluate;
 
         bind manifestFile = manifest.manifest;
@@ -408,6 +421,13 @@ package InfoRetrieval {
         bind runMetadata = retrieve.runMetadata;
         bind metrics = evaluate.metrics;
         bind perQuery = evaluate.perQuery;
+    }
+
+    action def CheckToc {
+        doc /* ir check-toc nas_specs (experiments/p4_hardening.yaml). */
+        @Implementation { file = "src/info_retrieval/cli.py"; function = "cmd_check_toc"; }
+        in item clauses : Collection;
+        out item report : TocCheckReport;
     }
 
     action def StageGraph {
@@ -425,6 +445,7 @@ package InfoRetrieval {
         action runExperiment : RunExperiment [1..*];
         action <'A5'> status : ReportStatus;
         action <'A7'> census : Census;
+        action checkToc : CheckToc;
 
         flow fetch.collection to checkParse.ours;
         flow fetch.collection to checkParse.theirs;
@@ -432,6 +453,7 @@ package InfoRetrieval {
         flow fetch.collection to checkTables.mirrorTables;
         flow fetch.collection to runExperiment.collection;
         flow fetch.collection to census.clauses;
+        flow fetch.collection to checkToc.clauses;
         flow runExperiment.metrics to status.metrics;
         flow fetch.record to status.sources;
         bind runExperiment.params = params;
@@ -440,6 +462,7 @@ package InfoRetrieval {
         first fetch then checkParse;
         first fetch then checkTables;
         first fetch then runExperiment;
+        first fetch then checkToc;
         first runExperiment then status;
     }
 
@@ -489,6 +512,7 @@ package InfoRetrieval {
              * result is a commit with its dvc.lock and results/. */
         item <'D7'> params : RunParameters;
         item <'D6'> environment : Environment;
+        item sourcesLock : SourcesLock;
         item <'D1'> lock : LockRecord;
         item <'D4'> sourceRecords : SourceRecord [0..*];
         item <'D3'> manifests : DataManifest [0..*];

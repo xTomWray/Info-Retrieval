@@ -51,7 +51,8 @@ def _measure(node: Node) -> None:
         for side in ("top", "bottom"):
             spans = [text_width(p.label, SMALL) + PIN + 12 for p in node.pins if p.side == side]
             node.w = max(node.w, sum(spans) + 8)
-        node.h = height
+        bottom = any(p.side == "bottom" for p in node.pins)
+        node.h = height + (PIN + 2 if bottom else 0.0)  # pins below the last row of text
     elif node.pins:
         labels = max([text_width(p.label, SMALL) for p in pins_in] or [0]) + max(
             [text_width(p.label, SMALL) for p in pins_out] or [0]
