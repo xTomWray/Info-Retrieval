@@ -9,7 +9,8 @@
       "status": "ran"
     },
     {
-      "finished": "2026-12-10T05:56:37+00:00",
+      "commit": "f6ee504",
+      "finished": "2026-12-10T05:56:39+00:00",
       "id": "smoke_k10",
       "stage": "evaluate@smoke",
       "started": "2026-12-10T05:56:32+00:00",
@@ -17,6 +18,7 @@
     }
   ],
   "dry_run": false,
+  "finished": "2026-12-10T05:56:39+00:00",
   "queue": "smoke",
   "run_id": "48483310587",
   "runner": "hosted",
