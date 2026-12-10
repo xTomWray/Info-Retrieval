@@ -1,0 +1,11 @@
+# Smoke queue: exercises the GPU queue machinery only (docs/GPU_RUNNER.md). Two configurations
+# of the CPU-only `smoke` run; the second puts k back to its value in params.yaml, so a full
+# pass leaves params.yaml, dvc.lock and results/smoke as they were.
+window: always          # or {days: [mon, tue, wed, thu, fri], start: "08:00", end: "17:00", tz: America/New_York}
+gpu_idle: {max_util: 10, max_mem_mb: 2000}
+on_failure: stop        # or continue
+dry_run: true           # for runs started by a pull request; a manual run says it itself
+pause: 0                # seconds to wait before each configuration after the first
+configurations:
+  - {id: smoke_k5, stage: evaluate@smoke, set: {runs.smoke.k: 5}}
+  - {id: smoke_k10, stage: evaluate@smoke, set: {runs.smoke.k: 10}}

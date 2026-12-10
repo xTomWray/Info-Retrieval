@@ -8,10 +8,12 @@ import csv
 import hashlib
 import io
 import json
+import os
 import re
 import subprocess
 import zipfile
 from collections import Counter
+from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
@@ -23,6 +25,7 @@ from info_retrieval import (
     collection,
     hashing,
     provenance,
+    runqueue,
     sources,
     specdoc,
     tables,
@@ -792,6 +795,49 @@ def cmd_lock_hashes(name: str) -> None:
     print(f"{name}: {len(found)} files recorded in {sources.LOCK}")
 
 
+def cmd_queue(name: str, dry_run: bool | None, hosted: bool) -> None:
+    """Run ``gpu/queue/<name>.yaml``; ``dry_run`` None takes the file's ``dry_run``."""
+    settings, configs = runqueue.load(runqueue.QUEUES / f"{name}.yaml")
+    dry = bool(settings["dry_run"]) if dry_run is None else dry_run
+    meta: dict[str, Any] = {
+        "queue": name,
+        "dry_run": dry,
+        "runner": "hosted" if hosted else "gpu",
+        "run_id": os.environ.get("GITHUB_RUN_ID", "local"),
+        "started": datetime.now(UTC).isoformat(timespec="seconds"),
+    }
+
+    def write(records: list[dict[str, Any]]) -> None:
+        _write_json(runqueue.LAST_RUN, {**meta, "configurations": records})
+
+    fx = runqueue.Effects(name, hosted, settings["gpu_idle"], write)
+    hooks = runqueue.Hooks(
+        flag=fx.flag,
+        now=lambda: datetime.now(UTC),
+        gpu=fx.gpu,
+        prepare=fx.prepare,
+        execute=fx.execute,
+        commit=fx.commit,
+        reset=fx.reset,
+    )
+    records = runqueue.run(configs, settings, hooks, dry)
+    meta["finished"] = datetime.now(UTC).isoformat(timespec="seconds")
+    write(records)
+    if not dry:
+        subprocess.run(["git", "add", str(runqueue.LAST_RUN)], check=False)
+        message = f"gpu queue {name}: summary of run {meta['run_id']} [skip ci]"
+        if subprocess.run(["git", "diff", "--cached", "--quiet"], check=False).returncode:
+            subprocess.run(["git", "commit", "-q", "-m", message], check=False)
+            fx.push()
+    if path := os.environ.get("GITHUB_STEP_SUMMARY"):
+        with open(path, "a", encoding="utf-8") as out:
+            out.write(runqueue.summary_markdown(meta, records))
+    for record in records:
+        print(f"{record['id']}: {record['status']}")
+    if any(r["status"] == "failed" for r in records):
+        raise SystemExit(1)
+
+
 COMMANDS = {
     "fetch": cmd_fetch,
     "check-parse": cmd_check_parse,
@@ -806,12 +852,16 @@ COMMANDS = {
 
 
 def parser() -> argparse.ArgumentParser:
-    """The ``ir`` parser: one subcommand per entry of ``COMMANDS``, plus ``status``."""
+    """The ``ir`` parser: a subcommand per entry of ``COMMANDS``, plus ``status`` and ``queue``."""
     found = argparse.ArgumentParser(prog="ir", description=__doc__)
     sub = found.add_subparsers(dest="command", required=True)
     for name in COMMANDS:
         sub.add_parser(name).add_argument("run_id")
     sub.add_parser("status")
+    queue = sub.add_parser("queue", help="run gpu/queue/<name>.yaml (docs/GPU_RUNNER.md)")
+    queue.add_argument("name")
+    queue.add_argument("--dry-run", action=argparse.BooleanOptionalAction, default=None)
+    queue.add_argument("--hosted", action="store_true", help="no GPU check (GitHub-hosted)")
     return found
 
 
@@ -819,5 +869,7 @@ def main(argv: list[str] | None = None) -> None:
     args = parser().parse_args(argv)
     if args.command == "status":
         cmd_status()
+    elif args.command == "queue":
+        cmd_queue(args.name, args.dry_run, args.hosted)
     else:
         COMMANDS[args.command](args.run_id)

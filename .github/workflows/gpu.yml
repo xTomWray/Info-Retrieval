@@ -1,0 +1,102 @@
+name: GPU queue
+
+# Runs the configurations of gpu/queue/<name>.yaml in order on the self-hosted GPU runner
+# (labels self-hosted, linux, gpu), one commit of params.yaml + dvc.lock + results each, and
+# stops cleanly when the flag gpu/ENABLED on the branch gpu-control is not `true` (soft stop),
+# outside the queue's time window, or when the GPU is busy. Owner's guide: docs/GPU_RUNNER.md.
+# `runner: hosted` runs the same loop on ubuntu-latest without the GPU check. A pull request
+# that touches gpu/** always runs on ubuntu-latest, as a dry run unless its queue file says
+# `dry_run: false`; only a manual run (write access) can reach the GPU runner.
+on:
+  workflow_dispatch:
+    inputs:
+      queue:
+        description: "Queue name: gpu/queue/<name>.yaml"
+        required: true
+        default: smoke
+      dry_run:
+        description: "Dry run: decide and report, run nothing, commit nothing"
+        type: boolean
+        default: false
+      runner:
+        description: "gpu = the self-hosted GPU runner; hosted = ubuntu-latest, no GPU check"
+        type: choice
+        options: [gpu, hosted]
+        default: gpu
+  pull_request:
+    paths: ["gpu/**"]
+
+permissions:
+  contents: write  # commit results; read the flag on gpu-control
+
+jobs:
+  queue:
+    runs-on: ${{ inputs.runner == 'gpu' && fromJSON('["self-hosted", "linux", "gpu"]') || 'ubuntu-latest' }}
+    # One GPU job at a time; a newer run waits instead of cancelling the running one, and up
+    # to 100 runs can wait (queue: max) instead of each new one replacing the waiting one.
+    concurrency:
+      group: gpu
+      cancel-in-progress: false
+      queue: max
+    # GITHUB_TOKEN lasts 24 hours, so a job longer than that could not push its last commit.
+    timeout-minutes: ${{ inputs.runner == 'gpu' && 1380 || 60 }}
+    env:
+      RUNNER_KIND: ${{ inputs.runner == 'gpu' && 'gpu' || 'hosted' }}
+      GITHUB_TOKEN: ${{ github.token }}
+      HF_TOKEN: ${{ secrets.HF_TOKEN }}
+      HF_BUCKET: hf://buckets/xTomWray/IR-RAG-researchdata
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ github.head_ref || github.ref_name }}
+          fetch-depth: 0
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+      - name: GPU
+        if: env.RUNNER_KIND == 'gpu'
+        run: nvidia-smi
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: pip install uv && uv sync --locked --group gpu
+      # On the GPU runner the DVC cache lives outside the workspace, so checkout's clean does
+      # not delete it and earlier outputs need no download.
+      - name: DVC cache and the bucket
+        run: |
+          if [ "$RUNNER_KIND" = gpu ]; then
+            uv run dvc cache dir --local "$HOME/.cache/info-retrieval/dvc"
+            echo "DVC_CACHE=$HOME/.cache/info-retrieval/dvc" >> "$GITHUB_ENV"
+          fi
+          if [ -n "$HF_TOKEN" ]; then
+            uv run dvc remote modify --local hf password "Bearer $HF_TOKEN"
+          fi
+      # The loop pulls each configuration's inputs from the bucket just before running it.
+      - name: Queue
+        env:
+          EVENT: ${{ github.event_name }}
+          BASE: ${{ github.base_ref }}
+          QUEUE: ${{ inputs.queue }}
+          DRY_RUN: ${{ inputs.dry_run }}
+        run: |
+          if [ "$EVENT" = pull_request ]; then
+            names=$(git diff --name-only --diff-filter=AM "origin/$BASE...HEAD" -- 'gpu/queue/*.yaml' \
+              | xargs -r -n1 basename | sed 's/\.yaml$//')
+            flags=""
+          else
+            names="$QUEUE"
+            flags=$([ "$DRY_RUN" = true ] && echo --dry-run || echo --no-dry-run)
+          fi
+          [ "$RUNNER_KIND" = gpu ] || flags="$flags --hosted"
+          [ -n "$names" ] || echo "No queue file changed; nothing to run."
+          status=0
+          for name in $names; do
+            uv run ir queue "$name" $flags || status=1
+          done
+          exit $status
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: gpu-last-run-${{ github.run_id }}
+          path: gpu/last_run.json
+          if-no-files-found: ignore

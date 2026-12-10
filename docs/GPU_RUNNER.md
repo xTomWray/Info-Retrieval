@@ -1,0 +1,169 @@
+# GPU runner
+
+Experiments that need the GPU run on the owner's PC (RTX 3090, Windows, WSL2 Ubuntu) through a
+GitHub self-hosted runner with the labels `self-hosted, linux, gpu`. The workflow
+`.github/workflows/gpu.yml` ("GPU queue") runs the configurations listed in
+`gpu/queue/<name>.yaml` one after another (`ir queue <name>`), commits each one separately
+(params.yaml + dvc.lock + results, as `github-actions[bot]`) and copies the DVC cache to the
+bucket. Two ways to stop it:
+
+- **Soft stop, from anywhere:** set the flag `gpu/ENABLED` on the branch `gpu-control` to
+  `false` (workflow "GPU switch"). The configuration in progress finishes and is committed;
+  nothing further starts; the rest stay in the queue file for the next run.
+- **Hard stop, at the PC:** the desktop shortcut `GPU runner off` stops the runner service.
+  The configuration in progress is killed and not committed; it runs again next time.
+
+## Why the flag is a file on a branch
+
+Checked against GitHub's documentation on 2026-12-10:
+
+- A repository variable can be read through REST (`GET /repos/{owner}/{repo}/actions/variables/{name}`),
+  but only with a token that has the fine-grained permission "Variables" (read): GitHub App
+  tokens and fine-grained personal access tokens. A workflow's `GITHUB_TOKEN` cannot be given
+  it: the `permissions:` keys are `actions`, `artifact-metadata`, `attestations`, `checks`,
+  `code-quality`, `contents`, `deployments`, `id-token`, `issues`, `discussions`, `packages`,
+  `pages`, `pull-requests`, `security-events`, `statuses`, `vulnerability-alerts`; no
+  `variables`. So a variable would need a stored personal token on the runner.
+- A file read through the contents API needs only `contents: read`, which the workflow has.
+  So the flag is the one-line file `gpu/ENABLED` (`true` / `false`) on the branch
+  `gpu-control`, read before each configuration. A missing file or an unreadable flag counts
+  as off.
+
+## One-time setup
+
+In order. Steps 1-5 on the PC, 6-9 on GitHub.
+
+1. **WSL2 and the GPU.** In PowerShell: `wsl --install -d Ubuntu` (if not done), then
+   `wsl -l -v` shows `Ubuntu` with VERSION 2. Install the normal NVIDIA driver on Windows (no
+   driver inside Ubuntu). In Ubuntu, `nvidia-smi` must list the RTX 3090.
+2. **systemd in WSL.** In Ubuntu: `sudo nano /etc/wsl.conf` and add
+   ```
+   [boot]
+   systemd=true
+   ```
+   then in PowerShell `wsl --shutdown`, reopen Ubuntu; `systemctl is-system-running` answers
+   (`running` or `degraded` are both fine).
+3. **Keep WSL running.** WSL stops a distribution that has been idle (no open shell) for
+   15 seconds by default, and the runner service with it. In Windows, create or edit
+   `%UserProfile%\.wslconfig`:
+   ```
+   [general]
+   instanceIdleTimeout=-1
+   ```
+   (`-1` disables the automatic shutdown), then `wsl --shutdown`. To start WSL at logon:
+   Task Scheduler > Create Task > General: name "WSL", *Run only when user is logged on*;
+   Triggers > New > *At log on*; Actions > New > Program `C:\Windows\System32\wsl.exe`,
+   arguments `-d Ubuntu -e sleep infinity`; Conditions: untick *Start the task only if the
+   computer is on AC power*. The task keeps one process in WSL, which also keeps it from
+   idling. Without step 3, the runner works only while an Ubuntu window is open.
+4. **Register the runner.** GitHub > the repository > **Settings** > **Actions** > **Runners** >
+   **New self-hosted runner** > Linux, x64. Run the commands shown, in Ubuntu, in your home
+   folder (`mkdir actions-runner && cd actions-runner`, the `curl` and `tar` lines, then
+   `./config.sh --url … --token …`). When asked for additional labels, type `gpu`. Accept the
+   defaults for the rest (name, work folder `_work`). `self-hosted`, `Linux` and `X64` are
+   added by GitHub.
+5. **Install it as a service.** In the same folder: `sudo ./svc.sh install`, then
+   `sudo ./svc.sh start`, `sudo ./svc.sh status` (active). The unit is
+   `actions.runner.<owner>-<repo>.<name>.service`; the desktop files find it by the pattern.
+   Copy `tools/windows/*.cmd` to the PC and make desktop shortcuts (`tools/windows/README.md`).
+   Optional, if Ubuntu's `needrestart` is installed: GitHub's page "Configure the
+   self-hosted runner application as a service" gives a one-line override so package
+   updates do not restart the runner during a job.
+6. **Check the runner on GitHub:** Settings > Actions > Runners lists it as *Idle* with the
+   labels `self-hosted`, `Linux`, `X64`, `gpu`.
+7. **Forks:** Settings > Actions > General > *Fork pull request workflows in private
+   repositories*: leave **Run workflows from fork pull requests** unticked (also *Send write
+   tokens* and *Send secrets*). `gpu.yml` never sends a pull request to the GPU runner in any
+   case: pull requests always run on `ubuntu-latest`.
+8. **Merge the pull request that adds `gpu.yml` and `gpu-switch.yml`.** A manual workflow
+   appears under Actions only once its file is on the default branch.
+9. **Create the flag:** Actions > **GPU switch** > **Run workflow** > state `on` > Run. This
+   creates the branch `gpu-control` holding only `gpu/ENABLED` if it does not exist.
+   Then a first test: Actions > **GPU queue** > **Run workflow** > branch `main`, queue
+   `smoke`, runner `gpu`, *Dry run* ticked > Run. The log prints `nvidia-smi`, and the job
+   summary lists both smoke configurations as `would-run`.
+
+## Daily use
+
+**Queue a grid.** Register the experiment as usual (`experiments/<id>.yaml`). Write
+`gpu/queue/<name>.yaml`:
+
+```yaml
+window: {days: [mon, tue, wed, thu, fri], start: "08:00", end: "17:00", tz: America/New_York}
+gpu_idle: {max_util: 10, max_mem_mb: 2000}   # nvidia-smi limits before a configuration starts
+on_failure: stop        # or continue
+dry_run: true           # for runs started by a pull request
+pause: 0                # seconds between configurations
+configurations:
+  - {id: e2_dense_lr1, stage: evaluate@e2_dense_lr1, set: {runs.e2_dense_lr1: {<the run's params>}}}
+  - {id: e2_dense_lr2, stage: evaluate@e2_dense_lr2, set: {runs.e2_dense_lr2.lr: 2.0e-5}}
+```
+
+`window: always` lets a configuration start at any time. `set` holds dotted `params.yaml`
+keys; a value can be a whole mapping (a new run). The queue writes them into `params.yaml`
+before `dvc repro <stage>`, so each result is committed with the parameters that made it. Commit
+the queue file on a branch, then Actions > **GPU queue** > **Run workflow** > that branch,
+the queue's name, runner `gpu`. Results are committed to that branch; merge them by pull
+request. Running the same queue again skips what is already committed, so after a stop, run
+it again.
+
+**Soft stop and restart.**
+- Web: Actions > **GPU switch** > Run workflow > `off` (or `on`). Or open the branch
+  `gpu-control`, file `gpu/ENABLED`, edit (pencil), write `false` or `true`, commit.
+- GitHub Mobile: the repository > Actions > **GPU switch** > Run workflow. Its default is
+  `off`, so a run without choosing stops the queue. To switch on from the phone, choose `on`
+  if the app offers the choice; otherwise use the web page in the phone's browser.
+- A flag set to `on` does not start anything by itself: run **GPU queue** again.
+
+**Hard stop.** Double-click `GPU runner off` on the desktop; `GPU runner on` to resume.
+While the runner is off, a GPU queue run waits in GitHub; after 24 hours waiting GitHub
+cancels it. A job killed by the hard stop shows as failed or cancelled in Actions.
+
+**What each status in `gpu/last_run.json` and the job summary means.**
+
+| Status | Meaning |
+|---|---|
+| `ran` | Ran and committed (its `commit`; `no change` if the result was identical) |
+| `skipped-done` | Its result was already committed (params and dvc.lock up to date) |
+| `stopped-by-flag` | Flag off: not started, nor any after it |
+| `outside-window` | Outside the queue's time window: not started, nor any after it |
+| `gpu-busy` | `nvidia-smi` above the limits (e.g. a game is running): not started, nor any after it |
+| `failed` | `dvc repro` or the commit failed; the queue stops unless `on_failure: continue` |
+| `not-started` | After a failure, with `on_failure: stop` |
+| `would-run` | Dry run: it would have started |
+
+One GPU queue job runs at a time (`concurrency: gpu`, never cancelling the running one; up
+to 100 more wait). Each configuration is committed on its own, so a stop loses at most the one
+in progress. A job may run at most 23 hours (`timeout-minutes`: the workflow's token lasts 24
+hours, and the last push needs it); split longer queues.
+
+## Security
+
+- **Private repository only.** Anyone who can run a workflow on this repository can run code
+  on the PC as the runner's user. Before the repository is made public, remove the runner:
+  Settings > Actions > Runners > the runner > Remove, and in Ubuntu `sudo ./svc.sh uninstall`.
+- What a job can do on the PC: anything the Ubuntu user running the service can do (read and
+  write its home folder, use the network, use the GPU). The Windows drives are visible from
+  WSL under `/mnt/c`; jobs do not use them.
+- Store no secrets on the runner (no tokens in `~/.bashrc`, no `gh auth login`, no Hugging
+  Face login). A job receives what it needs from GitHub (`GITHUB_TOKEN`, the `HF_TOKEN`
+  repository secret) and those disappear when it ends.
+- Only `workflow_dispatch` (people with write access) reaches the GPU runner; pull requests run
+  on GitHub's machines.
+
+## Recovery
+
+- **Job stuck "Queued":** the runner is offline or busy. Desktop `GPU runner status`; if
+  inactive, `GPU runner on`. On GitHub: Settings > Actions > Runners shows Idle / Active /
+  Offline.
+- **Runner offline although the service is active:** in Ubuntu
+  `journalctl -u 'actions.runner.*' -n 50`. A runner that has not connected for a long time
+  must be registered again (remove it on GitHub, `./config.sh remove`, repeat setup step 4).
+- **WSL not running after a reboot:** check the Task Scheduler task (step 3), or open Ubuntu
+  once; the service starts with systemd.
+- **Job stuck "In progress" after a hard stop:** cancel it in Actions (the run's page >
+  Cancel workflow). The configuration that was running is not committed and runs next time.
+- **A run reports `gpu-busy` every time:** lower the GPU load, or raise `gpu_idle` in the
+  queue file.
+- **A push was rejected** (someone pushed to the branch meanwhile): the loop rebases before
+  pushing; if it still fails, the configuration is `failed` and runs again next time.

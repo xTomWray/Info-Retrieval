@@ -114,27 +114,18 @@ runs:
     measures: [Success@1, Success@3, Success@5, Success@10, RR@10]
   e0_telco_dpr_bm25__stem: {<<: *e0, bm25: {<<: *e0_bm25, stemmer: english}}
   e0_telco_dpr_bm25__k09b04: {<<: *e0, bm25: {<<: *e0_bm25, k1: 0.9, b: 0.4}}
-  e0_telco_dpr_bm25__stem_k09b04:
-    {<<: *e0, bm25: {<<: *e0_bm25, stemmer: english, k1: 0.9, b: 0.4}}
+  e0_telco_dpr_bm25__stem_k09b04: {<<: *e0, bm25: {<<: *e0_bm25, stemmer: english, k1: 0.9, b: 0.4}}
   e0_telco_dpr_bm25__sec: {<<: *e0, fields: [section, text]}
-  e0_telco_dpr_bm25__sec_stem:
-    {<<: *e0, fields: [section, text], bm25: {<<: *e0_bm25, stemmer: english}}
-  e0_telco_dpr_bm25__sec_k09b04:
-    {<<: *e0, fields: [section, text], bm25: {<<: *e0_bm25, k1: 0.9, b: 0.4}}
-  e0_telco_dpr_bm25__sec_stem_k09b04:
-    {<<: *e0, fields: [section, text], bm25: {<<: *e0_bm25, stemmer: english, k1: 0.9, b: 0.4}}
+  e0_telco_dpr_bm25__sec_stem: {<<: *e0, fields: [section, text], bm25: {<<: *e0_bm25, stemmer: english}}
+  e0_telco_dpr_bm25__sec_k09b04: {<<: *e0, fields: [section, text], bm25: {<<: *e0_bm25, k1: 0.9, b: 0.4}}
+  e0_telco_dpr_bm25__sec_stem_k09b04: {<<: *e0, fields: [section, text], bm25: {<<: *e0_bm25, stemmer: english, k1: 0.9, b: 0.4}}
   e0_telco_dpr_bm25__sum: {<<: *e0, fields: [text, table_summary]}
-  e0_telco_dpr_bm25__sum_stem:
-    {<<: *e0, fields: [text, table_summary], bm25: {<<: *e0_bm25, stemmer: english}}
-  e0_telco_dpr_bm25__sum_k09b04:
-    {<<: *e0, fields: [text, table_summary], bm25: {<<: *e0_bm25, k1: 0.9, b: 0.4}}
-  e0_telco_dpr_bm25__sum_stem_k09b04:
-    {<<: *e0, fields: [text, table_summary], bm25: {<<: *e0_bm25, stemmer: english, k1: 0.9, b: 0.4}}
+  e0_telco_dpr_bm25__sum_stem: {<<: *e0, fields: [text, table_summary], bm25: {<<: *e0_bm25, stemmer: english}}
+  e0_telco_dpr_bm25__sum_k09b04: {<<: *e0, fields: [text, table_summary], bm25: {<<: *e0_bm25, k1: 0.9, b: 0.4}}
+  e0_telco_dpr_bm25__sum_stem_k09b04: {<<: *e0, fields: [text, table_summary], bm25: {<<: *e0_bm25, stemmer: english, k1: 0.9, b: 0.4}}
   e0_telco_dpr_bm25__secsum: {<<: *e0, fields: [section, text, table_summary]}
-  e0_telco_dpr_bm25__secsum_stem:
-    {<<: *e0, fields: [section, text, table_summary], bm25: {<<: *e0_bm25, stemmer: english}}
-  e0_telco_dpr_bm25__secsum_k09b04:
-    {<<: *e0, fields: [section, text, table_summary], bm25: {<<: *e0_bm25, k1: 0.9, b: 0.4}}
+  e0_telco_dpr_bm25__secsum_stem: {<<: *e0, fields: [section, text, table_summary], bm25: {<<: *e0_bm25, stemmer: english}}
+  e0_telco_dpr_bm25__secsum_k09b04: {<<: *e0, fields: [section, text, table_summary], bm25: {<<: *e0_bm25, k1: 0.9, b: 0.4}}
   e0_telco_dpr_bm25__secsum_stem_k09b04:
     <<: *e0
     fields: [section, text, table_summary]
@@ -143,23 +134,13 @@ runs:
   # e0 round 2: one factor at a time around the best round-1 cell on TRAIN RR@10
   # (sum_stem: text + table summary, english stemmer, k1 1.5, b 0.75). tab = raw table,
   # doc = document title, nostop = no stop words, k12/k20/k09 = k1 1.2/2.0/0.9 with b 0.75.
-  e0_telco_dpr_bm25__sum_stem_robertson: &e0_r2
-    {<<: *e0, fields: [text, table_summary], bm25: {<<: *e0_bm25, stemmer: english, method: robertson}}
-  e0_telco_dpr_bm25__sum_stem_atire:
-    {<<: *e0_r2, bm25: {<<: *e0_bm25, stemmer: english, method: atire}}
-  e0_telco_dpr_bm25__sum_stem_bm25l:
-    {<<: *e0_r2, bm25: {<<: *e0_bm25, stemmer: english, method: bm25l}}
-  e0_telco_dpr_bm25__sum_stem_bm25plus:
-    {<<: *e0_r2, bm25: {<<: *e0_bm25, stemmer: english, method: bm25+}}
-  e0_telco_dpr_bm25__sum_stem_nostop:
-    {<<: *e0_r2, bm25: {<<: *e0_bm25, stemmer: english, stopwords: null}}
-  e0_telco_dpr_bm25__sumtab_stem:
-    {<<: *e0_r2, fields: [text, table_summary, table], bm25: {<<: *e0_bm25, stemmer: english}}
-  e0_telco_dpr_bm25__docsum_stem:
-    {<<: *e0_r2, fields: [document, text, table_summary], bm25: {<<: *e0_bm25, stemmer: english}}
-  e0_telco_dpr_bm25__sum_stem_k12:
-    {<<: *e0_r2, bm25: {<<: *e0_bm25, stemmer: english, k1: 1.2}}
-  e0_telco_dpr_bm25__sum_stem_k20:
-    {<<: *e0_r2, bm25: {<<: *e0_bm25, stemmer: english, k1: 2.0}}
-  e0_telco_dpr_bm25__sum_stem_k09:
-    {<<: *e0_r2, bm25: {<<: *e0_bm25, stemmer: english, k1: 0.9}}
+  e0_telco_dpr_bm25__sum_stem_robertson: &e0_r2 {<<: *e0, fields: [text, table_summary], bm25: {<<: *e0_bm25, stemmer: english, method: robertson}}
+  e0_telco_dpr_bm25__sum_stem_atire: {<<: *e0_r2, bm25: {<<: *e0_bm25, stemmer: english, method: atire}}
+  e0_telco_dpr_bm25__sum_stem_bm25l: {<<: *e0_r2, bm25: {<<: *e0_bm25, stemmer: english, method: bm25l}}
+  e0_telco_dpr_bm25__sum_stem_bm25plus: {<<: *e0_r2, bm25: {<<: *e0_bm25, stemmer: english, method: bm25+}}
+  e0_telco_dpr_bm25__sum_stem_nostop: {<<: *e0_r2, bm25: {<<: *e0_bm25, stemmer: english, stopwords: null}}
+  e0_telco_dpr_bm25__sumtab_stem: {<<: *e0_r2, fields: [text, table_summary, table], bm25: {<<: *e0_bm25, stemmer: english}}
+  e0_telco_dpr_bm25__docsum_stem: {<<: *e0_r2, fields: [document, text, table_summary], bm25: {<<: *e0_bm25, stemmer: english}}
+  e0_telco_dpr_bm25__sum_stem_k12: {<<: *e0_r2, bm25: {<<: *e0_bm25, stemmer: english, k1: 1.2}}
+  e0_telco_dpr_bm25__sum_stem_k20: {<<: *e0_r2, bm25: {<<: *e0_bm25, stemmer: english, k1: 2.0}}
+  e0_telco_dpr_bm25__sum_stem_k09: {<<: *e0_r2, bm25: {<<: *e0_bm25, stemmer: english, k1: 0.9}}

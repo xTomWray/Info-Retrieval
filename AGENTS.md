@@ -10,6 +10,7 @@ Read `docs/ARCHITECTURE.md` first. It lists every component and where new work g
 | Run everything that is out of date | `dvc repro` |
 | Run one experiment | `dvc repro evaluate@<id>` |
 | Try a parameter without editing files | `dvc exp run -S runs.<id>.bm25.k1=0.9 evaluate@<id>` |
+| Queue GPU configurations on the owner's PC | `gpu/queue/<name>.yaml`, then Actions > GPU queue (`docs/GPU_RUNNER.md`) |
 | Checks before committing | `make check && make test` |
 | Accept a changed or new download | `ir fetch <source>`, review, `ir lock-hashes <source>`, commit `sources.lock.json` |
 
