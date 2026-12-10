@@ -1,9 +1,19 @@
 """docs/model/Config.sysml is what docs/model/gen_config.py writes from params.yaml."""
 
 import importlib.util
+import os
 from pathlib import Path
 
+import pytest
+
 ROOT = Path(__file__).resolve().parents[2]
+
+# This check runs in .github/workflows/model.yml (which sets PRETTYVIEW_TESTS=1), never in
+# the research CI, so it cannot fail a research pull request.
+pytestmark = pytest.mark.skipif(
+    os.environ.get("PRETTYVIEW_TESTS") != "1",
+    reason="The Config.sysml check runs in the Model workflow",
+)
 
 
 def _generator():  # type: ignore[no-untyped-def]

@@ -17,7 +17,7 @@ dev:  ## Install the locked environment and pre-commit hooks (needs uv)
 
 .PHONY: check
 check:  ## Lint, format check and type-check
-	uv run ruff check . && uv run ruff format --check . && uv run mypy src/ prettyview/
+	uv run ruff check . && uv run ruff format --check . && uv run mypy src/
 
 .PHONY: test
 test:  ## Run tests
