@@ -29,9 +29,13 @@ package InfoRetrievalViews {
     }
 
     view <'V5'> segmentation : ActionFlowView {
-        doc /* From a specification version to clause and table records, and the table fidelity
-             * check. */
+        doc /* From a specification version to clause and table records. */
         expose InfoRetrieval::Segment::**;
+    }
+
+    view <'V8'> tableFidelity : ActionFlowView {
+        doc /* The table fidelity check: each stored table record against the XML it came from. */
+        expose InfoRetrieval::CheckTableFidelity::**;
     }
 
     view <'V6'> retrievalEvaluation : ActionFlowView {

@@ -170,7 +170,10 @@ def _place_layers(
                 _move(node, main + (thickness - node.w) / 2, cross)
                 cross += node.h + gap_cross
             else:
-                _move(node, cross, main + (thickness - node.h) / 2)
+                # top-aligned, so the branches under a decision start level; a control node
+                # stays centred on the layer's first row
+                lift = (thickness - node.h) / 2 if node.shape else 0.0
+                _move(node, cross, main + max(lift, 0.0))
                 cross += node.w + gap_cross
         main += thickness + (gaps[k] if k < len(gaps) else 0.0)
     return (main, span) if horizontal else (span, main)
@@ -434,6 +437,8 @@ def _candidates(
                 ys = [py, py + ph - node.h, py + (ph - node.h) / 2] + [t[1] for t in targets]
                 out += [(x, y) for y in ys]
             else:
+                if gap >= 1e5:  # a labelled bundle cannot run vertically: no stacking here
+                    continue
                 y = py + ph + gap if side == "below" else py - gap - node.h
                 xs = [px, px + pw - node.w, px + (pw - node.w) / 2] + [t[0] for t in targets]
                 out += [(x, y) for x in xs]
@@ -648,10 +653,15 @@ def _layout_action(
             width, height = snake
             snaked = True
     downward = width > max_width - left - right and len(children) > 1 and not snaked
-    if downward and not nested:  # the frame's inputs go to its top border, outputs to its bottom
+    if downward and not nested:  # inputs on the top border, outputs on the bottom, or a side
         for p in frame.pins:
-            p.side = "top" if p.direction == "in" else "bottom"
+            p.side = p.fixed_side or ("top" if p.direction == "in" else "bottom")
         left = right = 12.0
+        for side in ("left", "right"):
+            widths = [text_width(p.label, SMALL) for p in frame.pins if p.side == side]
+            if widths:
+                margin = max(widths) + 24
+                left, right = (margin, right) if side == "left" else (left, margin)
     if downward:  # top to bottom: bars lie across, pins move to the top and bottom sides
         for c in children:
             if c.shape in ("fork", "join"):
@@ -669,8 +679,19 @@ def _layout_action(
             label = SMALL * 1.25 + 2
             out = any(p.side == "bottom" for n in above for p in n.pins)
             into = any(p.side == "top" for n in below for p in n.pins)
-            guards = any(n.shape == "decision" for n in above)  # room for guards below it
-            return 2 * CLEAR + 8 + label * (out + into + 2 * guards)
+            # room for guards below a decision: two lines when its branches go both ways
+            guards = max([_branches(n, edges) for n in above if n.shape == "decision"] or [0])
+            ups = {id(n) for top in above for n in top.walk()}
+            downs = {id(n) for low in below for n in low.walk()}
+            labelled = any(
+                e.label
+                and not (isinstance(e.source, Node) and e.source.shape)
+                and id(_box(e.source)) in ups
+                and id(_box(e.target)) in downs
+                for e in edges
+            )  # an edge label between the rows needs a row of its own, clear of the bindings
+            extra = (label + 2 * CLEAR) if labelled and out and into else 0.0
+            return 2 * CLEAR + 8 + label * (out + into + min(guards, 2)) + extra
 
         def place_down() -> tuple[float, float]:
             return _place_layers(
@@ -691,6 +712,8 @@ def _layout_action(
                 _layout_action(c, edges, keep_order, c.w * 0.6, nested=True)
                 _move(c, x, y)
                 width, height = place_down()
+    if downward and any(p.side == "top" for c in children for p in c.pins):
+        top += 2 * CLEAR + SMALL * 1.25 + 4  # the labels and stubs of pins on the top row
     for c in children:
         _offset(c, frame.x + left, frame.y + top)
     frame.w = max(frame.w, left + width + right)
@@ -707,7 +730,7 @@ def _layout_action(
     if not downward and not snaked:
         _straighten(frame, edges, frame.y + top)
     else:
-        _straighten_down(frame, edges)
+        _straighten_down(frame, edges, max(GAP_X, labels + 2 * CLEAR + 8))
     bottom = max([c.y + c.h for c in children] or [frame.y + top])
     frame.h = bottom - frame.y + (10 if nested else 14)
     if nested:
@@ -718,6 +741,8 @@ def _layout_action(
         if any(p.side == "bottom" for p in frame.pins):
             frame.h += SMALL * 1.25 + 8  # room for the labels of the outputs, inside
         _frame_pins_across(frame, edges)
+        if any(p.side in ("left", "right") for p in frame.pins):
+            _frame_pins(frame, edges, frame.y + top)
     else:
         _frame_pins(frame, edges, frame.y + top)
         frame.h = max(frame.h, max([p.y - frame.y + 14 for p in frame.pins] or [0]))
@@ -933,7 +958,7 @@ def _snake(
     return sum(columns) + gap * (per_row - 1), y - (2 * CLEAR + 18)
 
 
-def _straighten_down(frame: Node, edges: list[Edge]) -> None:
+def _straighten_down(frame: Node, edges: list[Edge], gap: float = GAP_Y) -> None:
     """In a top-down layout: move an action sideways so the first flow into it from an action
     above runs straight down, when that overlaps nothing and stays in the frame."""
     for node in sorted(frame.children, key=lambda n: (n.y, n.x)):
@@ -947,8 +972,8 @@ def _straighten_down(frame: Node, edges: list[Edge]) -> None:
             x = node.x + e.source.x - e.target.x
             clash = any(
                 o is not node
-                and o.x < x + node.w + GAP_Y
-                and x < o.x + o.w + GAP_Y
+                and o.x < x + node.w + gap
+                and x < o.x + o.w + gap
                 and o.y < node.y + node.h + GAP_Y
                 and node.y < o.y + o.h + GAP_Y
                 for o in frame.children
@@ -977,3 +1002,16 @@ def _place_pins(node: Node) -> None:
         for k, p in enumerate(group):
             p.x = node.x if side == "left" else node.x + node.w
             p.y = node.y + node.header + PIN_STEP * (k + 1) - 2
+
+
+def _branches(node: Node, edges: list[Edge]) -> int:
+    """How many guarded lines leave a decision."""
+    return sum(1 for e in edges if e.source is node and e.label)
+
+
+def _top_child(node: Node, index: dict[int, int]) -> int | None:
+    """The index of the child of the laid-out level that holds node."""
+    current: Node | None = node
+    while current is not None and id(current) not in index:
+        current = current.parent
+    return index.get(id(current)) if current is not None else None

@@ -25,6 +25,7 @@ class Pin:
     x: float = 0.0
     y: float = 0.0
     frame: bool = False
+    fixed_side: str = ""  # a frame parameter's side, chosen by the layout search
 
     def rect(self) -> Rect:
         return (self.x - PIN / 2, self.y - PIN / 2, self.x + PIN / 2, self.y + PIN / 2)

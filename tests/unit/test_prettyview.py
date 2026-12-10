@@ -266,3 +266,26 @@ def test_interconnection_with_several_roots_and_items(model: pv.Model) -> None:
 def test_unsupported_expressions_are_refused(model: pv.Model) -> None:
     with pytest.raises(pv.PrettyViewError, match="not supported"):
         model.expression_text({"@id": "x", "@type": "InvocationExpression"})
+
+
+@pytest.mark.parametrize("view", VIEWS)
+def test_single_column_preset(model: pv.Model, view: str) -> None:
+    """With the 3.5 in preset the layout keeps to 252 pt, and every check passes."""
+    _, diagram = pv.render(model, view, {**CONFIG, "preset": "single"})
+    assert pv.check(diagram, "single") == []
+    assert diagram.width + 2 * 6 <= pv.PRESETS["single"]
+
+
+def test_preset_changes_the_layout(model: pv.Model) -> None:
+    _, wide = pv.render(model, "kitchen", {**CONFIG, "preset": "double"})
+    _, narrow = pv.render(model, "kitchen", {**CONFIG, "preset": "single"})
+    assert narrow.width < wide.width  # side by side in two columns, stacked in one
+
+
+def test_defined_by_uses_the_standard_symbol(model: pv.Model) -> None:
+    """SysML v2 graphical BNF `definition`: hollow triangle with two dots behind it."""
+    text, _ = pv.render(model, "kettleStructure", CONFIG)
+    marker = text[text.index('id="m-typing"') :]
+    marker = marker[: marker.index("</marker>")]
+    assert marker.count("<circle") == 2 and "M5,0 L15,4 L5,8 z" in marker
+    assert "typing-dot" not in text

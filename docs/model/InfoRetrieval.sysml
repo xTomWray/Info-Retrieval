@@ -220,6 +220,44 @@ package InfoRetrieval {
         in item clauses : Collection;
     }
 
+    action def CheckTableFidelity {
+        doc /* experiments/p3_table_fidelity.yaml: every table of each .docx-parsed
+             * document read again from the XML and compared with its stored record. */
+        @Implementation { file = "src/info_retrieval/cli.py"; function = "_fidelity"; }
+        in item docx : SpecDocument;
+        in item tables : TableRecord [0..*];
+        out item report : TableCheckReport;
+        action readXml {
+            doc /* specdoc.table_elements; tables.source_cells and source_inventory: the
+                 * XML read without the parser. */
+        }
+        then fork compare;
+            then roundTrip;
+            then inventory;
+            then htmlRoundTrip;
+        action roundTrip {
+            doc /* tables.round_trip: grid and paragraph texts of every cell. */
+        }
+        action inventory {
+            doc /* source_inventory against stored_inventory: marks, symbols, objects,
+                 * nested tables. */
+        }
+        action htmlRoundTrip {
+            doc /* from_html(to_html(record)) == record: the reading form is lossless. */
+        }
+        first roundTrip then compared;
+        first inventory then compared;
+        first htmlRoundTrip then compared;
+        join compared;
+        then writeReport;
+        action writeReport {
+            doc /* results/sources/nas_specs_table_fidelity.json, with the reasons tables
+                 * have no header row. */
+            out item report : TableCheckReport;
+        }
+        bind report = writeReport.report;
+    }
+
     action def Segment {
         doc /* One specification version: specdoc.parse into clause and table records (in
              * fetch@nas_specs), then the table fidelity check (in check_tables). The unit of
@@ -278,43 +316,7 @@ package InfoRetrieval {
             bind tables = tableRecord.record;
         }
         then fidelity;
-        action <'C25'> fidelity {
-            doc /* experiments/p3_table_fidelity.yaml: every table of each .docx-parsed
-                 * document read again from the XML and compared with its stored record. */
-            @Implementation { file = "src/info_retrieval/cli.py"; function = "_fidelity"; }
-            in item docx : SpecDocument;
-            in item tables : TableRecord [0..*];
-            out item report : TableCheckReport;
-            action readXml {
-                doc /* specdoc.table_elements; tables.source_cells and source_inventory: the
-                     * XML read without the parser. */
-            }
-            then fork compare;
-                then roundTrip;
-                then inventory;
-                then htmlRoundTrip;
-            action roundTrip {
-                doc /* tables.round_trip: grid and paragraph texts of every cell. */
-            }
-            action inventory {
-                doc /* source_inventory against stored_inventory: marks, symbols, objects,
-                     * nested tables. */
-            }
-            action htmlRoundTrip {
-                doc /* from_html(to_html(record)) == record: the reading form is lossless. */
-            }
-            first roundTrip then compared;
-            first inventory then compared;
-            first htmlRoundTrip then compared;
-            join compared;
-            then writeReport;
-            action writeReport {
-                doc /* results/sources/nas_specs_table_fidelity.json, with the reasons tables
-                     * have no header row. */
-                out item report : TableCheckReport;
-            }
-            bind report = writeReport.report;
-        }
+        action <'C25'> fidelity : CheckTableFidelity;
         then done;
         bind parse.docx = docx;
         bind fidelity.docx = docx;

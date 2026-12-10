@@ -70,6 +70,8 @@ def main(argv: list[str] | None = None) -> int:
         model = load(args.export, args.stamp)
         config = _read_json(args.config) if args.config else {}
         preset = args.preset or config.get("preset")
+        if preset:
+            config = {**config, "preset": preset}  # the layout keeps to the preset's width
         names = [model.name(v) for v in model.views()] if args.all else [args.view]
         failed = False
         themes = (args.theme or "").split(",") if args.all else [args.theme]

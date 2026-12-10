@@ -235,7 +235,11 @@ def _interconnection(
         if owner is not None and owner not in owners:
             owners.append(owner)
     edges = _grow_parts(model, holder, usages, owners, config)
-    _layout_container(holder, edges, float(config.get("max_width", PRESETS["double"])) - 2 * MARGIN)
+    _layout_container(
+        holder,
+        edges,
+        float(config.get("max_width", PRESETS[config.get("preset") or "double"])) - 2 * MARGIN,
+    )
     tops = list(holder.children)
     x0 = min(n.x for n in tops)
     y0 = min(n.y for n in tops)
@@ -258,7 +262,11 @@ def _frame_of_parts(model: Model, root: Element, config: dict[str, Any]) -> tupl
     edges = _grow_parts(
         model, frame, _parts(model, root, bool(config.get("show_items"))), [root], config
     )
-    _layout_container(frame, edges, float(config.get("max_width", PRESETS["double"])) - 2 * MARGIN)
+    _layout_container(
+        frame,
+        edges,
+        float(config.get("max_width", PRESETS[config.get("preset") or "double"])) - 2 * MARGIN,
+    )
     return frame, edges
 
 
@@ -386,7 +394,10 @@ def _action(model: Model, view: Element, exposed: list[Element], config: dict[st
 
     fill(frame, root)
     _layout_action(
-        frame, edges, max_width=float(config.get("max_width", PRESETS["double"])) - 2 * MARGIN
+        frame,
+        edges,
+        max_width=float(config.get("max_width", PRESETS[config.get("preset") or "double"]))
+        - 2 * MARGIN,
     )
     return Diagram(view, "action", "", [frame], edges, width=frame.w, height=frame.h)
 
@@ -499,7 +510,7 @@ def _order_by_routes(diagram: Diagram) -> None:
     def score() -> tuple[int, int, float]:
         _layout_action(frame, diagram.edges, keep_order=True)
         diagram.problems = []
-        route(diagram)
+        route(diagram, thorough=False)  # one routing order per trial; build() routes fully
         bends = sum(max(0, len(e.points) - 2) for e in diagram.edges)
         length = sum(
             abs(p[0] - q[0]) + abs(p[1] - q[1])
