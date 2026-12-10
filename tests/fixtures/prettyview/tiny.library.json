@@ -31,6 +31,11 @@
     "qualifiedName": "Actions::Action::done"
   },
   {
+    "@id": "0cfc367e-541f-5df0-9ee3-62232b87a4b4",
+    "@type": "Function",
+    "qualifiedName": "DataFunctions::not"
+  },
+  {
     "@id": "115ed418-9939-5597-8350-60412dc2b5cc",
     "@type": "AttributeUsage",
     "qualifiedName": "Items::Item::isSolid"
@@ -133,6 +138,11 @@
     "qualifiedName": "ScalarValues"
   },
   {
+    "@id": "4140e26e-e7f9-5c8e-b061-5850da24e695",
+    "@type": "Function",
+    "qualifiedName": "ControlFunctions::and"
+  },
+  {
     "@id": "4261a3d0-3ba0-58d3-a37e-6e379253214f",
     "@type": "ViewpointUsage",
     "qualifiedName": "Views::View::viewpointSatisfactions"
@@ -148,6 +158,11 @@
     "qualifiedName": ""
   },
   {
+    "@id": "49776d79-40df-5c19-827e-33570d871dc8",
+    "@type": "ActionUsage",
+    "qualifiedName": "Actions::DecisionTransitionAction::accepter"
+  },
+  {
     "@id": "4c3297cf-b89c-57eb-afd0-97f5d45823c8",
     "@type": "Feature",
     "qualifiedName": "Performances::LiteralIntegerEvaluation::result"
@@ -161,6 +176,12 @@
     "@id": "4e03b9fa-285a-54dd-8378-40c5e90d0e00",
     "@type": "StateUsage",
     "qualifiedName": "Parts::Part::exhibitedStates"
+  },
+  {
+    "@id": "53a14133-b2d3-5f99-b92d-066bb6479ff7",
+    "@type": "BindingConnectorAsUsage",
+    "qualifiedName": "",
+    "libraryPath": "Actions::TransitionAction/BindingConnectorAsUsage[1]"
   },
   {
     "@id": "54b73776-2051-5b62-9f65-b6beb4bbf084",
@@ -183,6 +204,12 @@
     "qualifiedName": "Actions::Action::ifSubactions"
   },
   {
+    "@id": "6152b974-bb65-58a2-b284-109259a9d655",
+    "@type": "BindingConnectorAsUsage",
+    "qualifiedName": "",
+    "libraryPath": "Actions::TransitionAction/BindingConnectorAsUsage[0]"
+  },
+  {
     "@id": "6362a0e5-3e1d-5646-85f5-69e3ae6bd653",
     "@type": "ActionUsage",
     "qualifiedName": "Actions::Action::forks"
@@ -198,6 +225,11 @@
     "qualifiedName": "Performances::Evaluation"
   },
   {
+    "@id": "6774627f-ed05-5fd3-b0ca-b613a904ef02",
+    "@type": "ReferenceUsage",
+    "qualifiedName": "Actions::TransitionAction::acceptedMessage"
+  },
+  {
     "@id": "6bbdab4b-9599-5ed8-8f98-56a0c1b4e3f7",
     "@type": "ConnectionUsage",
     "qualifiedName": "",
@@ -207,6 +239,11 @@
     "@id": "70bbca8b-7db0-513c-b32d-ff973a8da51e",
     "@type": "LibraryPackage",
     "qualifiedName": "StandardViewDefinitions"
+  },
+  {
+    "@id": "71d15c8b-2451-5636-a005-b62abcae8b5a",
+    "@type": "ReferenceUsage",
+    "qualifiedName": "Actions::TransitionAction::receiver"
   },
   {
     "@id": "73fde21b-008c-55ab-91a7-a20beafa76a1",
@@ -314,6 +351,11 @@
     "qualifiedName": "Items::Item::voids"
   },
   {
+    "@id": "d1e9242d-b2e3-5270-bf69-4f4fb0447193",
+    "@type": "DataType",
+    "qualifiedName": "ScalarValues::Boolean"
+  },
+  {
     "@id": "d3721e64-9fd6-57e5-bfa9-6c83d47ef278",
     "@type": "SatisfyRequirementUsage",
     "qualifiedName": "Views::View::viewpointConformance"
@@ -332,6 +374,11 @@
     "@id": "e1e8729f-a571-520c-b3f8-1b8dcdf5014d",
     "@type": "ViewDefinition",
     "qualifiedName": "StandardViewDefinitions::ActionFlowView"
+  },
+  {
+    "@id": "e6b7d9f6-5c9f-56ea-87a5-4d161a0b10a5",
+    "@type": "ActionUsage",
+    "qualifiedName": "Actions::DecisionTransitionAction::effect"
   },
   {
     "@id": "e6f154ee-5b28-5e45-93be-649e39e7c684",

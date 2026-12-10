@@ -48,12 +48,14 @@ MARKED = {
     "flow": "marker-end",
     "succession": "marker-end",
     "typing": "marker-end",
+    "specialization": "marker-end",
     "composition": "marker-start",
 }
 NOTATION = {  # edge kind -> legend text
     "connection": "connection",
     "composition": "composite part (role name)",
-    "typing": "defined by",
+    "typing": "defined by (a dot at the usage)",
+    "specialization": "specializes",
     "flow": "item flow, labelled with the item type",
     "succession": "succession (then)",
     "binding": "binding connector (=)",
@@ -75,8 +77,12 @@ def svg(diagram: Diagram, model: Model, config: dict[str, Any], theme: Theme | N
     theme = theme or load_theme(config)
     ox, oy = MARGIN, MARGIN + 16
     legend = _legend_entries(diagram, model, config, theme)
-    legend_h = 12.0 * len(legend) + (6 if legend else 0)
-    legend_w = max([indent + text_width(t, SMALL) for _, t, indent in legend] or [0])
+    spans = [indent + text_width(t, SMALL) for _, t, indent in legend]
+    column = max(spans or [0]) + 16
+    columns = 2 if len(legend) > 4 and 2 * column <= diagram.width else 1  # beside each other
+    rows = -(-len(legend) // columns)
+    legend_h = 12.0 * rows + (6 if legend else 0)
+    legend_w = column * columns - 16 if legend else 0.0
     inner = max(diagram.width, legend_w, text_width(diagram.title, 8, True) + 24)
     width = inner + 2 * MARGIN
     height = diagram.height + 16 + 2 * MARGIN + legend_h
@@ -133,10 +139,11 @@ def svg(diagram: Diagram, model: Model, config: dict[str, Any], theme: Theme | N
     if legend:
         y = oy + diagram.height + MARGIN + 6
         out.append('<g class="legend">')
-        for sample, text, indent in legend:
-            out.append(sample.format(x=_f(ox), y=_f(y), y2=_f(y + 4), x2=_f(ox + 20)))
-            out.append(_el("text", {"class": "lb", "x": ox + indent, "y": y + 6.5}, text))
-            y += 12
+        for k, (sample, text, indent) in enumerate(legend):
+            x = ox + column * (k // rows)
+            row_y = y + 12 * (k % rows)
+            out.append(sample.format(x=_f(x), y=_f(row_y), y2=_f(row_y + 4), x2=_f(x + 20)))
+            out.append(_el("text", {"class": "lb", "x": x + indent, "y": row_y + 6.5}, text))
         out.append("</g>")
     out.append("</svg>")
     return "\n".join(out) + "\n"
@@ -168,7 +175,7 @@ def _legend_entries(
     if theme.get("family_legend"):
         by_family: dict[str, list[Node]] = {}
         for n in nodes:
-            if not n.style.family:
+            if not n.style.family and not n.shape:
                 by_family.setdefault(family(n), []).append(n)
         for name in FAMILY_NAMES:
             members = by_family.get(name, [])
@@ -201,11 +208,32 @@ def _legend_entries(
         else:
             indent = 34.0
         entries.append((sample, str(mappings[index]["legend"]), indent))
+    shapes = {n.shape for n in nodes if n.shape}
+    for pair, text in (
+        (("start", "done"), "start, done"),
+        (("decision", "merge"), "decision, merge"),
+        (("fork", "join"), "fork, join"),
+    ):
+        present = [s for s in pair if s in shapes]
+        if present:
+            sample = LEGEND_SHAPES[pair[0]].replace("{", "{{").replace("}", "}}")
+            entries.append(
+                (
+                    f'<g class="f-behaviour" transform="translate({{x}},{{y}})">{sample}</g>',
+                    text,
+                    34.0,
+                )
+            )
     used = {e.kind for e in diagram.edges}
+    guarded = any(e.kind == "succession" and e.label for e in diagram.edges)
     for kind, text in NOTATION.items():
+        if kind == "succession" and guarded:
+            text += "; [guard] on a decision's branch"
         if kind in used:
             cls = "ln dash" if kind == "succession" else "ln"
             extra = f' {MARKED[kind]}="url(#m-{kind})"' if kind in MARKED else ""
+            if kind == "typing":
+                extra += ' marker-start="url(#m-typing-dot)"'
             entries.append(
                 (
                     f'<g class="{kind}"><path class="{cls}" d="M{{x}},{{y2}} H{{x2}}"{extra}/></g>',
@@ -216,8 +244,42 @@ def _legend_entries(
     return entries
 
 
+LEGEND_SHAPES = {  # small samples of the control nodes, 20 x 9
+    "start": '<circle class="solid" cx="4.5" cy="4.5" r="4"/>'
+    '<circle class="ring" cx="15" cy="4.5" r="4.5"/>'
+    '<circle class="solid" cx="15" cy="4.5" r="2.2"/>',
+    "decision": '<path class="bx" d="M4.5,0 L9,4.5 L4.5,9 L0,4.5 z"/>'
+    '<path class="bx" d="M15.5,0 L20,4.5 L15.5,9 L11,4.5 z"/>',
+    "fork": '<rect class="solid" x="0" y="3" width="20" height="3.5" rx="1"/>',
+}
+
+
+def _shape(node: Node) -> str:
+    """A control node: start (a dot), done (a ring around a dot), decision and merge (a
+    diamond), fork and join (a bar)."""
+    x0, y0, w, h = node.x, node.y, node.w, node.h
+    cx, cy = x0 + w / 2, y0 + h / 2
+    if node.shape == "start":
+        return _el("circle", {"class": "solid", "cx": cx, "cy": cy, "r": w / 2})
+    if node.shape == "done":
+        ring = _el("circle", {"class": "ring", "cx": cx, "cy": cy, "r": w / 2})
+        return ring + _el("circle", {"class": "solid", "cx": cx, "cy": cy, "r": w / 2 - 2.6})
+    if node.shape in ("decision", "merge"):
+        d = f"M{_f(cx)},{_f(y0)} L{_f(x0 + w)},{_f(cy)} L{_f(cx)},{_f(y0 + h)} L{_f(x0)},{_f(cy)} z"
+        return _el("path", {"class": "bx", "d": d})
+    return _el("rect", {"class": "solid", "x": x0, "y": y0, "width": w, "height": h, "rx": 1})
+
+
 def _svg_node(node: Node, model: Model, theme: Theme) -> str:
     e = node.element
+    if node.shape:
+        attrs = {
+            "id": "pv-" + str(e["@id"]).replace("::", "-"),
+            "class": f"node control {node.shape} f-{family(node)}",
+        }
+        if e.get("declaredName"):
+            attrs["data-element"] = str(e.get("qualifiedName") or e["declaredName"])
+        return _el("g", attrs)[:-2] + ">" + _shape(node) + "</g>"
     attrs = {
         "id": "pv-" + e["@id"],
         "class": "node " + model.keyword(e).replace(" ", "-") + " f-" + family(node),
@@ -325,12 +387,17 @@ def _svg_edge(edge: Edge, k: int, model: Model, radius: float) -> str:
     }
     if edge.kind in MARKED:
         line[MARKED[edge.kind]] = f"url(#m-{edge.kind})"
+    if edge.kind == "typing":
+        line["marker-start"] = "url(#m-typing-dot)"
     parts = [_el("g", attrs)[:-2] + ">", _el("path", line)]
     if edge.label and edge.label_rect:
         r = edge.label_rect
         box = {"class": "lbg", "x": r[0], "y": r[1], "width": r[2] - r[0], "height": r[3] - r[1]}
         parts.append(_el("rect", box))
-        parts.append(_el("text", {"class": "lb", "x": r[0] + 2, "y": r[3] - 2.2}, edge.label))
+        texts = edge.label_lines or [edge.label]
+        for n, text in enumerate(texts):
+            y = r[3] - 2.2 - SMALL * 1.25 * (len(texts) - 1 - n)
+            parts.append(_el("text", {"class": "lb", "x": r[0] + 2, "y": y}, text))
     parts.append("</g>")
     return "".join(parts)
 

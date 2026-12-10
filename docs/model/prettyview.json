@@ -45,7 +45,8 @@
       "when": {
         "metadata": "Storage",
         "feature": "store",
-        "equals": "bucket"
+        "equals": "bucket",
+        "from_type": true
       },
       "style": {
         "dash": true
@@ -87,5 +88,10 @@
         "tooltip": "{file} {function}"
       }
     }
-  ]
+  ],
+  "views": {
+    "reproducibility": {
+      "show_items": true
+    }
+  }
 }
