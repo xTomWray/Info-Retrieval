@@ -1,5 +1,6 @@
 import json
 import shutil
+import urllib.error
 from pathlib import Path
 
 import pytest
@@ -7,6 +8,15 @@ import pytest
 from info_retrieval import cli, collection, hashing
 
 TOY = Path(__file__).parents[1] / "fixtures" / "toy"
+
+
+def _fetch_locked(name: str) -> None:
+    """Fetch a source the way a first fetch is reviewed: it fails while no hash is recorded,
+    the hashes are recorded with ``ir lock-hashes``, and the fetch then passes."""
+    with pytest.raises(SystemExit, match="nothing recorded"):
+        cli.main(["fetch", name])
+    cli.main(["lock-hashes", name])
+    cli.main(["fetch", name])
 
 
 @pytest.fixture
@@ -66,7 +76,7 @@ def test_pipeline_end_to_end(workdir: Path, capsys: pytest.CaptureFixture[str]) 
 
 def test_evaluate_scores_every_split(workdir: Path, capsys: pytest.CaptureFixture[str]) -> None:
     (workdir / "data" / "qrels_train.tsv").write_text("q1\td1\t1\n")
-    for command in ("retrieve", "evaluate"):
+    for command in ("manifest", "retrieve", "evaluate"):
         cli.main([command, "toy"])
     metrics = json.loads((workdir / "results" / "toy" / "metrics.json").read_text())
     assert list(metrics) == ["test", "train"]
@@ -109,8 +119,17 @@ def test_fetch_and_convert_telco_dpr(tmp_path: Path, monkeypatch: pytest.MonkeyP
 
     api = tmp_path / "remote" / "api" / "datasets" / "org" / "repo" / "revision"
     api.mkdir(parents=True)
-    (api / "main").write_text('{"sha": "abc123"}')
-    remote = tmp_path / "remote" / "datasets" / "org" / "repo" / "resolve" / "abc123"
+    (api / "main").write_text('{"sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"}')
+    (api / "short").write_text('{"sha": "abc123"}')
+    remote = (
+        tmp_path
+        / "remote"
+        / "datasets"
+        / "org"
+        / "repo"
+        / "resolve"
+        / "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    )
     tables = {
         "corpus/corpus-00000-of-00001.parquet": [
             {
@@ -147,11 +166,21 @@ def test_fetch_and_convert_telco_dpr(tmp_path: Path, monkeypatch: pytest.MonkeyP
     }
     monkeypatch.chdir(tmp_path)
     (tmp_path / "params.yaml").write_text(json.dumps({"sources": {"src": spec}, "runs": {}}))
-    cli.main(["fetch", "src"])
+    _fetch_locked("src")
     out = tmp_path / "data" / "src"
     record = json.loads((out / "source.json").read_text())
-    assert record["commit"] == "abc123"
-    assert sources.resolve_commit(spec["base_url"], "org/repo", "gone") == "gone"
+    assert (
+        record["commit"] == "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        and len(record["sha256"]) == 5
+    )
+    with pytest.raises(urllib.error.URLError):
+        sources.resolve_commit(spec["base_url"], "org/repo", "gone")
+    with pytest.raises(ValueError, match="not a commit hash"):
+        sources.resolve_commit(spec["base_url"], "org/repo", "short")
+    assert (
+        sources.resolve_commit("unused", "org/repo", "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa")
+        == "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    )
     assert {k: v for k, v in record.items() if isinstance(v, int)} == {
         "documents": 2,
         "empty_text": 1,
@@ -167,7 +196,10 @@ def test_fetch_and_convert_telco_dpr(tmp_path: Path, monkeypatch: pytest.MonkeyP
     assert collection.read_jsonl_texts(out / "queries.jsonl", ["text"])["q2"] == "train only"
     assert collection.read_qrels(out / "qrels.tsv") == {"q1": {"d1": 1}}
     assert collection.read_qrels(out / "qrels_train.tsv") == {"q2": {"d1": 1, "d2": 1}}
-    assert json.loads((tmp_path / "results/sources/src.json").read_text())["commit"] == "abc123"
+    assert (
+        json.loads((tmp_path / "results/sources/src.json").read_text())["commit"]
+        == "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    )
 
 
 def test_bm25_breaks_ties_at_the_cutoff_by_document_id() -> None:
@@ -249,7 +281,7 @@ def test_fetch_tgpp_source(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> N
     }
     monkeypatch.chdir(tmp_path)
     (tmp_path / "params.yaml").write_text(json.dumps({"sources": {"nas": spec}, "runs": {}}))
-    cli.main(["fetch", "nas"])
+    _fetch_locked("nas")
     record = json.loads((tmp_path / "results/sources/nas.json").read_text())
     assert record["clauses"] == 6 and len(record["manifest sha256"]) == 64
     document = record["documents"][0]
@@ -416,11 +448,22 @@ def test_markdown_fallback_and_parse_check(
         archive.write(tmp_path / "24501-f70.docx", "24501-f70.docx")
     with zipfile.ZipFile(folder / "24501-f80.zip", "w") as archive:
         archive.writestr("24501-f80.doc", "binary")
-    mirror = remote / "datasets" / "GSMA" / "3GPP" / "resolve" / "rev"
+    mirror = (
+        remote
+        / "datasets"
+        / "GSMA"
+        / "3GPP"
+        / "resolve"
+        / "1111111111111111111111111111111111111111"
+    )
     for release in ("Rel-15", "Rel-16"):
         (mirror / release).mkdir(parents=True)
         (mirror / release / "raw.md").write_text(SPEC_MD)
-    hub = {"base_url": remote.as_uri(), "repo": "GSMA/3GPP", "revision": "rev"}
+    hub = {
+        "base_url": remote.as_uri(),
+        "repo": "GSMA/3GPP",
+        "revision": "1111111111111111111111111111111111111111",
+    }
     files = {"24.501@15.7.0": "Rel-15/raw.md", "24.501@15.8.0": "Rel-16/raw.md"}
     nas = {
         "kind": "tgpp",
@@ -444,13 +487,16 @@ def test_markdown_fallback_and_parse_check(
     params = {"sources": {"nas": nas, "gsma": gsma | {"check": check}}, "runs": {}}
     monkeypatch.chdir(tmp_path)
     (tmp_path / "params.yaml").write_text(json.dumps(params))
-    cli.main(["fetch", "nas"])
-    cli.main(["fetch", "gsma"])
+    _fetch_locked("nas")
+    _fetch_locked("gsma")
     documents = json.loads((tmp_path / "results/sources/nas.json").read_text())["documents"]
     assert [(d["parser"], d["clauses"]) for d in documents] == [("docx", 6), ("gsma_md", 9)]
     assert documents[1]["files"] == ["Rel-16/raw.md"]
     gsma_record = json.loads((tmp_path / "results/sources/gsma.json").read_text())
-    assert gsma_record["clauses"] == 18 and gsma_record["commit"] == "rev"
+    assert (
+        gsma_record["clauses"] == 18
+        and gsma_record["commit"] == "1111111111111111111111111111111111111111"
+    )
     cli.main(["check-parse", "gsma"])
     report = json.loads((tmp_path / "results/sources/gsma_parse_check.json").read_text())
     assert report["not_compared"] == {"24.501@15.8.0": "no docx parse in nas"}
@@ -469,8 +515,7 @@ def test_markdown_fallback_and_parse_check(
         json.loads(x)
         for x in (tmp_path / "results/sources/nas_table_sample.jsonl").read_text().splitlines()
     ]
-    chosen = {row["_id"]: row for row in picked}
-    assert chosen["24.501@15.7.0#5.1/table~1"]["rendered_before"].startswith("| Timer | Value |")
+    assert "24.501@15.7.0#5.1/table~1" in {row["_id"] for row in picked}
     capsys.readouterr()
     cli.cmd_status()
     lines = capsys.readouterr().out.splitlines()
@@ -518,7 +563,7 @@ def test_specdoc_reads_3gpp_h6_headings_and_audits(tmp_path: Path) -> None:
     assert clauses["5.4.1.2.3"]["title"] == title
     assert clauses["5.4.1.2.2.1"]["text"] == "Child text.\nShown"
     audit = specdoc.audit(tmp_path / "h6.docx")
-    assert audit["deep_numbered_styles"] == {"H6 (outline None)": 1}
+    assert audit["styles"]["H6 (outline None)"] == 1
     assert audit["skipped_text"] == {"moveFrom": 1}  # moved-from text is not read
 
 
@@ -658,20 +703,23 @@ def test_tables_are_structured_bound_addressed_and_located(tmp_path: Path) -> No
     assert "Figure 9.9.3.13.1: EPS" not in clause["text"].replace(
         "Figure 9.9.3.13.1: EPS update result IE\noctet", ""
     )
-    assert tables.references(clause["text"]) == ["9.9.3.13.1"]
+    assert [m.group(1) for m in tables.reference_matches(clause["text"])] == ["9.9.3.13.1"]
     external = (
         "table 10.5.118/3GPP TS 24.008, table 11.2.3 defined in 3GPP TS 24.008, "
         "table 11.2.3(see 3GPP TS 24.008), see 3GPP TS 23.501 [8] table 5.7.4-1, "
         "Table 9.11.4.34-1: caption, table 9.11.4.34-2 and table A.1-1."
     )
-    assert tables.references(external) == ["9.11.4.34-2", "A.1-1"]
+    assert [m.group(1) for m in tables.reference_matches(external)] == ["9.11.4.34-2", "A.1-1"]
     wanted = [
         (r["locator"]["table_index"], c["row"], c["col"], c["text"])
         for r in parsed.tables
         for c in r["cells"]
     ]  # every cell reads back from the file through its locator
-    got = specdoc.read_cells(tmp_path / "t.docx", [w[:3] for w in wanted])
-    assert got == [w[3] for w in wanted]
+    found = specdoc.table_elements(tmp_path / "t.docx")
+    for index, row, col, text in wanted:
+        grid = tables._cells(found[index])[0]
+        cell = next(c["tc"] for c in grid if (c["row"], c["col"]) == (row, col))
+        assert tables.cell_text(tables.cell_content(cell)) == text
 
 
 def test_table_cells_are_lossless_and_html_round_trips(tmp_path: Path) -> None:
@@ -785,8 +833,8 @@ def test_table_check_and_fidelity_end_to_end(
     }
     monkeypatch.chdir(tmp_path)
     (tmp_path / "params.yaml").write_text(json.dumps({"sources": {"nas": nas}, "runs": {}}))
-    for command in ("fetch", "check-tables"):
-        cli.main([command, "nas"])
+    _fetch_locked("nas")
+    cli.main(["check-tables", "nas"])
     check = json.loads((tmp_path / "results/sources/nas_table_check.json").read_text())
     doc = check["documents"]["24.301@18.9.0"]
     assert doc["tables_by_kind"] == {"figure": 1, "nested": 1, "table": 1, "uncaptioned": 1}
@@ -821,3 +869,137 @@ def test_every_advertised_subcommand_has_a_handler() -> None:
     actions = [a for a in cli.parser()._actions if a.dest == "command"]
     advertised = set(actions[0].choices or {})
     assert advertised == set(cli.COMMANDS) | {"status"}
+
+
+def test_get_retries_transient_failures_only(monkeypatch: pytest.MonkeyPatch) -> None:
+    import threading
+    from http.server import BaseHTTPRequestHandler, HTTPServer
+
+    from info_retrieval import sources
+
+    replies = [(429, {"Retry-After": "3"}), (503, {}), (200, {})]
+    seen: list[str] = []
+
+    class Stub(BaseHTTPRequestHandler):
+        def do_GET(self) -> None:  # noqa: N802
+            seen.append(self.path)
+            code, headers = replies.pop(0) if self.path == "/flaky" else (404, {})
+            self.send_response(code)
+            for key, value in headers.items():
+                self.send_header(key, value)
+            self.end_headers()
+            self.wfile.write(b"ok" if code == 200 else b"no")
+
+        def log_message(self, *args: object) -> None:
+            pass
+
+    server = HTTPServer(("127.0.0.1", 0), Stub)
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+    waits: list[float] = []
+    monkeypatch.setattr(sources, "SLEEP", waits.append)
+    monkeypatch.delenv("HTTP_PROXY", raising=False)
+    monkeypatch.delenv("http_proxy", raising=False)
+    monkeypatch.setenv("NO_PROXY", "127.0.0.1")
+    base = f"http://127.0.0.1:{server.server_port}"
+    try:
+        assert sources._get(f"{base}/flaky") == b"ok"
+        assert waits == [3.0, 4.0]  # Retry-After honoured, then backoff 2 * 2**1
+        with pytest.raises(urllib.error.HTTPError, match="404"):
+            sources._get(f"{base}/missing")
+        assert seen.count("/missing") == 1  # no retry on a 4xx other than 429
+    finally:
+        server.shutdown()
+    timeout = urllib.error.URLError(TimeoutError())
+    assert sources._wait(timeout, 0) == 2.0 and sources._wait(urllib.error.URLError("x"), 0) is None
+
+
+def test_bm25_raises_when_ties_exceed_the_margin(monkeypatch: pytest.MonkeyPatch) -> None:
+    from info_retrieval import bm25
+
+    monkeypatch.setattr(bm25, "TIE_MARGIN", 2)
+    corpus = {f"d{i}": "same text" for i in range(6)}
+    args = {"k1": 1.5, "b": 0.75, "method": "lucene", "stopwords": "en"}
+    with pytest.raises(ValueError, match="more than 2 documents tie at rank 1"):
+        bm25.retrieve(corpus, {"q": "same"}, k=1, **args)
+
+
+def test_status_headline_prefers_train_and_labels_test() -> None:
+    both = {"test": {"RR@10": 0.5}, "train": {"RR@10": 0.25}}
+    assert cli._headline(both) == "train: RR@10=0.2500"
+    assert cli._headline({"test": {"RR@10": 0.5}}) == "test (report only): RR@10=0.5000"
+
+
+def test_toc_check_heading_forms_and_fetch_guards(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    import zipfile
+
+    from docx import Document
+    from docx.enum.style import WD_STYLE_TYPE
+    from docx.oxml import parse_xml
+
+    from info_retrieval import specdoc
+
+    doc = Document()
+    for name in ("toc 1", "toc 2"):
+        doc.styles.add_style(name, WD_STYLE_TYPE.PARAGRAPH)
+    for text, style in (
+        ("Foreword\t5", "toc 1"),
+        ("5\tProcedures\t6", "toc 1"),
+        ("5.1\tRegistration\t7", "toc 2"),
+        ("5.2\tDeregistration\t8", "toc 2"),
+        ("Annex A (informative):\tExamples\t9", "toc 1"),
+    ):
+        doc.add_paragraph(text, style=style)
+    doc.add_heading("Foreword", level=1)
+    doc.add_heading("5 Procedures", level=1)  # numbered, typed with a space
+    doc.add_heading("5.1\tRegistration (moved)", level=2)
+    namespace = 'xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"'
+    body = doc.add_paragraph("Kept ")
+    body._p.append(parse_xml(f"<w:moveTo {namespace}><w:r><w:t>moved</w:t></w:r></w:moveTo>"))
+    doc.add_heading("5.1.1\tToo deep for the contents", level=3)
+    doc.add_heading("Annex A (informative):\nExamples", level=8)
+    doc.save(str(tmp_path / "24501-f70.docx"))
+    with (tmp_path / "24501-f70.docx").open("rb") as handle:
+        entries = specdoc.toc(handle, "24.501", "15.7.0")
+    assert [(e["level"], e["number"], e["title"]) for e in entries] == [
+        (1, "foreword", "Foreword"),
+        (1, "5", "Procedures"),
+        (2, "5.1", "Registration"),
+        (2, "5.2", "Deregistration"),
+        (1, "A", "Annex A (informative): Examples"),
+    ]
+    assert specdoc.audit(tmp_path / "24501-f70.docx")["space_numbered_headings"] == 1
+    folder = tmp_path / "remote" / "24_series" / "24.501"
+    folder.mkdir(parents=True)
+    with zipfile.ZipFile(folder / "24501-f70.zip", "w") as archive:
+        archive.write(tmp_path / "24501-f70.docx", "24501-f70.docx")
+    with zipfile.ZipFile(folder / "24501-f80.zip", "w") as archive:
+        archive.writestr("24501-f80.doc", "binary")
+    nas = {
+        "kind": "tgpp",
+        "base_url": (tmp_path / "remote").as_uri(),
+        "specs": {"24.501": ["15.7.0"]},
+    }
+    monkeypatch.chdir(tmp_path)
+    (tmp_path / "params.yaml").write_text(json.dumps({"sources": {"nas": nas}, "runs": {}}))
+    _fetch_locked("nas")
+    clauses = {c["clause"]: c for c in cli._jsonl(tmp_path / "data/nas/corpus.jsonl")}
+    assert clauses["5"]["title"] == "Procedures" and "Kept moved" in clauses["5.1"]["text"]
+    cli.main(["check-toc", "nas"])
+    report = json.loads((tmp_path / "results/sources/nas_toc_check.json").read_text())
+    doc_ = report["documents"]["24.501@15.7.0"]
+    assert (doc_["toc_entries"], doc_["toc_depth"], doc_["clauses_deeper_than_toc"]) == (5, 2, 1)
+    assert doc_["exceptions"]["toc entry without clause"]["first"] == [
+        "24.501@15.7.0#5.2: Deregistration"
+    ]
+    assert doc_["exceptions"]["title differs"]["total"] == 1 and not doc_["passes"]
+    lock = json.loads((tmp_path / "sources.lock.json").read_text())
+    lock["nas"]["24501-f70.zip"] = "0" * 64
+    (tmp_path / "sources.lock.json").write_text(json.dumps(lock))
+    with pytest.raises(SystemExit, match="expected 0000"):
+        cli.main(["fetch", "nas"])
+    nas["specs"] = {"24.501": ["15.8.0"]}
+    (tmp_path / "params.yaml").write_text(json.dumps({"sources": {"nas": nas}, "runs": {}}))
+    with pytest.raises(SystemExit, match="0 files to parse"):
+        cli.main(["fetch", "nas"])

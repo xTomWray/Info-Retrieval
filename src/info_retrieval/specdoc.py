@@ -37,8 +37,6 @@ ANNEX = re.compile(r"^Annex\s+([A-Z]+)\b[\s:(]*(.*)$", re.DOTALL)
 # A clause number: digits or one capital (annex), then dot-separated parts such as 2A or 5B1.
 NUMBERED = re.compile(r"^(?:\d+|[A-Z])(?:\.\d+[A-Za-z0-9]*)*$")
 HEADING_3GPP = re.compile(r"H\d")
-CAPTION_WORDS = {"Table", "Figure", "NOTE"}
-DEEP = re.compile(r"^\d+(?:\.\d+[A-Za-z0-9]*){5,}\s")  # used by audit only
 MD_HEADING = re.compile(r"^(#{1,6})\s+(.*?)\s*$")
 MD_SEPARATOR = re.compile(r"^\|?(\s*:?-+:?\s*\|)+\s*:?-*:?\s*$")
 MD_MARKUP = re.compile(r"<[^>]+>|\*\*|__|!\[[^\]]*\]\([^)]*\)")
@@ -55,6 +53,9 @@ def _split_heading(text: str) -> tuple[str, str]:
     annex = ANNEX.match(text)
     if annex:
         return annex.group(1), " ".join(text.split())
+    number, _, title = text.partition(" ")
+    if title and NUMBERED.match(number):  # a numbered heading typed with a space, not a tab
+        return number, " ".join(title.split())
     return re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-") or "untitled", " ".join(text.split())
 
 
@@ -158,8 +159,12 @@ def _bookmarks(paragraph: Any) -> list[str]:
 
 
 def parse(source: Path | IO[bytes], spec: str, version: str, file: str = "") -> Parsed:
-    """Clauses and tables of a ``.docx``. A heading is a paragraph in a ``Heading n`` or ``Hn``
-    style. Locators count the body's paragraphs and tables together (``block``)."""
+    """Parse a ``.docx`` into clauses, table records and the Table captions bound to no table.
+
+    A heading is a non-empty paragraph in a ``Heading n`` or ``Hn`` style; its number is the
+    text before the first tab (or space, when the text before it is a clause number), an annex
+    letter, or else a slug of the title. Locators count the body's paragraphs and tables
+    together (``block``)."""
     data = source.read_bytes() if isinstance(source, Path) else source.read()
     document = Document(io.BytesIO(data))
     body = document.element.body
@@ -217,16 +222,32 @@ def table_elements(source: Path | IO[bytes]) -> list[Any]:
     return list(Document(io.BytesIO(data)).element.body.iter(f"{W}tbl"))
 
 
-def read_cells(source: Path | IO[bytes], cells: list[tuple[int, int, int]]) -> list[str]:
-    """Texts of cells given as (table_index, row, col) grid coordinates of a .docx, read from
-    the file alone (the locator round trip)."""
-    found = table_elements(source)
-    texts = []
-    for table_index, row, col in cells:
-        grid = tables._cells(found[table_index])[0]
-        tc = next(c["tc"] for c in grid if (c["row"], c["col"]) == (row, col))
-        texts.append(tables.cell_text(tables.cell_content(tc)))
-    return texts
+def toc(source: IO[bytes], spec: str, version: str) -> list[dict[str, Any]]:
+    """Entries of the document's own table of contents: body paragraphs (not table cells) in a
+    ``toc n`` / ``TOC n`` style, as ``level``, ``number``, ``title`` (numbered like headings;
+    the trailing page number dropped)."""
+    document = Document(source)
+    found = []
+    for block in document.element.body.iterchildren(f"{W}p"):
+        style = Paragraph(block, document._body).style
+        name = (style.name if style is not None else "").lower()
+        if not re.fullmatch(r"toc \d", name) or not _text(block).strip():
+            continue
+        parts = _text(block).strip().split("\t")
+        if len(parts) > 1 and parts[-1].strip().isdigit():
+            parts = parts[:-1]
+        text = " ".join(parts) if ANNEX.match(parts[0]) else "\t".join(parts)
+        number, title = _split_heading(text)
+        found.append(
+            {
+                "spec": spec,
+                "version": version,
+                "level": int(name[-1]),
+                "number": number,
+                "title": title,
+            }
+        )
+    return found
 
 
 def _md_text(text: str) -> str:
@@ -456,60 +477,14 @@ def _outline(paragraph: Any) -> int | None:
     return int(levels[0]) if levels else None
 
 
-def _style(element: Any, document: Any) -> str:
-    style = Paragraph(element, document._body).style
-    return style.name if style is not None else ""
-
-
-def _neighbour(blocks: list[Any], document: Any) -> str:
-    """Style and first word (Table, Figure, NOTE or text) of the first non-empty block."""
-    for block in blocks:
-        if block.tag == f"{W}tbl":
-            return "table"
-        text = _text(block).strip() if block.tag == f"{W}p" else ""
-        if text:
-            word = text.split()[0].rstrip(":")
-            return f"{_style(block, document)} / {word if word in CAPTION_WORDS else 'text'}"
-    return "none"
-
-
-def _table_audit(document: Any) -> dict[str, Any]:
-    """Caption neighbours of each top-level table, spans, nesting and cell paragraph styles."""
-    blocks = list(document.element.body)
-    neighbours: Counter[str] = Counter()
-    first_row: Counter[str] = Counter()
-    other_rows: Counter[str] = Counter()
-    for i, block in enumerate(blocks):
-        if block.tag != f"{W}tbl":
-            continue
-        before = _neighbour(blocks[max(0, i - 3) : i][::-1], document)
-        neighbours[f"{before} || {_neighbour(blocks[i + 1 : i + 4], document)}"] += 1
-        for r, row in enumerate(block.findall(f"{W}tr")):
-            for p in row.iter(f"{W}p"):
-                (first_row if r == 0 else other_rows)[_style(p, document)] += 1
-    body = document.element.body
-    return {
-        "top_level": sum(1 for b in blocks if b.tag == f"{W}tbl"),
-        "nested": len(body.xpath(".//w:tbl//w:tbl")),
-        "grid_span": len(body.xpath(".//w:tc/w:tcPr/w:gridSpan[@w:val > 1]")),
-        "v_merge_restart": len(body.xpath(".//w:tcPr/w:vMerge[@w:val='restart']")),
-        "v_merge_continue": len(body.xpath(".//w:tcPr/w:vMerge[not(@w:val) or @w:val='continue']")),
-        "header_rows_marked": len(body.xpath(".//w:trPr/w:tblHeader")),
-        "caption_neighbours": dict(neighbours.most_common(25)),
-        "first_row_styles": dict(first_row),
-        "other_row_styles": dict(other_rows.most_common(15)),
-    }
-
-
 def audit(source: Path | IO[bytes]) -> dict[str, Any]:
-    """Facts about a ``.docx`` that bear on parsing: paragraph styles (with outline level),
-    styles of paragraphs that start with a clause number of depth 6 or more, text that
-    ``parse`` leaves out (outside runs and ``TEXT_CONTAINERS``) by the element holding it,
-    in body paragraphs and in table cells, and the shape of tables and their captions."""
+    """Facts about a ``.docx`` that bear on parsing: paragraph styles (with outline level), text
+    that ``parse`` leaves out (outside runs and ``TEXT_CONTAINERS``) by the element holding it,
+    in body paragraphs and table cells, and headings numbered with a space instead of a tab."""
     document = Document(str(source) if isinstance(source, Path) else source)
     styles: Counter[str] = Counter()
-    deep: Counter[str] = Counter()
     skipped: Counter[str] = Counter()
+    spaced = 0
     for element in document.element.body.iter(f"{W}p"):
         paragraph = Paragraph(element, document._body)
         full = "".join(t.text or "" for t in element.iter(f"{W}t"))
@@ -517,11 +492,11 @@ def audit(source: Path | IO[bytes]) -> dict[str, Any]:
             continue
         name = paragraph.style.name if paragraph.style is not None else ""
         in_table = next(element.iterancestors(f"{W}tc"), None) is not None
+        number = _text(element).strip().split(" ", 1)[0]
+        spaced += _is_heading(name) and "\t" not in _text(element) and bool(NUMBERED.match(number))
         if not in_table:
             label = f"{name} (outline {_outline(paragraph)})"
             styles[label] += 1
-            if DEEP.match(_text(element)):
-                deep[label] += 1
         for child in element:
             tag = child.tag.removeprefix(W)
             if (
@@ -532,7 +507,6 @@ def audit(source: Path | IO[bytes]) -> dict[str, Any]:
                 skipped[tag + where] += 1
     return {
         "styles": dict(styles),
-        "deep_numbered_styles": dict(deep),
         "skipped_text": dict(skipped),
-        "tables": _table_audit(document),
+        "space_numbered_headings": spaced,
     }

@@ -243,19 +243,6 @@ def _table_type(record: dict[str, Any]) -> str:
     return "uncaptioned" if record["kind"] == "uncaptioned" else "other"
 
 
-def _before(record: dict[str, Any]) -> str:
-    """The pre-PR rendering of a table, emulated from its grid: python-docx's repeated-cell
-    rows with adjacent identical cell texts collapsed into one."""
-    lines = []
-    for row in tables._grid(record):
-        kept: list[str] = []
-        for value in row:
-            if not kept or value != kept[-1]:
-                kept.append(value)
-        lines.append("| " + " | ".join(kept) + " |")
-    return "\n".join(lines)
-
-
 def cmd_check_tables(name: str) -> None:
     """Caption binding, label uniqueness, reference resolution and table shape per document,
     with table counts against the mirror by clause, and a stratified sample by eye."""
@@ -380,8 +367,6 @@ def cmd_check_tables(name: str) -> None:
                     : sample.get("html_chars", 1500)
                 ],
             }
-            if record["_id"] in sample["include"]:
-                row["rendered_before"] = _before(record)[: sample["chars"]]
             rows.append(row)
     with (RESULTS / "sources" / f"{name}_table_sample.jsonl").open("w", encoding="utf-8") as out:
         out.writelines(json.dumps(row, ensure_ascii=False, sort_keys=True) + "\n" for row in rows)
@@ -397,6 +382,9 @@ def cmd_manifest(run_id: str) -> None:
 def cmd_retrieve(run_id: str) -> None:
     params = load_run_params(run_id)
     data = Path(params["data"])
+    stored = json.loads((RESULTS / run_id / "manifest.json").read_text(encoding="utf-8"))
+    if problems := hashing.verify_manifest(data, stored):
+        raise SystemExit(f"{run_id}: {data} differs from its manifest: {problems[:5]}")
     corpus = collection.read_jsonl_texts(data / "corpus.jsonl", params["fields"])
     queries = collection.read_jsonl_texts(data / "queries.jsonl", ["text"])
     run = bm25.retrieve(corpus, queries, k=params["k"], **params["bm25"])
@@ -456,6 +444,14 @@ def _stale_stages() -> set[str] | None:
         return None
 
 
+def _headline(metrics: dict[str, dict[str, float]]) -> str:
+    """Scores to look at: the train split where a run has one; test numbers are for reporting
+    only and are labelled so, never used to choose between runs."""
+    split = "train" if "train" in metrics else "test"
+    label = "train" if split == "train" else "test (report only)"
+    return f"{label}: " + "  ".join(f"{m}={v:.4f}" for m, v in metrics[split].items())
+
+
 def status_rows() -> list[tuple[str, str, str, str]]:
     runnable: dict[str, Any] = yaml.safe_load(PARAMS.read_text(encoding="utf-8"))["runs"]
     ids = sorted({p.stem for p in EXPERIMENTS.glob("*.yaml")} | set(runnable))
@@ -470,8 +466,7 @@ def status_rows() -> list[tuple[str, str, str, str]]:
             state, headline = "not run", str(spec.get("decision_rule", ""))
         else:
             state = "unknown" if stale is None else ("stale" if run_id in stale else "up to date")
-            metrics: dict[str, float] = json.loads(metrics_path.read_text(encoding="utf-8"))["test"]
-            headline = "  ".join(f"{m}={v:.4f}" for m, v in metrics.items())
+            headline = _headline(json.loads(metrics_path.read_text(encoding="utf-8")))
         rows.append((run_id, str(spec.get("status", "unregistered")), state, headline))
     return rows
 
@@ -481,6 +476,10 @@ def cmd_status() -> None:
         record = json.loads(path.read_text(encoding="utf-8"))
         if path.stem.endswith("_table_eval"):
             continue  # the p2 record; no stage writes it any more
+        if path.stem.endswith("_toc_check"):
+            passed = sum(doc["passes"] for doc in record["documents"].values())
+            print(f"toc check {path.stem}: {passed} of {len(record['documents'])} documents pass")
+            continue
         if path.stem.endswith("_table_fidelity"):
             passed = sum(doc["passes"] for doc in record["documents"].values())
             print(
@@ -503,10 +502,80 @@ def cmd_status() -> None:
         )
 
 
+def _toc_key(number: str) -> int:
+    return len(number.split("."))
+
+
+def cmd_check_toc(name: str) -> None:
+    """experiments/p4_hardening.yaml: our clauses against each document's own table of
+    contents, both ways, down to the depth the contents reach."""
+    data = Path("data") / name
+    clauses = _jsonl(data / "corpus.jsonl")
+    entries = _jsonl(data / "toc.jsonl")
+    report: dict[str, Any] = {"documents": {}}
+    for key in sorted({f"{e['spec']}@{e['version']}" for e in entries}):
+        contents: dict[str, str] = {}
+        for e in (e for e in entries if f"{e['spec']}@{e['version']}" == key):
+            n, k = e["number"], 2
+            while n in contents:  # a repeated number gets ~2, like clause numbers
+                n, k = f"{e['number']}~{k}", k + 1
+            contents[n] = e["title"]
+        ours = {c["clause"]: c["title"] for c in clauses if f"{c['spec']}@{c['version']}" == key}
+        numbered = [n for n in contents if specdoc.NUMBERED.match(n.split("~")[0])]
+        depth = max((_toc_key(n.split("~")[0]) for n in numbered), default=0)
+        scope = {n for n in ours if _toc_key(n.split("~")[0]) <= depth}
+        deeper = len(ours) - len(scope)
+        missing = sorted(set(contents) - set(ours), key=specdoc._clause_key)
+        titles = sorted(
+            (
+                n
+                for n in set(contents) & set(ours)
+                if specdoc._norm(contents[n]) != specdoc._norm(ours[n])
+            ),
+            key=specdoc._clause_key,
+        )
+        absent = sorted(scope - set(contents), key=specdoc._clause_key)
+        exceptions = {
+            "toc entry without clause": [f"{key}#{n}: {contents[n]}" for n in missing],
+            "title differs": [
+                f"{key}#{n}: toc {contents[n]!r} / clause {ours[n]!r}" for n in titles
+            ],
+            "clause not in toc": [f"{key}#{n}: {ours[n]}" for n in absent],
+        }
+        matched = len(set(contents) & set(ours)) - len(titles)
+        report["documents"][key] = {
+            "toc_entries": len(contents),
+            "toc_depth": depth,
+            "toc_levels": sorted(
+                {e["level"] for e in entries if f"{e['spec']}@{e['version']}" == key}
+            ),
+            "clauses": len(ours),
+            "clauses_in_scope": len(scope),
+            "clauses_deeper_than_toc": deeper,
+            "toc_matched": matched,
+            "clauses_matched": len(scope & set(contents)) - sum(1 for n in titles if n in scope),
+            "exceptions": {k: _capped(v, 100) for k, v in exceptions.items()},
+            "passes": not any(exceptions.values()),
+        }
+        print(
+            f"{key}: {len(contents)} toc entries, depth {depth}, exceptions "
+            f"{ {k: len(v) for k, v in exceptions.items()} }"
+        )
+    _write_json(RESULTS / "sources" / f"{name}_toc_check.json", report)
+
+
+def cmd_lock_hashes(name: str) -> None:
+    """Record the sha256 of the files already downloaded for a source in sources.lock.json."""
+    found = sources.lock_hashes(name, Path("data"))
+    print(f"{name}: {len(found)} files recorded in {sources.LOCK}")
+
+
 COMMANDS = {
     "fetch": cmd_fetch,
     "check-parse": cmd_check_parse,
     "check-tables": cmd_check_tables,
+    "check-toc": cmd_check_toc,
+    "lock-hashes": cmd_lock_hashes,
     "manifest": cmd_manifest,
     "retrieve": cmd_retrieve,
     "evaluate": cmd_evaluate,
