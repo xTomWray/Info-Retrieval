@@ -1,0 +1,58 @@
+{
+  "layout": "builtin",
+  "short_names": true,
+  "compartments": {
+    "interconnection": [
+      "attributes"
+    ],
+    "action": [
+      "attributes"
+    ]
+  },
+  "compartment_lines": {
+    "interconnection": 2
+  },
+  "short_hashes": true,
+  "mappings": [
+    {
+      "when": {
+        "typed_by": [
+          "Tank"
+        ]
+      },
+      "style": {
+        "family": "store"
+      },
+      "legend": "store: holds water"
+    },
+    {
+      "when": {
+        "metadata": "Mark",
+        "feature": "level",
+        "equals": "high"
+      },
+      "style": {
+        "dash": true,
+        "pill": "{note}"
+      },
+      "legend": "dashed: level high"
+    },
+    {
+      "when": {
+        "metadata": "Mark",
+        "feature": "level",
+        "equals": "low"
+      },
+      "style": {
+        "fill": true,
+        "keyword": "low"
+      },
+      "legend": "marked and «low»: level low"
+    }
+  ],
+  "views": {
+    "kitchen": {
+      "show_items": true
+    }
+  }
+}

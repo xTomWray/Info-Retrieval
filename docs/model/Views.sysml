@@ -22,4 +22,33 @@ package InfoRetrievalViews {
         doc /* The per-run chain: manifest, retrieve, evaluate and what flows between them. */
         expose InfoRetrieval::RunExperiment;
     }
+
+    view <'V4'> ingest : ActionFlowView {
+        doc /* ir fetch <source>: the Hugging Face and the 3GPP paths, and the source record. */
+        expose InfoRetrieval::Fetch::**;
+    }
+
+    view <'V5'> segmentation : ActionFlowView {
+        doc /* From a specification version to clause and table records. */
+        expose InfoRetrieval::Segment::**;
+    }
+
+    view <'V8'> tableFidelity : ActionFlowView {
+        doc /* The table fidelity check: each stored table record against the XML it came from. */
+        expose InfoRetrieval::CheckTableFidelity::**;
+    }
+
+    view <'V6'> retrievalEvaluation : ActionFlowView {
+        doc /* One run: what retrieve and evaluate do inside. */
+        expose InfoRetrieval::RunExperiment::**;
+    }
+
+    view <'V7'> reproducibility : InterconnectionView {
+        doc /* What the repository and the bucket hold, and how the CI runner moves it: a result
+             * is a commit with its dvc.lock and results/. */
+        expose InfoRetrieval::InfoRetrievalSystem::repo;
+        expose InfoRetrieval::InfoRetrievalSystem::runner;
+        expose InfoRetrieval::InfoRetrievalSystem::bucket;
+        render asInterconnectionDiagram;
+    }
 }

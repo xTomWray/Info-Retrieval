@@ -1,0 +1,21 @@
+{
+  "export": {
+    "file": "tiny.json",
+    "sha256": "efd11b57162a9fde2cc3a159f546369a66f2a8d612d40c22473b57cd0afe1e63"
+  },
+  "format": "prettyview-stamp/1",
+  "library_references": {
+    "file": "tiny.library.json",
+    "sha256": "0a8e532abf564503c2c88e7b45c17b9f31482ebc068f4fff16f79a07f373e377"
+  },
+  "sources": [
+    {
+      "path": "tests/fixtures/prettyview/tiny.sysml",
+      "sha256": "3d46dcbf0785add02e422918f6d39a850ecfc831e1130457ecc93185f7702659"
+    }
+  ],
+  "validator": {
+    "name": "OpenSysML",
+    "version": "v0.13.0"
+  }
+}

@@ -1,14 +1,18 @@
 name: Model
 
-# Validates the SysML v2 model in docs/model/ with two independent tools and renders every
-# declared view with each. Runs on every pull request that touches the model, whatever its base
-# branch (ci.yml only runs on pull requests into main), and on demand.
+# PrettyView and the SysML v2 model, kept apart from the research CI (ci.yml), which never runs
+# them, so nothing here can fail a research pull request. This workflow:
+# - lints, type-checks and tests PrettyView;
+# - checks that docs/model/Config.sysml is the one generated from params.yaml;
+# - validates the model with two independent tools, exports and stamps it;
+# - draws every declared view with PrettyView and fails if docs/model/views/ differs;
+# - renders every view with both tools for comparison.
+# It runs for every pull request into `prettyview` and every push to it, and for pull requests
+# and pushes to main only when they touch PrettyView's paths (decided by the `scope` job).
 on:
   pull_request:
-    paths: ["docs/model/**", ".github/workflows/model.yml"]
   push:
-    branches: [main]
-    paths: ["docs/model/**", ".github/workflows/model.yml"]
+    branches: [main, prettyview]
   workflow_dispatch:
 
 permissions:
@@ -24,7 +28,67 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  scope:
+    name: Does this change concern PrettyView?
+    runs-on: ubuntu-latest
+    outputs:
+      run: ${{ steps.decide.outputs.run }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+      - id: decide
+        env:
+          EVENT: ${{ github.event_name }}
+          REF: ${{ github.ref }}
+          BASE_REF: ${{ github.base_ref }}
+          PR_BASE: ${{ github.event.pull_request.base.sha }}
+          PR_HEAD: ${{ github.event.pull_request.head.sha }}
+          BEFORE: ${{ github.event.before }}
+          AFTER: ${{ github.sha }}
+        run: |
+          owned='^(prettyview/|docs/model/|tests/fixtures/prettyview/|tests/unit/test_prettyview\.py|tests/unit/test_model_config\.py|\.github/workflows/model\.yml)'
+          case "$EVENT:$BASE_REF:$REF" in
+            workflow_dispatch:*|pull_request:prettyview:*|push::refs/heads/prettyview)
+              echo "run=true" >> "$GITHUB_OUTPUT"; exit 0;;
+            pull_request:*) range="$PR_BASE...$PR_HEAD";;
+            *) range="$BEFORE..$AFTER";;
+          esac
+          if git diff --name-only "$range" | grep -qE "$owned"; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "run=false" >> "$GITHUB_OUTPUT"
+          fi
+
+  prettyview:
+    name: PrettyView lint, type-check, tests
+    needs: scope
+    if: needs.scope.outputs.run == 'true'
+    runs-on: ubuntu-latest
+    env:
+      PRETTYVIEW_TESTS: "1"  # tests/unit/test_prettyview.py and test_model_config.py run only here
+      OWNED: prettyview docs/model tests/unit/test_prettyview.py tests/unit/test_model_config.py
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: pip install uv && uv sync --locked --extra dev
+      # The optional ELK layout backend (prettyview/layout_elk.py): Node and the pinned elkjs.
+      - uses: actions/setup-node@v5
+        with:
+          node-version: "22"
+      - run: npm ci --prefix prettyview/elk --no-audit --no-fund
+      # Paths named on the command line are checked even though pyproject.toml excludes them
+      # from the repository-wide ruff run.
+      - run: uv run ruff check --no-fix $OWNED
+      - run: uv run ruff format --check $OWNED
+      - run: uv run mypy prettyview/
+      - run: uv run pytest tests/unit/test_prettyview.py tests/unit/test_model_config.py -q
+
   sysml:
+    needs: scope
+    if: needs.scope.outputs.run == 'true'
     name: Validate and render the SysML v2 model
     runs-on: ubuntu-latest
     env:
@@ -52,10 +116,12 @@ jobs:
           tar -xzf /tmp/opensysml.tar.gz -C /tmp sysml
           sudo install /tmp/sysml /usr/local/bin/sysml
           sysml -version | tee out/opensysml-version.txt
-      - name: Install Graphviz
-        run: sudo apt-get install -y --no-install-recommends graphviz
+      - name: Install Graphviz and rsvg-convert (layout of OpenSysML's DOT; PDF copies of figures)
+        run: sudo apt-get install -y --no-install-recommends graphviz librsvg2-bin
 
       # Validation: each tool's exit status decides; its full output is kept as an artifact.
+      - name: Config.sysml is the one generated from params.yaml
+        run: pip install pyyaml && python3 docs/model/gen_config.py --check
       - name: Validate with SysML2Tools (lint --strict-unresolved)
         id: lint_sysml2tools
         continue-on-error: true
@@ -64,6 +130,40 @@ jobs:
         id: lint_opensysml
         continue-on-error: true
         run: sysml -strict -validate $MODEL 2>&1 | tee out/opensysml-validate.txt
+
+      # PrettyView: export the validated model, stamp it, draw every declared view (modern theme,
+      # and mono as <view>.mono.svg), check the figures, and fail if the committed figures
+      # differ from the ones drawn here.
+      - uses: actions/setup-node@v5  # ELK, the layout of action flow views (layout_elk.py)
+        with:
+          node-version: "22"
+      - name: Install the pinned elkjs
+        run: npm ci --prefix prettyview/elk --no-audit --no-fund
+      - name: Export the validated model (OpenSysML api-json) and stamp it
+        if: steps.lint_opensysml.outcome == 'success'
+        run: |
+          mkdir -p out/export
+          sysml $MODEL -convert api-json -library-references out/export/model.library.json \
+            -o out/export/model.json
+          python3 -m prettyview stamp --export out/export/model.json \
+            --library out/export/model.library.json --validator OpenSysML \
+            --validator-version "$(sysml -version | head -1 | sed 's/^sysml //')" \
+            -o out/export/model.stamp.json $MODEL
+      - name: Render the views with PrettyView and check them
+        id: prettyview
+        if: steps.lint_opensysml.outcome == 'success'
+        # <view>.svg: screen preset (status page, slides), modern theme, must pass --check.
+        # <view>.paper.svg and <view>.mono.svg: IEEE double column; a view too large for a
+        # page is reported ("does not fit") but does not fail, so its split can be decided.
+        run: |
+          R="python3 -m prettyview render out/export/model.json --all --config docs/model/prettyview.json"
+          $R --preset screen --theme modern -o out/render/prettyview --check
+          $R --preset double --theme modern --suffix .paper -o out/render/prettyview --check --allow-oversize
+          $R --preset double --theme mono --suffix .mono -o out/render/prettyview --check --allow-oversize
+          for f in out/render/prettyview/*.svg; do rsvg-convert -f pdf "$f" -o "${f%.svg}.pdf"; done
+      - name: The committed figures are those of the validated model
+        if: steps.prettyview.outcome == 'success'
+        run: diff -r docs/model/views out/render/prettyview --exclude '*.pdf'
 
       # Rendering: every declared view, with each tool.
       - name: Render with SysML2Tools (SVG and PNG)
