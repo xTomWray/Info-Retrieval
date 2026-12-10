@@ -1,8 +1,9 @@
-// The System view of the repository at the tip of the open stack (feature/tables).
+// The System view of the repository on main (008b468, with PRs #8-#10 merged).
 // Short names (<'A3'>) are the stable ids of the hand-drawn diagrams: an action or part keeps
 // its id on the usage the diagram draws, an item on its definition.
 package InfoRetrieval {
     private import InfoRetrievalConventions::*;
+    private import ScalarValues::*;
 
     // ---- What flows -------------------------------------------------------------------------
 
@@ -29,7 +30,6 @@ package InfoRetrieval {
     item def <'I12'> TableRecord {
         doc /* Lossless table record in tables.jsonl beside corpus.jsonl. */
         @Storage { store = Store::bucket; }
-        @Status { kind = StatusKind::inOpenPR; pr = 9; }
     }
     item def <'I1'> Collection {
         doc /* data/<source>/: corpus.jsonl (clauses or passages), tables.jsonl, queries.jsonl,
@@ -51,7 +51,6 @@ package InfoRetrieval {
         doc /* results/sources/nas_specs_table_check.json, _table_sample.jsonl and
              * _table_fidelity.json. */
         @Storage { store = Store::git; }
-        @Status { kind = StatusKind::inOpenPR; pr = 9; }
     }
     item def <'I3'> DataManifest {
         doc /* results/<id>/manifest.json: sha256 and size of every collection file. */
@@ -88,6 +87,9 @@ package InfoRetrieval {
         out item record : SourceRecord;
     }
     action def CheckParse {
+        attribute minMatchedShare : Real;
+        attribute minWithinBandShare : Real;
+        attribute ratioBand : String;
         @Implementation { file = "src/info_retrieval/cli.py"; function = "cmd_check_parse"; }
         in item ours : Collection;
         in item theirs : Collection;
@@ -95,7 +97,6 @@ package InfoRetrieval {
     }
     action def CheckTables {
         @Implementation { file = "src/info_retrieval/cli.py"; function = "cmd_check_tables"; }
-        @Status { kind = StatusKind::inOpenPR; pr = 9; }
         in item ours : Collection;
         in item mirrorTables : Collection;
         out item report : TableCheckReport;
@@ -107,6 +108,12 @@ package InfoRetrieval {
     }
     action def Retrieve {
         @Implementation { file = "src/info_retrieval/cli.py"; function = "cmd_retrieve"; }
+        attribute fields : String;
+        attribute stemmer : String;
+        attribute method : String;
+        attribute k1 : Real;
+        attribute b : Real;
+        attribute k : Integer;
         in item params : RunParameters;
         in item collection : Collection;
         out item run : TrecRun;
@@ -114,6 +121,7 @@ package InfoRetrieval {
     }
     action def Evaluate {
         @Implementation { file = "src/info_retrieval/cli.py"; function = "cmd_evaluate"; }
+        attribute measures : String;
         in item run : TrecRun;
         in item collection : Collection;
         out item metrics : Metrics;
@@ -142,8 +150,18 @@ package InfoRetrieval {
         out item perQuery : PerQueryScores;
 
         action <'A2'> manifest : BuildManifest;
-        action <'A3'> retrieve : Retrieve;
-        action <'A4'> evaluate : Evaluate;
+        // The values are those of the working baseline run (Config.sysml, from params.yaml).
+        action <'A3'> retrieve : Retrieve {
+            attribute :>> fields = InfoRetrievalConfig::baselineFields;
+            attribute :>> stemmer = InfoRetrievalConfig::baselineStemmer;
+            attribute :>> method = InfoRetrievalConfig::baselineMethod;
+            attribute :>> k1 = InfoRetrievalConfig::baselineK1;
+            attribute :>> b = InfoRetrievalConfig::baselineB;
+            attribute :>> k = InfoRetrievalConfig::baselineK;
+        }
+        action <'A4'> evaluate : Evaluate {
+            attribute :>> measures = InfoRetrievalConfig::baselineMeasures;
+        }
 
         bind manifest.collection = collection;
         bind retrieve.params = params;
@@ -165,7 +183,11 @@ package InfoRetrieval {
         in item experiments : ExperimentRecord [0..*];
 
         action <'A1'> fetch : Fetch [3];
-        action <'A6'> checkParse : CheckParse;
+        action <'A6'> checkParse : CheckParse {
+            attribute :>> minMatchedShare = InfoRetrievalConfig::parseMinMatchedShare;
+            attribute :>> minWithinBandShare = InfoRetrievalConfig::parseMinWithinBandShare;
+            attribute :>> ratioBand = InfoRetrievalConfig::parseRatioBand;
+        }
         action <'A8'> checkTables : CheckTables;
         action runExperiment : RunExperiment [1..*];
         action <'A5'> status : ReportStatus;
@@ -192,6 +214,9 @@ package InfoRetrieval {
 
     part def ExternalSource {
         doc /* A pinned source outside the repository, reached with a descriptive User-Agent. */
+        attribute revision : String [0..1];
+        attribute releases : String [0..1];
+        attribute specVersions : Integer [0..1];
         out item files : SourceFile [1..*];
     }
     part def CodeModule {
@@ -208,7 +233,6 @@ package InfoRetrieval {
         }
         part <'P9'> tables : CodeModule {
             @Implementation { file = "src/info_retrieval/tables.py"; function = "from_docx"; }
-            @Status { kind = StatusKind::inOpenPR; pr = 9; }
         }
         part <'P4'> hashing : CodeModule {
             @Implementation { file = "src/info_retrieval/hashing.py"; function = "build_manifest"; }
@@ -244,12 +268,16 @@ package InfoRetrieval {
     part def InfoRetrievalSystem {
         part <'X1'> tgppArchive : ExternalSource {
             doc /* https://www.3gpp.org/ftp/Specs/archive: one zip per specification version. */
+            attribute :>> releases = InfoRetrievalConfig::tgppReleases;
+            attribute :>> specVersions = InfoRetrievalConfig::tgppSpecVersions;
         }
         part <'X2'> telcoDpr : ExternalSource {
             doc /* Hugging Face dataset thainasaraiva/Telco-DPR at a pinned commit. */
+            attribute :>> revision = InfoRetrievalConfig::telcoDprRevision;
         }
         part <'X3'> gsmaMirror : ExternalSource {
             doc /* Hugging Face dataset GSMA/3GPP at a pinned revision: raw.md and original .docx. */
+            attribute :>> revision = InfoRetrievalConfig::gsmaRevision;
         }
         part <'P1'> ir : Cli;
         part <'S1'> repo : GitRepository {

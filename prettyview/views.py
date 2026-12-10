@@ -1,0 +1,429 @@
+"""Building the diagram of a view: general, interconnection and action flow."""
+
+from __future__ import annotations
+
+import itertools
+import math
+from typing import Any
+
+from prettyview.check import crossings
+from prettyview.common import (
+    GAP_X,
+    GAP_Y,
+    MARGIN,
+    NAME,
+    PRESETS,
+    SMALL,
+    Element,
+    PrettyViewError,
+    text_width,
+)
+from prettyview.diagram import Diagram, Edge, Node, Pin, Row, _all_nodes
+from prettyview.layout import _layout_action, _layout_container, _measure, _place_layers
+from prettyview.model import COMPARTMENTS, Model
+from prettyview.routing import place_labels, route
+from prettyview.style import Style, style_of
+
+
+def _label(model: Model, e: Element, config: dict[str, Any], with_type: bool = True) -> str:
+    short = model.short(e) if config.get("short_names") else ""
+    text = (f"<'{short}'> " if short else "") + model.name(e)
+    kind = model.type_label(e) if with_type and not model.is_definition(e) else ""
+    return text + (f" : {kind}" if kind else "") + (model.multiplicity(e) if with_type else "")
+
+
+def _row_text(model: Model, e: Element, config: dict[str, Any]) -> str:
+    """A compartment line: ``name : Type`` and, for an attribute with a value, ``= value``."""
+    text = _label(model, e, config, with_type=bool(config.get("attribute_types", True)))
+    if e["@type"] == "AttributeUsage":
+        value = model.value_text(
+            e, int(config.get("max_value_chars", 0)), bool(config.get("short_hashes", False))
+        )
+        if value is not None:
+            text += f" = {value}"
+    return text
+
+
+def _compartments(
+    groups: dict[str, list[Row]], kind: str, config: dict[str, Any]
+) -> list[tuple[str, list[Row]]]:
+    """The compartments the config shows in this kind of view, each cut to its line cap."""
+    shown = config.get("compartments", {}).get(kind)
+    if shown is None:
+        shown = list(groups) if kind == "general" else ["attributes"]
+    lines = config.get("compartment_lines", 0)  # one cap, or a cap per kind of view
+    cap = int(lines.get(kind, 0) if isinstance(lines, dict) else lines)
+    limit = float(config.get("max_row_width", 150))
+    out = []
+    for title in shown:
+        rows = [line for row in groups.get(title, []) for line in _wrap(row, limit)]
+        if not rows:
+            continue
+        if cap and len(rows) > cap:
+            more = len(rows) - cap + 1
+            rows = rows[: cap - 1] + [Row(f"\u2026({more} more)", rows[cap - 1].element, Style())]
+        out.append((title, rows))
+    return out
+
+
+def _wrap(row: Row, limit: float) -> list[Row]:
+    """A long row broken after its commas; continuation lines are indented."""
+    if text_width(row.text, SMALL) <= limit or ", " not in row.text:
+        return [row]
+    lines: list[str] = []
+    for piece in row.text.split(", "):
+        if lines and text_width(lines[-1] + ", " + piece, SMALL) <= limit:
+            lines[-1] += ", " + piece
+        else:
+            lines.append(("    " if lines else "") + piece)
+    out = [Row(lines[0] + ",", row.element, row.style)]
+    out += [
+        Row(t + ("," if k < len(lines) - 2 else ""), row.element, Style())
+        for k, t in enumerate(lines[1:])
+    ]
+    return out
+
+
+def _own_rows(model: Model, e: Element, config: dict[str, Any]) -> dict[str, list[Row]]:
+    """Rows of the attributes an element owns (or redefines), for the usage boxes."""
+    rows = [
+        Row(_row_text(model, m, config), m, style_of(model, m, config))
+        for m in model.members(e)
+        if m["@type"] == "AttributeUsage"
+    ]
+    return {"attributes": rows} if rows else {}
+
+
+def _name_lines(text: str, max_width: float) -> list[str]:
+    """Break a long name line before its ' : Type'; never inside a name."""
+    if text_width(text, NAME, True) <= max_width or " : " not in text:
+        return [text]
+    head, tail = text.split(" : ", 1)
+    return [head, ": " + tail]
+
+
+def _node(model: Model, e: Element, config: dict[str, Any]) -> Node:
+    style = style_of(model, e, config)
+    keyword = " ".join(f"«{k}»" for k in [*style.keywords, model.keyword(e)])
+    lines = _name_lines(_label(model, e, config), float(config.get("max_name_width", 96)))
+    return Node(e, keyword, lines, model.is_definition(e), style)
+
+
+TITLES = {
+    "general": "general view",
+    "interconnection": "interconnection view",
+    "action": "action flow view",
+}
+
+
+def build(model: Model, view: Element, config: dict[str, Any]) -> Diagram:
+    kind = model.view_kind(view)
+    exposed = model.exposed(view)
+    title = f"{TITLES[kind]}  {model.name(view)}"
+    if kind == "general":
+        diagram = _general(model, view, exposed, config)
+    elif kind == "interconnection":
+        diagram = _interconnection(model, view, exposed, config)
+    else:
+        diagram = _action(model, view, exposed, config)
+    diagram.title = title
+    if kind == "action":
+        _order_by_routes(diagram)
+    route(diagram)
+    place_labels(diagram)
+    diagram.legend = sorted(
+        {i for n in _all_nodes(diagram) for i in n.style.legend}
+        | {
+            i
+            for n in _all_nodes(diagram)
+            for c in n.compartments
+            for r in c[1]
+            for i in r.style.legend
+            if _drawn_on_rows(config, i)
+        }
+    )
+    return diagram
+
+
+def _general(
+    model: Model, view: Element, exposed: list[Element], config: dict[str, Any]
+) -> Diagram:
+    """Definitions as boxes with compartments of the exposed usages they own; a part a
+    definition owns is also drawn as a composition to its definition when that is shown."""
+    ids = {e["@id"] for e in exposed}
+    shown = [
+        e for e in exposed if model.is_definition(e) or e.get("owner", {}).get("@id") not in ids
+    ]
+    nodes = [_node(model, e, config) for e in shown]
+    by_id = {n.element["@id"]: n for n in nodes}
+    edges: list[Edge] = []
+    pairs: list[tuple[int, int]] = []
+    for index, node in enumerate(nodes):
+        groups: dict[str, list[Row]] = {}
+        for m in model.members(node.element):
+            if m["@id"] in ids and m["@type"] in COMPARTMENTS and node.definition:
+                groups.setdefault(COMPARTMENTS[m["@type"]], []).append(
+                    Row(_row_text(model, m, config), m, style_of(model, m, config))
+                )
+                for t in model.types(m):
+                    target = by_id.get(t.get("@id"))
+                    if target is not None and target is not node:
+                        edges.append(Edge("composition", node, target, model.name(m), m))
+                        pairs.append((index, nodes.index(target)))
+        node.compartments = _compartments(groups, "general", config)
+        if not node.definition:
+            for t in model.types(node.element):
+                target = by_id.get(t.get("@id"))
+                if target is not None:
+                    edges.append(Edge("typing", node, target, "", None))
+                    pairs.append((index, nodes.index(target)))
+        _measure(node)
+    width, height = _place_layers(
+        nodes, pairs, horizontal=False, gap_main=GAP_X, gap_cross=GAP_Y * 1.5
+    )
+    return Diagram(view, "general", "", nodes, edges, width=width, height=height)
+
+
+def _end_path(model: Model, end: Element) -> list[Element]:
+    """The features a connector end reaches: one usage, or a chain such as ir.sources."""
+    for r in model.relationships(end):
+        if r["@type"] == "ReferenceSubsetting":
+            target = model.get(r.get("referencedFeature"))
+            if target is None:
+                return []
+            chain = [model.get(c) for c in target.get("chainingFeature", [])]
+            return [c for c in chain if c is not None] if chain else [target]
+    return []
+
+
+def _interconnection(
+    model: Model, view: Element, exposed: list[Element], config: dict[str, Any]
+) -> Diagram:
+    roots = [e for e in exposed if e["@type"] == "PartDefinition"]
+    roots = [
+        r
+        for r in roots
+        if not any(
+            model.get(t) is r for e in roots for m in model.members(e) for t in model.types(m)
+        )
+    ] or roots[:1]
+    frame, edges = _frame_of_parts(model, roots[0], config)
+    return Diagram(view, "interconnection", "", [frame], edges, width=frame.w, height=frame.h)
+
+
+def _parts(model: Model, e: Element) -> list[Element]:
+    return [m for m in model.members(e) if m["@type"] in ("PartUsage", "PortUsage")]
+
+
+def _frame_of_parts(model: Model, root: Element, config: dict[str, Any]) -> tuple[Node, list[Edge]]:
+    frame = _node(model, root, config)
+    frame.frame = True
+    usage_nodes: dict[tuple[str, ...], Node] = {}
+
+    def grow(parent: Node, owner: Element, path: tuple[str, ...], depth: int) -> None:
+        for m in _parts(model, owner):
+            node = _node(model, m, config)
+            node.compartments = _compartments(
+                _own_rows(model, m, config), "interconnection", config
+            )
+            node.parent = parent
+            parent.children.append(node)
+            key = (*path, m["@id"])
+            usage_nodes[key] = node
+            typed = [model.get(t) for t in model.types(m)]
+            inner = [t for t in typed if t is not None and _parts(model, t)]
+            if depth < 4 and (inner or _parts(model, m)):
+                grow(node, inner[0] if inner else m, key, depth + 1)
+            if not node.children:
+                _measure(node)
+
+    grow(frame, root, (), 0)
+    edges: list[Edge] = []
+    for c in model.members(root):
+        if c["@type"] in (
+            "ConnectionUsage",
+            "InterfaceUsage",
+            "FlowUsage",
+            "BindingConnectorAsUsage",
+        ):
+            ends = [model.get(x) for x in c.get("connectorEnd", [])]
+            nodes = [_resolve(usage_nodes, model, e) for e in ends if e is not None]
+            if len(nodes) == 2 and nodes[0] and nodes[1]:
+                label = model.name(c)
+                edges.append(Edge("connection", nodes[0], nodes[1], label, c))
+    _layout_container(frame, edges, float(config.get("max_width", PRESETS["double"])) - 2 * MARGIN)
+    return frame, edges
+
+
+def _resolve(usage_nodes: dict[tuple[str, ...], Node], model: Model, end: Element) -> Node | None:
+    """The drawn part a connector end reaches: the shallowest whose path ends with the end's
+    feature chain, compared by name (a chain names features of the parts' definitions)."""
+    names = [model.name(e) for e in _end_path(model, end)]
+    if not names:
+        return None
+    best: tuple[tuple[str, ...], Node] | None = None
+    for key, node in usage_nodes.items():
+        tail = [model.name(model.by_id[k]) for k in key[-len(names) :]]
+        if tail == names and (best is None or len(key) < len(best[0])):
+            best = (key, node)
+    return best[1] if best else None
+
+
+def _action(model: Model, view: Element, exposed: list[Element], config: dict[str, Any]) -> Diagram:
+    defs = [e for e in exposed if e["@type"] == "ActionDefinition"]
+    if not defs:
+        raise PrettyViewError(
+            f"view {model.name(view)}: an action flow view must expose an action def"
+        )
+    root = defs[0]
+    frame = _node(model, root, config)
+    frame.frame = True
+    pins: dict[tuple[str, str], Pin] = {}
+    for p in _params(model, root):
+        pin = Pin(
+            frame,
+            model.name(p),
+            str(p.get("direction")),
+            _param_label(model, p),
+            "left" if p.get("direction") == "in" else "right",
+            frame=True,
+        )
+        frame.pins.append(pin)
+        pins[(root["@id"], pin.name)] = pin
+    actions = [
+        m for m in model.members(root) if m["@type"] in ("ActionUsage", "PerformActionUsage")
+    ]
+    for a in actions:
+        node = _node(model, a, config)
+        node.compartments = _compartments(_own_rows(model, a, config), "action", config)
+        node.parent = frame
+        frame.children.append(node)
+        typed = [model.get(t) for t in model.types(a)]
+        for p in _params(model, typed[0]) if typed and typed[0] else []:
+            pin = Pin(
+                node,
+                model.name(p),
+                str(p.get("direction")),
+                model.name(p),
+                "left" if p.get("direction") == "in" else "right",
+            )
+            node.pins.append(pin)
+            pins[(a["@id"], pin.name)] = pin
+        _measure(node)
+        node.w += (
+            max([text_width(p.label, SMALL) for p in node.pins] or [0]) * 0
+        )  # labels sit outside
+    edges: list[Edge] = []
+    by_id = {n.element["@id"]: n for n in frame.children}
+    for m in model.members(root):
+        ends = [model.get(x) for x in m.get("connectorEnd", [])]
+        if m["@type"] == "FlowUsage":
+            fa, fb = (_flow_end(model, e, pins) for e in ends)
+            item = (
+                model.type_label(model.get(m.get("sourceOutputFeature")) or {})
+                if m.get("sourceOutputFeature")
+                else ""
+            )
+            if fa and fb:
+                edges.append(Edge("flow", fa, fb, item, m))
+        elif m["@type"] == "BindingConnectorAsUsage":
+            ba, bb = (_bind_end(model, e, pins, root) for e in ends)
+            if ba and bb:
+                if ba.frame and ba.direction == "out" or (not ba.frame and ba.direction == "in"):
+                    ba, bb = bb, ba
+                edges.append(Edge("binding", ba, bb, "", m))
+        elif m["@type"] == "SuccessionAsUsage":
+            a2 = by_id.get((m.get("sourceFeature") or {}).get("@id", ""))
+            b2 = by_id.get(((m.get("targetFeature") or [{}])[0]).get("@id", ""))
+            if a2 and b2:
+                edges.append(Edge("succession", a2, b2, "", m))
+    _layout_action(frame, edges)
+    return Diagram(view, "action", "", [frame], edges, width=frame.w, height=frame.h)
+
+
+def _params(model: Model, definition: Element) -> list[Element]:
+    return [m for m in model.members(definition) if m.get("direction") in ("in", "out", "inout")]
+
+
+def _param_label(model: Model, p: Element) -> str:
+    kind = model.type_label(p)
+    return model.name(p) + (f" : {kind}" if kind else "")
+
+
+def _flow_end(model: Model, end: Element | None, pins: dict[tuple[str, str], Pin]) -> Pin | None:
+    if end is None:
+        return None
+    owner = _end_path(model, end)
+    feature = next((model.get(f) for f in end.get("ownedFeature", [])), None)
+    if not owner or feature is None:
+        return None
+    return pins.get((owner[0]["@id"], model.name(feature)))
+
+
+def _bind_end(
+    model: Model, end: Element | None, pins: dict[tuple[str, str], Pin], root: Element
+) -> Pin | None:
+    if end is None:
+        return None
+    path = _end_path(model, end)
+    if len(path) == 2:
+        return pins.get((path[0]["@id"], model.name(path[1])))
+    if len(path) == 1:
+        return pins.get((root["@id"], model.name(path[0])))
+    return None
+
+
+def _order_by_routes(diagram: Diagram) -> None:
+    """Crossing reduction for an action flow view: try the orders of the pins on each side of
+    each action that has two or more (every combination when there are at most 64, else one
+    side at a time), route each, and keep the one that crosses least, then bends least, then
+    is shortest."""
+    frame = diagram.roots[0]
+
+    def score() -> tuple[int, int, float]:
+        _layout_action(frame, diagram.edges, keep_order=True)
+        diagram.problems = []
+        route(diagram)
+        bends = sum(max(0, len(e.points) - 2) for e in diagram.edges)
+        length = sum(
+            abs(p[0] - q[0]) + abs(p[1] - q[1])
+            for e in diagram.edges
+            for p, q in zip(e.points, e.points[1:], strict=False)
+        )
+        return crossings(diagram), bends, round(length, 1)
+
+    sides = []
+    for node in frame.children:
+        for side in ("left", "right"):
+            group = [p for p in node.pins if p.side == side]
+            if len(group) >= 2:
+                sides.append((node, side, list(itertools.permutations(group))))
+
+    def apply(combo: list[tuple[Pin, ...]]) -> None:
+        for (node, side, _), order in zip(sides, combo, strict=True):
+            rest = [p for p in node.pins if p.side != side]
+            node.pins = [*order, *rest] if side == "left" else [*rest, *order]
+
+    start = [options[0] for _, _, options in sides]
+    if math.prod(len(o) for _, _, o in sides) <= 64:
+        combos = [list(c) for c in itertools.product(*(o for _, _, o in sides))]
+    else:
+        combos = [start]
+        for k, (_, _, options) in enumerate(sides):
+            combos += [start[:k] + [order] + start[k + 1 :] for order in options[1:24]]
+    best: tuple[tuple[int, int, float], int] | None = None
+    for index, combo in enumerate(combos):
+        apply(combo)
+        trial = (score(), index)
+        if best is None or trial < best:
+            best = trial
+    apply(combos[best[1]] if best else start)
+    _layout_action(frame, diagram.edges, keep_order=True)
+    diagram.problems = []
+    diagram.width, diagram.height = frame.w, frame.h
+
+
+def _drawn_on_rows(config: dict[str, Any], index: int) -> bool:
+    """A compartment row shows a mapping's dash, fill, pill or keyword, never its family."""
+    look = config.get("mappings", [])[index].get("style", {})
+    return any(look.get(k) for k in ("dash", "fill", "pill", "keyword"))
