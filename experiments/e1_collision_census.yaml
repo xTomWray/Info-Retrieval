@@ -145,3 +145,38 @@ robustness:
     "robustly supported" if H_substitution (masked, clauses, templates removed, editorial filter
     off) >= 15% overall or >= 15% on RELEASE_aligned alone; "supported in a narrower form" if
     5-15%; below 5%, the registered H was mostly the breadth of the classifier.
+robustness_outcome:
+  source: results/e1_collision_census/metrics.json at e74f962 (run 48463927395).
+  reading: >-
+    "supported in a narrower form": H_substitution (masked, clauses, templates removed) =
+    0.1256 overall and 0.1052 on RELEASE_aligned, both between 5% and 15%.
+  denominator: >-
+    Near-identical non-exact clause pairs between in-scope units (masked): RELEASE_aligned
+    1581 harmful / 1485 not, RELEASE_moved 5432 / 1834, SCOPE 2144 / 326, SPEC 416 / 27.
+    Units: 3954 of 6987 have a near-identical non-exact partner, 2601 a harmful one.
+  survival: >-
+    Of the 9573 registered-harmful clause pairs between in-scope units (the 9965 of the
+    primary entry include partners of 10-19 tokens): numeric_modal keeps 4973, strict 5037,
+    substitution 4337; with the editorial filter 4963 / 5027 / 4333; registered with the
+    editorial filter 7586 (1984 reorder-only pairs and 25 editorial pairs are near-identical).
+  H_masked_clauses: >-
+    overall / RELEASE_aligned / RELEASE_moved / SPEC / SCOPE - registered 0.3723 / 0.2452 /
+    0.0953 / 0.0488 / 0.092; strict 0.2403 / 0.1915 / 0.0404 / 0.0179 / 0.0386; numeric_modal
+    0.2336 / 0.1872 / 0.0392 / 0.0166 / 0.0364; substitution 0.1405 / 0.1013 / 0.0341 /
+    0.0107 / 0.0336; substitution without templates 0.1256 / 0.1052 / 0.0151 / 0.0111 /
+    0.0147. Unmasked substitution without templates 0.1225 overall. Tables: substitution
+    0.1024 overall (registered 0.3219).
+  templates: 14 template groups, 254 clauses removed.
+  per_passage: >-
+    Single-release corpora (SPEC and SCOPE only), registered / substitution: Rel-15 0.1313 /
+    0.0492, Rel-16 0.1261 / 0.0464, Rel-17 0.1455 / 0.0419, Rel-18 0.139 / 0.0409. Unique
+    passages (3493): registered 0.4498, strict 0.3361, substitution 0.1938 (RELEASE_aligned
+    0.1729).
+  release_moved: >-
+    14 near-identical moved pairs are renumberings and 7252 are siblings; H on renumbered pairs
+    0.0021 (registered), on siblings 0.0932.
+  review_sheet: results/e1_collision_census/review_sample.csv, 100 pairs, labels empty.
+  remaining_inflation: >-
+    H_substitution still counts a "not" that arrives inside an added sentence (new
+    requirements in a later release) as a negation; these are real differences but not
+    minimal pairs. The precision of every classifier is unknown until people label the sheet.
