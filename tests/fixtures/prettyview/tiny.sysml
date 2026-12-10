@@ -100,6 +100,24 @@ package Tiny {
         part kettle : Kettle;
         connection supply connect tap to kettle;
     }
+    // As the public SysML v2 examples write it: an action usage as the diagram's root, a
+    // succession flow, and a flow into a fork's own parameter (not drawable: reported).
+    action brew {
+        action heat { out hot : Water; }
+        action pour { in hot : Water; }
+        succession flow heat.hot to pour.hot;
+    }
+    action split {
+        action make { out w : Water; }
+        fork f { in w : Water; }
+        flow make.w to f.w;
+    }
+    view brewing : ActionFlowView {
+        expose Tiny::brew::**;
+    }
+    view splitting : ActionFlowView {
+        expose Tiny::split::**;
+    }
     view kitchen : InterconnectionView {
         expose Tiny::Kitchen::tap;
         expose Tiny::Kitchen::kettle;

@@ -288,8 +288,11 @@ def _grid_options(
     c: Node, edges: list[Edge], room: float, natural: dict[int, float]
 ) -> list[tuple[int, list[Node]]]:
     """Column counts and orders to try for a nested container's grid: its parts connected
-    to the outside go to one corner or another."""
+    to the outside go to one corner or another. A container whose parts are linked to each
+    other is laid out by its links instead (one option, cols -1)."""
     kids = list(c.children)
+    if _links(kids, edges):
+        return [(-1, kids)]
     n = len(kids)
     inside = {id(x) for x in c.walk()}
     outward = [
@@ -327,6 +330,11 @@ def _apply_grid(
         if not n.children and id(n) in natural:
             n.w = natural[id(n)]
     c.children = list(order)
+    if cols < 0:
+        x, y = c.x, c.y
+        _layout_container(c, edges, room * 0.85)
+        _move(c, x, y)
+        return
     for child in c.children:
         if child.children:
             _layout_container(child, edges, room * 0.6)

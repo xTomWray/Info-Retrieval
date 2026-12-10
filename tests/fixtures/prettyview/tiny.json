@@ -118,7 +118,7 @@
     "qualifiedName": "Tiny",
     "sysx:sourceLine": 2,
     "sysx:sourceColumn": 1,
-    "sysx:sourceEndLine": 108,
+    "sysx:sourceEndLine": 126,
     "sysx:sourceEndColumn": 2,
     "elementId": "Tiny",
     "sysx:memberIndex": 0,
@@ -193,6 +193,18 @@
         "@id": "Tiny__Kitchen_om"
       },
       {
+        "@id": "Tiny__brew_om"
+      },
+      {
+        "@id": "Tiny__split_om"
+      },
+      {
+        "@id": "Tiny__brewing_om"
+      },
+      {
+        "@id": "Tiny__splitting_om"
+      },
+      {
         "@id": "Tiny__kitchen_om"
       }
     ],
@@ -263,6 +275,18 @@
         "@id": "Tiny__Kitchen"
       },
       {
+        "@id": "Tiny__brew"
+      },
+      {
+        "@id": "Tiny__split"
+      },
+      {
+        "@id": "Tiny__brewing"
+      },
+      {
+        "@id": "Tiny__splitting"
+      },
+      {
         "@id": "Tiny__kitchen"
       }
     ],
@@ -320,6 +344,18 @@
       },
       {
         "@id": "Tiny__Kitchen_om"
+      },
+      {
+        "@id": "Tiny__brew_om"
+      },
+      {
+        "@id": "Tiny__split_om"
+      },
+      {
+        "@id": "Tiny__brewing_om"
+      },
+      {
+        "@id": "Tiny__splitting_om"
       },
       {
         "@id": "Tiny__kitchen_om"
@@ -386,6 +422,18 @@
       },
       {
         "@id": "Tiny__Kitchen"
+      },
+      {
+        "@id": "Tiny__brew"
+      },
+      {
+        "@id": "Tiny__split"
+      },
+      {
+        "@id": "Tiny__brewing"
+      },
+      {
+        "@id": "Tiny__splitting"
       },
       {
         "@id": "Tiny__kitchen"
@@ -38230,15 +38278,5360 @@
     ]
   },
   {
+    "@type": "ActionUsage",
+    "@id": "Tiny__brew",
+    "qualifiedName": "Tiny::brew",
+    "sysx:sourceLine": 105,
+    "sysx:sourceColumn": 5,
+    "sysx:sourceEndLine": 109,
+    "sysx:sourceEndColumn": 6,
+    "elementId": "Tiny__brew",
+    "sysx:memberIndex": 21,
+    "owningNamespace": {
+      "@id": "Tiny"
+    },
+    "owner": {
+      "@id": "Tiny"
+    },
+    "owningRelationship": {
+      "@id": "Tiny__brew_om"
+    },
+    "owningMembership": {
+      "@id": "Tiny__brew_om"
+    },
+    "isComposite": false,
+    "declaredName": "brew",
+    "sysx:hasBody": true,
+    "isIndividual": false,
+    "portionKind": null,
+    "isVariation": false,
+    "mayTimeVary": false,
+    "direction": null,
+    "isConstant": false,
+    "isDerived": false,
+    "isEnd": false,
+    "isOrdered": false,
+    "isPortion": false,
+    "isUnique": true,
+    "isVariable": false,
+    "isAbstract": false,
+    "isSufficient": false,
+    "aliasIds": [],
+    "declaredShortName": null,
+    "isImpliedIncluded": false,
+    "ownedMember": [
+      {
+        "@id": "Tiny__brew__heat"
+      },
+      {
+        "@id": "Tiny__brew__pour"
+      },
+      {
+        "@id": "Tiny__brew___402"
+      }
+    ],
+    "ownedMembership": [
+      {
+        "@id": "Tiny__brew__heat_om"
+      },
+      {
+        "@id": "Tiny__brew__pour_om"
+      },
+      {
+        "@id": "Tiny__brew___402_om"
+      }
+    ],
+    "ownedRelationship": [
+      {
+        "@id": "Tiny__brew__heat_om"
+      },
+      {
+        "@id": "Tiny__brew__pour_om"
+      },
+      {
+        "@id": "Tiny__brew___402_om"
+      }
+    ],
+    "ownedFeature": [
+      {
+        "@id": "Tiny__brew__heat"
+      },
+      {
+        "@id": "Tiny__brew__pour"
+      },
+      {
+        "@id": "Tiny__brew___402"
+      }
+    ],
+    "ownedFeatureMembership": [
+      {
+        "@id": "Tiny__brew__heat_om"
+      },
+      {
+        "@id": "Tiny__brew__pour_om"
+      },
+      {
+        "@id": "Tiny__brew___402_om"
+      }
+    ],
+    "sysx:sourceText": "    // As the public SysML v2 examples write it: an action usage as the diagram's root, a\n    // succession flow, and a flow into a fork's own parameter (not drawable: reported).\n    action brew {\n",
+    "sysx:sourceTail": "    }\n",
+    "sysx:note": [
+      {
+        "@id": "Tiny__brew_pnote0"
+      },
+      {
+        "@id": "Tiny__brew_pnote1"
+      }
+    ],
+    "isLibraryElement": false,
+    "name": "brew",
+    "ownedElement": [
+      {
+        "@id": "Tiny__brew__heat"
+      },
+      {
+        "@id": "Tiny__brew__pour"
+      },
+      {
+        "@id": "Tiny__brew___402"
+      }
+    ],
+    "isConjugated": false,
+    "usage": [
+      {
+        "@id": "Tiny__brew__heat"
+      },
+      {
+        "@id": "Tiny__brew__pour"
+      },
+      {
+        "@id": "Tiny__brew___402"
+      },
+      {
+        "@id": "0813bc82-6ac1-5653-af87-7f1e5265d3ff"
+      },
+      {
+        "@id": "9d658bdc-b049-55e6-9cab-6ed7d571965e"
+      },
+      {
+        "@id": "9a0d2905-0f9c-5bb4-af74-9780d6db1817"
+      },
+      {
+        "@id": "0cdc3cd3-b06c-5c32-beda-0cf4ba164a64"
+      },
+      {
+        "@id": "3cd3b18a-02fd-5ca8-908a-9acac924a5b3"
+      },
+      {
+        "@id": "3e0dc934-f25c-5dea-988f-15724c029d88"
+      },
+      {
+        "@id": "1f8424a7-2500-583d-a15a-494fbec0beef"
+      },
+      {
+        "@id": "466488bb-11ee-51bb-8f20-4e3bff091536"
+      },
+      {
+        "@id": "f313febd-5e7b-56b8-9cbb-9b9ec53e9e71"
+      },
+      {
+        "@id": "2f728323-282c-50cf-9d4f-31a8519efb01"
+      },
+      {
+        "@id": "b9de2d54-eb04-56e5-b91d-132ed541134e"
+      },
+      {
+        "@id": "18d95656-b8e7-5a9d-95bb-0e3e20f1e2c0"
+      },
+      {
+        "@id": "6362a0e5-3e1d-5646-85f5-69e3ae6bd653"
+      },
+      {
+        "@id": "7c45e930-5326-55e0-a1d8-f8618fdfc605"
+      },
+      {
+        "@id": "384046fe-8dea-5263-bce6-36dd9a023111"
+      },
+      {
+        "@id": "5540acce-64df-5ee7-8698-98d49dc63b88"
+      },
+      {
+        "@id": "59f10437-9c21-5c9f-bcb4-71e2b5c1eecc"
+      },
+      {
+        "@id": "ebe22fe0-ea08-54d3-84e5-95e16b0f41c8"
+      },
+      {
+        "@id": "16b30aad-3b50-5168-b25a-cbbbe705b7af"
+      },
+      {
+        "@id": "ec247891-201e-5122-b55b-8e1ed43fc6e8"
+      }
+    ],
+    "isReference": true,
+    "featureTarget": {
+      "@id": "Tiny__brew"
+    },
+    "nestedUsage": [
+      {
+        "@id": "Tiny__brew__heat"
+      },
+      {
+        "@id": "Tiny__brew__pour"
+      },
+      {
+        "@id": "Tiny__brew___402"
+      }
+    ],
+    "nestedOccurrence": [
+      {
+        "@id": "Tiny__brew__heat"
+      },
+      {
+        "@id": "Tiny__brew__pour"
+      },
+      {
+        "@id": "Tiny__brew___402"
+      }
+    ],
+    "nestedAction": [
+      {
+        "@id": "Tiny__brew__heat"
+      },
+      {
+        "@id": "Tiny__brew__pour"
+      },
+      {
+        "@id": "Tiny__brew___402"
+      }
+    ],
+    "nestedConnection": [
+      {
+        "@id": "Tiny__brew___402"
+      }
+    ],
+    "sysx:completedProperties": [
+      "isLibraryElement",
+      "name",
+      "ownedElement",
+      "isConjugated",
+      "usage",
+      "isReference",
+      "featureTarget",
+      "nestedUsage",
+      "nestedOccurrence",
+      "nestedAction",
+      "nestedConnection"
+    ]
+  },
+  {
+    "@type": "OwningMembership",
+    "@id": "Tiny__brew_om",
+    "elementId": "Tiny__brew_om",
+    "owner": {
+      "@id": "Tiny"
+    },
+    "memberElement": {
+      "@id": "Tiny__brew"
+    },
+    "ownedMemberElement": {
+      "@id": "Tiny__brew"
+    },
+    "isImplied": false,
+    "aliasIds": [],
+    "declaredName": null,
+    "declaredShortName": null,
+    "isImpliedIncluded": false,
+    "ownedRelationship": [],
+    "owningRelationship": null,
+    "ownedRelatedElement": [
+      {
+        "@id": "Tiny__brew"
+      }
+    ],
+    "owningRelatedElement": {
+      "@id": "Tiny"
+    },
+    "membershipOwningNamespace": {
+      "@id": "Tiny"
+    },
+    "source": [
+      {
+        "@id": "Tiny"
+      }
+    ],
+    "target": [
+      {
+        "@id": "Tiny__brew"
+      }
+    ],
+    "relatedElement": [
+      {
+        "@id": "Tiny"
+      },
+      {
+        "@id": "Tiny__brew"
+      }
+    ],
+    "memberName": "brew",
+    "isLibraryElement": false,
+    "memberElementId": "Tiny__brew",
+    "ownedMemberElementId": "Tiny__brew",
+    "ownedMemberName": "brew",
+    "memberShortName": null,
+    "visibility": "public",
+    "sysx:completedProperties": [
+      "isLibraryElement",
+      "memberElementId",
+      "ownedMemberElementId",
+      "ownedMemberName",
+      "memberShortName",
+      "visibility"
+    ]
+  },
+  {
+    "@type": "ActionUsage",
+    "@id": "Tiny__brew__heat",
+    "qualifiedName": "Tiny::brew::heat",
+    "sysx:sourceLine": 106,
+    "sysx:sourceColumn": 9,
+    "sysx:sourceEndLine": 106,
+    "sysx:sourceEndColumn": 41,
+    "elementId": "Tiny__brew__heat",
+    "sysx:memberIndex": 0,
+    "owningNamespace": {
+      "@id": "Tiny__brew"
+    },
+    "owner": {
+      "@id": "Tiny__brew"
+    },
+    "owningRelationship": {
+      "@id": "Tiny__brew__heat_om"
+    },
+    "owningMembership": {
+      "@id": "Tiny__brew__heat_om"
+    },
+    "isComposite": true,
+    "declaredName": "heat",
+    "sysx:hasBody": true,
+    "isIndividual": false,
+    "portionKind": null,
+    "isVariation": false,
+    "mayTimeVary": false,
+    "direction": null,
+    "isConstant": false,
+    "isDerived": false,
+    "isEnd": false,
+    "isOrdered": false,
+    "isPortion": false,
+    "isUnique": true,
+    "isVariable": false,
+    "isAbstract": false,
+    "isSufficient": false,
+    "aliasIds": [],
+    "declaredShortName": null,
+    "isImpliedIncluded": false,
+    "ownedMember": [
+      {
+        "@id": "Tiny__brew__heat__hot"
+      }
+    ],
+    "ownedMembership": [
+      {
+        "@id": "Tiny__brew__heat__hot_om"
+      }
+    ],
+    "ownedRelationship": [
+      {
+        "@id": "Tiny__brew__heat__hot_om"
+      }
+    ],
+    "ownedFeature": [
+      {
+        "@id": "Tiny__brew__heat__hot"
+      }
+    ],
+    "ownedFeatureMembership": [
+      {
+        "@id": "Tiny__brew__heat__hot_om"
+      }
+    ],
+    "sysx:sourceText": "        action heat { out hot : Water; }\n",
+    "isLibraryElement": false,
+    "name": "heat",
+    "ownedElement": [
+      {
+        "@id": "Tiny__brew__heat__hot"
+      }
+    ],
+    "isConjugated": false,
+    "directedFeature": [
+      {
+        "@id": "Tiny__brew__heat__hot"
+      }
+    ],
+    "output": [
+      {
+        "@id": "Tiny__brew__heat__hot"
+      }
+    ],
+    "usage": [
+      {
+        "@id": "Tiny__brew__heat__hot"
+      },
+      {
+        "@id": "0813bc82-6ac1-5653-af87-7f1e5265d3ff"
+      },
+      {
+        "@id": "9d658bdc-b049-55e6-9cab-6ed7d571965e"
+      },
+      {
+        "@id": "9a0d2905-0f9c-5bb4-af74-9780d6db1817"
+      },
+      {
+        "@id": "0cdc3cd3-b06c-5c32-beda-0cf4ba164a64"
+      },
+      {
+        "@id": "3cd3b18a-02fd-5ca8-908a-9acac924a5b3"
+      },
+      {
+        "@id": "3e0dc934-f25c-5dea-988f-15724c029d88"
+      },
+      {
+        "@id": "1f8424a7-2500-583d-a15a-494fbec0beef"
+      },
+      {
+        "@id": "466488bb-11ee-51bb-8f20-4e3bff091536"
+      },
+      {
+        "@id": "f313febd-5e7b-56b8-9cbb-9b9ec53e9e71"
+      },
+      {
+        "@id": "2f728323-282c-50cf-9d4f-31a8519efb01"
+      },
+      {
+        "@id": "b9de2d54-eb04-56e5-b91d-132ed541134e"
+      },
+      {
+        "@id": "18d95656-b8e7-5a9d-95bb-0e3e20f1e2c0"
+      },
+      {
+        "@id": "6362a0e5-3e1d-5646-85f5-69e3ae6bd653"
+      },
+      {
+        "@id": "7c45e930-5326-55e0-a1d8-f8618fdfc605"
+      },
+      {
+        "@id": "384046fe-8dea-5263-bce6-36dd9a023111"
+      },
+      {
+        "@id": "5540acce-64df-5ee7-8698-98d49dc63b88"
+      },
+      {
+        "@id": "59f10437-9c21-5c9f-bcb4-71e2b5c1eecc"
+      },
+      {
+        "@id": "ebe22fe0-ea08-54d3-84e5-95e16b0f41c8"
+      },
+      {
+        "@id": "16b30aad-3b50-5168-b25a-cbbbe705b7af"
+      },
+      {
+        "@id": "ec247891-201e-5122-b55b-8e1ed43fc6e8"
+      },
+      {
+        "@id": "c1d6be22-568f-5adf-9394-b44a46b02243"
+      }
+    ],
+    "directedUsage": [
+      {
+        "@id": "Tiny__brew__heat__hot"
+      }
+    ],
+    "isReference": false,
+    "owningType": {
+      "@id": "Tiny__brew"
+    },
+    "owningFeatureMembership": {
+      "@id": "Tiny__brew__heat_om"
+    },
+    "featureTarget": {
+      "@id": "Tiny__brew__heat"
+    },
+    "featuringType": [
+      {
+        "@id": "Tiny__brew"
+      }
+    ],
+    "owningUsage": {
+      "@id": "Tiny__brew"
+    },
+    "nestedUsage": [
+      {
+        "@id": "Tiny__brew__heat__hot"
+      }
+    ],
+    "nestedReference": [
+      {
+        "@id": "Tiny__brew__heat__hot"
+      }
+    ],
+    "sysx:completedProperties": [
+      "isLibraryElement",
+      "name",
+      "ownedElement",
+      "isConjugated",
+      "directedFeature",
+      "output",
+      "usage",
+      "directedUsage",
+      "isReference",
+      "owningType",
+      "owningFeatureMembership",
+      "featureTarget",
+      "featuringType",
+      "owningUsage",
+      "nestedUsage",
+      "nestedReference"
+    ]
+  },
+  {
+    "@type": "FeatureMembership",
+    "@id": "Tiny__brew__heat_om",
+    "elementId": "Tiny__brew__heat_om",
+    "owner": {
+      "@id": "Tiny__brew"
+    },
+    "memberElement": {
+      "@id": "Tiny__brew__heat"
+    },
+    "ownedMemberElement": {
+      "@id": "Tiny__brew__heat"
+    },
+    "isImplied": false,
+    "aliasIds": [],
+    "declaredName": null,
+    "declaredShortName": null,
+    "isImpliedIncluded": false,
+    "ownedRelationship": [],
+    "owningRelationship": null,
+    "ownedRelatedElement": [
+      {
+        "@id": "Tiny__brew__heat"
+      }
+    ],
+    "owningRelatedElement": {
+      "@id": "Tiny__brew"
+    },
+    "membershipOwningNamespace": {
+      "@id": "Tiny__brew"
+    },
+    "source": [
+      {
+        "@id": "Tiny__brew"
+      }
+    ],
+    "target": [
+      {
+        "@id": "Tiny__brew__heat"
+      }
+    ],
+    "relatedElement": [
+      {
+        "@id": "Tiny__brew"
+      },
+      {
+        "@id": "Tiny__brew__heat"
+      }
+    ],
+    "memberName": "heat",
+    "ownedMemberFeature": {
+      "@id": "Tiny__brew__heat"
+    },
+    "owningType": {
+      "@id": "Tiny__brew"
+    },
+    "isLibraryElement": false,
+    "memberElementId": "Tiny__brew__heat",
+    "ownedMemberElementId": "Tiny__brew__heat",
+    "ownedMemberName": "heat",
+    "memberShortName": null,
+    "visibility": "public",
+    "sysx:completedProperties": [
+      "isLibraryElement",
+      "memberElementId",
+      "ownedMemberElementId",
+      "ownedMemberName",
+      "memberShortName",
+      "visibility"
+    ]
+  },
+  {
+    "@type": "ReferenceUsage",
+    "@id": "Tiny__brew__heat__hot",
+    "qualifiedName": "Tiny::brew::heat::hot",
+    "sysx:sourceLine": 106,
+    "sysx:sourceColumn": 23,
+    "sysx:sourceEndLine": 106,
+    "sysx:sourceEndColumn": 39,
+    "elementId": "Tiny__brew__heat__hot",
+    "sysx:memberIndex": 0,
+    "owningNamespace": {
+      "@id": "Tiny__brew__heat"
+    },
+    "owner": {
+      "@id": "Tiny__brew__heat"
+    },
+    "owningRelationship": {
+      "@id": "Tiny__brew__heat__hot_om"
+    },
+    "owningMembership": {
+      "@id": "Tiny__brew__heat__hot_om"
+    },
+    "isComposite": false,
+    "declaredName": "hot",
+    "sysx:isKindImplicit": true,
+    "isVariable": true,
+    "mayTimeVary": true,
+    "direction": "out",
+    "isVariation": false,
+    "isConstant": false,
+    "isDerived": false,
+    "isEnd": false,
+    "isOrdered": false,
+    "isPortion": false,
+    "isUnique": true,
+    "isAbstract": false,
+    "isSufficient": false,
+    "aliasIds": [],
+    "declaredShortName": null,
+    "isImpliedIncluded": false,
+    "type": [
+      {
+        "@id": "Tiny__Water"
+      }
+    ],
+    "sysx:hasBody": false,
+    "ownedTyping": [
+      {
+        "@id": "Tiny__brew__heat__hot_ft0"
+      }
+    ],
+    "ownedSpecialization": [
+      {
+        "@id": "Tiny__brew__heat__hot_ft0"
+      }
+    ],
+    "ownedRelationship": [
+      {
+        "@id": "Tiny__brew__heat__hot_ft0"
+      }
+    ],
+    "isLibraryElement": false,
+    "name": "hot",
+    "isConjugated": false,
+    "usage": [
+      {
+        "@id": "a4893e36-2d2d-531d-8571-742237854c23"
+      },
+      {
+        "@id": "e6f154ee-5b28-5e45-93be-649e39e7c684"
+      },
+      {
+        "@id": "32bcda27-a6a9-5c17-8df9-2e781bc7473b"
+      },
+      {
+        "@id": "f22b1a27-60ea-5c53-9741-b40f5e5b2798"
+      },
+      {
+        "@id": "4c5ab59a-f19f-561e-b7be-b5c43c8f8e48"
+      },
+      {
+        "@id": "1857138d-05fc-5cd2-bcb1-10546541a5ae"
+      },
+      {
+        "@id": "cc4c79d3-fa74-57bd-af0c-bb7db1a78f06"
+      },
+      {
+        "@id": "115ed418-9939-5597-8350-60412dc2b5cc"
+      },
+      {
+        "@id": "f6f04e9e-c8f9-5a8e-8e4b-a4504ca2bf85"
+      },
+      {
+        "@id": "a44baa93-a4d0-535d-b879-44a30575f348"
+      },
+      {
+        "@id": "e9ae3b91-2c54-544b-bbd3-8b7512a92238"
+      }
+    ],
+    "isReference": true,
+    "owningType": {
+      "@id": "Tiny__brew__heat"
+    },
+    "owningFeatureMembership": {
+      "@id": "Tiny__brew__heat__hot_om"
+    },
+    "featureTarget": {
+      "@id": "Tiny__brew__heat__hot"
+    },
+    "featuringType": [
+      {
+        "@id": "Tiny__brew__heat"
+      }
+    ],
+    "owningUsage": {
+      "@id": "Tiny__brew__heat"
+    },
+    "definition": [
+      {
+        "@id": "Tiny__Water"
+      }
+    ],
+    "sysx:completedProperties": [
+      "isLibraryElement",
+      "name",
+      "isConjugated",
+      "usage",
+      "isReference",
+      "owningType",
+      "owningFeatureMembership",
+      "featureTarget",
+      "featuringType",
+      "owningUsage",
+      "definition"
+    ]
+  },
+  {
+    "@type": "FeatureMembership",
+    "@id": "Tiny__brew__heat__hot_om",
+    "elementId": "Tiny__brew__heat__hot_om",
+    "owner": {
+      "@id": "Tiny__brew__heat"
+    },
+    "memberElement": {
+      "@id": "Tiny__brew__heat__hot"
+    },
+    "ownedMemberElement": {
+      "@id": "Tiny__brew__heat__hot"
+    },
+    "isImplied": false,
+    "aliasIds": [],
+    "declaredName": null,
+    "declaredShortName": null,
+    "isImpliedIncluded": false,
+    "ownedRelationship": [],
+    "owningRelationship": null,
+    "ownedRelatedElement": [
+      {
+        "@id": "Tiny__brew__heat__hot"
+      }
+    ],
+    "owningRelatedElement": {
+      "@id": "Tiny__brew__heat"
+    },
+    "membershipOwningNamespace": {
+      "@id": "Tiny__brew__heat"
+    },
+    "source": [
+      {
+        "@id": "Tiny__brew__heat"
+      }
+    ],
+    "target": [
+      {
+        "@id": "Tiny__brew__heat__hot"
+      }
+    ],
+    "relatedElement": [
+      {
+        "@id": "Tiny__brew__heat"
+      },
+      {
+        "@id": "Tiny__brew__heat__hot"
+      }
+    ],
+    "memberName": "hot",
+    "ownedMemberFeature": {
+      "@id": "Tiny__brew__heat__hot"
+    },
+    "owningType": {
+      "@id": "Tiny__brew__heat"
+    },
+    "isLibraryElement": false,
+    "memberElementId": "Tiny__brew__heat__hot",
+    "ownedMemberElementId": "Tiny__brew__heat__hot",
+    "ownedMemberName": "hot",
+    "memberShortName": null,
+    "visibility": "public",
+    "sysx:completedProperties": [
+      "isLibraryElement",
+      "memberElementId",
+      "ownedMemberElementId",
+      "ownedMemberName",
+      "memberShortName",
+      "visibility"
+    ]
+  },
+  {
+    "@type": "ActionUsage",
+    "@id": "Tiny__brew__pour",
+    "qualifiedName": "Tiny::brew::pour",
+    "sysx:sourceLine": 107,
+    "sysx:sourceColumn": 9,
+    "sysx:sourceEndLine": 107,
+    "sysx:sourceEndColumn": 40,
+    "elementId": "Tiny__brew__pour",
+    "sysx:memberIndex": 1,
+    "owningNamespace": {
+      "@id": "Tiny__brew"
+    },
+    "owner": {
+      "@id": "Tiny__brew"
+    },
+    "owningRelationship": {
+      "@id": "Tiny__brew__pour_om"
+    },
+    "owningMembership": {
+      "@id": "Tiny__brew__pour_om"
+    },
+    "isComposite": true,
+    "declaredName": "pour",
+    "sysx:hasBody": true,
+    "isIndividual": false,
+    "portionKind": null,
+    "isVariation": false,
+    "mayTimeVary": false,
+    "direction": null,
+    "isConstant": false,
+    "isDerived": false,
+    "isEnd": false,
+    "isOrdered": false,
+    "isPortion": false,
+    "isUnique": true,
+    "isVariable": false,
+    "isAbstract": false,
+    "isSufficient": false,
+    "aliasIds": [],
+    "declaredShortName": null,
+    "isImpliedIncluded": false,
+    "ownedMember": [
+      {
+        "@id": "Tiny__brew__pour__hot"
+      }
+    ],
+    "ownedMembership": [
+      {
+        "@id": "Tiny__brew__pour__hot_om"
+      }
+    ],
+    "ownedRelationship": [
+      {
+        "@id": "Tiny__brew__pour__hot_om"
+      }
+    ],
+    "ownedFeature": [
+      {
+        "@id": "Tiny__brew__pour__hot"
+      }
+    ],
+    "ownedFeatureMembership": [
+      {
+        "@id": "Tiny__brew__pour__hot_om"
+      }
+    ],
+    "sysx:sourceText": "        action pour { in hot : Water; }\n",
+    "isLibraryElement": false,
+    "name": "pour",
+    "ownedElement": [
+      {
+        "@id": "Tiny__brew__pour__hot"
+      }
+    ],
+    "isConjugated": false,
+    "directedFeature": [
+      {
+        "@id": "Tiny__brew__pour__hot"
+      }
+    ],
+    "input": [
+      {
+        "@id": "Tiny__brew__pour__hot"
+      }
+    ],
+    "usage": [
+      {
+        "@id": "Tiny__brew__pour__hot"
+      },
+      {
+        "@id": "0813bc82-6ac1-5653-af87-7f1e5265d3ff"
+      },
+      {
+        "@id": "9d658bdc-b049-55e6-9cab-6ed7d571965e"
+      },
+      {
+        "@id": "9a0d2905-0f9c-5bb4-af74-9780d6db1817"
+      },
+      {
+        "@id": "0cdc3cd3-b06c-5c32-beda-0cf4ba164a64"
+      },
+      {
+        "@id": "3cd3b18a-02fd-5ca8-908a-9acac924a5b3"
+      },
+      {
+        "@id": "3e0dc934-f25c-5dea-988f-15724c029d88"
+      },
+      {
+        "@id": "1f8424a7-2500-583d-a15a-494fbec0beef"
+      },
+      {
+        "@id": "466488bb-11ee-51bb-8f20-4e3bff091536"
+      },
+      {
+        "@id": "f313febd-5e7b-56b8-9cbb-9b9ec53e9e71"
+      },
+      {
+        "@id": "2f728323-282c-50cf-9d4f-31a8519efb01"
+      },
+      {
+        "@id": "b9de2d54-eb04-56e5-b91d-132ed541134e"
+      },
+      {
+        "@id": "18d95656-b8e7-5a9d-95bb-0e3e20f1e2c0"
+      },
+      {
+        "@id": "6362a0e5-3e1d-5646-85f5-69e3ae6bd653"
+      },
+      {
+        "@id": "7c45e930-5326-55e0-a1d8-f8618fdfc605"
+      },
+      {
+        "@id": "384046fe-8dea-5263-bce6-36dd9a023111"
+      },
+      {
+        "@id": "5540acce-64df-5ee7-8698-98d49dc63b88"
+      },
+      {
+        "@id": "59f10437-9c21-5c9f-bcb4-71e2b5c1eecc"
+      },
+      {
+        "@id": "ebe22fe0-ea08-54d3-84e5-95e16b0f41c8"
+      },
+      {
+        "@id": "16b30aad-3b50-5168-b25a-cbbbe705b7af"
+      },
+      {
+        "@id": "ec247891-201e-5122-b55b-8e1ed43fc6e8"
+      },
+      {
+        "@id": "c1d6be22-568f-5adf-9394-b44a46b02243"
+      }
+    ],
+    "directedUsage": [
+      {
+        "@id": "Tiny__brew__pour__hot"
+      }
+    ],
+    "isReference": false,
+    "owningType": {
+      "@id": "Tiny__brew"
+    },
+    "owningFeatureMembership": {
+      "@id": "Tiny__brew__pour_om"
+    },
+    "featureTarget": {
+      "@id": "Tiny__brew__pour"
+    },
+    "featuringType": [
+      {
+        "@id": "Tiny__brew"
+      }
+    ],
+    "owningUsage": {
+      "@id": "Tiny__brew"
+    },
+    "nestedUsage": [
+      {
+        "@id": "Tiny__brew__pour__hot"
+      }
+    ],
+    "nestedReference": [
+      {
+        "@id": "Tiny__brew__pour__hot"
+      }
+    ],
+    "sysx:completedProperties": [
+      "isLibraryElement",
+      "name",
+      "ownedElement",
+      "isConjugated",
+      "directedFeature",
+      "input",
+      "usage",
+      "directedUsage",
+      "isReference",
+      "owningType",
+      "owningFeatureMembership",
+      "featureTarget",
+      "featuringType",
+      "owningUsage",
+      "nestedUsage",
+      "nestedReference"
+    ]
+  },
+  {
+    "@type": "FeatureMembership",
+    "@id": "Tiny__brew__pour_om",
+    "elementId": "Tiny__brew__pour_om",
+    "owner": {
+      "@id": "Tiny__brew"
+    },
+    "memberElement": {
+      "@id": "Tiny__brew__pour"
+    },
+    "ownedMemberElement": {
+      "@id": "Tiny__brew__pour"
+    },
+    "isImplied": false,
+    "aliasIds": [],
+    "declaredName": null,
+    "declaredShortName": null,
+    "isImpliedIncluded": false,
+    "ownedRelationship": [],
+    "owningRelationship": null,
+    "ownedRelatedElement": [
+      {
+        "@id": "Tiny__brew__pour"
+      }
+    ],
+    "owningRelatedElement": {
+      "@id": "Tiny__brew"
+    },
+    "membershipOwningNamespace": {
+      "@id": "Tiny__brew"
+    },
+    "source": [
+      {
+        "@id": "Tiny__brew"
+      }
+    ],
+    "target": [
+      {
+        "@id": "Tiny__brew__pour"
+      }
+    ],
+    "relatedElement": [
+      {
+        "@id": "Tiny__brew"
+      },
+      {
+        "@id": "Tiny__brew__pour"
+      }
+    ],
+    "memberName": "pour",
+    "ownedMemberFeature": {
+      "@id": "Tiny__brew__pour"
+    },
+    "owningType": {
+      "@id": "Tiny__brew"
+    },
+    "isLibraryElement": false,
+    "memberElementId": "Tiny__brew__pour",
+    "ownedMemberElementId": "Tiny__brew__pour",
+    "ownedMemberName": "pour",
+    "memberShortName": null,
+    "visibility": "public",
+    "sysx:completedProperties": [
+      "isLibraryElement",
+      "memberElementId",
+      "ownedMemberElementId",
+      "ownedMemberName",
+      "memberShortName",
+      "visibility"
+    ]
+  },
+  {
+    "@type": "ReferenceUsage",
+    "@id": "Tiny__brew__pour__hot",
+    "qualifiedName": "Tiny::brew::pour::hot",
+    "sysx:sourceLine": 107,
+    "sysx:sourceColumn": 23,
+    "sysx:sourceEndLine": 107,
+    "sysx:sourceEndColumn": 38,
+    "elementId": "Tiny__brew__pour__hot",
+    "sysx:memberIndex": 0,
+    "owningNamespace": {
+      "@id": "Tiny__brew__pour"
+    },
+    "owner": {
+      "@id": "Tiny__brew__pour"
+    },
+    "owningRelationship": {
+      "@id": "Tiny__brew__pour__hot_om"
+    },
+    "owningMembership": {
+      "@id": "Tiny__brew__pour__hot_om"
+    },
+    "isComposite": false,
+    "declaredName": "hot",
+    "sysx:isKindImplicit": true,
+    "isVariable": true,
+    "mayTimeVary": true,
+    "direction": "in",
+    "isVariation": false,
+    "isConstant": false,
+    "isDerived": false,
+    "isEnd": false,
+    "isOrdered": false,
+    "isPortion": false,
+    "isUnique": true,
+    "isAbstract": false,
+    "isSufficient": false,
+    "aliasIds": [],
+    "declaredShortName": null,
+    "isImpliedIncluded": false,
+    "type": [
+      {
+        "@id": "Tiny__Water"
+      }
+    ],
+    "sysx:hasBody": false,
+    "ownedTyping": [
+      {
+        "@id": "Tiny__brew__pour__hot_ft0"
+      }
+    ],
+    "ownedSpecialization": [
+      {
+        "@id": "Tiny__brew__pour__hot_ft0"
+      }
+    ],
+    "ownedRelationship": [
+      {
+        "@id": "Tiny__brew__pour__hot_ft0"
+      }
+    ],
+    "isLibraryElement": false,
+    "name": "hot",
+    "isConjugated": false,
+    "usage": [
+      {
+        "@id": "a4893e36-2d2d-531d-8571-742237854c23"
+      },
+      {
+        "@id": "e6f154ee-5b28-5e45-93be-649e39e7c684"
+      },
+      {
+        "@id": "32bcda27-a6a9-5c17-8df9-2e781bc7473b"
+      },
+      {
+        "@id": "f22b1a27-60ea-5c53-9741-b40f5e5b2798"
+      },
+      {
+        "@id": "4c5ab59a-f19f-561e-b7be-b5c43c8f8e48"
+      },
+      {
+        "@id": "1857138d-05fc-5cd2-bcb1-10546541a5ae"
+      },
+      {
+        "@id": "cc4c79d3-fa74-57bd-af0c-bb7db1a78f06"
+      },
+      {
+        "@id": "115ed418-9939-5597-8350-60412dc2b5cc"
+      },
+      {
+        "@id": "f6f04e9e-c8f9-5a8e-8e4b-a4504ca2bf85"
+      },
+      {
+        "@id": "a44baa93-a4d0-535d-b879-44a30575f348"
+      },
+      {
+        "@id": "e9ae3b91-2c54-544b-bbd3-8b7512a92238"
+      }
+    ],
+    "isReference": true,
+    "owningType": {
+      "@id": "Tiny__brew__pour"
+    },
+    "owningFeatureMembership": {
+      "@id": "Tiny__brew__pour__hot_om"
+    },
+    "featureTarget": {
+      "@id": "Tiny__brew__pour__hot"
+    },
+    "featuringType": [
+      {
+        "@id": "Tiny__brew__pour"
+      }
+    ],
+    "owningUsage": {
+      "@id": "Tiny__brew__pour"
+    },
+    "definition": [
+      {
+        "@id": "Tiny__Water"
+      }
+    ],
+    "sysx:completedProperties": [
+      "isLibraryElement",
+      "name",
+      "isConjugated",
+      "usage",
+      "isReference",
+      "owningType",
+      "owningFeatureMembership",
+      "featureTarget",
+      "featuringType",
+      "owningUsage",
+      "definition"
+    ]
+  },
+  {
+    "@type": "FeatureMembership",
+    "@id": "Tiny__brew__pour__hot_om",
+    "elementId": "Tiny__brew__pour__hot_om",
+    "owner": {
+      "@id": "Tiny__brew__pour"
+    },
+    "memberElement": {
+      "@id": "Tiny__brew__pour__hot"
+    },
+    "ownedMemberElement": {
+      "@id": "Tiny__brew__pour__hot"
+    },
+    "isImplied": false,
+    "aliasIds": [],
+    "declaredName": null,
+    "declaredShortName": null,
+    "isImpliedIncluded": false,
+    "ownedRelationship": [],
+    "owningRelationship": null,
+    "ownedRelatedElement": [
+      {
+        "@id": "Tiny__brew__pour__hot"
+      }
+    ],
+    "owningRelatedElement": {
+      "@id": "Tiny__brew__pour"
+    },
+    "membershipOwningNamespace": {
+      "@id": "Tiny__brew__pour"
+    },
+    "source": [
+      {
+        "@id": "Tiny__brew__pour"
+      }
+    ],
+    "target": [
+      {
+        "@id": "Tiny__brew__pour__hot"
+      }
+    ],
+    "relatedElement": [
+      {
+        "@id": "Tiny__brew__pour"
+      },
+      {
+        "@id": "Tiny__brew__pour__hot"
+      }
+    ],
+    "memberName": "hot",
+    "ownedMemberFeature": {
+      "@id": "Tiny__brew__pour__hot"
+    },
+    "owningType": {
+      "@id": "Tiny__brew__pour"
+    },
+    "isLibraryElement": false,
+    "memberElementId": "Tiny__brew__pour__hot",
+    "ownedMemberElementId": "Tiny__brew__pour__hot",
+    "ownedMemberName": "hot",
+    "memberShortName": null,
+    "visibility": "public",
+    "sysx:completedProperties": [
+      "isLibraryElement",
+      "memberElementId",
+      "ownedMemberElementId",
+      "ownedMemberName",
+      "memberShortName",
+      "visibility"
+    ]
+  },
+  {
+    "@type": "SuccessionFlowUsage",
+    "@id": "Tiny__brew___402",
+    "sysx:positionalName": "Tiny::brew::@2",
+    "sysx:sourceLine": 108,
+    "sysx:sourceColumn": 9,
+    "sysx:sourceEndLine": 108,
+    "sysx:sourceEndColumn": 46,
+    "elementId": "Tiny__brew___402",
+    "sysx:memberIndex": 2,
+    "owningNamespace": {
+      "@id": "Tiny__brew"
+    },
+    "owner": {
+      "@id": "Tiny__brew"
+    },
+    "owningRelationship": {
+      "@id": "Tiny__brew___402_om"
+    },
+    "owningMembership": {
+      "@id": "Tiny__brew___402_om"
+    },
+    "isComposite": true,
+    "isIndividual": false,
+    "portionKind": null,
+    "isVariation": false,
+    "mayTimeVary": false,
+    "direction": null,
+    "isConstant": false,
+    "isDerived": false,
+    "isEnd": false,
+    "isOrdered": false,
+    "isPortion": false,
+    "isUnique": true,
+    "isVariable": false,
+    "isAbstract": false,
+    "isSufficient": false,
+    "aliasIds": [],
+    "declaredName": null,
+    "declaredShortName": null,
+    "isImpliedIncluded": false,
+    "isImplied": false,
+    "ownedRelatedElement": [],
+    "owningRelatedElement": null,
+    "connectorEnd": [
+      {
+        "@id": "Tiny__brew___402_pend0"
+      },
+      {
+        "@id": "Tiny__brew___402_pend1"
+      }
+    ],
+    "ownedRelationship": [
+      {
+        "@id": "Tiny__brew___402_pend0_om"
+      },
+      {
+        "@id": "Tiny__brew___402_pend1_om"
+      }
+    ],
+    "ownedMembership": [
+      {
+        "@id": "Tiny__brew___402_pend0_om"
+      },
+      {
+        "@id": "Tiny__brew___402_pend1_om"
+      }
+    ],
+    "ownedMember": [
+      {
+        "@id": "Tiny__brew___402_pend0"
+      },
+      {
+        "@id": "Tiny__brew___402_pend1"
+      }
+    ],
+    "ownedFeatureMembership": [
+      {
+        "@id": "Tiny__brew___402_pend0_om"
+      },
+      {
+        "@id": "Tiny__brew___402_pend1_om"
+      }
+    ],
+    "ownedFeature": [
+      {
+        "@id": "Tiny__brew___402_pend0"
+      },
+      {
+        "@id": "Tiny__brew___402_pend1"
+      }
+    ],
+    "ownedEndFeature": [
+      {
+        "@id": "Tiny__brew___402_pend0"
+      },
+      {
+        "@id": "Tiny__brew___402_pend1"
+      }
+    ],
+    "relatedFeature": [
+      {
+        "@id": "Tiny__brew__heat"
+      },
+      {
+        "@id": "Tiny__brew__pour"
+      }
+    ],
+    "relatedElement": [
+      {
+        "@id": "Tiny__brew__heat"
+      },
+      {
+        "@id": "Tiny__brew__pour"
+      }
+    ],
+    "sourceFeature": {
+      "@id": "Tiny__brew__heat"
+    },
+    "source": [
+      {
+        "@id": "Tiny__brew__heat"
+      }
+    ],
+    "targetFeature": [
+      {
+        "@id": "Tiny__brew__pour"
+      }
+    ],
+    "target": [
+      {
+        "@id": "Tiny__brew__pour"
+      }
+    ],
+    "sysx:endForm": "flowTo",
+    "sysx:hasBody": false,
+    "sysx:sourceText": "        succession flow heat.hot to pour.hot;\n",
+    "isLibraryElement": false,
+    "ownedElement": [
+      {
+        "@id": "Tiny__brew___402_pend0"
+      },
+      {
+        "@id": "Tiny__brew___402_pend1"
+      }
+    ],
+    "isConjugated": false,
+    "directedFeature": [
+      {
+        "@id": "17db8ca4-96fa-5f0b-b171-9ea88d737788"
+      },
+      {
+        "@id": "26df1f3f-ffd6-50da-827b-81ed024ae4d8"
+      }
+    ],
+    "input": [
+      {
+        "@id": "17db8ca4-96fa-5f0b-b171-9ea88d737788"
+      },
+      {
+        "@id": "26df1f3f-ffd6-50da-827b-81ed024ae4d8"
+      }
+    ],
+    "endFeature": [
+      {
+        "@id": "Tiny__brew___402_pend0"
+      },
+      {
+        "@id": "Tiny__brew___402_pend1"
+      }
+    ],
+    "usage": [
+      {
+        "@id": "ef950af5-3675-5545-ba74-05b2bbe2c180"
+      },
+      {
+        "@id": "02911600-e0a4-5839-b555-6cf43c11e57b"
+      },
+      {
+        "@id": "17db8ca4-96fa-5f0b-b171-9ea88d737788"
+      },
+      {
+        "@id": "26df1f3f-ffd6-50da-827b-81ed024ae4d8"
+      },
+      {
+        "@id": "1df597b5-4e2e-552f-9ad8-0f00a34b1673"
+      },
+      {
+        "@id": "6bbdab4b-9599-5ed8-8f98-56a0c1b4e3f7"
+      },
+      {
+        "@id": "0aee126e-fbfd-51c6-9aaa-d948801d2167"
+      },
+      {
+        "@id": "16aa2a60-b053-5142-81ee-166a3a807774"
+      },
+      {
+        "@id": "9d658bdc-b049-55e6-9cab-6ed7d571965e"
+      },
+      {
+        "@id": "9a0d2905-0f9c-5bb4-af74-9780d6db1817"
+      },
+      {
+        "@id": "0cdc3cd3-b06c-5c32-beda-0cf4ba164a64"
+      },
+      {
+        "@id": "3cd3b18a-02fd-5ca8-908a-9acac924a5b3"
+      },
+      {
+        "@id": "3e0dc934-f25c-5dea-988f-15724c029d88"
+      },
+      {
+        "@id": "1f8424a7-2500-583d-a15a-494fbec0beef"
+      },
+      {
+        "@id": "466488bb-11ee-51bb-8f20-4e3bff091536"
+      },
+      {
+        "@id": "f313febd-5e7b-56b8-9cbb-9b9ec53e9e71"
+      },
+      {
+        "@id": "2f728323-282c-50cf-9d4f-31a8519efb01"
+      },
+      {
+        "@id": "b9de2d54-eb04-56e5-b91d-132ed541134e"
+      },
+      {
+        "@id": "18d95656-b8e7-5a9d-95bb-0e3e20f1e2c0"
+      },
+      {
+        "@id": "6362a0e5-3e1d-5646-85f5-69e3ae6bd653"
+      },
+      {
+        "@id": "7c45e930-5326-55e0-a1d8-f8618fdfc605"
+      },
+      {
+        "@id": "384046fe-8dea-5263-bce6-36dd9a023111"
+      },
+      {
+        "@id": "5540acce-64df-5ee7-8698-98d49dc63b88"
+      },
+      {
+        "@id": "59f10437-9c21-5c9f-bcb4-71e2b5c1eecc"
+      },
+      {
+        "@id": "ebe22fe0-ea08-54d3-84e5-95e16b0f41c8"
+      },
+      {
+        "@id": "16b30aad-3b50-5168-b25a-cbbbe705b7af"
+      },
+      {
+        "@id": "ec247891-201e-5122-b55b-8e1ed43fc6e8"
+      },
+      {
+        "@id": "c1d6be22-568f-5adf-9394-b44a46b02243"
+      }
+    ],
+    "directedUsage": [
+      {
+        "@id": "17db8ca4-96fa-5f0b-b171-9ea88d737788"
+      },
+      {
+        "@id": "26df1f3f-ffd6-50da-827b-81ed024ae4d8"
+      }
+    ],
+    "isReference": false,
+    "owningType": {
+      "@id": "Tiny__brew"
+    },
+    "owningFeatureMembership": {
+      "@id": "Tiny__brew___402_om"
+    },
+    "featureTarget": {
+      "@id": "Tiny__brew___402"
+    },
+    "featuringType": [
+      {
+        "@id": "Tiny__brew"
+      }
+    ],
+    "owningUsage": {
+      "@id": "Tiny__brew"
+    },
+    "flowEnd": [
+      {
+        "@id": "Tiny__brew___402_pend0"
+      },
+      {
+        "@id": "Tiny__brew___402_pend1"
+      }
+    ],
+    "sourceOutputFeature": {
+      "@id": "Tiny__brew___402_pend0_pff"
+    },
+    "targetInputFeature": {
+      "@id": "Tiny__brew___402_pend1_pff"
+    },
+    "sysx:completedProperties": [
+      "isLibraryElement",
+      "ownedElement",
+      "isConjugated",
+      "directedFeature",
+      "input",
+      "endFeature",
+      "usage",
+      "directedUsage",
+      "isReference",
+      "owningType",
+      "owningFeatureMembership",
+      "featureTarget",
+      "featuringType",
+      "owningUsage",
+      "flowEnd",
+      "sourceOutputFeature",
+      "targetInputFeature"
+    ]
+  },
+  {
+    "@type": "FeatureMembership",
+    "@id": "Tiny__brew___402_om",
+    "elementId": "Tiny__brew___402_om",
+    "owner": {
+      "@id": "Tiny__brew"
+    },
+    "memberElement": {
+      "@id": "Tiny__brew___402"
+    },
+    "ownedMemberElement": {
+      "@id": "Tiny__brew___402"
+    },
+    "isImplied": false,
+    "aliasIds": [],
+    "declaredName": null,
+    "declaredShortName": null,
+    "isImpliedIncluded": false,
+    "ownedRelationship": [],
+    "owningRelationship": null,
+    "ownedRelatedElement": [
+      {
+        "@id": "Tiny__brew___402"
+      }
+    ],
+    "owningRelatedElement": {
+      "@id": "Tiny__brew"
+    },
+    "membershipOwningNamespace": {
+      "@id": "Tiny__brew"
+    },
+    "source": [
+      {
+        "@id": "Tiny__brew"
+      }
+    ],
+    "target": [
+      {
+        "@id": "Tiny__brew___402"
+      }
+    ],
+    "relatedElement": [
+      {
+        "@id": "Tiny__brew"
+      },
+      {
+        "@id": "Tiny__brew___402"
+      }
+    ],
+    "ownedMemberFeature": {
+      "@id": "Tiny__brew___402"
+    },
+    "owningType": {
+      "@id": "Tiny__brew"
+    },
+    "isLibraryElement": false,
+    "memberElementId": "Tiny__brew___402",
+    "ownedMemberElementId": "Tiny__brew___402",
+    "memberName": null,
+    "memberShortName": null,
+    "visibility": "public",
+    "sysx:completedProperties": [
+      "isLibraryElement",
+      "memberElementId",
+      "ownedMemberElementId",
+      "memberName",
+      "memberShortName",
+      "visibility"
+    ]
+  },
+  {
+    "@type": "FlowEnd",
+    "@id": "Tiny__brew___402_pend0",
+    "isComposite": false,
+    "elementId": "Tiny__brew___402_pend0",
+    "isEnd": true,
+    "owner": {
+      "@id": "Tiny__brew___402"
+    },
+    "owningRelationship": {
+      "@id": "Tiny__brew___402_pend0_om"
+    },
+    "owningMembership": {
+      "@id": "Tiny__brew___402_pend0_om"
+    },
+    "sysx:sourceText": "heat.hot",
+    "name": "source",
+    "ownedReferenceSubsetting": {
+      "@id": "Tiny__brew___402_pend0_prs"
+    },
+    "direction": null,
+    "isConstant": false,
+    "isDerived": false,
+    "isOrdered": false,
+    "isPortion": false,
+    "isUnique": true,
+    "isVariable": false,
+    "isAbstract": false,
+    "isSufficient": false,
+    "aliasIds": [],
+    "declaredName": null,
+    "declaredShortName": null,
+    "isImpliedIncluded": false,
+    "ownedSubsetting": [
+      {
+        "@id": "Tiny__brew___402_pend0_prs"
+      }
+    ],
+    "ownedSpecialization": [
+      {
+        "@id": "Tiny__brew___402_pend0_prs"
+      }
+    ],
+    "ownedRelationship": [
+      {
+        "@id": "Tiny__brew___402_pend0_prs"
+      },
+      {
+        "@id": "Tiny__brew___402_pend0_pff_om"
+      }
+    ],
+    "ownedMembership": [
+      {
+        "@id": "Tiny__brew___402_pend0_pff_om"
+      }
+    ],
+    "ownedFeatureMembership": [
+      {
+        "@id": "Tiny__brew___402_pend0_pff_om"
+      }
+    ],
+    "ownedFeature": [
+      {
+        "@id": "Tiny__brew___402_pend0_pff"
+      }
+    ],
+    "isLibraryElement": false,
+    "owningNamespace": {
+      "@id": "Tiny__brew___402"
+    },
+    "ownedElement": [
+      {
+        "@id": "Tiny__brew___402_pend0_pff"
+      }
+    ],
+    "ownedMember": [
+      {
+        "@id": "Tiny__brew___402_pend0_pff"
+      }
+    ],
+    "isConjugated": false,
+    "directedFeature": [
+      {
+        "@id": "Tiny__brew___402_pend0_pff"
+      }
+    ],
+    "output": [
+      {
+        "@id": "Tiny__brew___402_pend0_pff"
+      }
+    ],
+    "owningType": {
+      "@id": "Tiny__brew___402"
+    },
+    "owningFeatureMembership": {
+      "@id": "Tiny__brew___402_pend0_om"
+    },
+    "endOwningType": {
+      "@id": "Tiny__brew___402"
+    },
+    "featureTarget": {
+      "@id": "Tiny__brew___402_pend0"
+    },
+    "featuringType": [
+      {
+        "@id": "Tiny__brew___402"
+      }
+    ],
+    "sysx:completedProperties": [
+      "isLibraryElement",
+      "owningNamespace",
+      "ownedElement",
+      "ownedMember",
+      "isConjugated",
+      "directedFeature",
+      "output",
+      "owningType",
+      "owningFeatureMembership",
+      "endOwningType",
+      "featureTarget",
+      "featuringType"
+    ]
+  },
+  {
+    "@type": "EndFeatureMembership",
+    "@id": "Tiny__brew___402_pend0_om",
+    "elementId": "Tiny__brew___402_pend0_om",
+    "owner": {
+      "@id": "Tiny__brew___402"
+    },
+    "memberElement": {
+      "@id": "Tiny__brew___402_pend0"
+    },
+    "ownedMemberElement": {
+      "@id": "Tiny__brew___402_pend0"
+    },
+    "isImplied": false,
+    "aliasIds": [],
+    "declaredName": null,
+    "declaredShortName": null,
+    "isImpliedIncluded": false,
+    "ownedRelationship": [],
+    "owningRelationship": null,
+    "ownedRelatedElement": [
+      {
+        "@id": "Tiny__brew___402_pend0"
+      }
+    ],
+    "owningRelatedElement": {
+      "@id": "Tiny__brew___402"
+    },
+    "membershipOwningNamespace": {
+      "@id": "Tiny__brew___402"
+    },
+    "source": [
+      {
+        "@id": "Tiny__brew___402"
+      }
+    ],
+    "target": [
+      {
+        "@id": "Tiny__brew___402_pend0"
+      }
+    ],
+    "relatedElement": [
+      {
+        "@id": "Tiny__brew___402"
+      },
+      {
+        "@id": "Tiny__brew___402_pend0"
+      }
+    ],
+    "memberName": "source",
+    "isLibraryElement": false,
+    "memberElementId": "Tiny__brew___402_pend0",
+    "ownedMemberElementId": "Tiny__brew___402_pend0",
+    "ownedMemberName": "source",
+    "memberShortName": null,
+    "visibility": "public",
+    "owningType": {
+      "@id": "Tiny__brew___402"
+    },
+    "sysx:completedProperties": [
+      "isLibraryElement",
+      "memberElementId",
+      "ownedMemberElementId",
+      "ownedMemberName",
+      "memberShortName",
+      "visibility",
+      "owningType"
+    ]
+  },
+  {
+    "@type": "ReferenceSubsetting",
+    "@id": "Tiny__brew___402_pend0_prs",
+    "elementId": "Tiny__brew___402_pend0_prs",
+    "referencingFeature": {
+      "@id": "Tiny__brew___402_pend0"
+    },
+    "subsettingFeature": {
+      "@id": "Tiny__brew___402_pend0"
+    },
+    "specific": {
+      "@id": "Tiny__brew___402_pend0"
+    },
+    "isImplied": false,
+    "ownedRelatedElement": [],
+    "aliasIds": [],
+    "declaredName": null,
+    "declaredShortName": null,
+    "isImpliedIncluded": false,
+    "ownedRelationship": [],
+    "owningRelationship": null,
+    "source": [
+      {
+        "@id": "Tiny__brew___402_pend0"
+      }
+    ],
+    "owningFeature": {
+      "@id": "Tiny__brew___402_pend0"
+    },
+    "owningType": {
+      "@id": "Tiny__brew___402_pend0"
+    },
+    "referencedFeature": {
+      "@id": "Tiny__brew__heat"
+    },
+    "subsettedFeature": {
+      "@id": "Tiny__brew__heat"
+    },
+    "general": {
+      "@id": "Tiny__brew__heat"
+    },
+    "target": [
+      {
+        "@id": "Tiny__brew__heat"
+      }
+    ],
+    "relatedElement": [
+      {
+        "@id": "Tiny__brew___402_pend0"
+      },
+      {
+        "@id": "Tiny__brew__heat"
+      }
+    ],
+    "owner": {
+      "@id": "Tiny__brew___402_pend0"
+    },
+    "owningRelatedElement": {
+      "@id": "Tiny__brew___402_pend0"
+    },
+    "isLibraryElement": false,
+    "sysx:completedProperties": [
+      "isLibraryElement"
+    ]
+  },
+  {
+    "@type": "ReferenceUsage",
+    "@id": "Tiny__brew___402_pend0_pff",
+    "isComposite": false,
+    "elementId": "Tiny__brew___402_pend0_pff",
+    "owner": {
+      "@id": "Tiny__brew___402_pend0"
+    },
+    "owningRelationship": {
+      "@id": "Tiny__brew___402_pend0_pff_om"
+    },
+    "owningMembership": {
+      "@id": "Tiny__brew___402_pend0_pff_om"
+    },
+    "name": "hot",
+    "isVariable": true,
+    "mayTimeVary": true,
+    "redefines": {
+      "@id": "Tiny__brew__heat__hot"
+    },
+    "direction": "out",
+    "isVariation": false,
+    "isConstant": false,
+    "isDerived": false,
+    "isEnd": false,
+    "isOrdered": false,
+    "isPortion": false,
+    "isUnique": true,
+    "isAbstract": false,
+    "isSufficient": false,
+    "aliasIds": [],
+    "declaredName": null,
+    "declaredShortName": null,
+    "isImpliedIncluded": false,
+    "ownedRedefinition": [
+      {
+        "@id": "Tiny__brew___402_pend0_pff_rd0"
+      }
+    ],
+    "ownedSubsetting": [
+      {
+        "@id": "Tiny__brew___402_pend0_pff_rd0"
+      }
+    ],
+    "ownedSpecialization": [
+      {
+        "@id": "Tiny__brew___402_pend0_pff_rd0"
+      }
+    ],
+    "ownedRelationship": [
+      {
+        "@id": "Tiny__brew___402_pend0_pff_rd0"
+      }
+    ],
+    "isLibraryElement": false,
+    "owningNamespace": {
+      "@id": "Tiny__brew___402_pend0"
+    },
+    "isConjugated": false,
+    "usage": [
+      {
+        "@id": "a4893e36-2d2d-531d-8571-742237854c23"
+      },
+      {
+        "@id": "e6f154ee-5b28-5e45-93be-649e39e7c684"
+      },
+      {
+        "@id": "32bcda27-a6a9-5c17-8df9-2e781bc7473b"
+      },
+      {
+        "@id": "f22b1a27-60ea-5c53-9741-b40f5e5b2798"
+      },
+      {
+        "@id": "4c5ab59a-f19f-561e-b7be-b5c43c8f8e48"
+      },
+      {
+        "@id": "1857138d-05fc-5cd2-bcb1-10546541a5ae"
+      },
+      {
+        "@id": "cc4c79d3-fa74-57bd-af0c-bb7db1a78f06"
+      },
+      {
+        "@id": "115ed418-9939-5597-8350-60412dc2b5cc"
+      },
+      {
+        "@id": "f6f04e9e-c8f9-5a8e-8e4b-a4504ca2bf85"
+      },
+      {
+        "@id": "a44baa93-a4d0-535d-b879-44a30575f348"
+      },
+      {
+        "@id": "e9ae3b91-2c54-544b-bbd3-8b7512a92238"
+      }
+    ],
+    "isReference": true,
+    "owningType": {
+      "@id": "Tiny__brew___402_pend0"
+    },
+    "owningFeatureMembership": {
+      "@id": "Tiny__brew___402_pend0_pff_om"
+    },
+    "featureTarget": {
+      "@id": "Tiny__brew___402_pend0_pff"
+    },
+    "featuringType": [
+      {
+        "@id": "Tiny__brew___402_pend0"
+      }
+    ],
+    "type": [
+      {
+        "@id": "Tiny__Water"
+      }
+    ],
+    "definition": [
+      {
+        "@id": "Tiny__Water"
+      }
+    ],
+    "sysx:completedProperties": [
+      "isLibraryElement",
+      "owningNamespace",
+      "isConjugated",
+      "usage",
+      "isReference",
+      "owningType",
+      "owningFeatureMembership",
+      "featureTarget",
+      "featuringType",
+      "type",
+      "definition"
+    ]
+  },
+  {
+    "@type": "FeatureMembership",
+    "@id": "Tiny__brew___402_pend0_pff_om",
+    "elementId": "Tiny__brew___402_pend0_pff_om",
+    "owner": {
+      "@id": "Tiny__brew___402_pend0"
+    },
+    "memberElement": {
+      "@id": "Tiny__brew___402_pend0_pff"
+    },
+    "ownedMemberElement": {
+      "@id": "Tiny__brew___402_pend0_pff"
+    },
+    "isImplied": false,
+    "aliasIds": [],
+    "declaredName": null,
+    "declaredShortName": null,
+    "isImpliedIncluded": false,
+    "ownedRelationship": [],
+    "owningRelationship": null,
+    "ownedRelatedElement": [
+      {
+        "@id": "Tiny__brew___402_pend0_pff"
+      }
+    ],
+    "owningRelatedElement": {
+      "@id": "Tiny__brew___402_pend0"
+    },
+    "membershipOwningNamespace": {
+      "@id": "Tiny__brew___402_pend0"
+    },
+    "source": [
+      {
+        "@id": "Tiny__brew___402_pend0"
+      }
+    ],
+    "target": [
+      {
+        "@id": "Tiny__brew___402_pend0_pff"
+      }
+    ],
+    "relatedElement": [
+      {
+        "@id": "Tiny__brew___402_pend0"
+      },
+      {
+        "@id": "Tiny__brew___402_pend0_pff"
+      }
+    ],
+    "memberName": "hot",
+    "isLibraryElement": false,
+    "memberElementId": "Tiny__brew___402_pend0_pff",
+    "ownedMemberElementId": "Tiny__brew___402_pend0_pff",
+    "ownedMemberName": "hot",
+    "memberShortName": null,
+    "visibility": "public",
+    "owningType": {
+      "@id": "Tiny__brew___402_pend0"
+    },
+    "sysx:completedProperties": [
+      "isLibraryElement",
+      "memberElementId",
+      "ownedMemberElementId",
+      "ownedMemberName",
+      "memberShortName",
+      "visibility",
+      "owningType"
+    ]
+  },
+  {
+    "@type": "FlowEnd",
+    "@id": "Tiny__brew___402_pend1",
+    "isComposite": false,
+    "elementId": "Tiny__brew___402_pend1",
+    "isEnd": true,
+    "owner": {
+      "@id": "Tiny__brew___402"
+    },
+    "owningRelationship": {
+      "@id": "Tiny__brew___402_pend1_om"
+    },
+    "owningMembership": {
+      "@id": "Tiny__brew___402_pend1_om"
+    },
+    "sysx:sourceText": "pour.hot",
+    "name": "target",
+    "ownedReferenceSubsetting": {
+      "@id": "Tiny__brew___402_pend1_prs"
+    },
+    "direction": null,
+    "isConstant": false,
+    "isDerived": false,
+    "isOrdered": false,
+    "isPortion": false,
+    "isUnique": true,
+    "isVariable": false,
+    "isAbstract": false,
+    "isSufficient": false,
+    "aliasIds": [],
+    "declaredName": null,
+    "declaredShortName": null,
+    "isImpliedIncluded": false,
+    "ownedSubsetting": [
+      {
+        "@id": "Tiny__brew___402_pend1_prs"
+      }
+    ],
+    "ownedSpecialization": [
+      {
+        "@id": "Tiny__brew___402_pend1_prs"
+      }
+    ],
+    "ownedRelationship": [
+      {
+        "@id": "Tiny__brew___402_pend1_prs"
+      },
+      {
+        "@id": "Tiny__brew___402_pend1_pff_om"
+      }
+    ],
+    "ownedMembership": [
+      {
+        "@id": "Tiny__brew___402_pend1_pff_om"
+      }
+    ],
+    "ownedFeatureMembership": [
+      {
+        "@id": "Tiny__brew___402_pend1_pff_om"
+      }
+    ],
+    "ownedFeature": [
+      {
+        "@id": "Tiny__brew___402_pend1_pff"
+      }
+    ],
+    "isLibraryElement": false,
+    "owningNamespace": {
+      "@id": "Tiny__brew___402"
+    },
+    "ownedElement": [
+      {
+        "@id": "Tiny__brew___402_pend1_pff"
+      }
+    ],
+    "ownedMember": [
+      {
+        "@id": "Tiny__brew___402_pend1_pff"
+      }
+    ],
+    "isConjugated": false,
+    "directedFeature": [
+      {
+        "@id": "Tiny__brew___402_pend1_pff"
+      }
+    ],
+    "input": [
+      {
+        "@id": "Tiny__brew___402_pend1_pff"
+      }
+    ],
+    "owningType": {
+      "@id": "Tiny__brew___402"
+    },
+    "owningFeatureMembership": {
+      "@id": "Tiny__brew___402_pend1_om"
+    },
+    "endOwningType": {
+      "@id": "Tiny__brew___402"
+    },
+    "featureTarget": {
+      "@id": "Tiny__brew___402_pend1"
+    },
+    "featuringType": [
+      {
+        "@id": "Tiny__brew___402"
+      }
+    ],
+    "sysx:completedProperties": [
+      "isLibraryElement",
+      "owningNamespace",
+      "ownedElement",
+      "ownedMember",
+      "isConjugated",
+      "directedFeature",
+      "input",
+      "owningType",
+      "owningFeatureMembership",
+      "endOwningType",
+      "featureTarget",
+      "featuringType"
+    ]
+  },
+  {
+    "@type": "EndFeatureMembership",
+    "@id": "Tiny__brew___402_pend1_om",
+    "elementId": "Tiny__brew___402_pend1_om",
+    "owner": {
+      "@id": "Tiny__brew___402"
+    },
+    "memberElement": {
+      "@id": "Tiny__brew___402_pend1"
+    },
+    "ownedMemberElement": {
+      "@id": "Tiny__brew___402_pend1"
+    },
+    "isImplied": false,
+    "aliasIds": [],
+    "declaredName": null,
+    "declaredShortName": null,
+    "isImpliedIncluded": false,
+    "ownedRelationship": [],
+    "owningRelationship": null,
+    "ownedRelatedElement": [
+      {
+        "@id": "Tiny__brew___402_pend1"
+      }
+    ],
+    "owningRelatedElement": {
+      "@id": "Tiny__brew___402"
+    },
+    "membershipOwningNamespace": {
+      "@id": "Tiny__brew___402"
+    },
+    "source": [
+      {
+        "@id": "Tiny__brew___402"
+      }
+    ],
+    "target": [
+      {
+        "@id": "Tiny__brew___402_pend1"
+      }
+    ],
+    "relatedElement": [
+      {
+        "@id": "Tiny__brew___402"
+      },
+      {
+        "@id": "Tiny__brew___402_pend1"
+      }
+    ],
+    "memberName": "target",
+    "isLibraryElement": false,
+    "memberElementId": "Tiny__brew___402_pend1",
+    "ownedMemberElementId": "Tiny__brew___402_pend1",
+    "ownedMemberName": "target",
+    "memberShortName": null,
+    "visibility": "public",
+    "owningType": {
+      "@id": "Tiny__brew___402"
+    },
+    "sysx:completedProperties": [
+      "isLibraryElement",
+      "memberElementId",
+      "ownedMemberElementId",
+      "ownedMemberName",
+      "memberShortName",
+      "visibility",
+      "owningType"
+    ]
+  },
+  {
+    "@type": "ReferenceSubsetting",
+    "@id": "Tiny__brew___402_pend1_prs",
+    "elementId": "Tiny__brew___402_pend1_prs",
+    "referencingFeature": {
+      "@id": "Tiny__brew___402_pend1"
+    },
+    "subsettingFeature": {
+      "@id": "Tiny__brew___402_pend1"
+    },
+    "specific": {
+      "@id": "Tiny__brew___402_pend1"
+    },
+    "isImplied": false,
+    "ownedRelatedElement": [],
+    "aliasIds": [],
+    "declaredName": null,
+    "declaredShortName": null,
+    "isImpliedIncluded": false,
+    "ownedRelationship": [],
+    "owningRelationship": null,
+    "source": [
+      {
+        "@id": "Tiny__brew___402_pend1"
+      }
+    ],
+    "owningFeature": {
+      "@id": "Tiny__brew___402_pend1"
+    },
+    "owningType": {
+      "@id": "Tiny__brew___402_pend1"
+    },
+    "referencedFeature": {
+      "@id": "Tiny__brew__pour"
+    },
+    "subsettedFeature": {
+      "@id": "Tiny__brew__pour"
+    },
+    "general": {
+      "@id": "Tiny__brew__pour"
+    },
+    "target": [
+      {
+        "@id": "Tiny__brew__pour"
+      }
+    ],
+    "relatedElement": [
+      {
+        "@id": "Tiny__brew___402_pend1"
+      },
+      {
+        "@id": "Tiny__brew__pour"
+      }
+    ],
+    "owner": {
+      "@id": "Tiny__brew___402_pend1"
+    },
+    "owningRelatedElement": {
+      "@id": "Tiny__brew___402_pend1"
+    },
+    "isLibraryElement": false,
+    "sysx:completedProperties": [
+      "isLibraryElement"
+    ]
+  },
+  {
+    "@type": "ReferenceUsage",
+    "@id": "Tiny__brew___402_pend1_pff",
+    "isComposite": false,
+    "elementId": "Tiny__brew___402_pend1_pff",
+    "owner": {
+      "@id": "Tiny__brew___402_pend1"
+    },
+    "owningRelationship": {
+      "@id": "Tiny__brew___402_pend1_pff_om"
+    },
+    "owningMembership": {
+      "@id": "Tiny__brew___402_pend1_pff_om"
+    },
+    "name": "hot",
+    "isVariable": true,
+    "mayTimeVary": true,
+    "redefines": {
+      "@id": "Tiny__brew__pour__hot"
+    },
+    "direction": "in",
+    "isVariation": false,
+    "isConstant": false,
+    "isDerived": false,
+    "isEnd": false,
+    "isOrdered": false,
+    "isPortion": false,
+    "isUnique": true,
+    "isAbstract": false,
+    "isSufficient": false,
+    "aliasIds": [],
+    "declaredName": null,
+    "declaredShortName": null,
+    "isImpliedIncluded": false,
+    "ownedRedefinition": [
+      {
+        "@id": "Tiny__brew___402_pend1_pff_rd0"
+      }
+    ],
+    "ownedSubsetting": [
+      {
+        "@id": "Tiny__brew___402_pend1_pff_rd0"
+      }
+    ],
+    "ownedSpecialization": [
+      {
+        "@id": "Tiny__brew___402_pend1_pff_rd0"
+      }
+    ],
+    "ownedRelationship": [
+      {
+        "@id": "Tiny__brew___402_pend1_pff_rd0"
+      }
+    ],
+    "isLibraryElement": false,
+    "owningNamespace": {
+      "@id": "Tiny__brew___402_pend1"
+    },
+    "isConjugated": false,
+    "usage": [
+      {
+        "@id": "a4893e36-2d2d-531d-8571-742237854c23"
+      },
+      {
+        "@id": "e6f154ee-5b28-5e45-93be-649e39e7c684"
+      },
+      {
+        "@id": "32bcda27-a6a9-5c17-8df9-2e781bc7473b"
+      },
+      {
+        "@id": "f22b1a27-60ea-5c53-9741-b40f5e5b2798"
+      },
+      {
+        "@id": "4c5ab59a-f19f-561e-b7be-b5c43c8f8e48"
+      },
+      {
+        "@id": "1857138d-05fc-5cd2-bcb1-10546541a5ae"
+      },
+      {
+        "@id": "cc4c79d3-fa74-57bd-af0c-bb7db1a78f06"
+      },
+      {
+        "@id": "115ed418-9939-5597-8350-60412dc2b5cc"
+      },
+      {
+        "@id": "f6f04e9e-c8f9-5a8e-8e4b-a4504ca2bf85"
+      },
+      {
+        "@id": "a44baa93-a4d0-535d-b879-44a30575f348"
+      },
+      {
+        "@id": "e9ae3b91-2c54-544b-bbd3-8b7512a92238"
+      }
+    ],
+    "isReference": true,
+    "owningType": {
+      "@id": "Tiny__brew___402_pend1"
+    },
+    "owningFeatureMembership": {
+      "@id": "Tiny__brew___402_pend1_pff_om"
+    },
+    "featureTarget": {
+      "@id": "Tiny__brew___402_pend1_pff"
+    },
+    "featuringType": [
+      {
+        "@id": "Tiny__brew___402_pend1"
+      }
+    ],
+    "type": [
+      {
+        "@id": "Tiny__Water"
+      }
+    ],
+    "definition": [
+      {
+        "@id": "Tiny__Water"
+      }
+    ],
+    "sysx:completedProperties": [
+      "isLibraryElement",
+      "owningNamespace",
+      "isConjugated",
+      "usage",
+      "isReference",
+      "owningType",
+      "owningFeatureMembership",
+      "featureTarget",
+      "featuringType",
+      "type",
+      "definition"
+    ]
+  },
+  {
+    "@type": "FeatureMembership",
+    "@id": "Tiny__brew___402_pend1_pff_om",
+    "elementId": "Tiny__brew___402_pend1_pff_om",
+    "owner": {
+      "@id": "Tiny__brew___402_pend1"
+    },
+    "memberElement": {
+      "@id": "Tiny__brew___402_pend1_pff"
+    },
+    "ownedMemberElement": {
+      "@id": "Tiny__brew___402_pend1_pff"
+    },
+    "isImplied": false,
+    "aliasIds": [],
+    "declaredName": null,
+    "declaredShortName": null,
+    "isImpliedIncluded": false,
+    "ownedRelationship": [],
+    "owningRelationship": null,
+    "ownedRelatedElement": [
+      {
+        "@id": "Tiny__brew___402_pend1_pff"
+      }
+    ],
+    "owningRelatedElement": {
+      "@id": "Tiny__brew___402_pend1"
+    },
+    "membershipOwningNamespace": {
+      "@id": "Tiny__brew___402_pend1"
+    },
+    "source": [
+      {
+        "@id": "Tiny__brew___402_pend1"
+      }
+    ],
+    "target": [
+      {
+        "@id": "Tiny__brew___402_pend1_pff"
+      }
+    ],
+    "relatedElement": [
+      {
+        "@id": "Tiny__brew___402_pend1"
+      },
+      {
+        "@id": "Tiny__brew___402_pend1_pff"
+      }
+    ],
+    "memberName": "hot",
+    "isLibraryElement": false,
+    "memberElementId": "Tiny__brew___402_pend1_pff",
+    "ownedMemberElementId": "Tiny__brew___402_pend1_pff",
+    "ownedMemberName": "hot",
+    "memberShortName": null,
+    "visibility": "public",
+    "owningType": {
+      "@id": "Tiny__brew___402_pend1"
+    },
+    "sysx:completedProperties": [
+      "isLibraryElement",
+      "memberElementId",
+      "ownedMemberElementId",
+      "ownedMemberName",
+      "memberShortName",
+      "visibility",
+      "owningType"
+    ]
+  },
+  {
+    "@type": "ActionUsage",
+    "@id": "Tiny__split",
+    "qualifiedName": "Tiny::split",
+    "sysx:sourceLine": 110,
+    "sysx:sourceColumn": 5,
+    "sysx:sourceEndLine": 114,
+    "sysx:sourceEndColumn": 6,
+    "elementId": "Tiny__split",
+    "sysx:memberIndex": 22,
+    "owningNamespace": {
+      "@id": "Tiny"
+    },
+    "owner": {
+      "@id": "Tiny"
+    },
+    "owningRelationship": {
+      "@id": "Tiny__split_om"
+    },
+    "owningMembership": {
+      "@id": "Tiny__split_om"
+    },
+    "isComposite": false,
+    "declaredName": "split",
+    "sysx:hasBody": true,
+    "isIndividual": false,
+    "portionKind": null,
+    "isVariation": false,
+    "mayTimeVary": false,
+    "direction": null,
+    "isConstant": false,
+    "isDerived": false,
+    "isEnd": false,
+    "isOrdered": false,
+    "isPortion": false,
+    "isUnique": true,
+    "isVariable": false,
+    "isAbstract": false,
+    "isSufficient": false,
+    "aliasIds": [],
+    "declaredShortName": null,
+    "isImpliedIncluded": false,
+    "ownedMember": [
+      {
+        "@id": "Tiny__split__make"
+      },
+      {
+        "@id": "Tiny__split__f"
+      },
+      {
+        "@id": "Tiny__split___402"
+      }
+    ],
+    "ownedMembership": [
+      {
+        "@id": "Tiny__split__make_om"
+      },
+      {
+        "@id": "Tiny__split__f_om"
+      },
+      {
+        "@id": "Tiny__split___402_om"
+      }
+    ],
+    "ownedRelationship": [
+      {
+        "@id": "Tiny__split__make_om"
+      },
+      {
+        "@id": "Tiny__split__f_om"
+      },
+      {
+        "@id": "Tiny__split___402_om"
+      }
+    ],
+    "ownedFeature": [
+      {
+        "@id": "Tiny__split__make"
+      },
+      {
+        "@id": "Tiny__split__f"
+      },
+      {
+        "@id": "Tiny__split___402"
+      }
+    ],
+    "ownedFeatureMembership": [
+      {
+        "@id": "Tiny__split__make_om"
+      },
+      {
+        "@id": "Tiny__split__f_om"
+      },
+      {
+        "@id": "Tiny__split___402_om"
+      }
+    ],
+    "sysx:sourceText": "    action split {\n",
+    "sysx:sourceTail": "    }\n",
+    "isLibraryElement": false,
+    "name": "split",
+    "ownedElement": [
+      {
+        "@id": "Tiny__split__make"
+      },
+      {
+        "@id": "Tiny__split__f"
+      },
+      {
+        "@id": "Tiny__split___402"
+      }
+    ],
+    "isConjugated": false,
+    "usage": [
+      {
+        "@id": "Tiny__split__make"
+      },
+      {
+        "@id": "Tiny__split__f"
+      },
+      {
+        "@id": "Tiny__split___402"
+      },
+      {
+        "@id": "0813bc82-6ac1-5653-af87-7f1e5265d3ff"
+      },
+      {
+        "@id": "9d658bdc-b049-55e6-9cab-6ed7d571965e"
+      },
+      {
+        "@id": "9a0d2905-0f9c-5bb4-af74-9780d6db1817"
+      },
+      {
+        "@id": "0cdc3cd3-b06c-5c32-beda-0cf4ba164a64"
+      },
+      {
+        "@id": "3cd3b18a-02fd-5ca8-908a-9acac924a5b3"
+      },
+      {
+        "@id": "3e0dc934-f25c-5dea-988f-15724c029d88"
+      },
+      {
+        "@id": "1f8424a7-2500-583d-a15a-494fbec0beef"
+      },
+      {
+        "@id": "466488bb-11ee-51bb-8f20-4e3bff091536"
+      },
+      {
+        "@id": "f313febd-5e7b-56b8-9cbb-9b9ec53e9e71"
+      },
+      {
+        "@id": "2f728323-282c-50cf-9d4f-31a8519efb01"
+      },
+      {
+        "@id": "b9de2d54-eb04-56e5-b91d-132ed541134e"
+      },
+      {
+        "@id": "18d95656-b8e7-5a9d-95bb-0e3e20f1e2c0"
+      },
+      {
+        "@id": "6362a0e5-3e1d-5646-85f5-69e3ae6bd653"
+      },
+      {
+        "@id": "7c45e930-5326-55e0-a1d8-f8618fdfc605"
+      },
+      {
+        "@id": "384046fe-8dea-5263-bce6-36dd9a023111"
+      },
+      {
+        "@id": "5540acce-64df-5ee7-8698-98d49dc63b88"
+      },
+      {
+        "@id": "59f10437-9c21-5c9f-bcb4-71e2b5c1eecc"
+      },
+      {
+        "@id": "ebe22fe0-ea08-54d3-84e5-95e16b0f41c8"
+      },
+      {
+        "@id": "16b30aad-3b50-5168-b25a-cbbbe705b7af"
+      },
+      {
+        "@id": "ec247891-201e-5122-b55b-8e1ed43fc6e8"
+      }
+    ],
+    "isReference": true,
+    "featureTarget": {
+      "@id": "Tiny__split"
+    },
+    "nestedUsage": [
+      {
+        "@id": "Tiny__split__make"
+      },
+      {
+        "@id": "Tiny__split__f"
+      },
+      {
+        "@id": "Tiny__split___402"
+      }
+    ],
+    "nestedOccurrence": [
+      {
+        "@id": "Tiny__split__make"
+      },
+      {
+        "@id": "Tiny__split__f"
+      },
+      {
+        "@id": "Tiny__split___402"
+      }
+    ],
+    "nestedAction": [
+      {
+        "@id": "Tiny__split__make"
+      },
+      {
+        "@id": "Tiny__split__f"
+      },
+      {
+        "@id": "Tiny__split___402"
+      }
+    ],
+    "nestedConnection": [
+      {
+        "@id": "Tiny__split___402"
+      }
+    ],
+    "sysx:completedProperties": [
+      "isLibraryElement",
+      "name",
+      "ownedElement",
+      "isConjugated",
+      "usage",
+      "isReference",
+      "featureTarget",
+      "nestedUsage",
+      "nestedOccurrence",
+      "nestedAction",
+      "nestedConnection"
+    ]
+  },
+  {
+    "@type": "OwningMembership",
+    "@id": "Tiny__split_om",
+    "elementId": "Tiny__split_om",
+    "owner": {
+      "@id": "Tiny"
+    },
+    "memberElement": {
+      "@id": "Tiny__split"
+    },
+    "ownedMemberElement": {
+      "@id": "Tiny__split"
+    },
+    "isImplied": false,
+    "aliasIds": [],
+    "declaredName": null,
+    "declaredShortName": null,
+    "isImpliedIncluded": false,
+    "ownedRelationship": [],
+    "owningRelationship": null,
+    "ownedRelatedElement": [
+      {
+        "@id": "Tiny__split"
+      }
+    ],
+    "owningRelatedElement": {
+      "@id": "Tiny"
+    },
+    "membershipOwningNamespace": {
+      "@id": "Tiny"
+    },
+    "source": [
+      {
+        "@id": "Tiny"
+      }
+    ],
+    "target": [
+      {
+        "@id": "Tiny__split"
+      }
+    ],
+    "relatedElement": [
+      {
+        "@id": "Tiny"
+      },
+      {
+        "@id": "Tiny__split"
+      }
+    ],
+    "memberName": "split",
+    "isLibraryElement": false,
+    "memberElementId": "Tiny__split",
+    "ownedMemberElementId": "Tiny__split",
+    "ownedMemberName": "split",
+    "memberShortName": null,
+    "visibility": "public",
+    "sysx:completedProperties": [
+      "isLibraryElement",
+      "memberElementId",
+      "ownedMemberElementId",
+      "ownedMemberName",
+      "memberShortName",
+      "visibility"
+    ]
+  },
+  {
+    "@type": "ActionUsage",
+    "@id": "Tiny__split__make",
+    "qualifiedName": "Tiny::split::make",
+    "sysx:sourceLine": 111,
+    "sysx:sourceColumn": 9,
+    "sysx:sourceEndLine": 111,
+    "sysx:sourceEndColumn": 39,
+    "elementId": "Tiny__split__make",
+    "sysx:memberIndex": 0,
+    "owningNamespace": {
+      "@id": "Tiny__split"
+    },
+    "owner": {
+      "@id": "Tiny__split"
+    },
+    "owningRelationship": {
+      "@id": "Tiny__split__make_om"
+    },
+    "owningMembership": {
+      "@id": "Tiny__split__make_om"
+    },
+    "isComposite": true,
+    "declaredName": "make",
+    "sysx:hasBody": true,
+    "isIndividual": false,
+    "portionKind": null,
+    "isVariation": false,
+    "mayTimeVary": false,
+    "direction": null,
+    "isConstant": false,
+    "isDerived": false,
+    "isEnd": false,
+    "isOrdered": false,
+    "isPortion": false,
+    "isUnique": true,
+    "isVariable": false,
+    "isAbstract": false,
+    "isSufficient": false,
+    "aliasIds": [],
+    "declaredShortName": null,
+    "isImpliedIncluded": false,
+    "ownedMember": [
+      {
+        "@id": "Tiny__split__make__w"
+      }
+    ],
+    "ownedMembership": [
+      {
+        "@id": "Tiny__split__make__w_om"
+      }
+    ],
+    "ownedRelationship": [
+      {
+        "@id": "Tiny__split__make__w_om"
+      }
+    ],
+    "ownedFeature": [
+      {
+        "@id": "Tiny__split__make__w"
+      }
+    ],
+    "ownedFeatureMembership": [
+      {
+        "@id": "Tiny__split__make__w_om"
+      }
+    ],
+    "sysx:sourceText": "        action make { out w : Water; }\n",
+    "isLibraryElement": false,
+    "name": "make",
+    "ownedElement": [
+      {
+        "@id": "Tiny__split__make__w"
+      }
+    ],
+    "isConjugated": false,
+    "directedFeature": [
+      {
+        "@id": "Tiny__split__make__w"
+      }
+    ],
+    "output": [
+      {
+        "@id": "Tiny__split__make__w"
+      }
+    ],
+    "usage": [
+      {
+        "@id": "Tiny__split__make__w"
+      },
+      {
+        "@id": "0813bc82-6ac1-5653-af87-7f1e5265d3ff"
+      },
+      {
+        "@id": "9d658bdc-b049-55e6-9cab-6ed7d571965e"
+      },
+      {
+        "@id": "9a0d2905-0f9c-5bb4-af74-9780d6db1817"
+      },
+      {
+        "@id": "0cdc3cd3-b06c-5c32-beda-0cf4ba164a64"
+      },
+      {
+        "@id": "3cd3b18a-02fd-5ca8-908a-9acac924a5b3"
+      },
+      {
+        "@id": "3e0dc934-f25c-5dea-988f-15724c029d88"
+      },
+      {
+        "@id": "1f8424a7-2500-583d-a15a-494fbec0beef"
+      },
+      {
+        "@id": "466488bb-11ee-51bb-8f20-4e3bff091536"
+      },
+      {
+        "@id": "f313febd-5e7b-56b8-9cbb-9b9ec53e9e71"
+      },
+      {
+        "@id": "2f728323-282c-50cf-9d4f-31a8519efb01"
+      },
+      {
+        "@id": "b9de2d54-eb04-56e5-b91d-132ed541134e"
+      },
+      {
+        "@id": "18d95656-b8e7-5a9d-95bb-0e3e20f1e2c0"
+      },
+      {
+        "@id": "6362a0e5-3e1d-5646-85f5-69e3ae6bd653"
+      },
+      {
+        "@id": "7c45e930-5326-55e0-a1d8-f8618fdfc605"
+      },
+      {
+        "@id": "384046fe-8dea-5263-bce6-36dd9a023111"
+      },
+      {
+        "@id": "5540acce-64df-5ee7-8698-98d49dc63b88"
+      },
+      {
+        "@id": "59f10437-9c21-5c9f-bcb4-71e2b5c1eecc"
+      },
+      {
+        "@id": "ebe22fe0-ea08-54d3-84e5-95e16b0f41c8"
+      },
+      {
+        "@id": "16b30aad-3b50-5168-b25a-cbbbe705b7af"
+      },
+      {
+        "@id": "ec247891-201e-5122-b55b-8e1ed43fc6e8"
+      },
+      {
+        "@id": "c1d6be22-568f-5adf-9394-b44a46b02243"
+      }
+    ],
+    "directedUsage": [
+      {
+        "@id": "Tiny__split__make__w"
+      }
+    ],
+    "isReference": false,
+    "owningType": {
+      "@id": "Tiny__split"
+    },
+    "owningFeatureMembership": {
+      "@id": "Tiny__split__make_om"
+    },
+    "featureTarget": {
+      "@id": "Tiny__split__make"
+    },
+    "featuringType": [
+      {
+        "@id": "Tiny__split"
+      }
+    ],
+    "owningUsage": {
+      "@id": "Tiny__split"
+    },
+    "nestedUsage": [
+      {
+        "@id": "Tiny__split__make__w"
+      }
+    ],
+    "nestedReference": [
+      {
+        "@id": "Tiny__split__make__w"
+      }
+    ],
+    "sysx:completedProperties": [
+      "isLibraryElement",
+      "name",
+      "ownedElement",
+      "isConjugated",
+      "directedFeature",
+      "output",
+      "usage",
+      "directedUsage",
+      "isReference",
+      "owningType",
+      "owningFeatureMembership",
+      "featureTarget",
+      "featuringType",
+      "owningUsage",
+      "nestedUsage",
+      "nestedReference"
+    ]
+  },
+  {
+    "@type": "FeatureMembership",
+    "@id": "Tiny__split__make_om",
+    "elementId": "Tiny__split__make_om",
+    "owner": {
+      "@id": "Tiny__split"
+    },
+    "memberElement": {
+      "@id": "Tiny__split__make"
+    },
+    "ownedMemberElement": {
+      "@id": "Tiny__split__make"
+    },
+    "isImplied": false,
+    "aliasIds": [],
+    "declaredName": null,
+    "declaredShortName": null,
+    "isImpliedIncluded": false,
+    "ownedRelationship": [],
+    "owningRelationship": null,
+    "ownedRelatedElement": [
+      {
+        "@id": "Tiny__split__make"
+      }
+    ],
+    "owningRelatedElement": {
+      "@id": "Tiny__split"
+    },
+    "membershipOwningNamespace": {
+      "@id": "Tiny__split"
+    },
+    "source": [
+      {
+        "@id": "Tiny__split"
+      }
+    ],
+    "target": [
+      {
+        "@id": "Tiny__split__make"
+      }
+    ],
+    "relatedElement": [
+      {
+        "@id": "Tiny__split"
+      },
+      {
+        "@id": "Tiny__split__make"
+      }
+    ],
+    "memberName": "make",
+    "ownedMemberFeature": {
+      "@id": "Tiny__split__make"
+    },
+    "owningType": {
+      "@id": "Tiny__split"
+    },
+    "isLibraryElement": false,
+    "memberElementId": "Tiny__split__make",
+    "ownedMemberElementId": "Tiny__split__make",
+    "ownedMemberName": "make",
+    "memberShortName": null,
+    "visibility": "public",
+    "sysx:completedProperties": [
+      "isLibraryElement",
+      "memberElementId",
+      "ownedMemberElementId",
+      "ownedMemberName",
+      "memberShortName",
+      "visibility"
+    ]
+  },
+  {
+    "@type": "ReferenceUsage",
+    "@id": "Tiny__split__make__w",
+    "qualifiedName": "Tiny::split::make::w",
+    "sysx:sourceLine": 111,
+    "sysx:sourceColumn": 23,
+    "sysx:sourceEndLine": 111,
+    "sysx:sourceEndColumn": 37,
+    "elementId": "Tiny__split__make__w",
+    "sysx:memberIndex": 0,
+    "owningNamespace": {
+      "@id": "Tiny__split__make"
+    },
+    "owner": {
+      "@id": "Tiny__split__make"
+    },
+    "owningRelationship": {
+      "@id": "Tiny__split__make__w_om"
+    },
+    "owningMembership": {
+      "@id": "Tiny__split__make__w_om"
+    },
+    "isComposite": false,
+    "declaredName": "w",
+    "sysx:isKindImplicit": true,
+    "isVariable": true,
+    "mayTimeVary": true,
+    "direction": "out",
+    "isVariation": false,
+    "isConstant": false,
+    "isDerived": false,
+    "isEnd": false,
+    "isOrdered": false,
+    "isPortion": false,
+    "isUnique": true,
+    "isAbstract": false,
+    "isSufficient": false,
+    "aliasIds": [],
+    "declaredShortName": null,
+    "isImpliedIncluded": false,
+    "type": [
+      {
+        "@id": "Tiny__Water"
+      }
+    ],
+    "sysx:hasBody": false,
+    "ownedTyping": [
+      {
+        "@id": "Tiny__split__make__w_ft0"
+      }
+    ],
+    "ownedSpecialization": [
+      {
+        "@id": "Tiny__split__make__w_ft0"
+      }
+    ],
+    "ownedRelationship": [
+      {
+        "@id": "Tiny__split__make__w_ft0"
+      }
+    ],
+    "isLibraryElement": false,
+    "name": "w",
+    "isConjugated": false,
+    "usage": [
+      {
+        "@id": "a4893e36-2d2d-531d-8571-742237854c23"
+      },
+      {
+        "@id": "e6f154ee-5b28-5e45-93be-649e39e7c684"
+      },
+      {
+        "@id": "32bcda27-a6a9-5c17-8df9-2e781bc7473b"
+      },
+      {
+        "@id": "f22b1a27-60ea-5c53-9741-b40f5e5b2798"
+      },
+      {
+        "@id": "4c5ab59a-f19f-561e-b7be-b5c43c8f8e48"
+      },
+      {
+        "@id": "1857138d-05fc-5cd2-bcb1-10546541a5ae"
+      },
+      {
+        "@id": "cc4c79d3-fa74-57bd-af0c-bb7db1a78f06"
+      },
+      {
+        "@id": "115ed418-9939-5597-8350-60412dc2b5cc"
+      },
+      {
+        "@id": "f6f04e9e-c8f9-5a8e-8e4b-a4504ca2bf85"
+      },
+      {
+        "@id": "a44baa93-a4d0-535d-b879-44a30575f348"
+      },
+      {
+        "@id": "e9ae3b91-2c54-544b-bbd3-8b7512a92238"
+      }
+    ],
+    "isReference": true,
+    "owningType": {
+      "@id": "Tiny__split__make"
+    },
+    "owningFeatureMembership": {
+      "@id": "Tiny__split__make__w_om"
+    },
+    "featureTarget": {
+      "@id": "Tiny__split__make__w"
+    },
+    "featuringType": [
+      {
+        "@id": "Tiny__split__make"
+      }
+    ],
+    "owningUsage": {
+      "@id": "Tiny__split__make"
+    },
+    "definition": [
+      {
+        "@id": "Tiny__Water"
+      }
+    ],
+    "sysx:completedProperties": [
+      "isLibraryElement",
+      "name",
+      "isConjugated",
+      "usage",
+      "isReference",
+      "owningType",
+      "owningFeatureMembership",
+      "featureTarget",
+      "featuringType",
+      "owningUsage",
+      "definition"
+    ]
+  },
+  {
+    "@type": "FeatureMembership",
+    "@id": "Tiny__split__make__w_om",
+    "elementId": "Tiny__split__make__w_om",
+    "owner": {
+      "@id": "Tiny__split__make"
+    },
+    "memberElement": {
+      "@id": "Tiny__split__make__w"
+    },
+    "ownedMemberElement": {
+      "@id": "Tiny__split__make__w"
+    },
+    "isImplied": false,
+    "aliasIds": [],
+    "declaredName": null,
+    "declaredShortName": null,
+    "isImpliedIncluded": false,
+    "ownedRelationship": [],
+    "owningRelationship": null,
+    "ownedRelatedElement": [
+      {
+        "@id": "Tiny__split__make__w"
+      }
+    ],
+    "owningRelatedElement": {
+      "@id": "Tiny__split__make"
+    },
+    "membershipOwningNamespace": {
+      "@id": "Tiny__split__make"
+    },
+    "source": [
+      {
+        "@id": "Tiny__split__make"
+      }
+    ],
+    "target": [
+      {
+        "@id": "Tiny__split__make__w"
+      }
+    ],
+    "relatedElement": [
+      {
+        "@id": "Tiny__split__make"
+      },
+      {
+        "@id": "Tiny__split__make__w"
+      }
+    ],
+    "memberName": "w",
+    "ownedMemberFeature": {
+      "@id": "Tiny__split__make__w"
+    },
+    "owningType": {
+      "@id": "Tiny__split__make"
+    },
+    "isLibraryElement": false,
+    "memberElementId": "Tiny__split__make__w",
+    "ownedMemberElementId": "Tiny__split__make__w",
+    "ownedMemberName": "w",
+    "memberShortName": null,
+    "visibility": "public",
+    "sysx:completedProperties": [
+      "isLibraryElement",
+      "memberElementId",
+      "ownedMemberElementId",
+      "ownedMemberName",
+      "memberShortName",
+      "visibility"
+    ]
+  },
+  {
+    "@type": "ForkNode",
+    "@id": "Tiny__split__f",
+    "isComposite": true,
+    "qualifiedName": "Tiny::split::f",
+    "sysx:sourceLine": 112,
+    "sysx:sourceColumn": 9,
+    "sysx:sourceEndLine": 112,
+    "sysx:sourceEndColumn": 33,
+    "elementId": "Tiny__split__f",
+    "sysx:memberIndex": 1,
+    "owningNamespace": {
+      "@id": "Tiny__split"
+    },
+    "owner": {
+      "@id": "Tiny__split"
+    },
+    "owningRelationship": {
+      "@id": "Tiny__split__f_om"
+    },
+    "owningMembership": {
+      "@id": "Tiny__split__f_om"
+    },
+    "declaredName": "f",
+    "sysx:sourceText": "        fork f { in w : Water; }\n",
+    "isLibraryElement": false,
+    "name": "f",
+    "isConjugated": false,
+    "isReference": false,
+    "owningType": {
+      "@id": "Tiny__split"
+    },
+    "owningFeatureMembership": {
+      "@id": "Tiny__split__f_om"
+    },
+    "featureTarget": {
+      "@id": "Tiny__split__f"
+    },
+    "isIndividual": false,
+    "portionKind": null,
+    "isVariation": false,
+    "mayTimeVary": false,
+    "direction": null,
+    "isConstant": false,
+    "isDerived": false,
+    "isEnd": false,
+    "isOrdered": false,
+    "isPortion": false,
+    "isUnique": true,
+    "isVariable": false,
+    "isAbstract": false,
+    "isSufficient": false,
+    "aliasIds": [],
+    "declaredShortName": null,
+    "isImpliedIncluded": false,
+    "ownedRelationship": [],
+    "featuringType": [
+      {
+        "@id": "Tiny__split"
+      }
+    ],
+    "owningUsage": {
+      "@id": "Tiny__split"
+    },
+    "sysx:completedProperties": [
+      "isLibraryElement",
+      "name",
+      "isConjugated",
+      "isReference",
+      "owningType",
+      "owningFeatureMembership",
+      "featureTarget",
+      "featuringType",
+      "owningUsage"
+    ]
+  },
+  {
+    "@type": "FeatureMembership",
+    "@id": "Tiny__split__f_om",
+    "elementId": "Tiny__split__f_om",
+    "owner": {
+      "@id": "Tiny__split"
+    },
+    "memberElement": {
+      "@id": "Tiny__split__f"
+    },
+    "ownedMemberElement": {
+      "@id": "Tiny__split__f"
+    },
+    "isImplied": false,
+    "aliasIds": [],
+    "declaredName": null,
+    "declaredShortName": null,
+    "isImpliedIncluded": false,
+    "ownedRelationship": [],
+    "owningRelationship": null,
+    "ownedRelatedElement": [
+      {
+        "@id": "Tiny__split__f"
+      }
+    ],
+    "owningRelatedElement": {
+      "@id": "Tiny__split"
+    },
+    "membershipOwningNamespace": {
+      "@id": "Tiny__split"
+    },
+    "source": [
+      {
+        "@id": "Tiny__split"
+      }
+    ],
+    "target": [
+      {
+        "@id": "Tiny__split__f"
+      }
+    ],
+    "relatedElement": [
+      {
+        "@id": "Tiny__split"
+      },
+      {
+        "@id": "Tiny__split__f"
+      }
+    ],
+    "memberName": "f",
+    "ownedMemberFeature": {
+      "@id": "Tiny__split__f"
+    },
+    "owningType": {
+      "@id": "Tiny__split"
+    },
+    "isLibraryElement": false,
+    "memberElementId": "Tiny__split__f",
+    "ownedMemberElementId": "Tiny__split__f",
+    "ownedMemberName": "f",
+    "memberShortName": null,
+    "visibility": "public",
+    "sysx:completedProperties": [
+      "isLibraryElement",
+      "memberElementId",
+      "ownedMemberElementId",
+      "ownedMemberName",
+      "memberShortName",
+      "visibility"
+    ]
+  },
+  {
+    "@type": "FlowUsage",
+    "@id": "Tiny__split___402",
+    "sysx:positionalName": "Tiny::split::@2",
+    "sysx:sourceLine": 113,
+    "sysx:sourceColumn": 9,
+    "sysx:sourceEndLine": 113,
+    "sysx:sourceEndColumn": 28,
+    "elementId": "Tiny__split___402",
+    "sysx:memberIndex": 2,
+    "owningNamespace": {
+      "@id": "Tiny__split"
+    },
+    "owner": {
+      "@id": "Tiny__split"
+    },
+    "owningRelationship": {
+      "@id": "Tiny__split___402_om"
+    },
+    "owningMembership": {
+      "@id": "Tiny__split___402_om"
+    },
+    "isComposite": true,
+    "isIndividual": false,
+    "portionKind": null,
+    "isVariation": false,
+    "mayTimeVary": false,
+    "direction": null,
+    "isConstant": false,
+    "isDerived": false,
+    "isEnd": false,
+    "isOrdered": false,
+    "isPortion": false,
+    "isUnique": true,
+    "isVariable": false,
+    "isAbstract": false,
+    "isSufficient": false,
+    "aliasIds": [],
+    "declaredName": null,
+    "declaredShortName": null,
+    "isImpliedIncluded": false,
+    "isImplied": false,
+    "ownedRelatedElement": [],
+    "owningRelatedElement": null,
+    "connectorEnd": [
+      {
+        "@id": "Tiny__split___402_pend0"
+      },
+      {
+        "@id": "Tiny__split___402_pend1"
+      }
+    ],
+    "ownedRelationship": [
+      {
+        "@id": "Tiny__split___402_pend0_om"
+      },
+      {
+        "@id": "Tiny__split___402_pend1_om"
+      }
+    ],
+    "ownedMembership": [
+      {
+        "@id": "Tiny__split___402_pend0_om"
+      },
+      {
+        "@id": "Tiny__split___402_pend1_om"
+      }
+    ],
+    "ownedMember": [
+      {
+        "@id": "Tiny__split___402_pend0"
+      },
+      {
+        "@id": "Tiny__split___402_pend1"
+      }
+    ],
+    "ownedFeatureMembership": [
+      {
+        "@id": "Tiny__split___402_pend0_om"
+      },
+      {
+        "@id": "Tiny__split___402_pend1_om"
+      }
+    ],
+    "ownedFeature": [
+      {
+        "@id": "Tiny__split___402_pend0"
+      },
+      {
+        "@id": "Tiny__split___402_pend1"
+      }
+    ],
+    "ownedEndFeature": [
+      {
+        "@id": "Tiny__split___402_pend0"
+      },
+      {
+        "@id": "Tiny__split___402_pend1"
+      }
+    ],
+    "relatedFeature": [
+      {
+        "@id": "Tiny__split__make"
+      },
+      {
+        "@id": "Tiny__split__f"
+      }
+    ],
+    "relatedElement": [
+      {
+        "@id": "Tiny__split__make"
+      },
+      {
+        "@id": "Tiny__split__f"
+      }
+    ],
+    "sourceFeature": {
+      "@id": "Tiny__split__make"
+    },
+    "source": [
+      {
+        "@id": "Tiny__split__make"
+      }
+    ],
+    "targetFeature": [
+      {
+        "@id": "Tiny__split__f"
+      }
+    ],
+    "target": [
+      {
+        "@id": "Tiny__split__f"
+      }
+    ],
+    "sysx:endForm": "flowTo",
+    "sysx:hasBody": false,
+    "sysx:sourceText": "        flow make.w to f.w;\n",
+    "isLibraryElement": false,
+    "ownedElement": [
+      {
+        "@id": "Tiny__split___402_pend0"
+      },
+      {
+        "@id": "Tiny__split___402_pend1"
+      }
+    ],
+    "isConjugated": false,
+    "directedFeature": [
+      {
+        "@id": "17db8ca4-96fa-5f0b-b171-9ea88d737788"
+      },
+      {
+        "@id": "26df1f3f-ffd6-50da-827b-81ed024ae4d8"
+      }
+    ],
+    "input": [
+      {
+        "@id": "17db8ca4-96fa-5f0b-b171-9ea88d737788"
+      },
+      {
+        "@id": "26df1f3f-ffd6-50da-827b-81ed024ae4d8"
+      }
+    ],
+    "endFeature": [
+      {
+        "@id": "Tiny__split___402_pend0"
+      },
+      {
+        "@id": "Tiny__split___402_pend1"
+      }
+    ],
+    "usage": [
+      {
+        "@id": "02911600-e0a4-5839-b555-6cf43c11e57b"
+      },
+      {
+        "@id": "17db8ca4-96fa-5f0b-b171-9ea88d737788"
+      },
+      {
+        "@id": "26df1f3f-ffd6-50da-827b-81ed024ae4d8"
+      },
+      {
+        "@id": "1df597b5-4e2e-552f-9ad8-0f00a34b1673"
+      },
+      {
+        "@id": "6bbdab4b-9599-5ed8-8f98-56a0c1b4e3f7"
+      },
+      {
+        "@id": "0aee126e-fbfd-51c6-9aaa-d948801d2167"
+      },
+      {
+        "@id": "16aa2a60-b053-5142-81ee-166a3a807774"
+      },
+      {
+        "@id": "0813bc82-6ac1-5653-af87-7f1e5265d3ff"
+      },
+      {
+        "@id": "9d658bdc-b049-55e6-9cab-6ed7d571965e"
+      },
+      {
+        "@id": "9a0d2905-0f9c-5bb4-af74-9780d6db1817"
+      },
+      {
+        "@id": "0cdc3cd3-b06c-5c32-beda-0cf4ba164a64"
+      },
+      {
+        "@id": "3cd3b18a-02fd-5ca8-908a-9acac924a5b3"
+      },
+      {
+        "@id": "3e0dc934-f25c-5dea-988f-15724c029d88"
+      },
+      {
+        "@id": "1f8424a7-2500-583d-a15a-494fbec0beef"
+      },
+      {
+        "@id": "466488bb-11ee-51bb-8f20-4e3bff091536"
+      },
+      {
+        "@id": "f313febd-5e7b-56b8-9cbb-9b9ec53e9e71"
+      },
+      {
+        "@id": "2f728323-282c-50cf-9d4f-31a8519efb01"
+      },
+      {
+        "@id": "b9de2d54-eb04-56e5-b91d-132ed541134e"
+      },
+      {
+        "@id": "18d95656-b8e7-5a9d-95bb-0e3e20f1e2c0"
+      },
+      {
+        "@id": "6362a0e5-3e1d-5646-85f5-69e3ae6bd653"
+      },
+      {
+        "@id": "7c45e930-5326-55e0-a1d8-f8618fdfc605"
+      },
+      {
+        "@id": "384046fe-8dea-5263-bce6-36dd9a023111"
+      },
+      {
+        "@id": "5540acce-64df-5ee7-8698-98d49dc63b88"
+      },
+      {
+        "@id": "59f10437-9c21-5c9f-bcb4-71e2b5c1eecc"
+      },
+      {
+        "@id": "ebe22fe0-ea08-54d3-84e5-95e16b0f41c8"
+      },
+      {
+        "@id": "16b30aad-3b50-5168-b25a-cbbbe705b7af"
+      },
+      {
+        "@id": "ec247891-201e-5122-b55b-8e1ed43fc6e8"
+      },
+      {
+        "@id": "c1d6be22-568f-5adf-9394-b44a46b02243"
+      }
+    ],
+    "directedUsage": [
+      {
+        "@id": "17db8ca4-96fa-5f0b-b171-9ea88d737788"
+      },
+      {
+        "@id": "26df1f3f-ffd6-50da-827b-81ed024ae4d8"
+      }
+    ],
+    "isReference": false,
+    "owningType": {
+      "@id": "Tiny__split"
+    },
+    "owningFeatureMembership": {
+      "@id": "Tiny__split___402_om"
+    },
+    "featureTarget": {
+      "@id": "Tiny__split___402"
+    },
+    "featuringType": [
+      {
+        "@id": "Tiny__split"
+      }
+    ],
+    "owningUsage": {
+      "@id": "Tiny__split"
+    },
+    "flowEnd": [
+      {
+        "@id": "Tiny__split___402_pend0"
+      },
+      {
+        "@id": "Tiny__split___402_pend1"
+      }
+    ],
+    "sourceOutputFeature": {
+      "@id": "Tiny__split___402_pend0_pff"
+    },
+    "targetInputFeature": {
+      "@id": "Tiny__split___402_pend1_pff"
+    },
+    "sysx:completedProperties": [
+      "isLibraryElement",
+      "ownedElement",
+      "isConjugated",
+      "directedFeature",
+      "input",
+      "endFeature",
+      "usage",
+      "directedUsage",
+      "isReference",
+      "owningType",
+      "owningFeatureMembership",
+      "featureTarget",
+      "featuringType",
+      "owningUsage",
+      "flowEnd",
+      "sourceOutputFeature",
+      "targetInputFeature"
+    ]
+  },
+  {
+    "@type": "FeatureMembership",
+    "@id": "Tiny__split___402_om",
+    "elementId": "Tiny__split___402_om",
+    "owner": {
+      "@id": "Tiny__split"
+    },
+    "memberElement": {
+      "@id": "Tiny__split___402"
+    },
+    "ownedMemberElement": {
+      "@id": "Tiny__split___402"
+    },
+    "isImplied": false,
+    "aliasIds": [],
+    "declaredName": null,
+    "declaredShortName": null,
+    "isImpliedIncluded": false,
+    "ownedRelationship": [],
+    "owningRelationship": null,
+    "ownedRelatedElement": [
+      {
+        "@id": "Tiny__split___402"
+      }
+    ],
+    "owningRelatedElement": {
+      "@id": "Tiny__split"
+    },
+    "membershipOwningNamespace": {
+      "@id": "Tiny__split"
+    },
+    "source": [
+      {
+        "@id": "Tiny__split"
+      }
+    ],
+    "target": [
+      {
+        "@id": "Tiny__split___402"
+      }
+    ],
+    "relatedElement": [
+      {
+        "@id": "Tiny__split"
+      },
+      {
+        "@id": "Tiny__split___402"
+      }
+    ],
+    "ownedMemberFeature": {
+      "@id": "Tiny__split___402"
+    },
+    "owningType": {
+      "@id": "Tiny__split"
+    },
+    "isLibraryElement": false,
+    "memberElementId": "Tiny__split___402",
+    "ownedMemberElementId": "Tiny__split___402",
+    "memberName": null,
+    "memberShortName": null,
+    "visibility": "public",
+    "sysx:completedProperties": [
+      "isLibraryElement",
+      "memberElementId",
+      "ownedMemberElementId",
+      "memberName",
+      "memberShortName",
+      "visibility"
+    ]
+  },
+  {
+    "@type": "FlowEnd",
+    "@id": "Tiny__split___402_pend0",
+    "isComposite": false,
+    "elementId": "Tiny__split___402_pend0",
+    "isEnd": true,
+    "owner": {
+      "@id": "Tiny__split___402"
+    },
+    "owningRelationship": {
+      "@id": "Tiny__split___402_pend0_om"
+    },
+    "owningMembership": {
+      "@id": "Tiny__split___402_pend0_om"
+    },
+    "sysx:sourceText": "make.w",
+    "name": "source",
+    "ownedReferenceSubsetting": {
+      "@id": "Tiny__split___402_pend0_prs"
+    },
+    "direction": null,
+    "isConstant": false,
+    "isDerived": false,
+    "isOrdered": false,
+    "isPortion": false,
+    "isUnique": true,
+    "isVariable": false,
+    "isAbstract": false,
+    "isSufficient": false,
+    "aliasIds": [],
+    "declaredName": null,
+    "declaredShortName": null,
+    "isImpliedIncluded": false,
+    "ownedSubsetting": [
+      {
+        "@id": "Tiny__split___402_pend0_prs"
+      }
+    ],
+    "ownedSpecialization": [
+      {
+        "@id": "Tiny__split___402_pend0_prs"
+      }
+    ],
+    "ownedRelationship": [
+      {
+        "@id": "Tiny__split___402_pend0_prs"
+      },
+      {
+        "@id": "Tiny__split___402_pend0_pff_om"
+      }
+    ],
+    "ownedMembership": [
+      {
+        "@id": "Tiny__split___402_pend0_pff_om"
+      }
+    ],
+    "ownedFeatureMembership": [
+      {
+        "@id": "Tiny__split___402_pend0_pff_om"
+      }
+    ],
+    "ownedFeature": [
+      {
+        "@id": "Tiny__split___402_pend0_pff"
+      }
+    ],
+    "isLibraryElement": false,
+    "owningNamespace": {
+      "@id": "Tiny__split___402"
+    },
+    "ownedElement": [
+      {
+        "@id": "Tiny__split___402_pend0_pff"
+      }
+    ],
+    "ownedMember": [
+      {
+        "@id": "Tiny__split___402_pend0_pff"
+      }
+    ],
+    "isConjugated": false,
+    "directedFeature": [
+      {
+        "@id": "Tiny__split___402_pend0_pff"
+      }
+    ],
+    "output": [
+      {
+        "@id": "Tiny__split___402_pend0_pff"
+      }
+    ],
+    "owningType": {
+      "@id": "Tiny__split___402"
+    },
+    "owningFeatureMembership": {
+      "@id": "Tiny__split___402_pend0_om"
+    },
+    "endOwningType": {
+      "@id": "Tiny__split___402"
+    },
+    "featureTarget": {
+      "@id": "Tiny__split___402_pend0"
+    },
+    "featuringType": [
+      {
+        "@id": "Tiny__split___402"
+      }
+    ],
+    "sysx:completedProperties": [
+      "isLibraryElement",
+      "owningNamespace",
+      "ownedElement",
+      "ownedMember",
+      "isConjugated",
+      "directedFeature",
+      "output",
+      "owningType",
+      "owningFeatureMembership",
+      "endOwningType",
+      "featureTarget",
+      "featuringType"
+    ]
+  },
+  {
+    "@type": "EndFeatureMembership",
+    "@id": "Tiny__split___402_pend0_om",
+    "elementId": "Tiny__split___402_pend0_om",
+    "owner": {
+      "@id": "Tiny__split___402"
+    },
+    "memberElement": {
+      "@id": "Tiny__split___402_pend0"
+    },
+    "ownedMemberElement": {
+      "@id": "Tiny__split___402_pend0"
+    },
+    "isImplied": false,
+    "aliasIds": [],
+    "declaredName": null,
+    "declaredShortName": null,
+    "isImpliedIncluded": false,
+    "ownedRelationship": [],
+    "owningRelationship": null,
+    "ownedRelatedElement": [
+      {
+        "@id": "Tiny__split___402_pend0"
+      }
+    ],
+    "owningRelatedElement": {
+      "@id": "Tiny__split___402"
+    },
+    "membershipOwningNamespace": {
+      "@id": "Tiny__split___402"
+    },
+    "source": [
+      {
+        "@id": "Tiny__split___402"
+      }
+    ],
+    "target": [
+      {
+        "@id": "Tiny__split___402_pend0"
+      }
+    ],
+    "relatedElement": [
+      {
+        "@id": "Tiny__split___402"
+      },
+      {
+        "@id": "Tiny__split___402_pend0"
+      }
+    ],
+    "memberName": "source",
+    "isLibraryElement": false,
+    "memberElementId": "Tiny__split___402_pend0",
+    "ownedMemberElementId": "Tiny__split___402_pend0",
+    "ownedMemberName": "source",
+    "memberShortName": null,
+    "visibility": "public",
+    "owningType": {
+      "@id": "Tiny__split___402"
+    },
+    "sysx:completedProperties": [
+      "isLibraryElement",
+      "memberElementId",
+      "ownedMemberElementId",
+      "ownedMemberName",
+      "memberShortName",
+      "visibility",
+      "owningType"
+    ]
+  },
+  {
+    "@type": "ReferenceSubsetting",
+    "@id": "Tiny__split___402_pend0_prs",
+    "elementId": "Tiny__split___402_pend0_prs",
+    "referencingFeature": {
+      "@id": "Tiny__split___402_pend0"
+    },
+    "subsettingFeature": {
+      "@id": "Tiny__split___402_pend0"
+    },
+    "specific": {
+      "@id": "Tiny__split___402_pend0"
+    },
+    "isImplied": false,
+    "ownedRelatedElement": [],
+    "aliasIds": [],
+    "declaredName": null,
+    "declaredShortName": null,
+    "isImpliedIncluded": false,
+    "ownedRelationship": [],
+    "owningRelationship": null,
+    "source": [
+      {
+        "@id": "Tiny__split___402_pend0"
+      }
+    ],
+    "owningFeature": {
+      "@id": "Tiny__split___402_pend0"
+    },
+    "owningType": {
+      "@id": "Tiny__split___402_pend0"
+    },
+    "referencedFeature": {
+      "@id": "Tiny__split__make"
+    },
+    "subsettedFeature": {
+      "@id": "Tiny__split__make"
+    },
+    "general": {
+      "@id": "Tiny__split__make"
+    },
+    "target": [
+      {
+        "@id": "Tiny__split__make"
+      }
+    ],
+    "relatedElement": [
+      {
+        "@id": "Tiny__split___402_pend0"
+      },
+      {
+        "@id": "Tiny__split__make"
+      }
+    ],
+    "owner": {
+      "@id": "Tiny__split___402_pend0"
+    },
+    "owningRelatedElement": {
+      "@id": "Tiny__split___402_pend0"
+    },
+    "isLibraryElement": false,
+    "sysx:completedProperties": [
+      "isLibraryElement"
+    ]
+  },
+  {
+    "@type": "ReferenceUsage",
+    "@id": "Tiny__split___402_pend0_pff",
+    "isComposite": false,
+    "elementId": "Tiny__split___402_pend0_pff",
+    "owner": {
+      "@id": "Tiny__split___402_pend0"
+    },
+    "owningRelationship": {
+      "@id": "Tiny__split___402_pend0_pff_om"
+    },
+    "owningMembership": {
+      "@id": "Tiny__split___402_pend0_pff_om"
+    },
+    "name": "w",
+    "isVariable": true,
+    "mayTimeVary": true,
+    "redefines": {
+      "@id": "Tiny__split__make__w"
+    },
+    "direction": "out",
+    "isVariation": false,
+    "isConstant": false,
+    "isDerived": false,
+    "isEnd": false,
+    "isOrdered": false,
+    "isPortion": false,
+    "isUnique": true,
+    "isAbstract": false,
+    "isSufficient": false,
+    "aliasIds": [],
+    "declaredName": null,
+    "declaredShortName": null,
+    "isImpliedIncluded": false,
+    "ownedRedefinition": [
+      {
+        "@id": "Tiny__split___402_pend0_pff_rd0"
+      }
+    ],
+    "ownedSubsetting": [
+      {
+        "@id": "Tiny__split___402_pend0_pff_rd0"
+      }
+    ],
+    "ownedSpecialization": [
+      {
+        "@id": "Tiny__split___402_pend0_pff_rd0"
+      }
+    ],
+    "ownedRelationship": [
+      {
+        "@id": "Tiny__split___402_pend0_pff_rd0"
+      }
+    ],
+    "isLibraryElement": false,
+    "owningNamespace": {
+      "@id": "Tiny__split___402_pend0"
+    },
+    "isConjugated": false,
+    "usage": [
+      {
+        "@id": "a4893e36-2d2d-531d-8571-742237854c23"
+      },
+      {
+        "@id": "e6f154ee-5b28-5e45-93be-649e39e7c684"
+      },
+      {
+        "@id": "32bcda27-a6a9-5c17-8df9-2e781bc7473b"
+      },
+      {
+        "@id": "f22b1a27-60ea-5c53-9741-b40f5e5b2798"
+      },
+      {
+        "@id": "4c5ab59a-f19f-561e-b7be-b5c43c8f8e48"
+      },
+      {
+        "@id": "1857138d-05fc-5cd2-bcb1-10546541a5ae"
+      },
+      {
+        "@id": "cc4c79d3-fa74-57bd-af0c-bb7db1a78f06"
+      },
+      {
+        "@id": "115ed418-9939-5597-8350-60412dc2b5cc"
+      },
+      {
+        "@id": "f6f04e9e-c8f9-5a8e-8e4b-a4504ca2bf85"
+      },
+      {
+        "@id": "a44baa93-a4d0-535d-b879-44a30575f348"
+      },
+      {
+        "@id": "e9ae3b91-2c54-544b-bbd3-8b7512a92238"
+      }
+    ],
+    "isReference": true,
+    "owningType": {
+      "@id": "Tiny__split___402_pend0"
+    },
+    "owningFeatureMembership": {
+      "@id": "Tiny__split___402_pend0_pff_om"
+    },
+    "featureTarget": {
+      "@id": "Tiny__split___402_pend0_pff"
+    },
+    "featuringType": [
+      {
+        "@id": "Tiny__split___402_pend0"
+      }
+    ],
+    "type": [
+      {
+        "@id": "Tiny__Water"
+      }
+    ],
+    "definition": [
+      {
+        "@id": "Tiny__Water"
+      }
+    ],
+    "sysx:completedProperties": [
+      "isLibraryElement",
+      "owningNamespace",
+      "isConjugated",
+      "usage",
+      "isReference",
+      "owningType",
+      "owningFeatureMembership",
+      "featureTarget",
+      "featuringType",
+      "type",
+      "definition"
+    ]
+  },
+  {
+    "@type": "FeatureMembership",
+    "@id": "Tiny__split___402_pend0_pff_om",
+    "elementId": "Tiny__split___402_pend0_pff_om",
+    "owner": {
+      "@id": "Tiny__split___402_pend0"
+    },
+    "memberElement": {
+      "@id": "Tiny__split___402_pend0_pff"
+    },
+    "ownedMemberElement": {
+      "@id": "Tiny__split___402_pend0_pff"
+    },
+    "isImplied": false,
+    "aliasIds": [],
+    "declaredName": null,
+    "declaredShortName": null,
+    "isImpliedIncluded": false,
+    "ownedRelationship": [],
+    "owningRelationship": null,
+    "ownedRelatedElement": [
+      {
+        "@id": "Tiny__split___402_pend0_pff"
+      }
+    ],
+    "owningRelatedElement": {
+      "@id": "Tiny__split___402_pend0"
+    },
+    "membershipOwningNamespace": {
+      "@id": "Tiny__split___402_pend0"
+    },
+    "source": [
+      {
+        "@id": "Tiny__split___402_pend0"
+      }
+    ],
+    "target": [
+      {
+        "@id": "Tiny__split___402_pend0_pff"
+      }
+    ],
+    "relatedElement": [
+      {
+        "@id": "Tiny__split___402_pend0"
+      },
+      {
+        "@id": "Tiny__split___402_pend0_pff"
+      }
+    ],
+    "memberName": "w",
+    "isLibraryElement": false,
+    "memberElementId": "Tiny__split___402_pend0_pff",
+    "ownedMemberElementId": "Tiny__split___402_pend0_pff",
+    "ownedMemberName": "w",
+    "memberShortName": null,
+    "visibility": "public",
+    "owningType": {
+      "@id": "Tiny__split___402_pend0"
+    },
+    "sysx:completedProperties": [
+      "isLibraryElement",
+      "memberElementId",
+      "ownedMemberElementId",
+      "ownedMemberName",
+      "memberShortName",
+      "visibility",
+      "owningType"
+    ]
+  },
+  {
+    "@type": "FlowEnd",
+    "@id": "Tiny__split___402_pend1",
+    "isComposite": false,
+    "elementId": "Tiny__split___402_pend1",
+    "isEnd": true,
+    "owner": {
+      "@id": "Tiny__split___402"
+    },
+    "owningRelationship": {
+      "@id": "Tiny__split___402_pend1_om"
+    },
+    "owningMembership": {
+      "@id": "Tiny__split___402_pend1_om"
+    },
+    "sysx:sourceText": "f.w",
+    "name": "target",
+    "ownedReferenceSubsetting": {
+      "@id": "Tiny__split___402_pend1_prs"
+    },
+    "direction": null,
+    "isConstant": false,
+    "isDerived": false,
+    "isOrdered": false,
+    "isPortion": false,
+    "isUnique": true,
+    "isVariable": false,
+    "isAbstract": false,
+    "isSufficient": false,
+    "aliasIds": [],
+    "declaredName": null,
+    "declaredShortName": null,
+    "isImpliedIncluded": false,
+    "ownedSubsetting": [
+      {
+        "@id": "Tiny__split___402_pend1_prs"
+      }
+    ],
+    "ownedSpecialization": [
+      {
+        "@id": "Tiny__split___402_pend1_prs"
+      }
+    ],
+    "ownedRelationship": [
+      {
+        "@id": "Tiny__split___402_pend1_prs"
+      },
+      {
+        "@id": "Tiny__split___402_pend1_pff_om"
+      }
+    ],
+    "ownedMembership": [
+      {
+        "@id": "Tiny__split___402_pend1_pff_om"
+      }
+    ],
+    "ownedFeatureMembership": [
+      {
+        "@id": "Tiny__split___402_pend1_pff_om"
+      }
+    ],
+    "ownedFeature": [
+      {
+        "@id": "Tiny__split___402_pend1_pff"
+      }
+    ],
+    "isLibraryElement": false,
+    "owningNamespace": {
+      "@id": "Tiny__split___402"
+    },
+    "ownedElement": [
+      {
+        "@id": "Tiny__split___402_pend1_pff"
+      }
+    ],
+    "ownedMember": [
+      {
+        "@id": "Tiny__split___402_pend1_pff"
+      }
+    ],
+    "isConjugated": false,
+    "owningType": {
+      "@id": "Tiny__split___402"
+    },
+    "owningFeatureMembership": {
+      "@id": "Tiny__split___402_pend1_om"
+    },
+    "endOwningType": {
+      "@id": "Tiny__split___402"
+    },
+    "featureTarget": {
+      "@id": "Tiny__split___402_pend1"
+    },
+    "featuringType": [
+      {
+        "@id": "Tiny__split___402"
+      }
+    ],
+    "sysx:completedProperties": [
+      "isLibraryElement",
+      "owningNamespace",
+      "ownedElement",
+      "ownedMember",
+      "isConjugated",
+      "owningType",
+      "owningFeatureMembership",
+      "endOwningType",
+      "featureTarget",
+      "featuringType"
+    ]
+  },
+  {
+    "@type": "EndFeatureMembership",
+    "@id": "Tiny__split___402_pend1_om",
+    "elementId": "Tiny__split___402_pend1_om",
+    "owner": {
+      "@id": "Tiny__split___402"
+    },
+    "memberElement": {
+      "@id": "Tiny__split___402_pend1"
+    },
+    "ownedMemberElement": {
+      "@id": "Tiny__split___402_pend1"
+    },
+    "isImplied": false,
+    "aliasIds": [],
+    "declaredName": null,
+    "declaredShortName": null,
+    "isImpliedIncluded": false,
+    "ownedRelationship": [],
+    "owningRelationship": null,
+    "ownedRelatedElement": [
+      {
+        "@id": "Tiny__split___402_pend1"
+      }
+    ],
+    "owningRelatedElement": {
+      "@id": "Tiny__split___402"
+    },
+    "membershipOwningNamespace": {
+      "@id": "Tiny__split___402"
+    },
+    "source": [
+      {
+        "@id": "Tiny__split___402"
+      }
+    ],
+    "target": [
+      {
+        "@id": "Tiny__split___402_pend1"
+      }
+    ],
+    "relatedElement": [
+      {
+        "@id": "Tiny__split___402"
+      },
+      {
+        "@id": "Tiny__split___402_pend1"
+      }
+    ],
+    "memberName": "target",
+    "isLibraryElement": false,
+    "memberElementId": "Tiny__split___402_pend1",
+    "ownedMemberElementId": "Tiny__split___402_pend1",
+    "ownedMemberName": "target",
+    "memberShortName": null,
+    "visibility": "public",
+    "owningType": {
+      "@id": "Tiny__split___402"
+    },
+    "sysx:completedProperties": [
+      "isLibraryElement",
+      "memberElementId",
+      "ownedMemberElementId",
+      "ownedMemberName",
+      "memberShortName",
+      "visibility",
+      "owningType"
+    ]
+  },
+  {
+    "@type": "ReferenceSubsetting",
+    "@id": "Tiny__split___402_pend1_prs",
+    "elementId": "Tiny__split___402_pend1_prs",
+    "referencingFeature": {
+      "@id": "Tiny__split___402_pend1"
+    },
+    "subsettingFeature": {
+      "@id": "Tiny__split___402_pend1"
+    },
+    "specific": {
+      "@id": "Tiny__split___402_pend1"
+    },
+    "isImplied": false,
+    "ownedRelatedElement": [],
+    "aliasIds": [],
+    "declaredName": null,
+    "declaredShortName": null,
+    "isImpliedIncluded": false,
+    "ownedRelationship": [],
+    "owningRelationship": null,
+    "source": [
+      {
+        "@id": "Tiny__split___402_pend1"
+      }
+    ],
+    "owningFeature": {
+      "@id": "Tiny__split___402_pend1"
+    },
+    "owningType": {
+      "@id": "Tiny__split___402_pend1"
+    },
+    "referencedFeature": {
+      "@id": "Tiny__split__f"
+    },
+    "subsettedFeature": {
+      "@id": "Tiny__split__f"
+    },
+    "general": {
+      "@id": "Tiny__split__f"
+    },
+    "target": [
+      {
+        "@id": "Tiny__split__f"
+      }
+    ],
+    "relatedElement": [
+      {
+        "@id": "Tiny__split___402_pend1"
+      },
+      {
+        "@id": "Tiny__split__f"
+      }
+    ],
+    "owner": {
+      "@id": "Tiny__split___402_pend1"
+    },
+    "owningRelatedElement": {
+      "@id": "Tiny__split___402_pend1"
+    },
+    "isLibraryElement": false,
+    "sysx:completedProperties": [
+      "isLibraryElement"
+    ]
+  },
+  {
+    "@type": "ReferenceUsage",
+    "@id": "Tiny__split___402_pend1_pff",
+    "isComposite": false,
+    "elementId": "Tiny__split___402_pend1_pff",
+    "owner": {
+      "@id": "Tiny__split___402_pend1"
+    },
+    "owningRelationship": {
+      "@id": "Tiny__split___402_pend1_pff_om"
+    },
+    "owningMembership": {
+      "@id": "Tiny__split___402_pend1_pff_om"
+    },
+    "name": "w",
+    "isVariable": true,
+    "mayTimeVary": true,
+    "redefines": "w",
+    "direction": "in",
+    "isVariation": false,
+    "isConstant": false,
+    "isDerived": false,
+    "isEnd": false,
+    "isOrdered": false,
+    "isPortion": false,
+    "isUnique": true,
+    "isAbstract": false,
+    "isSufficient": false,
+    "aliasIds": [],
+    "declaredName": null,
+    "declaredShortName": null,
+    "isImpliedIncluded": false,
+    "ownedRedefinition": [
+      {
+        "@id": "Tiny__split___402_pend1_pff_rd0"
+      }
+    ],
+    "ownedSubsetting": [
+      {
+        "@id": "Tiny__split___402_pend1_pff_rd0"
+      }
+    ],
+    "ownedSpecialization": [
+      {
+        "@id": "Tiny__split___402_pend1_pff_rd0"
+      }
+    ],
+    "ownedRelationship": [
+      {
+        "@id": "Tiny__split___402_pend1_pff_rd0"
+      }
+    ],
+    "isLibraryElement": false,
+    "owningNamespace": {
+      "@id": "Tiny__split___402_pend1"
+    },
+    "isConjugated": false,
+    "isReference": true,
+    "owningType": {
+      "@id": "Tiny__split___402_pend1"
+    },
+    "owningFeatureMembership": {
+      "@id": "Tiny__split___402_pend1_pff_om"
+    },
+    "featureTarget": {
+      "@id": "Tiny__split___402_pend1_pff"
+    },
+    "featuringType": [
+      {
+        "@id": "Tiny__split___402_pend1"
+      }
+    ],
+    "sysx:completedProperties": [
+      "isLibraryElement",
+      "owningNamespace",
+      "isConjugated",
+      "isReference",
+      "owningType",
+      "owningFeatureMembership",
+      "featureTarget",
+      "featuringType"
+    ]
+  },
+  {
+    "@type": "FeatureMembership",
+    "@id": "Tiny__split___402_pend1_pff_om",
+    "elementId": "Tiny__split___402_pend1_pff_om",
+    "owner": {
+      "@id": "Tiny__split___402_pend1"
+    },
+    "memberElement": {
+      "@id": "Tiny__split___402_pend1_pff"
+    },
+    "ownedMemberElement": {
+      "@id": "Tiny__split___402_pend1_pff"
+    },
+    "isImplied": false,
+    "aliasIds": [],
+    "declaredName": null,
+    "declaredShortName": null,
+    "isImpliedIncluded": false,
+    "ownedRelationship": [],
+    "owningRelationship": null,
+    "ownedRelatedElement": [
+      {
+        "@id": "Tiny__split___402_pend1_pff"
+      }
+    ],
+    "owningRelatedElement": {
+      "@id": "Tiny__split___402_pend1"
+    },
+    "membershipOwningNamespace": {
+      "@id": "Tiny__split___402_pend1"
+    },
+    "source": [
+      {
+        "@id": "Tiny__split___402_pend1"
+      }
+    ],
+    "target": [
+      {
+        "@id": "Tiny__split___402_pend1_pff"
+      }
+    ],
+    "relatedElement": [
+      {
+        "@id": "Tiny__split___402_pend1"
+      },
+      {
+        "@id": "Tiny__split___402_pend1_pff"
+      }
+    ],
+    "memberName": "w",
+    "isLibraryElement": false,
+    "memberElementId": "Tiny__split___402_pend1_pff",
+    "ownedMemberElementId": "Tiny__split___402_pend1_pff",
+    "ownedMemberName": "w",
+    "memberShortName": null,
+    "visibility": "public",
+    "owningType": {
+      "@id": "Tiny__split___402_pend1"
+    },
+    "sysx:completedProperties": [
+      "isLibraryElement",
+      "memberElementId",
+      "ownedMemberElementId",
+      "ownedMemberName",
+      "memberShortName",
+      "visibility",
+      "owningType"
+    ]
+  },
+  {
+    "@type": "ViewUsage",
+    "@id": "Tiny__brewing",
+    "qualifiedName": "Tiny::brewing",
+    "sysx:sourceLine": 115,
+    "sysx:sourceColumn": 5,
+    "sysx:sourceEndLine": 117,
+    "sysx:sourceEndColumn": 6,
+    "elementId": "Tiny__brewing",
+    "sysx:memberIndex": 23,
+    "owningNamespace": {
+      "@id": "Tiny"
+    },
+    "owner": {
+      "@id": "Tiny"
+    },
+    "owningRelationship": {
+      "@id": "Tiny__brewing_om"
+    },
+    "owningMembership": {
+      "@id": "Tiny__brewing_om"
+    },
+    "isComposite": false,
+    "declaredName": "brewing",
+    "isIndividual": false,
+    "portionKind": null,
+    "isVariation": false,
+    "mayTimeVary": false,
+    "direction": null,
+    "isConstant": false,
+    "isDerived": false,
+    "isEnd": false,
+    "isOrdered": false,
+    "isPortion": false,
+    "isUnique": true,
+    "isVariable": false,
+    "isAbstract": false,
+    "isSufficient": false,
+    "aliasIds": [],
+    "declaredShortName": null,
+    "isImpliedIncluded": false,
+    "type": [
+      {
+        "@id": "e1e8729f-a571-520c-b3f8-1b8dcdf5014d"
+      }
+    ],
+    "sysx:hasBody": true,
+    "ownedRelationship": [
+      {
+        "@id": "Tiny__brewing_ft0"
+      },
+      {
+        "@id": "Tiny__brewing___400"
+      }
+    ],
+    "ownedImport": [
+      {
+        "@id": "Tiny__brewing___400"
+      }
+    ],
+    "ownedTyping": [
+      {
+        "@id": "Tiny__brewing_ft0"
+      }
+    ],
+    "ownedSpecialization": [
+      {
+        "@id": "Tiny__brewing_ft0"
+      }
+    ],
+    "sysx:sourceText": "    view brewing : ActionFlowView {\n        expose Tiny::brew::**;\n    }\n",
+    "isLibraryElement": false,
+    "name": "brewing",
+    "isConjugated": false,
+    "usage": [
+      {
+        "@id": "54b73776-2051-5b62-9f65-b6beb4bbf084"
+      },
+      {
+        "@id": "8b18711a-0270-5a2d-95e9-9fc8ca0af484"
+      },
+      {
+        "@id": "9efdba4a-ed23-5509-815f-cc72d0d4f9c1"
+      },
+      {
+        "@id": "4261a3d0-3ba0-58d3-a37e-6e379253214f"
+      },
+      {
+        "@id": "d3721e64-9fd6-57e5-bfa9-6c83d47ef278"
+      },
+      {
+        "@id": "ed80d442-d498-5236-96ae-71a8a52531d2"
+      },
+      {
+        "@id": "dd677401-a352-5fe3-846a-dad08d3eab06"
+      },
+      {
+        "@id": "f369e0d6-4bba-5d84-8d3c-abda5e337f89"
+      },
+      {
+        "@id": "0856ed9f-5115-58b3-a51f-ba54aca3dce5"
+      },
+      {
+        "@id": "bfd5fb0e-e87b-51ea-a438-6a93d18b05a1"
+      },
+      {
+        "@id": "4e03b9fa-285a-54dd-8378-40c5e90d0e00"
+      },
+      {
+        "@id": "8917eb36-28b8-5dfe-8880-663f5bc02c10"
+      },
+      {
+        "@id": "f22b1a27-60ea-5c53-9741-b40f5e5b2798"
+      },
+      {
+        "@id": "4c5ab59a-f19f-561e-b7be-b5c43c8f8e48"
+      },
+      {
+        "@id": "1857138d-05fc-5cd2-bcb1-10546541a5ae"
+      },
+      {
+        "@id": "cc4c79d3-fa74-57bd-af0c-bb7db1a78f06"
+      },
+      {
+        "@id": "115ed418-9939-5597-8350-60412dc2b5cc"
+      },
+      {
+        "@id": "f6f04e9e-c8f9-5a8e-8e4b-a4504ca2bf85"
+      },
+      {
+        "@id": "a44baa93-a4d0-535d-b879-44a30575f348"
+      },
+      {
+        "@id": "e9ae3b91-2c54-544b-bbd3-8b7512a92238"
+      }
+    ],
+    "isReference": true,
+    "featureTarget": {
+      "@id": "Tiny__brewing"
+    },
+    "definition": [
+      {
+        "@id": "e1e8729f-a571-520c-b3f8-1b8dcdf5014d"
+      }
+    ],
+    "occurrenceDefinition": [
+      {
+        "@id": "e1e8729f-a571-520c-b3f8-1b8dcdf5014d"
+      }
+    ],
+    "itemDefinition": [
+      {
+        "@id": "e1e8729f-a571-520c-b3f8-1b8dcdf5014d"
+      }
+    ],
+    "partDefinition": [
+      {
+        "@id": "e1e8729f-a571-520c-b3f8-1b8dcdf5014d"
+      }
+    ],
+    "sysx:completedProperties": [
+      "isLibraryElement",
+      "name",
+      "isConjugated",
+      "usage",
+      "isReference",
+      "featureTarget",
+      "definition",
+      "occurrenceDefinition",
+      "itemDefinition",
+      "partDefinition"
+    ]
+  },
+  {
+    "@type": "OwningMembership",
+    "@id": "Tiny__brewing_om",
+    "elementId": "Tiny__brewing_om",
+    "owner": {
+      "@id": "Tiny"
+    },
+    "memberElement": {
+      "@id": "Tiny__brewing"
+    },
+    "ownedMemberElement": {
+      "@id": "Tiny__brewing"
+    },
+    "isImplied": false,
+    "aliasIds": [],
+    "declaredName": null,
+    "declaredShortName": null,
+    "isImpliedIncluded": false,
+    "ownedRelationship": [],
+    "owningRelationship": null,
+    "ownedRelatedElement": [
+      {
+        "@id": "Tiny__brewing"
+      }
+    ],
+    "owningRelatedElement": {
+      "@id": "Tiny"
+    },
+    "membershipOwningNamespace": {
+      "@id": "Tiny"
+    },
+    "source": [
+      {
+        "@id": "Tiny"
+      }
+    ],
+    "target": [
+      {
+        "@id": "Tiny__brewing"
+      }
+    ],
+    "relatedElement": [
+      {
+        "@id": "Tiny"
+      },
+      {
+        "@id": "Tiny__brewing"
+      }
+    ],
+    "memberName": "brewing",
+    "isLibraryElement": false,
+    "memberElementId": "Tiny__brewing",
+    "ownedMemberElementId": "Tiny__brewing",
+    "ownedMemberName": "brewing",
+    "memberShortName": null,
+    "visibility": "public",
+    "sysx:completedProperties": [
+      "isLibraryElement",
+      "memberElementId",
+      "ownedMemberElementId",
+      "ownedMemberName",
+      "memberShortName",
+      "visibility"
+    ]
+  },
+  {
+    "@type": "MembershipExpose",
+    "@id": "Tiny__brewing___400",
+    "isImplied": false,
+    "ownedRelatedElement": [],
+    "aliasIds": [],
+    "declaredName": null,
+    "declaredShortName": null,
+    "isImpliedIncluded": false,
+    "ownedRelationship": [],
+    "owningRelationship": null,
+    "source": [
+      {
+        "@id": "Tiny__brewing"
+      }
+    ],
+    "sysx:positionalName": "Tiny::brewing::@0",
+    "sysx:sourceLine": 116,
+    "sysx:sourceColumn": 9,
+    "sysx:sourceEndLine": 116,
+    "sysx:sourceEndColumn": 30,
+    "elementId": "Tiny__brewing___400",
+    "sysx:memberIndex": 0,
+    "owningNamespace": {
+      "@id": "Tiny__brewing"
+    },
+    "owner": {
+      "@id": "Tiny__brewing"
+    },
+    "owningRelatedElement": {
+      "@id": "Tiny__brewing"
+    },
+    "importOwningNamespace": {
+      "@id": "Tiny__brewing"
+    },
+    "visibility": "protected",
+    "isImportAll": true,
+    "isRecursive": true,
+    "sysx:hasBody": false,
+    "importedMembership": {
+      "@id": "Tiny__brew_om"
+    },
+    "target": [
+      {
+        "@id": "Tiny__brew_om"
+      }
+    ],
+    "isLibraryElement": false,
+    "sysx:completedProperties": [
+      "isLibraryElement"
+    ]
+  },
+  {
+    "@type": "ViewUsage",
+    "@id": "Tiny__splitting",
+    "qualifiedName": "Tiny::splitting",
+    "sysx:sourceLine": 118,
+    "sysx:sourceColumn": 5,
+    "sysx:sourceEndLine": 120,
+    "sysx:sourceEndColumn": 6,
+    "elementId": "Tiny__splitting",
+    "sysx:memberIndex": 24,
+    "owningNamespace": {
+      "@id": "Tiny"
+    },
+    "owner": {
+      "@id": "Tiny"
+    },
+    "owningRelationship": {
+      "@id": "Tiny__splitting_om"
+    },
+    "owningMembership": {
+      "@id": "Tiny__splitting_om"
+    },
+    "isComposite": false,
+    "declaredName": "splitting",
+    "isIndividual": false,
+    "portionKind": null,
+    "isVariation": false,
+    "mayTimeVary": false,
+    "direction": null,
+    "isConstant": false,
+    "isDerived": false,
+    "isEnd": false,
+    "isOrdered": false,
+    "isPortion": false,
+    "isUnique": true,
+    "isVariable": false,
+    "isAbstract": false,
+    "isSufficient": false,
+    "aliasIds": [],
+    "declaredShortName": null,
+    "isImpliedIncluded": false,
+    "type": [
+      {
+        "@id": "e1e8729f-a571-520c-b3f8-1b8dcdf5014d"
+      }
+    ],
+    "sysx:hasBody": true,
+    "ownedRelationship": [
+      {
+        "@id": "Tiny__splitting_ft0"
+      },
+      {
+        "@id": "Tiny__splitting___400"
+      }
+    ],
+    "ownedImport": [
+      {
+        "@id": "Tiny__splitting___400"
+      }
+    ],
+    "ownedTyping": [
+      {
+        "@id": "Tiny__splitting_ft0"
+      }
+    ],
+    "ownedSpecialization": [
+      {
+        "@id": "Tiny__splitting_ft0"
+      }
+    ],
+    "sysx:sourceText": "    view splitting : ActionFlowView {\n        expose Tiny::split::**;\n    }\n",
+    "isLibraryElement": false,
+    "name": "splitting",
+    "isConjugated": false,
+    "usage": [
+      {
+        "@id": "54b73776-2051-5b62-9f65-b6beb4bbf084"
+      },
+      {
+        "@id": "8b18711a-0270-5a2d-95e9-9fc8ca0af484"
+      },
+      {
+        "@id": "9efdba4a-ed23-5509-815f-cc72d0d4f9c1"
+      },
+      {
+        "@id": "4261a3d0-3ba0-58d3-a37e-6e379253214f"
+      },
+      {
+        "@id": "d3721e64-9fd6-57e5-bfa9-6c83d47ef278"
+      },
+      {
+        "@id": "ed80d442-d498-5236-96ae-71a8a52531d2"
+      },
+      {
+        "@id": "dd677401-a352-5fe3-846a-dad08d3eab06"
+      },
+      {
+        "@id": "f369e0d6-4bba-5d84-8d3c-abda5e337f89"
+      },
+      {
+        "@id": "0856ed9f-5115-58b3-a51f-ba54aca3dce5"
+      },
+      {
+        "@id": "bfd5fb0e-e87b-51ea-a438-6a93d18b05a1"
+      },
+      {
+        "@id": "4e03b9fa-285a-54dd-8378-40c5e90d0e00"
+      },
+      {
+        "@id": "8917eb36-28b8-5dfe-8880-663f5bc02c10"
+      },
+      {
+        "@id": "f22b1a27-60ea-5c53-9741-b40f5e5b2798"
+      },
+      {
+        "@id": "4c5ab59a-f19f-561e-b7be-b5c43c8f8e48"
+      },
+      {
+        "@id": "1857138d-05fc-5cd2-bcb1-10546541a5ae"
+      },
+      {
+        "@id": "cc4c79d3-fa74-57bd-af0c-bb7db1a78f06"
+      },
+      {
+        "@id": "115ed418-9939-5597-8350-60412dc2b5cc"
+      },
+      {
+        "@id": "f6f04e9e-c8f9-5a8e-8e4b-a4504ca2bf85"
+      },
+      {
+        "@id": "a44baa93-a4d0-535d-b879-44a30575f348"
+      },
+      {
+        "@id": "e9ae3b91-2c54-544b-bbd3-8b7512a92238"
+      }
+    ],
+    "isReference": true,
+    "featureTarget": {
+      "@id": "Tiny__splitting"
+    },
+    "definition": [
+      {
+        "@id": "e1e8729f-a571-520c-b3f8-1b8dcdf5014d"
+      }
+    ],
+    "occurrenceDefinition": [
+      {
+        "@id": "e1e8729f-a571-520c-b3f8-1b8dcdf5014d"
+      }
+    ],
+    "itemDefinition": [
+      {
+        "@id": "e1e8729f-a571-520c-b3f8-1b8dcdf5014d"
+      }
+    ],
+    "partDefinition": [
+      {
+        "@id": "e1e8729f-a571-520c-b3f8-1b8dcdf5014d"
+      }
+    ],
+    "sysx:completedProperties": [
+      "isLibraryElement",
+      "name",
+      "isConjugated",
+      "usage",
+      "isReference",
+      "featureTarget",
+      "definition",
+      "occurrenceDefinition",
+      "itemDefinition",
+      "partDefinition"
+    ]
+  },
+  {
+    "@type": "OwningMembership",
+    "@id": "Tiny__splitting_om",
+    "elementId": "Tiny__splitting_om",
+    "owner": {
+      "@id": "Tiny"
+    },
+    "memberElement": {
+      "@id": "Tiny__splitting"
+    },
+    "ownedMemberElement": {
+      "@id": "Tiny__splitting"
+    },
+    "isImplied": false,
+    "aliasIds": [],
+    "declaredName": null,
+    "declaredShortName": null,
+    "isImpliedIncluded": false,
+    "ownedRelationship": [],
+    "owningRelationship": null,
+    "ownedRelatedElement": [
+      {
+        "@id": "Tiny__splitting"
+      }
+    ],
+    "owningRelatedElement": {
+      "@id": "Tiny"
+    },
+    "membershipOwningNamespace": {
+      "@id": "Tiny"
+    },
+    "source": [
+      {
+        "@id": "Tiny"
+      }
+    ],
+    "target": [
+      {
+        "@id": "Tiny__splitting"
+      }
+    ],
+    "relatedElement": [
+      {
+        "@id": "Tiny"
+      },
+      {
+        "@id": "Tiny__splitting"
+      }
+    ],
+    "memberName": "splitting",
+    "isLibraryElement": false,
+    "memberElementId": "Tiny__splitting",
+    "ownedMemberElementId": "Tiny__splitting",
+    "ownedMemberName": "splitting",
+    "memberShortName": null,
+    "visibility": "public",
+    "sysx:completedProperties": [
+      "isLibraryElement",
+      "memberElementId",
+      "ownedMemberElementId",
+      "ownedMemberName",
+      "memberShortName",
+      "visibility"
+    ]
+  },
+  {
+    "@type": "MembershipExpose",
+    "@id": "Tiny__splitting___400",
+    "isImplied": false,
+    "ownedRelatedElement": [],
+    "aliasIds": [],
+    "declaredName": null,
+    "declaredShortName": null,
+    "isImpliedIncluded": false,
+    "ownedRelationship": [],
+    "owningRelationship": null,
+    "source": [
+      {
+        "@id": "Tiny__splitting"
+      }
+    ],
+    "sysx:positionalName": "Tiny::splitting::@0",
+    "sysx:sourceLine": 119,
+    "sysx:sourceColumn": 9,
+    "sysx:sourceEndLine": 119,
+    "sysx:sourceEndColumn": 31,
+    "elementId": "Tiny__splitting___400",
+    "sysx:memberIndex": 0,
+    "owningNamespace": {
+      "@id": "Tiny__splitting"
+    },
+    "owner": {
+      "@id": "Tiny__splitting"
+    },
+    "owningRelatedElement": {
+      "@id": "Tiny__splitting"
+    },
+    "importOwningNamespace": {
+      "@id": "Tiny__splitting"
+    },
+    "visibility": "protected",
+    "isImportAll": true,
+    "isRecursive": true,
+    "sysx:hasBody": false,
+    "importedMembership": {
+      "@id": "Tiny__split_om"
+    },
+    "target": [
+      {
+        "@id": "Tiny__split_om"
+      }
+    ],
+    "isLibraryElement": false,
+    "sysx:completedProperties": [
+      "isLibraryElement"
+    ]
+  },
+  {
     "@type": "ViewUsage",
     "@id": "Tiny__kitchen",
     "qualifiedName": "Tiny::kitchen",
-    "sysx:sourceLine": 103,
+    "sysx:sourceLine": 121,
     "sysx:sourceColumn": 5,
-    "sysx:sourceEndLine": 107,
+    "sysx:sourceEndLine": 125,
     "sysx:sourceEndColumn": 6,
     "elementId": "Tiny__kitchen",
-    "sysx:memberIndex": 21,
+    "sysx:memberIndex": 25,
     "owningNamespace": {
       "@id": "Tiny"
     },
@@ -38547,9 +43940,9 @@
       }
     ],
     "sysx:positionalName": "Tiny::kitchen::@0",
-    "sysx:sourceLine": 104,
+    "sysx:sourceLine": 122,
     "sysx:sourceColumn": 9,
-    "sysx:sourceEndLine": 104,
+    "sysx:sourceEndLine": 122,
     "sysx:sourceEndColumn": 34,
     "elementId": "Tiny__kitchen___400",
     "sysx:memberIndex": 0,
@@ -38599,9 +43992,9 @@
       }
     ],
     "sysx:positionalName": "Tiny::kitchen::@1",
-    "sysx:sourceLine": 105,
+    "sysx:sourceLine": 123,
     "sysx:sourceColumn": 9,
-    "sysx:sourceEndLine": 105,
+    "sysx:sourceEndLine": 123,
     "sysx:sourceEndColumn": 37,
     "elementId": "Tiny__kitchen___401",
     "sysx:memberIndex": 1,
@@ -38638,9 +44031,9 @@
     "@id": "Tiny__kitchen__asInterconnectionDiagram",
     "name": "asInterconnectionDiagram",
     "qualifiedName": "Tiny::kitchen::asInterconnectionDiagram",
-    "sysx:sourceLine": 106,
+    "sysx:sourceLine": 124,
     "sysx:sourceColumn": 9,
-    "sysx:sourceEndLine": 106,
+    "sysx:sourceEndLine": 124,
     "sysx:sourceEndColumn": 41,
     "elementId": "Tiny__kitchen__asInterconnectionDiagram",
     "sysx:memberIndex": 2,
@@ -41268,6 +46661,583 @@
   },
   {
     "@type": "FeatureTyping",
+    "@id": "Tiny__brew__heat__hot_ft0",
+    "elementId": "Tiny__brew__heat__hot_ft0",
+    "typedFeature": {
+      "@id": "Tiny__brew__heat__hot"
+    },
+    "owningFeature": {
+      "@id": "Tiny__brew__heat__hot"
+    },
+    "specific": {
+      "@id": "Tiny__brew__heat__hot"
+    },
+    "isImplied": false,
+    "ownedRelatedElement": [],
+    "aliasIds": [],
+    "declaredName": null,
+    "declaredShortName": null,
+    "isImpliedIncluded": false,
+    "ownedRelationship": [],
+    "owningRelationship": null,
+    "source": [
+      {
+        "@id": "Tiny__brew__heat__hot"
+      }
+    ],
+    "owningRelatedElement": {
+      "@id": "Tiny__brew__heat__hot"
+    },
+    "type": {
+      "@id": "Tiny__Water"
+    },
+    "general": {
+      "@id": "Tiny__Water"
+    },
+    "target": [
+      {
+        "@id": "Tiny__Water"
+      }
+    ],
+    "owner": {
+      "@id": "Tiny__brew__heat__hot"
+    },
+    "relatedElement": [
+      {
+        "@id": "Tiny__brew__heat__hot"
+      },
+      {
+        "@id": "Tiny__Water"
+      }
+    ],
+    "isLibraryElement": false,
+    "owningType": {
+      "@id": "Tiny__brew__heat__hot"
+    },
+    "sysx:completedProperties": [
+      "isLibraryElement",
+      "owningType"
+    ]
+  },
+  {
+    "@type": "FeatureTyping",
+    "@id": "Tiny__brew__pour__hot_ft0",
+    "elementId": "Tiny__brew__pour__hot_ft0",
+    "typedFeature": {
+      "@id": "Tiny__brew__pour__hot"
+    },
+    "owningFeature": {
+      "@id": "Tiny__brew__pour__hot"
+    },
+    "specific": {
+      "@id": "Tiny__brew__pour__hot"
+    },
+    "isImplied": false,
+    "ownedRelatedElement": [],
+    "aliasIds": [],
+    "declaredName": null,
+    "declaredShortName": null,
+    "isImpliedIncluded": false,
+    "ownedRelationship": [],
+    "owningRelationship": null,
+    "source": [
+      {
+        "@id": "Tiny__brew__pour__hot"
+      }
+    ],
+    "owningRelatedElement": {
+      "@id": "Tiny__brew__pour__hot"
+    },
+    "type": {
+      "@id": "Tiny__Water"
+    },
+    "general": {
+      "@id": "Tiny__Water"
+    },
+    "target": [
+      {
+        "@id": "Tiny__Water"
+      }
+    ],
+    "owner": {
+      "@id": "Tiny__brew__pour__hot"
+    },
+    "relatedElement": [
+      {
+        "@id": "Tiny__brew__pour__hot"
+      },
+      {
+        "@id": "Tiny__Water"
+      }
+    ],
+    "isLibraryElement": false,
+    "owningType": {
+      "@id": "Tiny__brew__pour__hot"
+    },
+    "sysx:completedProperties": [
+      "isLibraryElement",
+      "owningType"
+    ]
+  },
+  {
+    "@type": "Redefinition",
+    "@id": "Tiny__brew___402_pend0_pff_rd0",
+    "elementId": "Tiny__brew___402_pend0_pff_rd0",
+    "redefiningFeature": {
+      "@id": "Tiny__brew___402_pend0_pff"
+    },
+    "subsettingFeature": {
+      "@id": "Tiny__brew___402_pend0_pff"
+    },
+    "owningFeature": {
+      "@id": "Tiny__brew___402_pend0_pff"
+    },
+    "specific": {
+      "@id": "Tiny__brew___402_pend0_pff"
+    },
+    "isImplied": false,
+    "ownedRelatedElement": [],
+    "aliasIds": [],
+    "declaredName": null,
+    "declaredShortName": null,
+    "isImpliedIncluded": false,
+    "ownedRelationship": [],
+    "owningRelationship": null,
+    "source": [
+      {
+        "@id": "Tiny__brew___402_pend0_pff"
+      }
+    ],
+    "owningRelatedElement": {
+      "@id": "Tiny__brew___402_pend0_pff"
+    },
+    "redefinedFeature": {
+      "@id": "Tiny__brew__heat__hot"
+    },
+    "subsettedFeature": {
+      "@id": "Tiny__brew__heat__hot"
+    },
+    "general": {
+      "@id": "Tiny__brew__heat__hot"
+    },
+    "target": [
+      {
+        "@id": "Tiny__brew__heat__hot"
+      }
+    ],
+    "owner": {
+      "@id": "Tiny__brew___402_pend0_pff"
+    },
+    "relatedElement": [
+      {
+        "@id": "Tiny__brew___402_pend0_pff"
+      },
+      {
+        "@id": "Tiny__brew__heat__hot"
+      }
+    ],
+    "isLibraryElement": false,
+    "owningType": {
+      "@id": "Tiny__brew___402_pend0_pff"
+    },
+    "sysx:completedProperties": [
+      "isLibraryElement",
+      "owningType"
+    ]
+  },
+  {
+    "@type": "Redefinition",
+    "@id": "Tiny__brew___402_pend1_pff_rd0",
+    "elementId": "Tiny__brew___402_pend1_pff_rd0",
+    "redefiningFeature": {
+      "@id": "Tiny__brew___402_pend1_pff"
+    },
+    "subsettingFeature": {
+      "@id": "Tiny__brew___402_pend1_pff"
+    },
+    "owningFeature": {
+      "@id": "Tiny__brew___402_pend1_pff"
+    },
+    "specific": {
+      "@id": "Tiny__brew___402_pend1_pff"
+    },
+    "isImplied": false,
+    "ownedRelatedElement": [],
+    "aliasIds": [],
+    "declaredName": null,
+    "declaredShortName": null,
+    "isImpliedIncluded": false,
+    "ownedRelationship": [],
+    "owningRelationship": null,
+    "source": [
+      {
+        "@id": "Tiny__brew___402_pend1_pff"
+      }
+    ],
+    "owningRelatedElement": {
+      "@id": "Tiny__brew___402_pend1_pff"
+    },
+    "redefinedFeature": {
+      "@id": "Tiny__brew__pour__hot"
+    },
+    "subsettedFeature": {
+      "@id": "Tiny__brew__pour__hot"
+    },
+    "general": {
+      "@id": "Tiny__brew__pour__hot"
+    },
+    "target": [
+      {
+        "@id": "Tiny__brew__pour__hot"
+      }
+    ],
+    "owner": {
+      "@id": "Tiny__brew___402_pend1_pff"
+    },
+    "relatedElement": [
+      {
+        "@id": "Tiny__brew___402_pend1_pff"
+      },
+      {
+        "@id": "Tiny__brew__pour__hot"
+      }
+    ],
+    "isLibraryElement": false,
+    "owningType": {
+      "@id": "Tiny__brew___402_pend1_pff"
+    },
+    "sysx:completedProperties": [
+      "isLibraryElement",
+      "owningType"
+    ]
+  },
+  {
+    "@type": "FeatureTyping",
+    "@id": "Tiny__split__make__w_ft0",
+    "elementId": "Tiny__split__make__w_ft0",
+    "typedFeature": {
+      "@id": "Tiny__split__make__w"
+    },
+    "owningFeature": {
+      "@id": "Tiny__split__make__w"
+    },
+    "specific": {
+      "@id": "Tiny__split__make__w"
+    },
+    "isImplied": false,
+    "ownedRelatedElement": [],
+    "aliasIds": [],
+    "declaredName": null,
+    "declaredShortName": null,
+    "isImpliedIncluded": false,
+    "ownedRelationship": [],
+    "owningRelationship": null,
+    "source": [
+      {
+        "@id": "Tiny__split__make__w"
+      }
+    ],
+    "owningRelatedElement": {
+      "@id": "Tiny__split__make__w"
+    },
+    "type": {
+      "@id": "Tiny__Water"
+    },
+    "general": {
+      "@id": "Tiny__Water"
+    },
+    "target": [
+      {
+        "@id": "Tiny__Water"
+      }
+    ],
+    "owner": {
+      "@id": "Tiny__split__make__w"
+    },
+    "relatedElement": [
+      {
+        "@id": "Tiny__split__make__w"
+      },
+      {
+        "@id": "Tiny__Water"
+      }
+    ],
+    "isLibraryElement": false,
+    "owningType": {
+      "@id": "Tiny__split__make__w"
+    },
+    "sysx:completedProperties": [
+      "isLibraryElement",
+      "owningType"
+    ]
+  },
+  {
+    "@type": "Redefinition",
+    "@id": "Tiny__split___402_pend0_pff_rd0",
+    "elementId": "Tiny__split___402_pend0_pff_rd0",
+    "redefiningFeature": {
+      "@id": "Tiny__split___402_pend0_pff"
+    },
+    "subsettingFeature": {
+      "@id": "Tiny__split___402_pend0_pff"
+    },
+    "owningFeature": {
+      "@id": "Tiny__split___402_pend0_pff"
+    },
+    "specific": {
+      "@id": "Tiny__split___402_pend0_pff"
+    },
+    "isImplied": false,
+    "ownedRelatedElement": [],
+    "aliasIds": [],
+    "declaredName": null,
+    "declaredShortName": null,
+    "isImpliedIncluded": false,
+    "ownedRelationship": [],
+    "owningRelationship": null,
+    "source": [
+      {
+        "@id": "Tiny__split___402_pend0_pff"
+      }
+    ],
+    "owningRelatedElement": {
+      "@id": "Tiny__split___402_pend0_pff"
+    },
+    "redefinedFeature": {
+      "@id": "Tiny__split__make__w"
+    },
+    "subsettedFeature": {
+      "@id": "Tiny__split__make__w"
+    },
+    "general": {
+      "@id": "Tiny__split__make__w"
+    },
+    "target": [
+      {
+        "@id": "Tiny__split__make__w"
+      }
+    ],
+    "owner": {
+      "@id": "Tiny__split___402_pend0_pff"
+    },
+    "relatedElement": [
+      {
+        "@id": "Tiny__split___402_pend0_pff"
+      },
+      {
+        "@id": "Tiny__split__make__w"
+      }
+    ],
+    "isLibraryElement": false,
+    "owningType": {
+      "@id": "Tiny__split___402_pend0_pff"
+    },
+    "sysx:completedProperties": [
+      "isLibraryElement",
+      "owningType"
+    ]
+  },
+  {
+    "@type": "Redefinition",
+    "@id": "Tiny__split___402_pend1_pff_rd0",
+    "elementId": "Tiny__split___402_pend1_pff_rd0",
+    "redefiningFeature": {
+      "@id": "Tiny__split___402_pend1_pff"
+    },
+    "subsettingFeature": {
+      "@id": "Tiny__split___402_pend1_pff"
+    },
+    "owningFeature": {
+      "@id": "Tiny__split___402_pend1_pff"
+    },
+    "specific": {
+      "@id": "Tiny__split___402_pend1_pff"
+    },
+    "isImplied": false,
+    "ownedRelatedElement": [],
+    "aliasIds": [],
+    "declaredName": null,
+    "declaredShortName": null,
+    "isImpliedIncluded": false,
+    "ownedRelationship": [],
+    "owningRelationship": null,
+    "source": [
+      {
+        "@id": "Tiny__split___402_pend1_pff"
+      }
+    ],
+    "owningRelatedElement": {
+      "@id": "Tiny__split___402_pend1_pff"
+    },
+    "sysx:mappingValues": {
+      "redefinedFeature": [
+        "w"
+      ],
+      "subsettedFeature": [
+        "w"
+      ],
+      "general": [
+        "w"
+      ],
+      "target": [
+        "w"
+      ],
+      "relatedElement": [
+        {
+          "@id": "Tiny__split___402_pend1_pff"
+        },
+        "w"
+      ]
+    },
+    "owner": {
+      "@id": "Tiny__split___402_pend1_pff"
+    },
+    "isLibraryElement": false,
+    "owningType": {
+      "@id": "Tiny__split___402_pend1_pff"
+    },
+    "sysx:completedProperties": [
+      "isLibraryElement",
+      "owningType"
+    ],
+    "sysx:mappingPropertyOrder": [
+      "elementId",
+      "redefiningFeature",
+      "subsettingFeature",
+      "owningFeature",
+      "specific",
+      "source",
+      "owningRelatedElement",
+      "redefinedFeature",
+      "subsettedFeature",
+      "general",
+      "target",
+      "owner",
+      "relatedElement"
+    ]
+  },
+  {
+    "@type": "FeatureTyping",
+    "@id": "Tiny__brewing_ft0",
+    "elementId": "Tiny__brewing_ft0",
+    "typedFeature": {
+      "@id": "Tiny__brewing"
+    },
+    "owningFeature": {
+      "@id": "Tiny__brewing"
+    },
+    "specific": {
+      "@id": "Tiny__brewing"
+    },
+    "isImplied": false,
+    "ownedRelatedElement": [],
+    "aliasIds": [],
+    "declaredName": null,
+    "declaredShortName": null,
+    "isImpliedIncluded": false,
+    "ownedRelationship": [],
+    "owningRelationship": null,
+    "source": [
+      {
+        "@id": "Tiny__brewing"
+      }
+    ],
+    "owningRelatedElement": {
+      "@id": "Tiny__brewing"
+    },
+    "type": {
+      "@id": "e1e8729f-a571-520c-b3f8-1b8dcdf5014d"
+    },
+    "general": {
+      "@id": "e1e8729f-a571-520c-b3f8-1b8dcdf5014d"
+    },
+    "target": [
+      {
+        "@id": "e1e8729f-a571-520c-b3f8-1b8dcdf5014d"
+      }
+    ],
+    "owner": {
+      "@id": "Tiny__brewing"
+    },
+    "relatedElement": [
+      {
+        "@id": "Tiny__brewing"
+      },
+      {
+        "@id": "e1e8729f-a571-520c-b3f8-1b8dcdf5014d"
+      }
+    ],
+    "isLibraryElement": false,
+    "owningType": {
+      "@id": "Tiny__brewing"
+    },
+    "sysx:completedProperties": [
+      "isLibraryElement",
+      "owningType"
+    ]
+  },
+  {
+    "@type": "FeatureTyping",
+    "@id": "Tiny__splitting_ft0",
+    "elementId": "Tiny__splitting_ft0",
+    "typedFeature": {
+      "@id": "Tiny__splitting"
+    },
+    "owningFeature": {
+      "@id": "Tiny__splitting"
+    },
+    "specific": {
+      "@id": "Tiny__splitting"
+    },
+    "isImplied": false,
+    "ownedRelatedElement": [],
+    "aliasIds": [],
+    "declaredName": null,
+    "declaredShortName": null,
+    "isImpliedIncluded": false,
+    "ownedRelationship": [],
+    "owningRelationship": null,
+    "source": [
+      {
+        "@id": "Tiny__splitting"
+      }
+    ],
+    "owningRelatedElement": {
+      "@id": "Tiny__splitting"
+    },
+    "type": {
+      "@id": "e1e8729f-a571-520c-b3f8-1b8dcdf5014d"
+    },
+    "general": {
+      "@id": "e1e8729f-a571-520c-b3f8-1b8dcdf5014d"
+    },
+    "target": [
+      {
+        "@id": "e1e8729f-a571-520c-b3f8-1b8dcdf5014d"
+      }
+    ],
+    "owner": {
+      "@id": "Tiny__splitting"
+    },
+    "relatedElement": [
+      {
+        "@id": "Tiny__splitting"
+      },
+      {
+        "@id": "e1e8729f-a571-520c-b3f8-1b8dcdf5014d"
+      }
+    ],
+    "isLibraryElement": false,
+    "owningType": {
+      "@id": "Tiny__splitting"
+    },
+    "sysx:completedProperties": [
+      "isLibraryElement",
+      "owningType"
+    ]
+  },
+  {
+    "@type": "FeatureTyping",
     "@id": "Tiny__kitchen_ft0",
     "elementId": "Tiny__kitchen_ft0",
     "typedFeature": {
@@ -41405,5 +47375,19 @@
     "sysx:noteText": "// stands for a value generated from a config file",
     "sysx:noteTrailing": true,
     "sysx:noteOwnLine": false
+  },
+  {
+    "@type": "sysx:Note",
+    "@id": "Tiny__brew_pnote0",
+    "sysx:noteText": "// As the public SysML v2 examples write it: an action usage as the diagram's root, a",
+    "sysx:noteToken": 0,
+    "sysx:noteOwnLine": true
+  },
+  {
+    "@type": "sysx:Note",
+    "@id": "Tiny__brew_pnote1",
+    "sysx:noteText": "// succession flow, and a flow into a fork's own parameter (not drawable: reported).",
+    "sysx:noteToken": 0,
+    "sysx:noteOwnLine": true
   }
 ]

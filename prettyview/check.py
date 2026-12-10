@@ -16,7 +16,7 @@ from prettyview.routing import (
 
 def check(diagram: Diagram, preset: str | None) -> list[str]:
     """Overlapping boxes or labels, lines through boxes, text outside its box, size."""
-    problems = list(diagram.problems)
+    problems = list(diagram.problems) + [f"not drawn: {x}" for x in diagram.omitted]
     nodes = _all_nodes(diagram)
     for i, a in enumerate(nodes):
         for b in nodes[i + 1 :]:

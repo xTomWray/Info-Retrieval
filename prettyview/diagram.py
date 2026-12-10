@@ -92,6 +92,7 @@ class Diagram:
     height: float = 0.0
     problems: list[str] = field(default_factory=list)
     junctions: list[Point] = field(default_factory=list)
+    omitted: list[str] = field(default_factory=list)  # model elements the view could not draw
 
 
 def _all_nodes(diagram: Diagram) -> list[Node]:
