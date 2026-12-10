@@ -1,6 +1,75 @@
 id: e1_collision_census
-title: Census of near-identical clauses that differ by release, specification or scope
-status: planned
-hypothesis: A material share of clauses in 3GPP protocol specifications have a near-identical twin with a different address.
-decision_rule: If fewer than about 5 percent of clauses have a harmful collision, drop this direction.
-blocked_by: A census stage over the parsed clauses of the nas_specs source.
+title: Census of near-identical passages that differ by release, specification or scope
+status: registered
+hypothesis: >-
+  3GPP specifications contain many passages that are identical or near-identical in wording
+  but differ in address (release/version, specification, or clause scope), and a meaningful
+  share of those differ in a substantive detail, so retrieving the wrong copy gives a wrong
+  answer.
+decision_rule: >-
+  H = share of in-scope clauses with at least one HARMFUL near-identical (similarity >= 0.90)
+  partner at a different address, under the masked normalisation, over all axes. H < 5%: the
+  collision thesis is dropped as the paper's centre; 5-15%: weak; >= 15%: supports it.
+# Registered before the first run of the census stage. Thresholds are not changed after
+# seeing results; corrections are appended entries.
+design:
+  units: >-
+    (a) Clauses of nas_specs (9 documents: TS 24.501 x5 versions, TS 24.301 x4), each with its
+    own text (corpus.jsonl `text`: the clause body without its sub-clauses), tables in the lossy
+    rendering; the "[<table address>]" marker lines our parser inserts are removed. (b) Table
+    records of nas_specs, separately: the texts of all cells (header included) in row order.
+  exclusions: >-
+    Counted per reason: unnumbered clauses (foreword, contents, introduction, other slugs);
+    clauses of a change-history annex (title ending "Change history") and their tables; tables
+    before the first heading (cover); clauses whose title or whole text is Void / Spare /
+    Reserved; units with fewer than 20 tokens after normalisation.
+  tokens: >-
+    Matches of #?[A-Za-z0-9]+(?:[._\-'/][A-Za-z0-9]+)* in the text; punctuation and whitespace
+    are dropped. Comparison is on lower-cased tokens.
+  normalisations: >-
+    unmasked: lower-cased tokens. masked (primary): as unmasked, with every REFERENCE token
+    replaced by <ref>. Both are reported everywhere.
+  token_classes: >-
+    Each token is classed on its original form, first match wins: REFERENCE - inside [ ], or a
+    dotted number with two or more dots, or a version string (v)d.d.d, or a token containing a
+    digit right after clause(s) / subclause(s) / table(s) / figure(s) / annex / TS / TR /
+    release / rel / version; MODAL - shall, should, may, can, cannot, must, not; IDENTIFIER - a
+    timer name T followed by 3-4 digits, #<digits>, a token with an underscore, or a token whose
+    letters (at least two) are all capitals; NUMBER - any other token containing a digit; OTHER.
+  similarity: >-
+    sim = 2M / (|a| + |b|) over the two token sequences, M the tokens matched by Python's
+    difflib.SequenceMatcher (autojunk off): one minus the normalised insertion/deletion
+    distance when the matcher finds the longest common subsequence. Chosen because it is
+    order-sensitive, symmetric, deterministic and gives the token diff used for the classes.
+    Thresholds: exact (normalised token sequences equal), near-identical >= 0.90, highly
+    similar >= 0.80.
+  candidates: >-
+    All same-spec, same-clause-number pairs across versions are compared directly. Other pairs
+    come from MinHash LSH over sets of masked word bigrams (128 hash functions, 32 bands of 4,
+    fixed seed), then a multiset upper bound on sim, then sim. Candidate recall is checked
+    against brute force on a deterministic sample of 500 in-scope clauses (lowest sha256 of
+    address) against every in-scope clause, for pairs with masked sim >= 0.80.
+  axes: >-
+    RELEASE_aligned: same spec, same clause number, different version. RELEASE_moved: same
+    spec, different version, different clause number. SPEC: 24.301 vs 24.501 of the same
+    release (major version). SCOPE: same document, different clauses. Pairs of different
+    specs and different releases are not counted. RELEASE is aligned or moved. For tables the
+    "number" is the caption label (else the owning clause and position).
+  harmful_and_confusable: >-
+    For a pair with sim >= 0.90 that is not exact: the differing tokens (difflib opcodes
+    replace/delete/insert, both sides) by class. HARMFUL if at least one differing token is
+    NUMBER, MODAL or IDENTIFIER. Exact duplicates at different addresses are CONFUSABLE
+    (reported separately, never harmful).
+  secondary: >-
+    Confusable share; shares at >= 0.80; tables; sizes of groups (connected components of
+    sim >= 0.90 pairs); per-axis breakdown; diff-class mix of harmful pairs; by clause depth
+    and by section (top-level clause 1-3 scope/references/definitions, 4 general, 5 and 6
+    procedures, 7 error handling, 8 messages, 9 information elements, 10 timers and
+    parameters, letters annexes); sensitivity of H to min tokens 10/20/40 and threshold
+    0.85/0.90/0.95 (reported; the primary stays as registered).
+  outputs: >-
+    results/e1_collision_census/metrics.json, pairs_sample.jsonl (30 harmful pairs and 10
+    confusable pairs, spread over axes, lowest sha256 of pair id, each with up to 300
+    characters of context around the first difference per side), minimal_pairs.jsonl (every
+    harmful pair, masked, by address only).
+outcome: pending
