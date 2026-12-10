@@ -1,0 +1,553 @@
+{
+  "candidate_pairs": 203933,
+  "candidate_recall": {
+    "found": 4393,
+    "pairs": 4443,
+    "recall": 0.9887,
+    "sample": 500
+  },
+  "census": true,
+  "excluded": {
+    "clause": {
+      "change history": 9,
+      "short": 2814,
+      "unnumbered": 9,
+      "void": 160
+    },
+    "table": {
+      "change history": 13,
+      "cover": 17,
+      "short": 222
+    }
+  },
+  "masked": {
+    "clause": {
+      "H": {
+        "RELEASE": 0.3326,
+        "RELEASE_aligned": 0.2452,
+        "RELEASE_moved": 0.0953,
+        "SCOPE": 0.092,
+        "SPEC": 0.0488,
+        "overall": 0.3723
+      },
+      "H_by_depth": {
+        "1": {
+          "H": 0.2258,
+          "units": 31
+        },
+        "2": {
+          "H": 0.4756,
+          "units": 328
+        },
+        "3": {
+          "H": 0.3732,
+          "units": 887
+        },
+        "4": {
+          "H": 0.3648,
+          "units": 4460
+        },
+        "5": {
+          "H": 0.4252,
+          "units": 849
+        },
+        "6": {
+          "H": 0.2764,
+          "units": 322
+        },
+        "7": {
+          "H": 0.2727,
+          "units": 110
+        }
+      },
+      "H_by_section": {
+        "annexes": {
+          "H": 0.3992,
+          "units": 248
+        },
+        "error handling": {
+          "H": 0.5674,
+          "units": 141
+        },
+        "general": {
+          "H": 0.4707,
+          "units": 529
+        },
+        "information elements": {
+          "H": 0.3523,
+          "units": 965
+        },
+        "messages": {
+          "H": 0.3477,
+          "units": 2295
+        },
+        "procedures": {
+          "H": 0.3655,
+          "units": 2750
+        },
+        "scope": {
+          "H": 0.5833,
+          "units": 36
+        },
+        "timers and parameters": {
+          "H": 0.3913,
+          "units": 23
+        }
+      },
+      "confusable": {
+        "RELEASE": 0.7168,
+        "RELEASE_aligned": 0.715,
+        "RELEASE_moved": 0.1098,
+        "SCOPE": 0.1063,
+        "SPEC": 0.0199,
+        "overall": 0.7182
+      },
+      "diff_mix": {
+        "harmful_pairs": 9965,
+        "pairs_by_axis": {
+          "RELEASE_aligned": 1589,
+          "RELEASE_moved": 5675,
+          "SCOPE": 2215,
+          "SPEC": 486
+        },
+        "pairs_with_class": {
+          "IDENTIFIER": 7340,
+          "MODAL": 4449,
+          "NUMBER": 1001,
+          "OTHER": 9269,
+          "REFERENCE": 575
+        },
+        "tokens_by_class": {
+          "IDENTIFIER": 40774,
+          "MODAL": 7096,
+          "NUMBER": 11186,
+          "OTHER": 147853,
+          "REFERENCE": 2337
+        }
+      },
+      "group_sizes": {
+        "1": 474,
+        "10": 21,
+        "11": 2,
+        "12": 10,
+        "13": 9,
+        "136": 1,
+        "14": 4,
+        "15": 8,
+        "16": 4,
+        "17": 1,
+        "18": 2,
+        "2": 383,
+        "20": 3,
+        "21": 1,
+        "26": 1,
+        "27": 1,
+        "29": 1,
+        "3": 294,
+        "4": 581,
+        "5": 276,
+        "52": 1,
+        "58": 1,
+        "6": 23,
+        "60": 1,
+        "7": 9,
+        "8": 48,
+        "9": 23
+      },
+      "similar": {
+        "RELEASE": 0.9658,
+        "RELEASE_aligned": 0.9618,
+        "RELEASE_moved": 0.2674,
+        "SCOPE": 0.2576,
+        "SPEC": 0.1209,
+        "overall": 0.9705
+      },
+      "units": 6987
+    },
+    "table": {
+      "H": {
+        "RELEASE": 0.2835,
+        "RELEASE_aligned": 0.1741,
+        "RELEASE_moved": 0.1185,
+        "SCOPE": 0.1129,
+        "SPEC": 0.0521,
+        "overall": 0.3219
+      },
+      "H_by_depth": {
+        "2": {
+          "H": 0.4211,
+          "units": 76
+        },
+        "3": {
+          "H": 0.2943,
+          "units": 265
+        },
+        "4": {
+          "H": 0.3226,
+          "units": 2514
+        },
+        "5": {
+          "H": 0.0,
+          "units": 6
+        }
+      },
+      "H_by_section": {
+        "annexes": {
+          "H": 0.2364,
+          "units": 165
+        },
+        "general": {
+          "H": 0.4048,
+          "units": 84
+        },
+        "information elements": {
+          "H": 0.2614,
+          "units": 2054
+        },
+        "messages": {
+          "H": 0.5594,
+          "units": 522
+        },
+        "timers and parameters": {
+          "H": 0.5278,
+          "units": 36
+        }
+      },
+      "confusable": {
+        "RELEASE": 0.8675,
+        "RELEASE_aligned": 0.8637,
+        "RELEASE_moved": 0.015,
+        "SCOPE": 0.007,
+        "SPEC": 0.0164,
+        "overall": 0.8682
+      },
+      "diff_mix": {
+        "harmful_pairs": 1786,
+        "pairs_by_axis": {
+          "RELEASE_aligned": 476,
+          "RELEASE_moved": 920,
+          "SCOPE": 273,
+          "SPEC": 117
+        },
+        "pairs_with_class": {
+          "IDENTIFIER": 1535,
+          "MODAL": 120,
+          "NUMBER": 1131,
+          "OTHER": 1487,
+          "REFERENCE": 451
+        },
+        "tokens_by_class": {
+          "IDENTIFIER": 5929,
+          "MODAL": 358,
+          "NUMBER": 5630,
+          "OTHER": 17876,
+          "REFERENCE": 694
+        }
+      },
+      "group_sizes": {
+        "1": 93,
+        "10": 10,
+        "12": 5,
+        "14": 1,
+        "15": 3,
+        "17": 1,
+        "18": 2,
+        "2": 169,
+        "20": 1,
+        "26": 1,
+        "3": 131,
+        "32": 1,
+        "4": 208,
+        "40": 1,
+        "5": 153,
+        "6": 5,
+        "7": 4,
+        "8": 14,
+        "9": 9
+      },
+      "similar": {
+        "RELEASE": 0.9878,
+        "RELEASE_aligned": 0.9829,
+        "RELEASE_moved": 0.3401,
+        "SCOPE": 0.3258,
+        "SPEC": 0.143,
+        "overall": 0.9895
+      },
+      "units": 2861
+    }
+  },
+  "rule": {
+    "min_tokens": 20,
+    "near": 0.9,
+    "similar": 0.8
+  },
+  "sensitivity": {
+    "min_tokens": {
+      "10": 0.3528,
+      "20": 0.3723,
+      "40": 0.407
+    },
+    "threshold": {
+      "0.85": 0.4869,
+      "0.9": 0.3723,
+      "0.95": 0.2158
+    }
+  },
+  "unmasked": {
+    "clause": {
+      "H": {
+        "RELEASE": 0.3286,
+        "RELEASE_aligned": 0.2452,
+        "RELEASE_moved": 0.0903,
+        "SCOPE": 0.087,
+        "SPEC": 0.0419,
+        "overall": 0.365
+      },
+      "H_by_depth": {
+        "1": {
+          "H": 0.2258,
+          "units": 31
+        },
+        "2": {
+          "H": 0.4756,
+          "units": 328
+        },
+        "3": {
+          "H": 0.363,
+          "units": 887
+        },
+        "4": {
+          "H": 0.3576,
+          "units": 4460
+        },
+        "5": {
+          "H": 0.4252,
+          "units": 849
+        },
+        "6": {
+          "H": 0.2453,
+          "units": 322
+        },
+        "7": {
+          "H": 0.2727,
+          "units": 110
+        }
+      },
+      "H_by_section": {
+        "annexes": {
+          "H": 0.3992,
+          "units": 248
+        },
+        "error handling": {
+          "H": 0.5674,
+          "units": 141
+        },
+        "general": {
+          "H": 0.4707,
+          "units": 529
+        },
+        "information elements": {
+          "H": 0.3492,
+          "units": 965
+        },
+        "messages": {
+          "H": 0.3351,
+          "units": 2295
+        },
+        "procedures": {
+          "H": 0.3585,
+          "units": 2750
+        },
+        "scope": {
+          "H": 0.5833,
+          "units": 36
+        },
+        "timers and parameters": {
+          "H": 0.3913,
+          "units": 23
+        }
+      },
+      "confusable": {
+        "RELEASE": 0.7119,
+        "RELEASE_aligned": 0.7106,
+        "RELEASE_moved": 0.1088,
+        "SCOPE": 0.1063,
+        "SPEC": 0.0139,
+        "overall": 0.7133
+      },
+      "diff_mix": {
+        "harmful_pairs": 9863,
+        "pairs_by_axis": {
+          "RELEASE_aligned": 1589,
+          "RELEASE_moved": 5623,
+          "SCOPE": 2195,
+          "SPEC": 456
+        },
+        "pairs_with_class": {
+          "IDENTIFIER": 7254,
+          "MODAL": 4428,
+          "NUMBER": 974,
+          "OTHER": 9167,
+          "REFERENCE": 874
+        },
+        "tokens_by_class": {
+          "IDENTIFIER": 40122,
+          "MODAL": 7047,
+          "NUMBER": 11060,
+          "OTHER": 146705,
+          "REFERENCE": 4090
+        }
+      },
+      "group_sizes": {
+        "1": 474,
+        "10": 19,
+        "11": 3,
+        "12": 10,
+        "13": 8,
+        "136": 1,
+        "14": 3,
+        "15": 8,
+        "16": 4,
+        "17": 1,
+        "18": 2,
+        "2": 384,
+        "20": 3,
+        "21": 1,
+        "26": 1,
+        "27": 1,
+        "29": 1,
+        "3": 301,
+        "4": 583,
+        "5": 281,
+        "52": 1,
+        "58": 1,
+        "6": 21,
+        "60": 1,
+        "7": 8,
+        "8": 49,
+        "9": 22
+      },
+      "similar": {
+        "RELEASE": 0.9657,
+        "RELEASE_aligned": 0.9618,
+        "RELEASE_moved": 0.2578,
+        "SCOPE": 0.2492,
+        "SPEC": 0.1141,
+        "overall": 0.9699
+      },
+      "units": 6987
+    },
+    "table": {
+      "H": {
+        "RELEASE": 0.2835,
+        "RELEASE_aligned": 0.1741,
+        "RELEASE_moved": 0.1185,
+        "SCOPE": 0.1129,
+        "SPEC": 0.0521,
+        "overall": 0.3219
+      },
+      "H_by_depth": {
+        "2": {
+          "H": 0.4211,
+          "units": 76
+        },
+        "3": {
+          "H": 0.2943,
+          "units": 265
+        },
+        "4": {
+          "H": 0.3226,
+          "units": 2514
+        },
+        "5": {
+          "H": 0.0,
+          "units": 6
+        }
+      },
+      "H_by_section": {
+        "annexes": {
+          "H": 0.2364,
+          "units": 165
+        },
+        "general": {
+          "H": 0.4048,
+          "units": 84
+        },
+        "information elements": {
+          "H": 0.2614,
+          "units": 2054
+        },
+        "messages": {
+          "H": 0.5594,
+          "units": 522
+        },
+        "timers and parameters": {
+          "H": 0.5278,
+          "units": 36
+        }
+      },
+      "confusable": {
+        "RELEASE": 0.8665,
+        "RELEASE_aligned": 0.8626,
+        "RELEASE_moved": 0.015,
+        "SCOPE": 0.007,
+        "SPEC": 0.0147,
+        "overall": 0.8672
+      },
+      "diff_mix": {
+        "harmful_pairs": 1786,
+        "pairs_by_axis": {
+          "RELEASE_aligned": 476,
+          "RELEASE_moved": 920,
+          "SCOPE": 273,
+          "SPEC": 117
+        },
+        "pairs_with_class": {
+          "IDENTIFIER": 1535,
+          "MODAL": 120,
+          "NUMBER": 1131,
+          "OTHER": 1487,
+          "REFERENCE": 496
+        },
+        "tokens_by_class": {
+          "IDENTIFIER": 5929,
+          "MODAL": 358,
+          "NUMBER": 5630,
+          "OTHER": 17876,
+          "REFERENCE": 904
+        }
+      },
+      "group_sizes": {
+        "1": 94,
+        "10": 10,
+        "12": 5,
+        "14": 1,
+        "15": 3,
+        "17": 1,
+        "18": 2,
+        "2": 169,
+        "20": 1,
+        "26": 1,
+        "3": 132,
+        "32": 1,
+        "4": 207,
+        "40": 1,
+        "5": 153,
+        "6": 5,
+        "7": 4,
+        "8": 14,
+        "9": 9
+      },
+      "similar": {
+        "RELEASE": 0.9878,
+        "RELEASE_aligned": 0.9829,
+        "RELEASE_moved": 0.3401,
+        "SCOPE": 0.3258,
+        "SPEC": 0.1367,
+        "overall": 0.9895
+      },
+      "units": 2861
+    }
+  },
+  "verdict": "supports"
+}
