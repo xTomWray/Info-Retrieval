@@ -406,6 +406,11 @@
     "qualifiedName": "Parts::Part::start"
   },
   {
+    "@id": "ef950af5-3675-5545-ba74-05b2bbe2c180",
+    "@type": "ReferenceUsage",
+    "qualifiedName": "Flows::SuccessionFlow::self"
+  },
+  {
     "@id": "f22b1a27-60ea-5c53-9741-b40f5e5b2798",
     "@type": "ItemUsage",
     "qualifiedName": "Items::Item::shape"

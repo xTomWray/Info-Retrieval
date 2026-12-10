@@ -54,7 +54,7 @@ MARKED = {
 NOTATION = {  # edge kind -> legend text
     "connection": "connection",
     "composition": "composite part (role name)",
-    "typing": "defined by (a dot at the usage)",
+    "typing": "defined by",
     "specialization": "specializes",
     "flow": "item flow, labelled with the item type",
     "succession": "succession (then)",
@@ -232,8 +232,6 @@ def _legend_entries(
         if kind in used:
             cls = "ln dash" if kind == "succession" else "ln"
             extra = f' {MARKED[kind]}="url(#m-{kind})"' if kind in MARKED else ""
-            if kind == "typing":
-                extra += ' marker-start="url(#m-typing-dot)"'
             entries.append(
                 (
                     f'<g class="{kind}"><path class="{cls}" d="M{{x}},{{y2}} H{{x2}}"{extra}/></g>',
@@ -387,8 +385,6 @@ def _svg_edge(edge: Edge, k: int, model: Model, radius: float) -> str:
     }
     if edge.kind in MARKED:
         line[MARKED[edge.kind]] = f"url(#m-{edge.kind})"
-    if edge.kind == "typing":
-        line["marker-start"] = "url(#m-typing-dot)"
     parts = [_el("g", attrs)[:-2] + ">", _el("path", line)]
     if edge.label and edge.label_rect:
         r = edge.label_rect

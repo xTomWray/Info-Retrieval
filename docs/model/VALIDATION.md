@@ -112,3 +112,26 @@ is exported as an `AttributeUsage` with a `Redefinition` (its name and type are 
 `name` and `type`) and a `FeatureValue` whose value is a `FeatureReferenceExpression` to the
 attribute in `Config.sysml`; that attribute's own `FeatureValue` holds the literal. PrettyView
 follows such a reference to the literal it stands for.
+
+## PrettyView on public SysML v2 examples
+
+Checked against `Systems-Modeling/SysML-v2-Release` (commit 15e8a46, "Updated for 2026-10"),
+validated with OpenSysML v0.13.0 and exported as above. The examples declare no views, so a
+small view file was written for each (outside this repository).
+
+| Example | Views | Result |
+|---|---|---|
+| Camera (`Camera.sysml`, `PictureTaking.sysml`) | general, interconnection, action flow of `takePicture` | all pass `--check` |
+| Flashlight | interconnection of `context`, action flow of `illuminateRegion`, general | all pass |
+| Vehicle (`VehicleDefinitions`, `VehicleUsages`) | general of the definitions, interconnection of `vehicle_C1` | all pass |
+| Simple Tests (`ControlNodeTest`, `DecisionTest`) | action flow of each | `DecisionTest` passes; `ControlNodeTest` fails `--check` with "not drawn: flow A2.a to F.a" (and two more) |
+
+What the examples needed, now supported: an action usage as a view's root (`action takePicture
+{ ... }` in a package), `succession flow` (drawn as an item flow), connections declared by a
+nested part or by its definition, and general views wider than the page (layers wrap).
+
+Not supported, and reported by `--check` as "not drawn" rather than drawn wrongly: a flow or
+binding to a parameter of a fork, join, decision or merge node. Drawn but not yet in the
+standard's notation: ports appear as small boxes inside their part rather than as squares on
+its border. `SysML v2 Spec Annex A SimpleVehicleModel.sysml` and `Simple Tests/PartTest.sysml`
+do not pass OpenSysML's validation, so they were not drawn.

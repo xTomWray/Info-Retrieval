@@ -21,8 +21,24 @@ pytestmark = pytest.mark.skipif(
 FIXTURE = Path(__file__).parent.parent / "fixtures" / "prettyview"
 EXPORT = FIXTURE / "tiny.json"
 CONFIG = json.loads((FIXTURE / "tiny.config.json").read_text(encoding="utf-8"))
-VIEWS = ("kettleStructure", "kettleParts", "tea", "teaDetail", "kitchen")
-CROSSINGS = {"kettleStructure": 0, "kettleParts": 0, "tea": 1, "teaDetail": 2, "kitchen": 0}
+ALL_VIEWS = (
+    "kettleStructure",
+    "kettleParts",
+    "tea",
+    "teaDetail",
+    "brewing",
+    "splitting",
+    "kitchen",
+)
+VIEWS = ("kettleStructure", "kettleParts", "tea", "teaDetail", "brewing", "kitchen")
+CROSSINGS = {
+    "brewing": 0,
+    "kettleStructure": 0,
+    "kettleParts": 0,
+    "tea": 1,
+    "teaDetail": 2,
+    "kitchen": 0,
+}
 THEME_NAMES = ("modern", "mono", "modern-dark")
 PACKAGE = Path(pv.__file__).parent
 
@@ -60,6 +76,8 @@ def test_views_come_from_the_model(model: pv.Model) -> None:
         "kettleParts": "interconnection",
         "tea": "action",
         "teaDetail": "action",
+        "brewing": "action",
+        "splitting": "action",
         "kitchen": "interconnection",
     }
     exposed = [model.name(e) for e in model.exposed(model.view("kettleStructure"))]
@@ -118,11 +136,11 @@ def test_command_line(tmp_path: Path) -> None:
     assert (
         pv.main(["render", str(EXPORT), "--all", "--config", str(config), "-o", str(tmp_path)]) == 0
     )
-    assert sorted(p.name for p in tmp_path.iterdir()) == sorted(f"{v}.svg" for v in VIEWS)
+    assert sorted(p.name for p in tmp_path.iterdir()) == sorted(f"{v}.svg" for v in ALL_VIEWS)
     themes = ["render", str(EXPORT), "--all", "--config", str(config), "-o", str(tmp_path / "t")]
     assert pv.main([*themes, "--theme", "modern,mono"]) == 0
     assert sorted(p.name for p in (tmp_path / "t").iterdir()) == sorted(
-        [f"{v}.svg" for v in VIEWS] + [f"{v}.mono.svg" for v in VIEWS]
+        [f"{v}.svg" for v in ALL_VIEWS] + [f"{v}.mono.svg" for v in ALL_VIEWS]
     )
     assert pv.main(["render", str(EXPORT), "--view", "nope", "--check"]) == 2
 
@@ -260,9 +278,50 @@ def test_interconnection_with_several_roots_and_items(model: pv.Model) -> None:
     assert [r.lines[0] for r in diagram.roots] == ["tap : Tap", "kettle : Kettle"]
     tap = diagram.roots[0]
     assert [(c.keyword, c.lines[0]) for c in tap.children] == [("«item»", "water : Water")]
-    assert [e.label for e in diagram.edges] == ["supply"]
+    assert "supply" in [e.label for e in diagram.edges]
 
 
 def test_unsupported_expressions_are_refused(model: pv.Model) -> None:
     with pytest.raises(pv.PrettyViewError, match="not supported"):
         model.expression_text({"@id": "x", "@type": "InvocationExpression"})
+
+
+@pytest.mark.parametrize("view", VIEWS)
+def test_single_column_preset(model: pv.Model, view: str) -> None:
+    """With the 3.5 in preset the layout keeps to 252 pt, and every check passes."""
+    _, diagram = pv.render(model, view, {**CONFIG, "preset": "single"})
+    assert pv.check(diagram, "single") == []
+    assert diagram.width + 2 * 6 <= pv.PRESETS["single"]
+
+
+def test_preset_changes_the_layout(model: pv.Model) -> None:
+    _, wide = pv.render(model, "kitchen", {**CONFIG, "preset": "double"})
+    _, narrow = pv.render(model, "kitchen", {**CONFIG, "preset": "single"})
+    assert narrow.width < wide.width  # side by side in two columns, stacked in one
+
+
+def test_defined_by_uses_the_standard_symbol(model: pv.Model) -> None:
+    """SysML v2 graphical BNF `definition`: hollow triangle with two dots behind it."""
+    text, _ = pv.render(model, "kettleStructure", CONFIG)
+    marker = text[text.index('id="m-typing"') :]
+    marker = marker[: marker.index("</marker>")]
+    assert marker.count("<circle") == 2 and "M5,0 L15,4 L5,8 z" in marker
+    assert "typing-dot" not in text
+
+
+def test_action_usage_as_root_and_succession_flow(model: pv.Model) -> None:
+    """As the public SysML v2 examples write it: `action brew { ... }` in a package."""
+    _, diagram = pv.render(model, "brewing", CONFIG)
+    assert diagram.roots[0].keyword == "«action»"
+    assert [(e.kind, e.label) for e in diagram.edges] == [("flow", "Water")]
+
+
+def test_what_cannot_be_drawn_is_reported_not_dropped(model: pv.Model) -> None:
+    _, diagram = pv.render(model, "splitting", CONFIG)
+    assert diagram.omitted == ["flow make.w to f.w; (an end is not a drawn pin)"]
+    assert "not drawn: flow make.w to f.w; (an end is not a drawn pin)" in pv.check(diagram, None)
+
+
+def test_nested_connections_are_drawn(model: pv.Model) -> None:
+    _, diagram = pv.render(model, "kitchen", CONFIG)
+    assert sorted(e.label for e in diagram.edges) == ["pipe", "supply"]

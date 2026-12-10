@@ -25,6 +25,7 @@ class Pin:
     x: float = 0.0
     y: float = 0.0
     frame: bool = False
+    fixed_side: str = ""  # a frame parameter's side, chosen by the layout search
 
     def rect(self) -> Rect:
         return (self.x - PIN / 2, self.y - PIN / 2, self.x + PIN / 2, self.y + PIN / 2)
@@ -91,6 +92,7 @@ class Diagram:
     height: float = 0.0
     problems: list[str] = field(default_factory=list)
     junctions: list[Point] = field(default_factory=list)
+    omitted: list[str] = field(default_factory=list)  # model elements the view could not draw
 
 
 def _all_nodes(diagram: Diagram) -> list[Node]:

@@ -23,6 +23,7 @@ ALONG = 1000.0  # cost of running along another edge or a container border: wors
 OTHER_SIDE = 40.0  # cost of leaving by a side that does not face the other end
 SPACING = 10.0  # between parallel lines on one side of a box
 LABEL_GAP = 1.5  # between a label and its line
+GREED = 1.6  # weight of the A* heuristic
 
 Segment = tuple[Point, Point]
 Band = tuple[float, float, float, float]  # a line: its band across (lo, hi) and its extent along
@@ -62,14 +63,14 @@ def _groups(edges: list[Edge]) -> list[int]:
     return [find(k) for k in range(len(edges))]
 
 
-def route(diagram: Diagram) -> None:
+def route(diagram: Diagram, thorough: bool = True) -> None:
     """Route the edges in a few orders (shortest first, longest first, as declared) and keep
     the result that crosses least, then bends least, then is shortest."""
     best: tuple[tuple[int, int, float], list[list[Point]], list[Point], list[str]] | None = None
     problems = list(diagram.problems)
     for order_by in ("short", "long", "model"):
         diagram.problems = list(problems)
-        _route(diagram, order_by)
+        _route(diagram, order_by, passes=2 if thorough else 1)
         group = _groups(diagram.edges)
         shapes = [_shape(e.points) for e in diagram.edges]
         score = (
@@ -79,13 +80,15 @@ def route(diagram: Diagram) -> None:
         )
         if best is None or score < best[0]:
             best = (score, [e.points for e in diagram.edges], diagram.junctions, diagram.problems)
+        if score[0] == 0 or not thorough:  # nothing crosses: the other orders cannot do better
+            break
     assert best is not None
     for edge, points in zip(diagram.edges, best[1], strict=True):
         edge.points = points
     diagram.junctions, diagram.problems = best[2], best[3]
 
 
-def _route(diagram: Diagram, order_by: str) -> None:
+def _route(diagram: Diagram, order_by: str, passes: int = 2) -> None:
     """Route every edge in the given order; then reroute each edge that crosses another (with
     the edges branching off it), all others in place, and keep the new routes when they cross
     less (rip-up and reroute)."""
@@ -143,7 +146,7 @@ def _route(diagram: Diagram, order_by: str) -> None:
         if joined is not None:
             return joined
         best: tuple[float, list[Point]] | None = None
-        for index, ((sp, sd), (tp, td)) in enumerate(ports[k]):
+        for index, ((sp, sd), (tp, td)) in enumerate(ports[k]):  # each pair of sides apart
             path = _astar(sp, sd, tp, td, blocks, done, frame_rect, group[k])
             if path and (best is None or path[0] + OTHER_SIDE * (index > 0) < best[0]):
                 best = (path[0] + OTHER_SIDE * (index > 0), path[1])
@@ -188,7 +191,7 @@ def _route(diagram: Diagram, order_by: str) -> None:
                     break
         return out
 
-    for _ in range(2):
+    for _ in range(passes):
         for k in order:
             if not _crossings_of(k, edges, group):
                 continue
@@ -526,13 +529,20 @@ def _astar(
     bounds: Rect,
     group: int,
     trunk: list[Point] | None = None,
+    options: list[tuple[tuple[Point, Point], tuple[Point, Point], float]] | None = None,
 ) -> tuple[float, list[Point]] | None:
     """Cheapest orthogonal path from a port to a port, or (with trunk) from a port to any
-    point of an existing line of the same group; returns its cost and its points."""
+    point of an existing line of the same group; returns its cost and its points. With
+    options, one search covers several (start port, end port, extra cost) choices."""
+    options = options or [((sp, sd), (tp, td), 0.0)]
     s1 = (sp[0] + sd[0] * STUB, sp[1] + sd[1] * STUB)
     t1 = (tp[0] + td[0] * STUB, tp[1] + td[1] * STUB)
-    xs = {s1[0], t1[0], bounds[0], bounds[2]}
-    ys = {s1[1], t1[1], bounds[1], bounds[3]}
+    stubs = [
+        ((a[0] + ad[0] * STUB, a[1] + ad[1] * STUB), (b[0] + bd[0] * STUB, b[1] + bd[1] * STUB))
+        for (a, ad), (b, bd), _ in options
+    ]
+    xs = {bounds[0], bounds[2], *(p[0] for pair in stubs for p in pair)}
+    ys = {bounds[1], bounds[3], *(p[1] for pair in stubs for p in pair)}
     for p in trunk or []:
         xs.add(p[0])
         ys.add(p[1])
@@ -605,11 +615,15 @@ def _astar(
         memo[key] = cost
         return cost
 
-    if s1[0] not in xi or s1[1] not in yi:
+    usable = [
+        (o, st)
+        for o, st in zip(options, stubs, strict=True)
+        if st[0][0] in xi and st[0][1] in yi and (trunk or (st[1][0] in xi and st[1][1] in yi))
+    ]
+    if not usable:
         return None
-    if not trunk and (t1[0] not in xi or t1[1] not in yi):
-        return None
-    start = (xi[s1[0]], yi[s1[1]], sd)
+    start = (xi[s1[0]], yi[s1[1]], sd) if s1[0] in xi and s1[1] in yi else None
+    arrive: dict[tuple[int, int], tuple[Point, Point]] = {}  # goal cell -> its end port
     goals: dict[tuple[int, int], Point] = {}
     if trunk:
         ends = (trunk[0], trunk[-1])
@@ -627,7 +641,10 @@ def _astar(
                     goals.setdefault((xi[c[0]], yi[c[1]]), c)
         t1 = trunk[0]
     else:
-        goals[(xi[t1[0]], yi[t1[1]])] = t1
+        for (_, (tq, tqd), _), (_, t_stub) in usable:
+            cell = (xi[t_stub[0]], yi[t_stub[1]])
+            goals.setdefault(cell, t_stub)
+            arrive.setdefault(cell, (tq, tqd))
     gbox = (
         (
             min(p[0] for p in goals.values()),
@@ -641,10 +658,18 @@ def _astar(
     State = tuple[int, int, Point]
     heap: list[tuple[float, float, int, State]] = []
     counter = 0
-    heapq.heappush(heap, (0.0, 0.0, counter, start))
     best: dict[State, float] = {}
-    parent: dict[State, State | None] = {start: None}
-    pushed: dict[State, float] = {start: 0.0}
+    parent: dict[State, State | None] = {}
+    origin: dict[State, Point] = {}
+    for ((sq, sqd), _, extra_cost), (s_stub, _) in usable:
+        first = (xi[s_stub[0]], yi[s_stub[1]], sqd)
+        if first in parent:
+            continue
+        parent[first], origin[first] = None, sq
+        counter += 1
+        heapq.heappush(heap, (extra_cost, extra_cost, counter, first))
+    del start
+    pushed: dict[State, float] = {}
     passable: dict[tuple[int, int, int, int], bool] = {}
 
     def walk(state: State) -> list[Point]:
@@ -653,7 +678,10 @@ def _astar(
         while cur is not None:
             cells.append((gx[cur[0]], gy[cur[1]]))
             cur = parent[cur]
-        return [sp, *cells[::-1]]
+        root = state
+        while parent[root] is not None:
+            root = parent[root]  # type: ignore[assignment]
+        return [origin[root], *cells[::-1]]
 
     while heap:
         _, cost, _, state = heapq.heappop(heap)
@@ -661,6 +689,7 @@ def _astar(
         if (i, j) in goals and trunk:
             return cost, walk(state)
         if (i, j) in goals:
+            tp, td = arrive[(i, j)]
             final = (-td[0], -td[1])
             extra = (
                 0.0 if d == final else BEND if d[0] * final[0] + d[1] * final[1] == 0 else 3 * BEND
@@ -685,8 +714,9 @@ def _astar(
             if best.get(nxt, math.inf) <= nc or pushed.get(nxt, math.inf) <= nc:
                 continue
             pushed[nxt] = nc
-            h = max(gbox[0] - gx[ni], 0.0, gx[ni] - gbox[2]) + max(
-                gbox[1] - gy[nj], 0.0, gy[nj] - gbox[3]
+            h = GREED * (  # weighted: a little longer at worst, many fewer states searched
+                max(gbox[0] - gx[ni], 0.0, gx[ni] - gbox[2])
+                + max(gbox[1] - gy[nj], 0.0, gy[nj] - gbox[3])
             )
             counter += 1
             heapq.heappush(heap, (nc + h, nc, counter, nxt))
@@ -807,8 +837,13 @@ def place_labels(diagram: Diagram) -> None:
     horizontal one, beside a vertical one), touching no box, label or line."""
     nodes = _all_nodes(diagram)
     taken: list[Rect] = []
+    near: list[tuple[Node, Rect]] = []
     for n in nodes:
         taken.append(_header_rect(n) if n.children else n.rect())
+        if (
+            n.shape
+        ):  # labels keep clear of other edges' control nodes: a type never reads as a guard
+            near.append((n, _grow(n.rect(), 8)))
         for pin in n.pins:
             taken.append(_grow(pin.rect(), 1))
             taken.append(_pin_label_rect(pin))
@@ -830,7 +865,9 @@ def place_labels(diagram: Diagram) -> None:
         chosen = None
         first: Rect | None = None
         for text in layouts:
-            found, fallback = _label_place(edge, text, taken, lines)
+            mine = (_anchor(edge.source), _anchor(edge.target))
+            others = taken + [r for n, r in near if n not in mine]
+            found, fallback = _label_place(edge, text, others, lines)
             first = first or fallback
             if found is not None:
                 chosen, edge.label_lines = found, text

@@ -19,7 +19,16 @@ from prettyview.common import (
     text_width,
 )
 from prettyview.diagram import Diagram, Edge, Node, Pin, Row, _all_nodes
-from prettyview.layout import _layout_action, _layout_container, _measure, _offset, _place_layers
+from prettyview.layout import (
+    _layout_action,
+    _layout_container,
+    _measure,
+    _move,
+    _offset,
+    _order,
+    _place_layers,
+    _ranks,
+)
 from prettyview.model import COMPARTMENTS, Model
 from prettyview.routing import place_labels, route
 from prettyview.style import Style, style_of
@@ -189,6 +198,9 @@ def _general(
     width, height = _place_layers(
         nodes, pairs, horizontal=False, gap_main=GAP_X, gap_cross=GAP_Y * 1.5
     )
+    room = float(config.get("max_width", PRESETS[config.get("preset") or "double"])) - 2 * MARGIN
+    if width > room:  # a layer too wide for the page is wrapped into rows
+        width, height = _wrap_layers(nodes, pairs, room, GAP_X, GAP_Y * 1.5)
     return Diagram(view, "general", "", nodes, edges, width=width, height=height)
 
 
@@ -219,8 +231,11 @@ def _interconnection(
         )
     ] or roots[:1]
     if roots:
-        frame, edges = _frame_of_parts(model, roots[0], config)
-        return Diagram(view, "interconnection", "", [frame], edges, width=frame.w, height=frame.h)
+        omitted_here: list[str] = []
+        frame, edges = _frame_of_parts(model, roots[0], config, omitted_here)
+        drawn = Diagram(view, "interconnection", "", [frame], edges, width=frame.w, height=frame.h)
+        drawn.omitted = omitted_here
+        return drawn
     usages = [
         e for e in exposed if e["@type"] == "PartUsage" and e.get("owner", {}).get("@id") not in ids
     ]
@@ -234,8 +249,13 @@ def _interconnection(
         owner = model.get(u.get("owner"))
         if owner is not None and owner not in owners:
             owners.append(owner)
-    edges = _grow_parts(model, holder, usages, owners, config)
-    _layout_container(holder, edges, float(config.get("max_width", PRESETS["double"])) - 2 * MARGIN)
+    omitted: list[str] = []
+    edges = _grow_parts(model, holder, usages, owners, config, omitted)
+    _layout_container(
+        holder,
+        edges,
+        float(config.get("max_width", PRESETS[config.get("preset") or "double"])) - 2 * MARGIN,
+    )
     tops = list(holder.children)
     x0 = min(n.x for n in tops)
     y0 = min(n.y for n in tops)
@@ -244,7 +264,9 @@ def _interconnection(
         _offset(n, -x0, -y0)
     width = max(n.x + n.w for n in tops)
     height = max(n.y + n.h for n in tops)
-    return Diagram(view, "interconnection", "", tops, edges, width=width, height=height)
+    diagram = Diagram(view, "interconnection", "", tops, edges, width=width, height=height)
+    diagram.omitted = omitted
+    return diagram
 
 
 def _parts(model: Model, e: Element, items: bool = False) -> list[Element]:
@@ -252,13 +274,18 @@ def _parts(model: Model, e: Element, items: bool = False) -> list[Element]:
     return [m for m in model.members(e) if m["@type"] in kinds]
 
 
-def _frame_of_parts(model: Model, root: Element, config: dict[str, Any]) -> tuple[Node, list[Edge]]:
+def _frame_of_parts(
+    model: Model, root: Element, config: dict[str, Any], omitted: list[str] | None = None
+) -> tuple[Node, list[Edge]]:
     frame = _node(model, root, config)
     frame.frame = True
-    edges = _grow_parts(
-        model, frame, _parts(model, root, bool(config.get("show_items"))), [root], config
+    parts = _parts(model, root, bool(config.get("show_items")))
+    edges = _grow_parts(model, frame, parts, [root], config, omitted)
+    _layout_container(
+        frame,
+        edges,
+        float(config.get("max_width", PRESETS[config.get("preset") or "double"])) - 2 * MARGIN,
     )
-    _layout_container(frame, edges, float(config.get("max_width", PRESETS["double"])) - 2 * MARGIN)
     return frame, edges
 
 
@@ -268,6 +295,7 @@ def _grow_parts(
     tops: list[Element],
     owners: list[Element],
     config: dict[str, Any],
+    omitted: list[str] | None = None,
 ) -> list[Edge]:
     """The parts (and, with show_items, the items) below each of tops, nested as their
     definitions nest them; and the connections the owners declare between drawn parts."""
@@ -295,8 +323,21 @@ def _grow_parts(
 
     grow(holder, tops, (), 0)
     edges: list[Edge] = []
-    for owner in owners:
+    scopes = list(owners)
+    definitions: list[Element] = []
+    for node in usage_nodes.values():  # connections a drawn part (or its definition) declares
+        scopes.append(node.element)
+        definitions += [t for t in (model.get(x) for x in model.types(node.element)) if t]
+    scopes += definitions
+    drawn = {n.element["@id"] for n in usage_nodes.values()}
+    if holder.frame:  # the owner is drawn as the frame (not in a view of several roots)
+        drawn |= {o["@id"] for o in owners}
+    seen: set[str] = set()
+    for owner in scopes:
         for c in model.members(owner):
+            if c["@id"] in seen:
+                continue
+            seen.add(c["@id"])
             if c["@type"] in (
                 "ConnectionUsage",
                 "InterfaceUsage",
@@ -307,6 +348,12 @@ def _grow_parts(
                 nodes = [_resolve(usage_nodes, model, e) for e in ends if e is not None]
                 if len(nodes) == 2 and nodes[0] and nodes[1]:
                     edges.append(Edge("connection", nodes[0], nodes[1], model.name(c), c))
+                elif (
+                    omitted is not None and owner["@id"] in drawn
+                ):  # owned by a drawn part, so in the view, but an end cannot be drawn; a
+                    # connection merely leading out of the view is left out by the view
+                    text = " ".join(str(c.get("sysx:sourceText", "")).split()) or model.name(c)
+                    omitted.append(f"{text[:80]} (an end is not drawn)")
     return edges
 
 
@@ -333,17 +380,29 @@ def _action(model: Model, view: Element, exposed: list[Element], config: dict[st
     nodes (start, done, decide, merge, fork, join) and, where the view exposes them, the actions
     nested in an action, drawn inside it. Flows, bindings, successions and guarded successions
     (transitions) are drawn at every level."""
+    ids = {e["@id"] for e in exposed}
     defs = [e for e in exposed if e["@type"] == "ActionDefinition"]
+    # or an action usage drawn as the frame, as `action takePicture { ... }` in a package
+    defs += [
+        e for e in exposed if e["@type"] in ACTIONS and e.get("owner", {}).get("@id") not in ids
+    ]
     if not defs:
         raise PrettyViewError(
-            f"view {model.name(view)}: an action flow view must expose an action def"
+            f"view {model.name(view)}: an action flow view must expose an action def or a "
+            "top-level action"
         )
     root = defs[0]
     shown = {e["@id"] for e in exposed}
     frame = _node(model, root, config)
     frame.frame = True
     pins: dict[tuple[str, str], Pin] = {}
-    for p in _params(model, root):
+    params = _params(model, root)
+    names = {model.name(p) for p in params}
+    for t in model.types(root):  # a usage also has the parameters of its definition
+        typed = model.get(t)
+        if typed is not None:
+            params += [p for p in _params(model, typed) if model.name(p) not in names]
+    for p in params:
         side = "left" if p.get("direction") == "in" else "right"
         pin = Pin(frame, model.name(p), str(p.get("direction")), _param_label(model, p), side)
         pin.frame = True
@@ -351,6 +410,7 @@ def _action(model: Model, view: Element, exposed: list[Element], config: dict[st
         pins[(root["@id"], pin.name)] = pin
     nodes: dict[str, Node] = {}
     edges: list[Edge] = []
+    omitted: list[str] = []
 
     def fill(container: Node, owner: Element) -> None:
         for m in model.members(owner):
@@ -382,13 +442,18 @@ def _action(model: Model, view: Element, exposed: list[Element], config: dict[st
             elif m["@type"] in CONTROL:
                 nodes[m["@id"]] = _control(container, m, CONTROL[m["@type"]])
         for m in model.members(owner):
-            _connect(model, m, owner, container, nodes, pins, edges)
+            _connect(model, m, owner, container, nodes, pins, edges, omitted)
 
     fill(frame, root)
     _layout_action(
-        frame, edges, max_width=float(config.get("max_width", PRESETS["double"])) - 2 * MARGIN
+        frame,
+        edges,
+        max_width=float(config.get("max_width", PRESETS[config.get("preset") or "double"]))
+        - 2 * MARGIN,
     )
-    return Diagram(view, "action", "", [frame], edges, width=frame.w, height=frame.h)
+    diagram = Diagram(view, "action", "", [frame], edges, width=frame.w, height=frame.h)
+    diagram.omitted = omitted
+    return diagram
 
 
 def _control(container: Node, element: Element, shape: str) -> Node:
@@ -407,8 +472,11 @@ def _connect(
     nodes: dict[str, Node],
     pins: dict[tuple[str, str], Pin],
     edges: list[Edge],
+    omitted: list[str],
 ) -> None:
-    """The edge an owned flow, binding, succession or transition draws, if its ends are drawn."""
+    """The edge an owned flow, binding, succession or transition draws; one whose ends are
+    not drawn (e.g. a flow into a fork's own parameter) is listed as omitted, not dropped."""
+    text = " ".join(str(m.get("sysx:sourceText", "")).split()) or m["@type"]
     ends = [model.get(x) for x in m.get("connectorEnd", [])]
 
     def step(ref: Any) -> Node | None:
@@ -429,18 +497,22 @@ def _connect(
                 return nodes[own]
         return None
 
-    if m["@type"] == "FlowUsage":
+    if m["@type"] in ("FlowUsage", "SuccessionFlowUsage"):
         fa, fb = (_flow_end(model, e, pins) for e in ends)
         source = model.get(m.get("sourceOutputFeature"))
         item = model.type_label(source) if source else ""
         if fa and fb:
             edges.append(Edge("flow", fa, fb, item, m))
+        else:
+            omitted.append(f"{text} (an end is not a drawn pin)")
     elif m["@type"] == "BindingConnectorAsUsage":
         ba, bb = (_bind_end(model, e, pins, owner) for e in ends)
         if ba and bb:
             if (ba.frame and ba.direction == "out") or (not ba.frame and ba.direction == "in"):
                 ba, bb = bb, ba
             edges.append(Edge("binding", ba, bb, "", m))
+        else:
+            omitted.append(f"{text} (an end is not a drawn pin)")
     elif m["@type"] == "SuccessionAsUsage":
         a, b = step(m.get("sourceFeature")), step(m.get("targetFeature"))
         if a and b:
@@ -499,7 +571,7 @@ def _order_by_routes(diagram: Diagram) -> None:
     def score() -> tuple[int, int, float]:
         _layout_action(frame, diagram.edges, keep_order=True)
         diagram.problems = []
-        route(diagram)
+        route(diagram, thorough=False)  # one routing order per trial; build() routes fully
         bends = sum(max(0, len(e.points) - 2) for e in diagram.edges)
         length = sum(
             abs(p[0] - q[0]) + abs(p[1] - q[1])
@@ -545,3 +617,33 @@ def _drawn_on_rows(config: dict[str, Any], index: int) -> bool:
     """A compartment row shows a mapping's dash, fill, pill or keyword, never its family."""
     look = config.get("mappings", [])[index].get("style", {})
     return any(look.get(k) for k in ("dash", "fill", "pill", "keyword"))
+
+
+def _wrap_layers(
+    nodes: list[Node], pairs: list[tuple[int, int]], room: float, gap_main: float, gap_cross: float
+) -> tuple[float, float]:
+    """Layers top to bottom as _place_layers places them, but a layer wider than room is
+    broken into rows, each centred."""
+    order = _order(_ranks(nodes, pairs), pairs)
+    rows: list[list[Node]] = []
+    for layer in order:
+        row: list[Node] = []
+        used = 0.0
+        for i in layer:
+            n = nodes[i]
+            if row and used + gap_cross + n.w > room:
+                rows.append(row)
+                row, used = [], 0.0
+            used += (gap_cross if row else 0.0) + n.w
+            row.append(n)
+        rows.append(row)
+    widths = [sum(n.w for n in r) + gap_cross * (len(r) - 1) for r in rows]
+    span = max(widths)
+    y = 0.0
+    for r, w in zip(rows, widths, strict=True):
+        x = (span - w) / 2
+        for n in r:
+            _move(n, x, y)
+            x += n.w + gap_cross
+        y += max(n.h for n in r) + gap_main
+    return span, y - gap_main

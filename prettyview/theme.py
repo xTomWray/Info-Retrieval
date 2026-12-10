@@ -339,13 +339,14 @@ def markers(theme: Theme) -> str:
             'markerWidth="8" markerHeight="6"',
             f'<path d="M0,0 L8,3 L0,6" fill="none" stroke="{e["succession"]}" stroke-width="{w}"/>',
         )
-        + marker(
+        + marker(  # SysML v2 `definition` (defined by): hollow triangle, two dots behind it
             "m-typing",
-            "0 0 10 8",
-            'refX="10" refY="4"',
-            'markerWidth="10" markerHeight="8"',
-            f'<path d="M0,0 L10,4 L0,8 z" fill="{surface}" stroke="{e["typing"]}" '
-            f'stroke-width="{w}"/>',
+            "0 0 15 8",
+            'refX="15" refY="4"',
+            'markerWidth="15" markerHeight="8"',
+            f'<path d="M5,0 L15,4 L5,8 z" fill="{surface}" stroke="{e["typing"]}" '
+            f'stroke-width="{w}"/><circle cx="2" cy="2" r="1.1" fill="{e["typing"]}"/>'
+            f'<circle cx="2" cy="6" r="1.1" fill="{e["typing"]}"/>',
         )
         + marker(
             "m-specialization",
@@ -354,13 +355,6 @@ def markers(theme: Theme) -> str:
             'markerWidth="10" markerHeight="8"',
             f'<path d="M0,0 L10,4 L0,8 z" fill="{surface}" stroke="{e["specialization"]}" '
             f'stroke-width="{w}"/>',
-        )
-        + marker(
-            "m-typing-dot",
-            "0 0 6 6",
-            'refX="3" refY="3"',
-            'markerWidth="6" markerHeight="6"',
-            f'<circle cx="3" cy="3" r="1.8" fill="{e["typing"]}"/>',
         )
         + marker(
             "m-composition",
