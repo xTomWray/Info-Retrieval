@@ -611,6 +611,15 @@ def _layout_action(
     placed as one box. Then each side's pins are ordered by where their other ends are, later
     actions moved so their incoming flows run straight, and the frame's parameters placed level
     with what they bind to."""
+    # sides as for left to right; a top-down layout below moves them again (a re-layout must
+    # not inherit the sides of an earlier attempt)
+    if not nested:
+        for p in frame.pins:
+            p.side = p.fixed_side or ("left" if p.direction == "in" else "right")
+    for c in frame.children:
+        if not c.shape:
+            for p in c.pins:
+                p.side = "left" if p.direction == "in" else "right"
     for c in frame.children:
         if c.children:
             _layout_action(c, edges, keep_order, max_width * 0.92, nested=True)
