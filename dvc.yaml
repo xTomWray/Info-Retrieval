@@ -88,6 +88,8 @@ stages:
           cache: false
       - results/e1_collision_census/minimal_pairs.jsonl:
           cache: false
+      - results/e1_collision_census/review_sample.csv:
+          cache: false
 
   manifest:
     foreach: ${runs}

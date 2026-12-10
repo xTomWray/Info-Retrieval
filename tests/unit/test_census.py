@@ -123,6 +123,8 @@ def test_axes_classes_and_census_end_to_end(
         "recall_sample": 500,
         "sensitivity": {"min_tokens": [10, 20, 40], "threshold": [0.85, 0.9, 0.95]},
         "sample": {"harmful": 30, "confusable": 10},
+        "release_corpora": [["24.501@15.7.0", "24.301@15.8.0"]],
+        "review": 100,
     }
     monkeypatch.chdir(tmp_path)
     (tmp_path / "params.yaml").write_text(json.dumps({"census": config, "runs": {}}))
@@ -149,3 +151,55 @@ def test_axes_classes_and_census_end_to_end(
     assert {p["type"] for p in sample} == {"harmful", "confusable"}
     assert all(len(p["context_a"]) <= 300 for p in sample)
     assert metrics["sensitivity"]["threshold"]["0.95"] <= h["overall"]
+    robust = metrics["robustness"]["masked"]["clause"]
+    assert robust["survival_of_registered_pairs"]["registered"] == len(
+        [p for p in minimal if p["kind"] == "clause"]
+    )
+    assert robust["H"]["substitution"]["RELEASE_aligned"] == round(3 / 7, 4)  # 15 -> 30 seconds
+    assert robust["H"]["strict"]["SPEC"] == 0.0  # REGISTRATION -> ATTACH is not a strict identifier
+    assert robust["H_single_release"]["24.501@15.7.0 + 24.301@15.8.0"]["units"] == 3
+    assert robust["moved_pairs"]["renumbered"] + robust["moved_pairs"]["sibling"] >= 1
+    assert metrics["robustness_reading"] == "robustly supported"
+    assert sum(p["minimal"] for p in minimal) >= 1
+    import csv
+
+    with (out / "review_sample.csv").open() as handle:
+        sheet = list(csv.DictReader(handle))
+    assert sheet and all(row["substantive (y/n)"] == "" and row["note"] == "" for row in sheet)
+    assert all(len(row["context_a"]) <= 200 for row in sheet)
+
+
+def test_stricter_classifiers_and_templates() -> None:
+    def unit(text: str, number: str, version: str = "15.7.0") -> dict[str, object]:
+        return {
+            "tokens": census.tokenize(text),
+            "kind": "clause",
+            "spec": "24.501",
+            "version": version,
+            "number": number,
+        }
+
+    base = "the UE shall send the message to the network when timer T3510 expires after 15 seconds"
+    value = census.compare(unit(base, "1"), unit(base.replace("15", "30"), "1", "16.15.0"), True)
+    assert value["substitution"] and value["strict"] and value["numeric_modal"]
+    negated = census.compare(
+        unit(base, "1"), unit(base.replace("shall", "shall not"), "1", "16.15.0"), True
+    )
+    assert negated["substitution"]
+    caps = census.compare(unit(base, "1"), unit(base.replace("UE", "MS"), "1", "16.15.0"), True)
+    assert census.harmful(caps) and not caps["strict"] and not caps["substitution"]
+    spaced = census.compare(
+        unit("the containerIE is sent", "1"), unit("the container IE is sent", "2"), True
+    )
+    assert spaced["editorial"] and census.harmful(spaced)
+    turned = census.compare(
+        unit("direction UE to network for the message", "1"),
+        unit("direction network to UE for the message", "2"),
+        True,
+    )
+    assert turned["reorder"] and not turned["editorial"]
+    found = [unit(base.replace("15", str(n)), f"8.{n}") for n in range(10)] + [unit(base, "9.1")]
+    rows = census.scored(found, {(i, j) for i in range(11) for j in range(i + 1, 11)}, True, 0.8)
+    robust = census.robustness(found, rows, "clause", 5, 0.9, [])
+    assert robust["template_groups"] == 1 and robust["template_units_removed"] == 11
+    assert robust["H"]["registered_no_templates"]["overall"] == 0.0

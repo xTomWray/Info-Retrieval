@@ -4,6 +4,7 @@ Commands print a few lines at most; full records go to files under results/.
 """
 
 import argparse
+import csv
 import hashlib
 import io
 import json
@@ -633,6 +634,24 @@ def cmd_census(run_id: str) -> None:
             for t in config["sensitivity"]["threshold"]
         },
     }
+    metrics["robustness"] = {
+        mode: {
+            kind: census.robustness(
+                found, scored_rows, kind, floor, near, config["release_corpora"]
+            )
+            for kind in ("clause", "table")
+        }
+        for mode, scored_rows in rows.items()
+    }
+    narrow = metrics["robustness"]["masked"]["clause"]["H"]["substitution_no_templates"]
+    best = max(narrow["overall"], narrow["RELEASE_aligned"])
+    metrics["robustness_reading"] = (
+        "robustly supported"
+        if best >= 0.15
+        else "supported in a narrower form"
+        if best >= 0.05
+        else "the registered H was mostly classifier breadth"
+    )
     h = metrics["masked"]["clause"]["H"]["overall"]
     metrics["verdict"] = "dropped" if h < 0.05 else "weak" if h < 0.15 else "supports"
     out = RESULTS / run_id
@@ -651,6 +670,7 @@ def cmd_census(run_id: str) -> None:
                 "axis": r["axis"],
                 "sim": r["sim"],
                 "classes": dict(sorted(r["classes"].items())),
+                "minimal": r["substitution"],
             }
             for r in harmful
         ),
@@ -697,11 +717,73 @@ def cmd_census(run_id: str) -> None:
             )
     with (out / "pairs_sample.jsonl").open("w", encoding="utf-8") as handle:
         handle.writelines(json.dumps(p, ensure_ascii=False, sort_keys=True) + "\n" for p in sample)
+    _review_sheet(
+        found, [r for r in harmful if found[r["i"]]["kind"] == "clause"], config["review"], out
+    )
     clause = metrics["masked"]["clause"]["H"]
     print(
         f"{run_id}: H masked overall {clause['overall']} ({metrics['verdict']}),"
         f" {len(minimal)} harmful pairs"
     )
+
+
+def _review_sheet(found: list[Any], harmful: list[dict[str, Any]], size: int, out: Path) -> None:
+    """review_sample.csv: ``size`` harmful clause pairs for people to label, stratified by axis
+    and by tier, lowest sha256 of the pair id first; the label columns stay empty."""
+
+    def tier(r: dict[str, Any]) -> str:
+        return (
+            "substitution"
+            if r["substitution"]
+            else "strict only"
+            if r["strict"]
+            else "registered only"
+        )
+
+    def pair_id(r: dict[str, Any]) -> str:
+        return f"{found[r['i']]['id']}|{found[r['j']]['id']}"
+
+    strata: dict[tuple[str, str], list[dict[str, Any]]] = {}
+    for r in sorted(harmful, key=lambda r: hashlib.sha256(pair_id(r).encode()).hexdigest()):
+        strata.setdefault((r["axis"], tier(r)), []).append(r)
+    picked: list[dict[str, Any]] = []
+    while len(picked) < size and any(strata.values()):
+        for key in sorted(strata):
+            if strata[key] and len(picked) < size:
+                picked.append(strata[key].pop(0))
+    with (out / "review_sample.csv").open("w", encoding="utf-8", newline="") as handle:
+        writer = csv.writer(handle)
+        writer.writerow(
+            [
+                "a",
+                "b",
+                "axis",
+                "tier",
+                "sim",
+                "diff_tokens",
+                "context_a",
+                "context_b",
+                "substantive (y/n)",
+                "note",
+            ]
+        )
+        for r in sorted(picked, key=lambda r: (r["axis"], tier(r), pair_id(r))):
+            a, b = found[r["i"]], found[r["j"]]
+            first = r["first"] or (0, 0)
+            writer.writerow(
+                [
+                    a["id"],
+                    b["id"],
+                    r["axis"],
+                    tier(r),
+                    r["sim"],
+                    json.dumps(census.diff_tokens(a, b, True), ensure_ascii=False),
+                    census.context(a, first[0], 100),
+                    census.context(b, first[1], 100),
+                    "",
+                    "",
+                ]
+            )
 
 
 def cmd_lock_hashes(name: str) -> None:

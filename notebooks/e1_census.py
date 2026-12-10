@@ -75,6 +75,26 @@ def _(bars, metrics):
 
 
 @app.cell
+def _(metrics, mo):
+    robust = metrics["robustness"]["masked"]["clause"]
+    table = [{"classifier": name, **values} for name, values in robust["H"].items()]
+    mo.vstack(
+        [
+            mo.md(f"**Robustness reading (registered):** {metrics['robustness_reading']}"),
+            mo.ui.table(table, label="H by classifier, masked clauses (overall and per axis)"),
+        ]
+    )
+
+
+@app.cell
+def _(bars, metrics):
+    bars(
+        "How many of the registered harmful clause pairs each stricter classifier keeps",
+        metrics["robustness"]["masked"]["clause"]["survival_of_registered_pairs"],
+    )
+
+
+@app.cell
 def _(mo, pairs):
     mo.ui.table(pairs, page_size=10, label="Sample of harmful and confusable pairs")
 

@@ -12,6 +12,7 @@ import hashlib
 import re
 import zlib
 from collections import Counter
+from collections.abc import Callable
 from itertools import combinations
 from typing import Any
 
@@ -158,18 +159,49 @@ def compare(a: Unit, b: Unit, masked: bool) -> dict[str, Any]:
     matched = sum(block.size for block in matcher.get_matching_blocks())
     classes: Counter[str] = Counter()
     first = None
+    left: list[tuple[str, str]] = []
+    right: list[tuple[str, str]] = []
+    substitution = False
     for tag, i1, i2, j1, j2 in matcher.get_opcodes():
         if tag == "equal":
             continue
         first = first or (i1, j1)
+        one = [(sa[k], _class(a["tokens"][k])) for k in range(i1, i2)]
+        two = [(sb[k], _class(b["tokens"][k])) for k in range(j1, j2)]
         classes.update(k for _, k, _, _ in a["tokens"][i1:i2])
         classes.update(k for _, k, _, _ in b["tokens"][j1:j2])
+        left, right = left + one, right + two
+        substitution = substitution or (
+            any(t == "not" for t, _ in one) != any(t == "not" for t, _ in two)
+        )
+        substitution = substitution or any(
+            x[1] == y[1] and x[1] in SUBSTITUTED and x[0] != y[0]
+            for x, y in zip(one, two, strict=False)
+        )
+    strict = {c for _, c in left + right}
     return {
         "sim": round(2 * matched / (len(sa) + len(sb)), 4),
         "exact": False,
         "classes": dict(classes),
         "first": first,
+        "numeric_modal": bool({"NUMBER", "MODAL"} & strict),
+        "strict": bool({"NUMBER", "MODAL", "STRICT_ID"} & strict),
+        "substitution": substitution,
+        "editorial": "".join(sa) == "".join(sb),
+        "reorder": Counter(t for t, _ in left) == Counter(t for t, _ in right),
     }
+
+
+SUBSTITUTED = {"NUMBER", "MODAL", "STRICT_ID"}
+
+
+def _class(token: tuple[str, str, int, int]) -> str:
+    """The class of a token for the stricter classifiers: an IDENTIFIER is STRICT_ID only if it
+    is a timer (T + 3-4 digits), a cause (#n) or contains an underscore."""
+    text, kind = token[0], token[1]
+    if kind == "IDENTIFIER" and (re.fullmatch(r"t\d{3,4}[a-z]?|#\d+", text) or "_" in text):
+        return "STRICT_ID"
+    return kind
 
 
 def harmful(result: dict[str, Any]) -> bool:
@@ -364,3 +396,160 @@ def diff_tokens(a: Unit, b: Unit, masked: bool) -> dict[str, list[str]]:
             for _, kind, start, end in unit["tokens"][lo:hi]:
                 found.setdefault(kind, []).append(f"{side}:{unit['text'][start:end]}")
     return dict(sorted(found.items()))
+
+
+AXES = ["RELEASE_aligned", "RELEASE_moved", "SPEC", "SCOPE"]
+Check = Callable[[dict[str, Any]], bool]
+CLASSIFIERS: dict[str, Check] = {
+    "registered": harmful,
+    "numeric_modal": lambda r: not r["exact"] and r["numeric_modal"],
+    "strict": lambda r: not r["exact"] and r["strict"],
+    "substitution": lambda r: not r["exact"] and r["substitution"],
+}
+
+
+def _editorial(r: dict[str, Any]) -> bool:
+    return not r["exact"] and (r["editorial"] or r["reorder"])
+
+
+def _without_editorial(ok: Check) -> Check:
+    def test(r: dict[str, Any]) -> bool:
+        return ok(r) and not _editorial(r)
+
+    return test
+
+
+def _union(pairs: list[tuple[int, int]], members: set[int]) -> dict[int, int]:
+    parent = {i: i for i in members}
+
+    def root(i: int) -> int:
+        while parent[i] != i:
+            parent[i] = parent[parent[i]]
+            i = parent[i]
+        return i
+
+    for i, j in pairs:
+        if i in parent and j in parent:
+            parent[root(i)] = root(j)
+    return {i: root(i) for i in members}
+
+
+def h_axes(
+    rows: list[dict[str, Any]], scope: set[int], ok: Any, threshold: float, key: Any = None
+) -> dict[str, Any]:
+    """Share of the units (or of the groups ``key`` maps units to) in ``scope`` with a partner
+    at >= ``threshold`` for which ``ok`` holds, by axis and overall."""
+    group = key or (lambda i: i)
+    hit: dict[str, set[Any]] = {a: set() for a in AXES}
+    for r in rows:
+        inside = r["i"] in scope and r["j"] in scope and r["sim"] >= threshold
+        if inside and ok(r) and group(r["i"]) != group(r["j"]):
+            hit[r["axis"]] |= {group(r["i"]), group(r["j"])}
+    total = max(len({group(i) for i in scope}), 1)
+    out = {a: round(len(units) / total, 4) for a, units in hit.items()}
+    release = hit["RELEASE_aligned"] | hit["RELEASE_moved"]
+    every = release | hit["SPEC"] | hit["SCOPE"]
+    return out | {
+        "RELEASE": round(len(release) / total, 4),
+        "overall": round(len(every) / total, 4),
+    }
+
+
+def robustness(
+    found: list[Unit],
+    rows: list[dict[str, Any]],
+    kind: str,
+    floor: int,
+    threshold: float,
+    corpora: list[list[str]],
+) -> dict[str, Any]:
+    """The appended robustness measures of experiments/e1_collision_census.yaml for one kind."""
+    scope = {i for i, u in enumerate(found) if u["kind"] == kind and len(u["tokens"]) >= floor}
+    near = [
+        r
+        for r in rows
+        if r["i"] in scope and r["j"] in scope and r["sim"] >= threshold and not r["exact"]
+    ]
+    same_doc = [
+        (r["i"], r["j"]) for r in near + [r for r in rows if r["exact"]] if r["axis"] == "SCOPE"
+    ]
+    groups = Counter(_union(same_doc, scope).values())
+    template = (
+        {i for i, g in _union(same_doc, scope).items() if groups[g] >= 10}
+        if kind == "clause"
+        else set()
+    )
+    out: dict[str, Any] = {
+        "near_nonexact_pairs": {
+            a: {
+                "harmful": sum(1 for r in near if r["axis"] == a and harmful(r)),
+                "not_harmful": sum(1 for r in near if r["axis"] == a and not harmful(r)),
+            }
+            for a in AXES
+        },
+        "near_nonexact_units": {
+            "with_harmful": len({x for r in near if harmful(r) for x in (r["i"], r["j"])}),
+            "with_any": len({x for r in near for x in (r["i"], r["j"])}),
+            "in_scope": len(scope),
+        },
+        "reorder_only_pairs": dict(
+            sorted(Counter(r["axis"] for r in near if r["reorder"]).items())
+        ),
+        "editorial_pairs": dict(sorted(Counter(r["axis"] for r in near if r["editorial"]).items())),
+        "template_groups": sum(1 for n in groups.values() if n >= 10) if kind == "clause" else 0,
+        "template_units_removed": len(template),
+        "H": {},
+    }
+    registered = [r for r in near if harmful(r)]
+    out["survival_of_registered_pairs"] = {"registered": len(registered)}
+    for name, ok in CLASSIFIERS.items():
+        out["survival_of_registered_pairs"][name] = sum(1 for r in registered if ok(r))
+        out["survival_of_registered_pairs"][f"{name}_editorial"] = sum(
+            1 for r in registered if ok(r) and not _editorial(r)
+        )
+        for editorial in (False, True):
+            test = _without_editorial(ok) if editorial else ok
+            label = f"{name}{'_editorial' if editorial else ''}"
+            out["H"][label] = h_axes(rows, scope, test, threshold)
+            out["H"][f"{label}_no_templates"] = h_axes(rows, scope - template, test, threshold)
+    passage = _union(
+        [(r["i"], r["j"]) for r in rows if r["exact"] and r["axis"].startswith("RELEASE")], scope
+    )
+    out["H_unique_passages"] = {
+        name: h_axes(rows, scope, ok, threshold, passage.get) for name, ok in CLASSIFIERS.items()
+    } | {"passages": len(set(passage.values()))}
+    out["H_single_release"] = {}
+    for docs in corpora:
+        part = {i for i in scope if f"{found[i]['spec']}@{found[i]['version']}" in docs}
+        out["H_single_release"][" + ".join(docs)] = {
+            name: h_axes(rows, part, ok, threshold) for name, ok in CLASSIFIERS.items()
+        } | {"units": len(part)}
+    sims = {(r["i"], r["j"]): r["sim"] for r in rows}
+    where = {(u["kind"], u["spec"], u["version"], u["number"]): i for i, u in enumerate(found)}
+
+    def renumbered(r: dict[str, Any]) -> bool:
+        for x, y in ((r["i"], r["j"]), (r["j"], r["i"])):
+            other = found[y]
+            twin = where.get(
+                (found[x]["kind"], found[x]["spec"], other["version"], found[x]["number"])
+            )
+            if twin is not None and sims.get((min(x, twin), max(x, twin)), 0.0) >= r["sim"]:
+                return False
+        return True
+
+    for label, keep in (("renumbered", True), ("sibling", False)):
+
+        def moved(r: dict[str, Any], keep: bool = keep) -> bool:
+            return bool(r["axis"] == "RELEASE_moved" and renumbered(r) == keep)
+
+        out[f"H_moved_{label}"] = {
+            name: h_axes(rows, scope, lambda r, ok=ok, moved=moved: moved(r) and ok(r), threshold)[
+                "RELEASE_moved"
+            ]
+            for name, ok in CLASSIFIERS.items()
+        }
+    out["moved_pairs"] = {
+        "renumbered": sum(1 for r in near if r["axis"] == "RELEASE_moved" and renumbered(r)),
+        "sibling": sum(1 for r in near if r["axis"] == "RELEASE_moved" and not renumbered(r)),
+    }
+    return out

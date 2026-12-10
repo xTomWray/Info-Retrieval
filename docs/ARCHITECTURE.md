@@ -116,7 +116,12 @@ the tuple: git commit, `dvc.lock`, and the files under `results/<experiment>/`.
   partner) and the confusable and >= 0.80 shares by axis, H by depth and section, the diff-class
   mix, group sizes, exclusions, candidate recall, sensitivity and the verdict;
   `minimal_pairs.jsonl` lists every harmful pair (masked) by address only, the input of E2;
-  `pairs_sample.jsonl` holds 40 pairs with up to 300 characters of context per side.
+  `pairs_sample.jsonl` holds 40 pairs with up to 300 characters of context per side. Its
+  `robustness` block bounds the classifier: near-identical denominators, stricter classifiers
+  (numeric/modal, strict identifiers, aligned substitution), an editorial filter, template groups
+  removed, single-release corpora, unique passages and renumbered versus sibling moves;
+  `minimal_pairs.jsonl` marks aligned substitutions `minimal: true`; `review_sample.csv` holds 100
+  pairs with empty label columns for people to fill.
   `notebooks/e1_census.py` displays them; it computes no reported number.
 - **Table fidelity:** `results/sources/nas_specs_table_fidelity.json`
   (`experiments/p3_table_fidelity.yaml`) holds per .docx-parsed document every table read from
