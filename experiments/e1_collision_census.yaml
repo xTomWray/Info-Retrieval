@@ -1,6 +1,6 @@
 id: e1_collision_census
 title: Census of near-identical passages that differ by release, specification or scope
-status: registered
+status: run
 hypothesis: >-
   3GPP specifications contain many passages that are identical or near-identical in wording
   but differ in address (release/version, specification, or clause scope), and a meaningful
@@ -72,4 +72,33 @@ design:
     confusable pairs, spread over axes, lowest sha256 of pair id, each with up to 300
     characters of context around the first difference per side), minimal_pairs.jsonl (every
     harmful pair, masked, by address only).
-outcome: pending
+outcome:
+  source: results/e1_collision_census/metrics.json at d9d3c47 (run 48460750361).
+  primary: >-
+    H (masked, clauses, overall) = 0.3723 of 6987 in-scope clauses: verdict "supports"
+    (>= 15%). By axis, masked: RELEASE 0.3326 (aligned 0.2452, moved 0.0953), SPEC 0.0488,
+    SCOPE 0.0920. Unmasked: overall 0.365, RELEASE 0.3286 (aligned 0.2452, moved 0.0903),
+    SPEC 0.0419, SCOPE 0.087.
+  secondary: >-
+    Confusable (exact twin elsewhere), masked: overall 0.7182, almost all RELEASE_aligned
+    (0.715). Any partner >= 0.80: 0.9705. Tables (2861 in scope): H 0.3219 (RELEASE 0.2835,
+    SPEC 0.0521, SCOPE 0.1129), confusable 0.8682. Harmful clause pairs: 9965 (aligned 1589,
+    moved 5675, scope 2215, spec 486); pairs containing IDENTIFIER 7340, MODAL 4449, NUMBER
+    1001, REFERENCE 575, OTHER 9269. minimal_pairs.jsonl lists 11288 harmful pairs (clauses
+    and tables). Excluded clauses: 2814 under 20 tokens, 160 void, 9 unnumbered, 9 change
+    history; tables: 222 short, 17 cover, 13 change history.
+  sensitivity: >-
+    Masked clause H by minimum tokens 10 / 20 / 40: 0.3528 / 0.3723 / 0.407; by threshold
+    0.85 / 0.90 / 0.95: 0.4869 / 0.3723 / 0.2158.
+  candidate_recall: >-
+    500 sampled clauses, brute force: 4443 pairs with masked sim >= 0.80, 4393 among the
+    candidates (recall 0.9887).
+  caveats: >-
+    Likely inflating: the IDENTIFIER class takes every all-capital token, so an abbreviation
+    added in a rephrased sentence (UE, IE) or an editorial fix ("containerIE" -> "container
+    IE", "DU" -> "PDU") makes a pair harmful; templated message clauses ("Message type /
+    Significance / Direction", about 24 tokens) are near-identical across many messages and
+    dominate RELEASE_moved and SCOPE; RELEASE_moved also pairs sibling clauses of another
+    version, not only renumbered ones. Likely deflating: 2814 clauses under 20 tokens are
+    out of scope; recall 0.9887; reference-only differences become exact under masking and
+    count as confusable. No threshold was changed after the run.
