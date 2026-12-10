@@ -245,7 +245,7 @@ def _header_rect(n: Node) -> Rect:
     width = (
         max([text_width(n.keyword, SMALL)] + [text_width(t, NAME, True) for t in n.lines]) + 2 * PAD
     )
-    return (n.x, n.y, n.x + width, n.y + n.header)
+    return (n.x, n.y + n.text_dy, n.x + width, n.y + n.text_dy + n.header)
 
 
 def _grow(r: Rect, m: float) -> Rect:
@@ -529,12 +529,10 @@ def _astar(
     bounds: Rect,
     group: int,
     trunk: list[Point] | None = None,
-    options: list[tuple[tuple[Point, Point], tuple[Point, Point], float]] | None = None,
 ) -> tuple[float, list[Point]] | None:
     """Cheapest orthogonal path from a port to a port, or (with trunk) from a port to any
-    point of an existing line of the same group; returns its cost and its points. With
-    options, one search covers several (start port, end port, extra cost) choices."""
-    options = options or [((sp, sd), (tp, td), 0.0)]
+    point of an existing line of the same group; returns its cost and its points."""
+    options = [((sp, sd), (tp, td), 0.0)]
     s1 = (sp[0] + sd[0] * STUB, sp[1] + sd[1] * STUB)
     t1 = (tp[0] + td[0] * STUB, tp[1] + td[1] * STUB)
     stubs = [
@@ -937,6 +935,8 @@ def _label_place(
 
 
 def _pin_label_rect(p: Pin) -> Rect:
+    if p.label_at is not None:
+        return p.label_at
     w = text_width(p.label, SMALL)
     h = SMALL * 1.25
     if p.side in ("top", "bottom"):  # outside, beside the pin, toward the box's middle

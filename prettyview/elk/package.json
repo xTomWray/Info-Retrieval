@@ -1,0 +1,8 @@
+{
+  "name": "prettyview-elk-shim",
+  "private": true,
+  "description": "Runs the ELK layered layout for PrettyView (prettyview/layout_elk.py).",
+  "dependencies": {
+    "elkjs": "0.12.2"
+  }
+}

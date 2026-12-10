@@ -5,6 +5,7 @@ import json
 import math
 import os
 import re
+import shutil
 from pathlib import Path
 
 import prettyview as pv
@@ -325,3 +326,22 @@ def test_what_cannot_be_drawn_is_reported_not_dropped(model: pv.Model) -> None:
 def test_nested_connections_are_drawn(model: pv.Model) -> None:
     _, diagram = pv.render(model, "kitchen", CONFIG)
     assert sorted(e.label for e in diagram.edges) == ["pipe", "supply"]
+
+
+ELK = shutil.which("node") is not None and (PACKAGE / "elk" / "node_modules" / "elkjs").is_dir()
+
+
+@pytest.mark.skipif(not ELK, reason="the ELK backend needs Node and npm ci --prefix prettyview/elk")
+@pytest.mark.parametrize("view", ["kettleStructure", "kettleParts", "tea", "brewing", "kitchen"])
+def test_elk_backend(model: pv.Model, view: str) -> None:
+    config = {**CONFIG, "layout": "elk", "preset": "double"}
+    first, diagram = pv.render(model, view, config)
+    second, _ = pv.render(model, view, config)
+    assert first == second  # byte-identical: ELK runs with a fixed seed
+    assert pv.check(diagram, "double") == []
+    assert '"layout": {"integrity": "sha512-' in first.replace("&quot;", '"')
+
+
+def test_unknown_layout_backend_is_refused(model: pv.Model) -> None:
+    with pytest.raises(pv.PrettyViewError, match="use builtin or elk"):
+        pv.render(model, "tea", {**CONFIG, "layout": "dot"})

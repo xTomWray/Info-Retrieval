@@ -138,10 +138,19 @@ def build(model: Model, view: Element, config: dict[str, Any]) -> Diagram:
     else:
         diagram = _action(model, view, exposed, config)
     diagram.title = title
-    if kind == "action":
-        _order_by_routes(diagram)
-    route(diagram)
-    place_labels(diagram)
+    if config.get("layout", "builtin") == "elk":  # placement and routing by ELK (layout_elk.py)
+        from prettyview import layout_elk
+
+        room = float(config.get("max_width", PRESETS[config.get("preset") or "double"]))
+        layout_elk.layout(diagram, room - 2 * MARGIN)
+        diagram.engine = layout_elk.engine()
+    elif config.get("layout", "builtin") == "builtin":
+        if kind == "action":
+            _order_by_routes(diagram)
+        route(diagram)
+        place_labels(diagram)
+    else:
+        raise PrettyViewError(f"layout {config['layout']!r}: use builtin or elk")
     diagram.legend = sorted(
         {i for n in _all_nodes(diagram) for i in n.style.legend}
         | {

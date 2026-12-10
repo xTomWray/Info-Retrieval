@@ -94,6 +94,7 @@ def svg(diagram: Diagram, model: Model, config: dict[str, Any], theme: Theme | N
         "sources": model.stamp["sources"],
         "view": view,
         "theme": theme["name"],
+        "layout": diagram.engine,
     }
     root = {
         "xmlns": "http://www.w3.org/2000/svg",
@@ -307,7 +308,7 @@ def _svg_node(node: Node, model: Model, theme: Theme) -> str:
     left = bool(node.frame or node.children)
     tx = node.x + PAD if left else node.x + node.w / 2
     anchor = {} if left else {"text-anchor": "middle"}
-    y = node.y + PAD + SMALL
+    y = node.y + node.text_dy + PAD + SMALL  # text_dy: a row of pin labels above the name
     parts.append(_el("text", {"class": "kw", "x": tx, "y": y, **anchor}, node.keyword))
     y += NAME * 1.2
     for line in node.lines:
@@ -316,9 +317,9 @@ def _svg_node(node: Node, model: Model, theme: Theme) -> str:
     px = node.x + node.w - 3
     for pill in node.style.pills:
         pw = text_width(pill, PIN_TEXT) + 6
-        parts.append(_pill(px - pw, node.y + 2.5, pw, 9, pill))
+        parts.append(_pill(px - pw, node.y + node.text_dy + 2.5, pw, 9, pill))
         px -= pw + 2
-    y = node.y + PAD + SMALL * 1.25 + NAME * 1.25 * len(node.lines) + PAD - 1
+    y = node.y + node.text_dy + PAD + SMALL * 1.25 + NAME * 1.25 * len(node.lines) + PAD - 1
     cx = node.x + node.w / 2
     for title, rows in node.compartments:
         parts.append(
