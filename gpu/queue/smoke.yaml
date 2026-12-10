@@ -5,7 +5,7 @@ window: always          # or {days: [mon, tue, wed, thu, fri], start: "08:00", e
 gpu_idle: {max_util: 10, max_mem_mb: 2000}
 on_failure: stop        # or continue
 dry_run: false          # for runs started by a pull request; a manual run says it itself
-pause: 120              # seconds to wait before each configuration after the first
+pause: 0                # seconds to wait before each configuration after the first
 configurations:
   - {id: smoke_k5, stage: evaluate@smoke, set: {runs.smoke.k: 5}}
   - {id: smoke_k10, stage: evaluate@smoke, set: {runs.smoke.k: 10}}
