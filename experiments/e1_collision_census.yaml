@@ -102,3 +102,46 @@ outcome:
     version, not only renumbered ones. Likely deflating: 2814 clauses under 20 tokens are
     out of scope; recall 0.9887; reference-only differences become exact under masking and
     count as confusable. No threshold was changed after the run.
+robustness:
+  # Appended and registered before its run; the registered primary above stands as recorded.
+  # These measures bound how much of H is the breadth of the classifier. All mechanical.
+  denominator: >-
+    Pairs and units with a near-identical (>= 0.90), non-exact partner, split harmful / not
+    harmful (registered classifier), by axis; masked and unmasked; clauses and tables.
+  classifiers: >-
+    H_registered (as registered). H_numeric_modal: a differing token is NUMBER or MODAL.
+    H_strict: a differing token is NUMBER, MODAL or a strict identifier (T + 3-4 digits, #n, or
+    a token with an underscore); all-capital words alone no longer count. H_substitution: an
+    aligned substitution (same position in a replace block of the diff) NUMBER->NUMBER,
+    MODAL->MODAL or strict identifier->strict identifier, or "not" inserted or deleted;
+    such pairs are flagged minimal: true in minimal_pairs.jsonl.
+  editorial_filter: >-
+    Applied to every classifier as an extra row: a pair is not harmful if its two token
+    sequences joined without separators are equal (whitespace and punctuation edits such as
+    "containerIE" / "container IE"), or if the differing tokens of the two sides form equal
+    multisets (pure reordering). Reorder-only pairs are counted separately by axis, since a
+    reordering can be real (a message direction "UE to network" / "network to UE").
+  templates: >-
+    A template group is a connected component, of size >= 10, of clauses of one document
+    joined by masked sim >= 0.90. Every H is also reported with the clauses of template groups
+    removed (as units and as partners); the number of clauses removed is reported.
+  per_passage: >-
+    (a) H over single-release corpora: 24.501@15.7.0 + 24.301@15.8.0, 24.501@16.15.0 +
+    24.301@16.9.0, 24.501@17.18.1 + 24.301@17.12.0, 24.501@18.14.0 + 24.301@18.9.0, where
+    only SPEC and SCOPE pairs exist. (b) H over unique passages: units joined by exact (masked)
+    pairs across versions form one passage; a passage counts if one of its units has a harmful
+    partner in another passage.
+  release_moved: >-
+    A RELEASE_moved pair is a renumbering when, for each side, the clause with the same number
+    in the other version is absent or less similar (pairs below 0.80 count as less similar)
+    than the pair itself; otherwise a sibling. H is reported for both.
+  review_sheet: >-
+    results/e1_collision_census/review_sample.csv: 100 harmful (registered, masked, clause)
+    pairs, stratified by axis and by tier (in H_substitution / in H_strict only / registered
+    only), lowest sha256 of the pair id in each stratum, with both addresses, similarity, the
+    differing tokens, at most 200 characters of context per side, and empty columns
+    substantive (y/n) and note for people to fill. No model labels it.
+  reading: >-
+    "robustly supported" if H_substitution (masked, clauses, templates removed, editorial filter
+    off) >= 15% overall or >= 15% on RELEASE_aligned alone; "supported in a narrower form" if
+    5-15%; below 5%, the registered H was mostly the breadth of the classifier.
