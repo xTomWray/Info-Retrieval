@@ -12,6 +12,8 @@ params.yaml ──► dvc.yaml stages ──► results/<experiment>/
                   check_parse          results/sources/gsma_3gpp_parse_check.json  (git)
                                        results/sources/gsma_3gpp_parse_sample.jsonl (git)
                   check_toc            results/sources/nas_specs_toc_check.json    (git)
+  census:         census               results/e1_collision_census/metrics.json,
+                                       pairs_sample.jsonl, minimal_pairs.jsonl   (git)
                   check_tables         results/sources/nas_specs_table_check.json  (git)
                                        results/sources/nas_specs_table_sample.jsonl (git)
                                        results/sources/nas_specs_table_fidelity.json (git)
@@ -29,10 +31,11 @@ the tuple: git commit, `dvc.lock`, and the files under `results/<experiment>/`.
 
 | Path | Responsibility | Used by |
 |---|---|---|
-| `src/info_retrieval/cli.py` | The `ir` command. One subcommand per stage (`fetch`, `check-parse`, `check-tables`, `check-toc`, `manifest`, `retrieve`, `evaluate`), `lock-hashes` (record download hashes) and `status` (train-split numbers where a run has a train split; test numbers labelled report only). Subcommands come from one `COMMANDS` registry. All file layout decisions live here. | `dvc.yaml`, people, agents |
+| `src/info_retrieval/cli.py` | The `ir` command. One subcommand per stage (`fetch`, `check-parse`, `check-tables`, `check-toc`, `census`, `manifest`, `retrieve`, `evaluate`), `lock-hashes` (record download hashes) and `status` (train-split numbers where a run has a train split; test numbers labelled report only). Subcommands come from one `COMMANDS` registry. All file layout decisions live here. | `dvc.yaml`, people, agents |
 | `src/info_retrieval/sources.py` | Download pinned source data (named files only) and convert it to the collection layout. Two kinds: `huggingface` (one converter function per dataset: `telco_dpr`, `gsma_3gpp`) and `tgpp` (3GPP specifications at explicit versions; a version the archive has only as `.doc` is parsed from the file listed under `mirror`: the GSMA/3GPP mirror's original `.docx` when it has one, its `raw.md` only when no `.docx` exists anywhere). Each document records its `origin` and an `audit` of the `.docx`. Downloads retry 429, 5xx and timeouts with backoff (honouring Retry-After); a non-hash revision must resolve to a commit; every download must match `sources.lock.json`; a version with no file, several files or no clause fails the fetch unless listed under `allow_empty`. `.docx` tables of contents go to `toc.jsonl`. | `ir fetch`, `ir lock-hashes` |
 | `src/info_retrieval/specdoc.py` | Parse one specification into clauses with addresses `<spec>@<version>#<clause>`: `parse` reads a `.docx` (headings: styles `Heading n` and 3GPP's `Hn`; text: runs, including those in the containers `TEXT_CONTAINERS` — hyperlink, smartTag, sdt, ins, moveTo, fldSimple, customXml; deletions and moved-from text excluded; a numbered heading typed with a space is split like one with a tab), `parse_markdown` a GSMA/3GPP `raw.md`; same record, `parser` says which. `audit` lists a `.docx`'s paragraph styles, any text `parse` leaves out and space-numbered headings; `toc` reads the document's own table of contents. `compare` and `sample` check one parse against the other. `table_elements` lists a file's tables in `table_index` order. | `sources.py`, `ir check-parse`, `ir check-toc` |
 | `src/info_retrieval/tables.py` | Lossless table records: grid cells with spans (`from_docx`; `from_markdown` for pipe tables), each cell's paragraphs (`paragraph`: text, marks, objects, style), nested tables, header and NOTE rows, caption binding (`bind`), in-text references (`reference_matches`). Two views: `to_html` (lossless; `from_html` reads it back) and `render` (lossy, inside clause text). For the fidelity check, an independent XML reader (`source_cells`, `source_inventory`) and `stored_inventory`, `round_trip`. Holds the `.docx` text primitive `text_of`. | `specdoc.py`, `ir check-tables` |
+| `src/info_retrieval/census.py` | E1 collision census: clause and table units with exclusions, token classes (NUMBER, MODAL, IDENTIFIER, REFERENCE, OTHER) and the masked normalisation, the axes of a pair (release aligned / moved, spec, scope), MinHash LSH candidates, token similarity and diff, harmful versus confusable, shares, groups and the candidate-recall check. Rules in `experiments/e1_collision_census.yaml`. | `ir census` |
 | `src/info_retrieval/collection.py` | Read collections (BEIR layout; the indexed text is the run's `fields` joined) and read/write TREC run files. | every stage |
 | `src/info_retrieval/hashing.py` | SHA-256 of files and JSON objects; build and verify a data manifest. | `ir manifest`, `ir retrieve` |
 | `src/info_retrieval/bm25.py` | BM25 retrieval (bm25s), optional Snowball stemming (PyStemmer). | `ir retrieve` |
@@ -108,6 +111,13 @@ the tuple: git commit, `dvc.lock`, and the files under `results/<experiment>/`.
   entries of each `.docx`'s own table of contents (body paragraphs in style `toc n`);
   `results/sources/nas_specs_toc_check.json` compares them with the clauses both ways, per
   document, with the contents' depth, the clauses deeper than it, and the exceptions by category.
+- **Census:** `results/e1_collision_census/metrics.json` holds, for clauses and tables under the
+  masked and unmasked normalisation, H (share of in-scope units with a harmful near-identical
+  partner) and the confusable and >= 0.80 shares by axis, H by depth and section, the diff-class
+  mix, group sizes, exclusions, candidate recall, sensitivity and the verdict;
+  `minimal_pairs.jsonl` lists every harmful pair (masked) by address only, the input of E2;
+  `pairs_sample.jsonl` holds 40 pairs with up to 300 characters of context per side.
+  `notebooks/e1_census.py` displays them; it computes no reported number.
 - **Table fidelity:** `results/sources/nas_specs_table_fidelity.json`
   (`experiments/p3_table_fidelity.yaml`) holds per .docx-parsed document every table read from
   the XML by `source_cells` / `source_inventory` and compared with its record: inventory counts

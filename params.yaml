@@ -72,6 +72,19 @@ sources:
       sample_size: 12
       sample_chars: 400
 
+# E1 collision census (experiments/e1_collision_census.yaml): registered before the first run.
+census:
+  source: nas_specs
+  min_tokens: 20
+  near: 0.90
+  similar: 0.80
+  perms: 128
+  bands: 32
+  seed: 20261209
+  recall_sample: 500
+  sensitivity: {min_tokens: [10, 20, 40], threshold: [0.85, 0.90, 0.95]}
+  sample: {harmful: 30, confusable: 10}
+
 # One key per experiment id; experiments/<id>.yaml holds the hypothesis and decision rule.
 # A grid cell of an experiment is `<id>__<variant>`; it uses experiments/<id>.yaml.
 # `fields`: corpus keys joined (non-empty, in order) into the indexed text. Queries use `text`.

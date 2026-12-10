@@ -69,6 +69,26 @@ stages:
       - results/sources/nas_specs_toc_check.json:
           cache: false
 
+  # E1: near-identical clauses and tables at different addresses (experiments/e1_collision_census.yaml).
+  census:
+    cmd: ir census e1_collision_census
+    deps:
+      - data/nas_specs/corpus.jsonl
+      - data/nas_specs/tables.jsonl
+      - src/info_retrieval/census.py
+      - src/info_retrieval/cli.py
+      - src/info_retrieval/specdoc.py
+      - src/info_retrieval/tables.py
+    params:
+      - census
+    outs:
+      - results/e1_collision_census/metrics.json:
+          cache: false
+      - results/e1_collision_census/pairs_sample.jsonl:
+          cache: false
+      - results/e1_collision_census/minimal_pairs.jsonl:
+          cache: false
+
   manifest:
     foreach: ${runs}
     do:

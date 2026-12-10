@@ -4,3 +4,9 @@ Analysis notebooks are [marimo](https://marimo.io) notebooks, stored as Python f
 
 - They read from `results/`. Numbers that are reported come from the pipeline, not from a notebook.
 - Create or edit one with `make nb`. Run one as a script with `python notebooks/<name>.py`.
+
+## Notebooks
+
+| Notebook | Shows | Open with |
+|---|---|---|
+| `e1_census.py` | E1 collision census: H by axis, confusable twins, diff classes, group sizes, the pair sample (all read from `results/e1_collision_census/`) | `uv run marimo run notebooks/e1_census.py` |
