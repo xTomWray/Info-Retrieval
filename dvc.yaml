@@ -7,6 +7,9 @@ stages:
     do:
       cmd: ir fetch ${key}
       deps:
+        - sources.lock.json
+        - src/info_retrieval/cli.py
+        - src/info_retrieval/hashing.py
         - src/info_retrieval/sources.py
         - src/info_retrieval/specdoc.py
         - src/info_retrieval/tables.py
@@ -23,8 +26,9 @@ stages:
     deps:
       - data/gsma_3gpp/corpus.jsonl
       - data/nas_specs/corpus.jsonl
-      - src/info_retrieval/specdoc.py
       - src/info_retrieval/cli.py
+      - src/info_retrieval/specdoc.py
+      - src/info_retrieval/tables.py
     params:
       - sources.gsma_3gpp.check
     outs:
@@ -52,12 +56,26 @@ stages:
       - results/sources/nas_specs_table_fidelity.json:
           cache: false
 
+  # The clauses of nas_specs against each document's own table of contents.
+  check_toc:
+    cmd: ir check-toc nas_specs
+    deps:
+      - data/nas_specs/toc.jsonl
+      - data/nas_specs/corpus.jsonl
+      - src/info_retrieval/cli.py
+      - src/info_retrieval/specdoc.py
+      - src/info_retrieval/tables.py
+    outs:
+      - results/sources/nas_specs_toc_check.json:
+          cache: false
+
   manifest:
     foreach: ${runs}
     do:
       cmd: ir manifest ${key}
       deps:
         - ${item.data}
+        - src/info_retrieval/cli.py
         - src/info_retrieval/hashing.py
       outs:
         - results/${key}/manifest.json:
@@ -68,11 +86,14 @@ stages:
     do:
       cmd: ir retrieve ${key}
       deps:
-        - ${item.data}/corpus.jsonl
-        - ${item.data}/queries.jsonl
+        # the whole collection: its manifest is checked and hashed into metadata.yaml
+        - ${item.data}
+        - results/${key}/manifest.json
         - src/info_retrieval/bm25.py
-        - src/info_retrieval/collection.py
         - src/info_retrieval/cli.py
+        - src/info_retrieval/collection.py
+        - src/info_retrieval/hashing.py
+        - src/info_retrieval/provenance.py
       params:
         - runs.${key}.data
         - runs.${key}.k

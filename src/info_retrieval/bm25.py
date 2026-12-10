@@ -44,5 +44,12 @@ def retrieve(
         scored = [
             (doc_ids[int(i)], float(s)) for i, s in zip(indices[row], scores[row], strict=True)
         ]
-        run[qid] = dict(sorted(scored, key=lambda item: (-item[1], item[0]))[:k])
+        ranked = sorted(scored, key=lambda item: (-item[1], item[0]))
+        if (
+            len(ranked) == k + TIE_MARGIN
+            and len(ranked) < len(doc_ids)
+            and ranked[k - 1][1] == ranked[-1][1]
+        ):
+            raise ValueError(f"query {qid}: more than {TIE_MARGIN} documents tie at rank {k}")
+        run[qid] = dict(ranked[:k])
     return run

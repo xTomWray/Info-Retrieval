@@ -9,9 +9,14 @@ mapping from a label to a path (each file is stored at its path; the converter r
 labels). Only the named files are downloaded, never the whole repository.
 """
 
+import email.utils
+import hashlib
 import io
 import json
+import re
 import string
+import time
+import urllib.error
 import urllib.request
 import zipfile
 from collections.abc import Callable
@@ -26,27 +31,74 @@ Rows = list[dict[str, Any]]
 
 
 USER_AGENT = "info-retrieval/0.1 (research; https://github.com/xTomWray/Info-Retrieval)"
+LOCK = Path("sources.lock.json")
+ATTEMPTS, BACKOFF, MAX_WAIT, TIMEOUT = 5, 2.0, 120.0, 120
+SLEEP = time.sleep  # replaced in tests
+
+
+def _wait(error: Exception, attempt: int) -> float | None:
+    """Seconds to wait before retrying, or None if ``error`` is not worth a retry: retry on
+    HTTP 429 and 5xx (honouring Retry-After) and on timeouts or refused connections."""
+    if isinstance(error, urllib.error.HTTPError):
+        if error.code != 429 and error.code < 500:
+            return None
+        after = error.headers.get("Retry-After") if error.headers else None
+        if after and after.strip().isdigit():
+            return min(float(after), MAX_WAIT)
+        if after and (when := email.utils.parsedate_to_datetime(after)):
+            return float(min(max(when.timestamp() - time.time(), 0.0), MAX_WAIT))
+    elif isinstance(error, urllib.error.URLError) and not isinstance(
+        error.reason, TimeoutError | ConnectionError
+    ):
+        return None
+    return float(min(BACKOFF * 2**attempt, MAX_WAIT))
 
 
 def _get(url: str) -> bytes:
-    """Read a URL built from tracked parameters. Some servers refuse the default agent."""
+    """Read a URL built from tracked parameters, retrying transient failures (``_wait``) at
+    most ``ATTEMPTS`` times. Some servers refuse the default agent."""
     request = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})  # noqa: S310
-    with urllib.request.urlopen(request) as response:  # noqa: S310
-        payload: bytes = response.read()
-    return payload
+    for attempt in range(ATTEMPTS):
+        try:
+            with urllib.request.urlopen(request, timeout=TIMEOUT) as response:  # noqa: S310
+                payload: bytes = response.read()
+            return payload
+        except (urllib.error.URLError, TimeoutError, ConnectionError) as error:
+            wait = _wait(error, attempt)
+            if wait is None or attempt == ATTEMPTS - 1:
+                raise
+            SLEEP(wait)
+    raise AssertionError("unreachable")
 
 
 def resolve_commit(base_url: str, repo: str, revision: str) -> str:
-    """Ask the hub which commit a revision points to; fall back to the revision itself."""
-    url = f"{base_url}/api/datasets/{repo}/revision/{revision}"
-    try:
-        return str(json.loads(_get(url))["sha"])
-    except (OSError, KeyError, ValueError):
+    """The full commit hash a revision names. A full hash is returned as is; anything else
+    must resolve through the hub, or the fetch fails."""
+    if re.fullmatch(r"[0-9a-f]{40}", revision):
         return revision
+    url = f"{base_url}/api/datasets/{repo}/revision/{revision}"
+    sha = str(json.loads(_get(url))["sha"])
+    if not re.fullmatch(r"[0-9a-f]{40}", sha):
+        raise ValueError(f"{repo}@{revision} resolved to {sha!r}, not a commit hash")
+    return sha
+
+
+def _store(payload: bytes, target: Path, raw: Path, seen: dict[str, str]) -> bytes:
+    """Write a downloaded file under ``raw`` and record its sha256 by its path there."""
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_bytes(payload)
+    seen[target.relative_to(raw).as_posix()] = hashlib.sha256(payload).hexdigest()
+    return payload
 
 
 def download(
-    base_url: str, repo: str, revision: str, files: list[str] | dict[str, str], dest: Path
+    base_url: str,
+    repo: str,
+    revision: str,
+    files: list[str] | dict[str, str],
+    dest: Path,
+    seen: dict[str, str],
+    raw: Path,
 ) -> str:
     """Fetch ``files`` into ``dest`` at one resolved commit and return that commit.
 
@@ -56,9 +108,28 @@ def download(
     for name in files.values() if isinstance(files, dict) else files:
         url = f"{base_url}/datasets/{repo}/resolve/{commit}/{name}"
         target = dest / (name if isinstance(files, dict) else Path(name).name)
-        target.parent.mkdir(parents=True, exist_ok=True)
-        target.write_bytes(_get(url))
+        _store(_get(url), target, raw, seen)
     return commit
+
+
+def verify(name: str, seen: dict[str, str], lock: dict[str, dict[str, str]]) -> None:
+    """Fail unless every downloaded file of source ``name`` has the sha256 recorded for it in
+    ``sources.lock.json``. Recording is deliberate: ``ir lock-hashes <source>``."""
+    expected = lock.get(name, {})
+    problems = [
+        f"  {path}: expected {expected.get(path, 'nothing recorded')}, got {sha}"
+        for path, sha in sorted(seen.items())
+        if expected.get(path) != sha
+    ]
+    problems += [
+        f"  {path}: recorded but not downloaded" for path in sorted(set(expected) - set(seen))
+    ]
+    if problems:
+        raise SystemExit(
+            f"{name}: downloads do not match {LOCK}:\n"
+            + "\n".join(problems)
+            + f"\nIf the change is intended, run `ir lock-hashes {name}` and commit {LOCK}."
+        )
 
 
 def _rows(path: Path) -> Rows:
@@ -158,9 +229,12 @@ CONVERTERS: dict[str, Callable[[Path, Path, dict[str, Any]], dict[str, Any]]] = 
 }
 
 
-def _fetch_huggingface(spec: dict[str, Any], out: Path) -> dict[str, Any]:
-    commit = download(spec["base_url"], spec["repo"], spec["revision"], spec["files"], out / "raw")
-    counts = CONVERTERS[spec["converter"]](out / "raw", out, spec)
+def _fetch_huggingface(spec: dict[str, Any], out: Path, seen: dict[str, str]) -> dict[str, Any]:
+    raw = out / "raw"
+    commit = download(
+        spec["base_url"], spec["repo"], spec["revision"], spec["files"], raw, seen, raw
+    )
+    counts = CONVERTERS[spec["converter"]](raw, out, spec)
     return {"repo": spec["repo"], "revision": spec["revision"], "commit": commit, **counts}
 
 
@@ -174,23 +248,27 @@ def tgpp_url(base_url: str, spec: str, version: str) -> str:
     return f"{base_url}/{series}_series/{spec}/{spec.replace('.', '')}-{code}.zip"
 
 
-def _fetch_tgpp(spec: dict[str, Any], out: Path) -> dict[str, Any]:
+def _fetch_tgpp(spec: dict[str, Any], out: Path, seen: dict[str, str]) -> dict[str, Any]:
     """Parse each version's ``.docx`` from the 3GPP archive. A version the archive has only as
     ``.doc`` is parsed from the file listed for it under ``mirror`` (GSMA/3GPP): the mirror's
-    original ``.docx`` where it has one, its Markdown ``raw.md`` only where no ``.docx`` exists."""
-    (out / "raw").mkdir(parents=True, exist_ok=True)
+    original ``.docx`` where it has one, its Markdown ``raw.md`` only where no ``.docx`` exists.
+    A version with no file to parse, with more than one, or with no clause fails the fetch,
+    unless its address is listed under ``allow_empty``."""
+    raw = out / "raw"
+    raw.mkdir(parents=True, exist_ok=True)
     mirror: dict[str, Any] = spec.get("mirror") or {"files": {}}
     if mirror["files"]:
         args = (mirror["base_url"], mirror["repo"], mirror["revision"], mirror["files"])
-        download(*args, out / "raw" / "mirror")
+        download(*args, raw / "mirror", seen, raw)
+    allowed = set(spec.get("allow_empty", []))
     clauses: Rows = []
     records: Rows = []
+    contents: Rows = []
     documents: Rows = []
     for number, versions in spec["specs"].items():
         for version in versions:
             url = tgpp_url(spec["base_url"], number, version)
-            payload = _get(url)
-            (out / "raw" / url.rsplit("/", 1)[1]).write_bytes(payload)
+            payload = _store(_get(url), raw / url.rsplit("/", 1)[1], raw, seen)
             archive = zipfile.ZipFile(io.BytesIO(payload))
             names = archive.namelist()
             members = sorted(n for n in names if n.lower().endswith(".docx"))
@@ -198,8 +276,14 @@ def _fetch_tgpp(spec: dict[str, Any], out: Path) -> dict[str, Any]:
             origin = url
             fallback = mirror["files"].get(f"{number}@{version}")
             if not members and fallback:
-                files = {fallback: io.BytesIO((out / "raw" / "mirror" / fallback).read_bytes())}
+                files = {fallback: io.BytesIO((raw / "mirror" / fallback).read_bytes())}
                 origin = f"{mirror['repo']}@{mirror['revision']}"
+            address = f"{number}@{version}"
+            if len(files) != 1 and address not in allowed:
+                raise SystemExit(
+                    f"{address}: {len(files)} files to parse in {url} ({names}); expected one "
+                    "(.doc only needs a `mirror` file; several .docx would repeat clause numbers)"
+                )
             result = specdoc.Parsed([], [], [])
             audits = {}
             for name, data in files.items():
@@ -208,7 +292,10 @@ def _fetch_tgpp(spec: dict[str, Any], out: Path) -> dict[str, Any]:
                 else:
                     one = specdoc.parse(data, number, version, name)
                     audits[name] = specdoc.audit(io.BytesIO(data.getvalue()))
+                    contents += specdoc.toc(io.BytesIO(data.getvalue()), number, version)
                 result = specdoc.Parsed(*(a + b for a, b in zip(result, one, strict=True)))
+            if not result.clauses and address not in allowed:
+                raise SystemExit(f"{address}: no clause parsed from {list(files)}")
             clauses += result.clauses
             records += result.tables
             documents.append(
@@ -221,17 +308,39 @@ def _fetch_tgpp(spec: dict[str, Any], out: Path) -> dict[str, Any]:
             )
     _write_jsonl(clauses, out / "corpus.jsonl")
     _write_jsonl(records, out / "tables.jsonl")
+    _write_jsonl(contents, out / "toc.jsonl")
     return {"documents": documents, "clauses": len(clauses), "tables": len(records)}
 
 
-FETCHERS: dict[str, Callable[[dict[str, Any], Path], dict[str, Any]]] = {
+FETCHERS: dict[str, Callable[[dict[str, Any], Path, dict[str, str]], dict[str, Any]]] = {
     "huggingface": _fetch_huggingface,
     "tgpp": _fetch_tgpp,
 }
 
 
+def _lock() -> dict[str, dict[str, str]]:
+    found: dict[str, dict[str, str]] = json.loads(LOCK.read_text()) if LOCK.exists() else {}
+    return found
+
+
 def fetch(name: str, spec: dict[str, Any], data_root: Path) -> dict[str, Any]:
+    """Download and convert one source; fail if a download differs from ``sources.lock.json``."""
     out = data_root / name
-    record = {"kind": spec["kind"], **FETCHERS[spec["kind"]](spec, out)}
+    seen: dict[str, str] = {}
+    record = {"kind": spec["kind"], **FETCHERS[spec["kind"]](spec, out, seen), "sha256": seen}
+    verify(name, seen, _lock())
     (out / "source.json").write_text(json.dumps(record, indent=2, sort_keys=True) + "\n")
     return record
+
+
+def lock_hashes(name: str, data_root: Path) -> dict[str, str]:
+    """Record in ``sources.lock.json`` the sha256 of every file already downloaded for source
+    ``name`` (``data/<name>/raw``): the deliberate step after a reviewed upstream change."""
+    raw = data_root / name / "raw"
+    found = {
+        p.relative_to(raw).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest()
+        for p in sorted(raw.rglob("*"))
+        if p.is_file()
+    }
+    LOCK.write_text(json.dumps({**_lock(), name: found}, indent=2, sort_keys=True) + "\n")
+    return found

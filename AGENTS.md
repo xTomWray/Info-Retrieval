@@ -11,6 +11,7 @@ Read `docs/ARCHITECTURE.md` first. It lists every component and where new work g
 | Run one experiment | `dvc repro evaluate@<id>` |
 | Try a parameter without editing files | `dvc exp run -S runs.<id>.bm25.k1=0.9 evaluate@<id>` |
 | Checks before committing | `make check && make test` |
+| Accept a changed or new download | `ir fetch <source>`, review, `ir lock-hashes <source>`, commit `sources.lock.json` |
 
 ## Working cheaply
 

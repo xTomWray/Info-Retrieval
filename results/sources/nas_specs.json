@@ -4,13 +4,8 @@
     {
       "audit": {
         "24501-f70.docx": {
-          "deep_numbered_styles": {
-            "Heading 6 (outline 5)": 41,
-            "Heading 7 (outline 6)": 23,
-            "toc 6 (outline None)": 41,
-            "toc 7 (outline None)": 23
-          },
           "skipped_text": {},
+          "space_numbered_headings": 0,
           "styles": {
             "B1 (outline None)": 2297,
             "B2 (outline None)": 608,
@@ -42,55 +37,6 @@
             "toc 6 (outline None)": 41,
             "toc 7 (outline None)": 23,
             "toc 8 (outline None)": 5
-          },
-          "tables": {
-            "caption_neighbours": {
-              "Heading 8 / text || none": 1,
-              "NO / NOTE || TF / Figure": 4,
-              "Normal / Table || Heading 4 / text": 1,
-              "Normal / text || Normal / Figure": 1,
-              "Normal / text || TF / Figure": 71,
-              "TF / Figure || TF / Figure": 49,
-              "TH / Table || Heading 1 / text": 1,
-              "TH / Table || Heading 2 / text": 8,
-              "TH / Table || Heading 3 / text": 22,
-              "TH / Table || Heading 4 / text": 94,
-              "TH / Table || Heading 8 / text": 2,
-              "TH / Table || NO / NOTE": 3,
-              "TH / Table || Normal / text": 3,
-              "TH / Table || TH / Table": 4,
-              "none || table": 1,
-              "table || TT / text": 1
-            },
-            "first_row_styles": {
-              "Guidance": 1,
-              "Normal": 32,
-              "TAC": 1016,
-              "TAH": 346,
-              "TAL": 473,
-              "TAN": 1,
-              "ZA": 1
-            },
-            "grid_span": 2241,
-            "header_rows_marked": 6,
-            "nested": 1,
-            "other_row_styles": {
-              "FP": 18,
-              "LD": 1,
-              "Normal": 56,
-              "TAC": 7657,
-              "TAH": 265,
-              "TAL": 6648,
-              "TAN": 71,
-              "ZB": 1,
-              "ZT": 5,
-              "ZU": 1,
-              "ZV": 1,
-              "toc 3": 1346
-            },
-            "top_level": 266,
-            "v_merge_continue": 84,
-            "v_merge_restart": 56
           }
         }
       },
@@ -122,13 +68,8 @@
     {
       "audit": {
         "24501-gf0.docx": {
-          "deep_numbered_styles": {
-            "Heading 6 (outline 5)": 43,
-            "Heading 7 (outline 6)": 23,
-            "toc 6 (outline None)": 43,
-            "toc 7 (outline None)": 23
-          },
           "skipped_text": {},
+          "space_numbered_headings": 0,
           "styles": {
             "B1 (outline None)": 3568,
             "B2 (outline None)": 1149,
@@ -160,55 +101,6 @@
             "toc 6 (outline None)": 43,
             "toc 7 (outline None)": 23,
             "toc 8 (outline None)": 6
-          },
-          "tables": {
-            "caption_neighbours": {
-              "Heading 8 / text || none": 1,
-              "NO / NOTE || TF / Figure": 5,
-              "Normal / Table || Heading 4 / text": 1,
-              "Normal / text || Normal / Figure": 1,
-              "Normal / text || TF / Figure": 92,
-              "TF / Figure || TF / Figure": 58,
-              "TH / Table || Heading 1 / text": 1,
-              "TH / Table || Heading 2 / text": 9,
-              "TH / Table || Heading 3 / text": 24,
-              "TH / Table || Heading 4 / text": 118,
-              "TH / Table || Heading 8 / text": 1,
-              "TH / Table || NO / NOTE": 5,
-              "TH / Table || Normal / text": 4,
-              "TH / Table || TH / Table": 3,
-              "none || table": 1,
-              "table || TT / text": 1
-            },
-            "first_row_styles": {
-              "Guidance": 1,
-              "Normal": 32,
-              "TAC": 1269,
-              "TAH": 376,
-              "TAL": 620,
-              "TAN": 2,
-              "ZA": 1
-            },
-            "grid_span": 5911,
-            "header_rows_marked": 6,
-            "nested": 6,
-            "other_row_styles": {
-              "FP": 18,
-              "LD": 7,
-              "Normal": 68,
-              "TAC": 12848,
-              "TAH": 331,
-              "TAL": 11812,
-              "TAN": 123,
-              "ZB": 1,
-              "ZT": 5,
-              "ZU": 1,
-              "ZV": 1,
-              "toc 3": 3000
-            },
-            "top_level": 325,
-            "v_merge_continue": 107,
-            "v_merge_restart": 67
           }
         }
       },
@@ -240,14 +132,8 @@
     {
       "audit": {
         "24501-hi1.docx": {
-          "deep_numbered_styles": {
-            "H6 (outline 9)": 24,
-            "Heading 6 (outline 5)": 20,
-            "Heading 7 (outline 6)": 23,
-            "toc 6 (outline None)": 20,
-            "toc 7 (outline None)": 23
-          },
           "skipped_text": {},
+          "space_numbered_headings": 0,
           "styles": {
             "B1 (outline None)": 4414,
             "B2 (outline None)": 1472,
@@ -281,59 +167,6 @@
             "toc 6 (outline None)": 20,
             "toc 7 (outline None)": 23,
             "toc 8 (outline None)": 6
-          },
-          "tables": {
-            "caption_neighbours": {
-              "Heading 8 / text || none": 1,
-              "NO / NOTE || TF / Figure": 4,
-              "Normal / Table || Heading 4 / text": 2,
-              "Normal / text || TF / Figure": 122,
-              "Normal / text || TH / Figure": 1,
-              "TF / Figure || TF / Figure": 95,
-              "TF / Table || Heading 4 / text": 1,
-              "TF / Table || table": 1,
-              "TH / Table || Heading 1 / text": 3,
-              "TH / Table || Heading 2 / text": 13,
-              "TH / Table || Heading 3 / text": 23,
-              "TH / Table || Heading 4 / text": 146,
-              "TH / Table || NO / NOTE": 8,
-              "TH / Table || Normal / text": 5,
-              "TH / Table || TH / Table": 4,
-              "TH / Table || table": 5,
-              "none || table": 1,
-              "table || TF / Figure": 6,
-              "table || TT / text": 1
-            },
-            "first_row_styles": {
-              "Guidance": 1,
-              "Normal": 60,
-              "TAC": 1853,
-              "TAH": 430,
-              "TAL": 752,
-              "TAN": 2,
-              "ZA": 1
-            },
-            "grid_span": 6724,
-            "header_rows_marked": 6,
-            "nested": 14,
-            "other_row_styles": {
-              "FP": 126,
-              "Guidance": 7,
-              "LD": 3,
-              "Normal": 344,
-              "TAC": 19043,
-              "TAH": 520,
-              "TAL": 18806,
-              "TAN": 174,
-              "ZB": 1,
-              "ZT": 5,
-              "ZU": 1,
-              "ZV": 1,
-              "toc 3": 4179
-            },
-            "top_level": 442,
-            "v_merge_continue": 129,
-            "v_merge_restart": 80
           }
         }
       },
@@ -365,14 +198,8 @@
     {
       "audit": {
         "24501-id0.docx": {
-          "deep_numbered_styles": {
-            "H6 (outline 9)": 26,
-            "Heading 6 (outline 5)": 19,
-            "Heading 7 (outline 6)": 23,
-            "toc 6 (outline None)": 19,
-            "toc 7 (outline None)": 23
-          },
           "skipped_text": {},
+          "space_numbered_headings": 0,
           "styles": {
             "B1 (outline None)": 5061,
             "B2 (outline None)": 1935,
@@ -406,67 +233,6 @@
             "toc 6 (outline None)": 19,
             "toc 7 (outline None)": 23,
             "toc 8 (outline None)": 6
-          },
-          "tables": {
-            "caption_neighbours": {
-              "B1 / text || TF / Figure": 1,
-              "NO / NOTE || TF / Figure": 5,
-              "Normal / Figure || Normal / Figure": 5,
-              "Normal / Table || Heading 4 / text": 5,
-              "Normal / text || Normal / Figure": 3,
-              "Normal / text || TF / Figure": 140,
-              "Normal / text || TH / Figure": 1,
-              "TF / Figure || NF / NOTE": 2,
-              "TF / Figure || Normal / Figure": 1,
-              "TF / Figure || TF / Figure": 134,
-              "TF / Table || Heading 4 / text": 2,
-              "TF / Table || table": 2,
-              "TH / Table || Heading 1 / text": 3,
-              "TH / Table || Heading 2 / text": 16,
-              "TH / Table || Heading 3 / text": 21,
-              "TH / Table || Heading 4 / text": 163,
-              "TH / Table || Heading 5 / text": 1,
-              "TH / Table || NO / NOTE": 10,
-              "TH / Table || Normal / Table": 1,
-              "TH / Table || Normal / text": 4,
-              "TH / Table || TH / Table": 5,
-              "TH / Table || table": 6,
-              "none || table": 1,
-              "table || TF / Figure": 8,
-              "table || TT / text": 1
-            },
-            "first_row_styles": {
-              "Guidance": 1,
-              "Normal": 165,
-              "TAC": 2343,
-              "TAH": 436,
-              "TAL": 868,
-              "TAN": 2,
-              "ZA": 1
-            },
-            "grid_span": 5396,
-            "header_rows_marked": 6,
-            "nested": 11,
-            "other_row_styles": {
-              "Default": 1,
-              "FP": 126,
-              "Guidance": 7,
-              "LD": 3,
-              "Normal": 1364,
-              "TAC": 22370,
-              "TAH": 578,
-              "TAL": 24918,
-              "TAN": 200,
-              "TAR": 1,
-              "ZB": 1,
-              "ZT": 5,
-              "ZU": 1,
-              "ZV": 1,
-              "toc 3": 5214
-            },
-            "top_level": 544,
-            "v_merge_continue": 144,
-            "v_merge_restart": 95
           }
         }
       },
@@ -498,14 +264,8 @@
     {
       "audit": {
         "24501-ie0.docx": {
-          "deep_numbered_styles": {
-            "H6 (outline 9)": 26,
-            "Heading 6 (outline 5)": 19,
-            "Heading 7 (outline 6)": 23,
-            "toc 6 (outline None)": 19,
-            "toc 7 (outline None)": 23
-          },
           "skipped_text": {},
+          "space_numbered_headings": 0,
           "styles": {
             "B1 (outline None)": 5087,
             "B2 (outline None)": 1935,
@@ -539,61 +299,6 @@
             "toc 6 (outline None)": 19,
             "toc 7 (outline None)": 23,
             "toc 8 (outline None)": 6
-          },
-          "tables": {
-            "caption_neighbours": {
-              "B1 / text || TF / Figure": 1,
-              "Heading 8 / text || none": 1,
-              "NO / NOTE || TF / Figure": 5,
-              "Normal / text || TF / Figure": 143,
-              "Normal / text || TH / Figure": 1,
-              "TF / Figure || NF / NOTE": 2,
-              "TF / Figure || TF / Figure": 141,
-              "TH / Table || Heading 1 / text": 3,
-              "TH / Table || Heading 2 / text": 16,
-              "TH / Table || Heading 3 / text": 21,
-              "TH / Table || Heading 4 / text": 170,
-              "TH / Table || Heading 5 / text": 1,
-              "TH / Table || NO / NOTE": 10,
-              "TH / Table || Normal / text": 4,
-              "TH / Table || TH / Table": 7,
-              "TH / Table || table": 8,
-              "none || table": 1,
-              "table || TF / Figure": 8,
-              "table || TT / text": 1
-            },
-            "first_row_styles": {
-              "Guidance": 1,
-              "Normal": 40,
-              "TAC": 2461,
-              "TAH": 436,
-              "TAL": 875,
-              "TAN": 2,
-              "ZA": 1
-            },
-            "grid_span": 5403,
-            "header_rows_marked": 6,
-            "nested": 11,
-            "other_row_styles": {
-              "Default": 1,
-              "FP": 126,
-              "Guidance": 7,
-              "LD": 3,
-              "Normal": 84,
-              "TAC": 30321,
-              "TAH": 455,
-              "TAL": 19649,
-              "TAN": 201,
-              "TAR": 3918,
-              "ZB": 1,
-              "ZT": 5,
-              "ZU": 1,
-              "ZV": 1,
-              "toc 3": 14
-            },
-            "top_level": 544,
-            "v_merge_continue": 144,
-            "v_merge_restart": 95
           }
         }
       },
@@ -625,13 +330,8 @@
     {
       "audit": {
         "original/Rel-15/24_series/24301-f80.docx": {
-          "deep_numbered_styles": {
-            "Heading 5 (outline 4)": 2,
-            "Heading 6 (outline 5)": 31,
-            "TOC 5 (outline None)": 2,
-            "TOC 6 (outline None)": 31
-          },
           "skipped_text": {},
+          "space_numbered_headings": 0,
           "styles": {
             "B1 (outline 0)": 1,
             "B1 (outline None)": 2436,
@@ -664,54 +364,6 @@
             "ZA (outline None)": 2,
             "ZB (outline None)": 2,
             "ZT (outline None)": 8
-          },
-          "tables": {
-            "caption_neighbours": {
-              "Heading 8 / text || table": 1,
-              "NO / NOTE || TF / Figure": 1,
-              "Normal / text || NF / NOTE": 1,
-              "Normal / text || TF / Figure": 65,
-              "TF / Figure || TF / Figure": 5,
-              "TH / Table || B1 / text": 3,
-              "TH / Table || Heading 1 / text": 1,
-              "TH / Table || Heading 2 / text": 3,
-              "TH / Table || Heading 3 / text": 21,
-              "TH / Table || Heading 4 / text": 106,
-              "TH / Table || Heading 5 / text": 1,
-              "TH / Table || Heading 8 / text": 1,
-              "TH / Table || NO / NOTE": 4,
-              "TH / Table || Normal / text": 3,
-              "TH / Table || TH / Table": 2,
-              "TH / Table || table": 1,
-              "table || TF / Figure": 1,
-              "table || none": 1
-            },
-            "first_row_styles": {
-              "Normal": 6,
-              "TAC": 581,
-              "TAH": 420,
-              "TAL": 631,
-              "TAN": 1,
-              "TH": 18
-            },
-            "grid_span": 1561,
-            "header_rows_marked": 1,
-            "nested": 0,
-            "other_row_styles": {
-              "Editor's Note": 8,
-              "FP": 39,
-              "LD": 5,
-              "Normal": 59,
-              "PL": 1,
-              "TAC": 8187,
-              "TAH": 191,
-              "TAL": 15087,
-              "TAN": 50,
-              "TAR": 359
-            },
-            "top_level": 221,
-            "v_merge_continue": 128,
-            "v_merge_restart": 59
           }
         }
       },
@@ -739,13 +391,8 @@
     {
       "audit": {
         "original/Rel-16/24_series/24301-g90.docx": {
-          "deep_numbered_styles": {
-            "Heading 5 (outline 4)": 3,
-            "Heading 6 (outline 5)": 31,
-            "TOC 5 (outline None)": 3,
-            "TOC 6 (outline None)": 31
-          },
           "skipped_text": {},
+          "space_numbered_headings": 0,
           "styles": {
             "B1 (outline None)": 2699,
             "B2 (outline None)": 547,
@@ -777,55 +424,6 @@
             "ZA (outline None)": 2,
             "ZB (outline None)": 2,
             "ZT (outline None)": 8
-          },
-          "tables": {
-            "caption_neighbours": {
-              "Heading 8 / text || table": 1,
-              "NO / NOTE || TF / Figure": 1,
-              "Normal / text || NF / NOTE": 1,
-              "Normal / text || TF / Figure": 70,
-              "TF / Figure || TF / Figure": 6,
-              "TF / Table || Heading 3 / text": 1,
-              "TH / Table || B1 / text": 3,
-              "TH / Table || Heading 1 / text": 1,
-              "TH / Table || Heading 2 / text": 3,
-              "TH / Table || Heading 3 / text": 20,
-              "TH / Table || Heading 4 / text": 111,
-              "TH / Table || Heading 5 / text": 1,
-              "TH / Table || Heading 8 / text": 1,
-              "TH / Table || NO / NOTE": 4,
-              "TH / Table || Normal / text": 3,
-              "TH / Table || TH / Table": 2,
-              "TH / Table || table": 1,
-              "table || TF / Figure": 1,
-              "table || none": 1
-            },
-            "first_row_styles": {
-              "Normal": 6,
-              "TAC": 626,
-              "TAH": 420,
-              "TAL": 644,
-              "TAN": 3,
-              "TH": 18
-            },
-            "grid_span": 1764,
-            "header_rows_marked": 1,
-            "nested": 0,
-            "other_row_styles": {
-              "Editor's Note": 8,
-              "FP": 39,
-              "LD": 5,
-              "Normal": 64,
-              "PL": 1,
-              "TAC": 9609,
-              "TAH": 326,
-              "TAL": 15680,
-              "TAN": 52,
-              "TAR": 488
-            },
-            "top_level": 232,
-            "v_merge_continue": 129,
-            "v_merge_restart": 61
           }
         }
       },
@@ -853,12 +451,8 @@
     {
       "audit": {
         "24301-hc0.docx": {
-          "deep_numbered_styles": {
-            "H6 (outline 9)": 3,
-            "Heading 6 (outline 5)": 31,
-            "toc 6 (outline None)": 31
-          },
           "skipped_text": {},
+          "space_numbered_headings": 0,
           "styles": {
             "B1 (outline None)": 2929,
             "B2 (outline None)": 614,
@@ -887,63 +481,6 @@
             "toc 5 (outline None)": 115,
             "toc 6 (outline None)": 31,
             "toc 8 (outline None)": 7
-          },
-          "tables": {
-            "caption_neighbours": {
-              "Heading 8 / text || table": 1,
-              "NO / NOTE || TF / Figure": 1,
-              "Normal / text || NF / NOTE": 1,
-              "Normal / text || TF / Figure": 74,
-              "TF / Figure || TF / Figure": 7,
-              "TF / Table || Heading 4 / text": 2,
-              "TH / Table || B1 / text": 3,
-              "TH / Table || Heading 1 / text": 1,
-              "TH / Table || Heading 2 / text": 3,
-              "TH / Table || Heading 3 / text": 21,
-              "TH / Table || Heading 4 / text": 113,
-              "TH / Table || Heading 5 / text": 1,
-              "TH / Table || Heading 8 / text": 1,
-              "TH / Table || NO / NOTE": 4,
-              "TH / Table || Normal / text": 3,
-              "TH / Table || TH / Table": 2,
-              "TH / Table || table": 1,
-              "none || table": 1,
-              "table || TF / Figure": 1,
-              "table || TT / text": 1,
-              "table || none": 1
-            },
-            "first_row_styles": {
-              "Guidance": 1,
-              "Normal": 7,
-              "TAC": 674,
-              "TAH": 420,
-              "TAL": 655,
-              "TAN": 3,
-              "TH": 18,
-              "ZA": 1
-            },
-            "grid_span": 11996,
-            "header_rows_marked": 33,
-            "nested": 0,
-            "other_row_styles": {
-              "Editor's Note": 8,
-              "FP": 48,
-              "LD": 3,
-              "Normal": 77,
-              "PL": 1,
-              "TAC": 10562,
-              "TAH": 334,
-              "TAL": 17350,
-              "TAN": 66,
-              "TAR": 488,
-              "ZB": 1,
-              "ZT": 5,
-              "ZU": 1,
-              "ZV": 1
-            },
-            "top_level": 243,
-            "v_merge_continue": 131,
-            "v_merge_restart": 61
           }
         }
       },
@@ -969,12 +506,8 @@
     {
       "audit": {
         "24301-i90.docx": {
-          "deep_numbered_styles": {
-            "H6 (outline 9)": 3,
-            "Heading 6 (outline 5)": 31,
-            "toc 6 (outline None)": 31
-          },
           "skipped_text": {},
+          "space_numbered_headings": 0,
           "styles": {
             "B1 (outline None)": 3092,
             "B2 (outline None)": 559,
@@ -1003,62 +536,6 @@
             "toc 5 (outline None)": 115,
             "toc 6 (outline None)": 31,
             "toc 8 (outline None)": 7
-          },
-          "tables": {
-            "caption_neighbours": {
-              "Heading 8 / text || table": 1,
-              "NO / NOTE || TF / Figure": 1,
-              "Normal / text || NF / NOTE": 1,
-              "Normal / text || TF / Figure": 79,
-              "TF / Figure || TF / Figure": 7,
-              "TF / Table || Heading 4 / text": 2,
-              "TH / Table || B1 / text": 3,
-              "TH / Table || Heading 1 / text": 1,
-              "TH / Table || Heading 2 / text": 3,
-              "TH / Table || Heading 3 / text": 21,
-              "TH / Table || Heading 4 / text": 119,
-              "TH / Table || Heading 5 / text": 1,
-              "TH / Table || Heading 8 / text": 1,
-              "TH / Table || NO / NOTE": 4,
-              "TH / Table || Normal / text": 2,
-              "TH / Table || TH / Table": 2,
-              "TH / Table || table": 1,
-              "none || table": 1,
-              "table || TF / Figure": 1,
-              "table || TT / text": 1,
-              "table || none": 1
-            },
-            "first_row_styles": {
-              "Guidance": 1,
-              "Normal": 8,
-              "TAC": 718,
-              "TAH": 420,
-              "TAL": 668,
-              "TAN": 3,
-              "TH": 18,
-              "ZA": 1
-            },
-            "grid_span": 2450,
-            "header_rows_marked": 33,
-            "nested": 0,
-            "other_row_styles": {
-              "Editor's Note": 8,
-              "FP": 57,
-              "LD": 4,
-              "Normal": 73,
-              "PL": 1,
-              "TAC": 7111,
-              "TAH": 353,
-              "TAL": 22860,
-              "TAN": 68,
-              "ZB": 1,
-              "ZT": 5,
-              "ZU": 1,
-              "ZV": 1
-            },
-            "top_level": 253,
-            "v_merge_continue": 149,
-            "v_merge_restart": 61
           }
         }
       },
@@ -1083,6 +560,19 @@
     }
   ],
   "kind": "tgpp",
-  "manifest sha256": "89bc3bcf217d2527ee6450c621a0a7ad6f04e4bae75e68e6763d59c50910a749",
+  "manifest sha256": "c39fde436858710f42456770827e6c20472bbc6b109ae67ce9e42ce3d01746a3",
+  "sha256": {
+    "24301-f80.zip": "b22d13226f70cbe198ac558d4a5150295a41e456b320c2d7761e500a268d3eec",
+    "24301-g90.zip": "26fc8996af8f9948b3ef749c19b44883071cbd78d944e570723ca8e11535bf12",
+    "24301-hc0.zip": "0dd714c9b9ed9dee4611efe0ee9ecc84efb85bafffc3c7c597dff0fb3b6c880b",
+    "24301-i90.zip": "f423b23f8ca6240ca04b56a841475578710d0e9dfef17863501768150f4138de",
+    "24501-f70.zip": "1db1db7c274581e6385f3838fb7b3cdbb25e5138e48dd1ab1808e7b7c0d8b670",
+    "24501-gf0.zip": "2b484ccb1e7a25e1d1c48f00ff0eb024bf9e65e63628540d60d1a4e9bed4ec3a",
+    "24501-hi1.zip": "eb4ab9244c2d22acc197f320bd68f9abd08827cbf816387949e6277a40c6770c",
+    "24501-id0.zip": "61c7973bbb47db999cbe249526c8542de1856b1bf3e91ee9552c7b14a3ede306",
+    "24501-ie0.zip": "63711a5a5fdb7c5ea0c7e83e348b05952e90bd97150cee1250cec92b9f79b080",
+    "mirror/original/Rel-15/24_series/24301-f80.docx": "85d71e70a3248696e2a212db85cfb4b0e9a19a8406b78f3705c0123a2bf62973",
+    "mirror/original/Rel-16/24_series/24301-g90.docx": "857fe3571f597bfeb13902007941ea8398f704882ac5467aa34d322e560960c4"
+  },
   "tables": 3113
 }
