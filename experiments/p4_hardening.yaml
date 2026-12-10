@@ -1,0 +1,37 @@
+id: p4_hardening
+title: Hardening before the collision census - verified inputs and a table-of-contents parse check
+status: registered
+hypothesis: >-
+  Our clause records agree with each specification's own table of contents, and every input
+  the pipeline downloads is exactly the one reviewed.
+decision_rule: >-
+  TOC check, per .docx-parsed document of nas_specs: 100% both ways - every entry of the
+  document's table of contents has a clause with the same number and the same normalised
+  title, and every clause down to the contents' depth appears in the contents - or each
+  exception is listed by address with its category. Hash check: every downloaded file matches
+  sources.lock.json, or the fetch fails.
+# Registered before the first run of the check_toc stage and of hash-verified fetches.
+design:
+  toc_source: >-
+    Audit evidence already committed (results/sources/nas_specs.json, audit.styles at main
+    008b468): every document has body paragraphs in styles "toc 1".."toc 8" (24.301 15.8.0 and
+    16.9.0 "TOC 1".."TOC 8"); 24.501 also has "toc 3" paragraphs inside table cells (change
+    history), which are not contents entries. Entries are body paragraphs (not table cells) in
+    a style named "toc n" in any case.
+  entry: >-
+    Text split on tabs; a trailing page number is dropped; number and title as for a heading
+    (text before the first tab; an "Annex X" entry gives number X and the whole text as
+    title; else a slug). A repeated number gets ~2 as clause numbers do.
+  normalised_title: whitespace collapsed and case folded; nothing else.
+  depth: >-
+    The largest number of dot-separated parts among numbered contents entries (A.1 counts 2).
+    Clauses deeper than that are out of scope and counted (clauses_deeper_than_toc).
+  categories: toc entry without clause; title differs; clause not in toc.
+  output: results/sources/nas_specs_toc_check.json (stage check_toc), shown in ir status.
+  hashes: >-
+    sources.lock.json (committed beside params.yaml) maps each source to the sha256 of every
+    file it downloads (path below data/<source>/raw). A fetch whose download differs, or has no
+    recorded hash, fails listing expected and observed hashes; `ir lock-hashes <source>`
+    records the files of the last fetch, deliberately, as a reviewed diff. The first run of
+    this branch is expected to fail on hashes, since none are recorded yet.
+outcome: pending
