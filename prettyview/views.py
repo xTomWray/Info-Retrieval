@@ -593,7 +593,7 @@ def _order_by_routes(diagram: Diagram) -> None:
             node.pins = [*order, *rest] if side == "left" else [*rest, *order]
 
     start = [options[0] for _, _, options in sides]
-    if math.prod(len(o) for _, _, o in sides) > 16 or any(c.children for c in frame.children):
+    if math.prod(len(o) for _, _, o in sides) > 64 or any(c.children for c in frame.children):
         return  # too many to route each; the barycentre order stands
     if math.prod(len(o) for _, _, o in sides) <= 64:
         combos = [list(c) for c in itertools.product(*(o for _, _, o in sides))]

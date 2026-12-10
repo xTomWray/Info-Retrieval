@@ -3,10 +3,17 @@
   "documents": 14654,
   "empty_text": 11,
   "kind": "huggingface",
-  "manifest sha256": "df2629ac5002d76834d5f1f3443f2c5106db4c1404a7b1d07da5ccca8e6e2cdb",
+  "manifest sha256": "4b9799a6ae0be1f6434cc52c0b13d6b1f1a18c1ca269cb052f84c954b5ce667b",
   "queries": 1741,
   "repo": "thainasaraiva/Telco-DPR",
   "revision": "487c88f90b769efc189caf6ae50886e38eef9f7e",
+  "sha256": {
+    "corpus-00000-of-00001.parquet": "a1f9d452118be5f89c1c95a414addfa7d057a13006e47c4c26f4812efcd63a28",
+    "extended-00000-of-00001.parquet": "d761e30b019b87fc490feae72bcc2f9ad3e668b5549728c189d5374513b9a4c3",
+    "queries-00000-of-00001.parquet": "e57352f3067820f8c85928819884ab58b2bf8b4d7310879bb8d0e86e6e4c4a00",
+    "test-00000-of-00001.parquet": "7c267e79a9346c5f42088886dc36d9c5ec653adbd8be7f030b9bfdeb1d909469",
+    "train-00000-of-00001.parquet": "85f7d52f4251fa1dbb11fdc8a1d20de7d373d7f98061183e9aab1b77c9704b2d"
+  },
   "table_summaries": 283,
   "test_qrels": 523,
   "test_queries": 523,

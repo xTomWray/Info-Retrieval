@@ -11,6 +11,7 @@ params.yaml ──► dvc.yaml stages ──► results/<experiment>/
                                        results/sources/<source>.json (git)
                   check_parse          results/sources/gsma_3gpp_parse_check.json  (git)
                                        results/sources/gsma_3gpp_parse_sample.jsonl (git)
+                  check_toc            results/sources/nas_specs_toc_check.json    (git)
                   check_tables         results/sources/nas_specs_table_check.json  (git)
                                        results/sources/nas_specs_table_sample.jsonl (git)
                                        results/sources/nas_specs_table_fidelity.json (git)
@@ -28,10 +29,10 @@ the tuple: git commit, `dvc.lock`, and the files under `results/<experiment>/`.
 
 | Path | Responsibility | Used by |
 |---|---|---|
-| `src/info_retrieval/cli.py` | The `ir` command. One subcommand per stage (`fetch`, `check-parse`, `check-tables`, `manifest`, `retrieve`, `evaluate`), plus `status`. All file layout decisions live here. | `dvc.yaml`, people, agents |
-| `src/info_retrieval/sources.py` | Download pinned source data (named files only) and convert it to the collection layout. Two kinds: `huggingface` (one converter function per dataset: `telco_dpr`, `gsma_3gpp`) and `tgpp` (3GPP specifications at explicit versions; a version the archive has only as `.doc` is parsed from the file listed under `mirror`: the GSMA/3GPP mirror's original `.docx` when it has one, its `raw.md` only when no `.docx` exists anywhere). Each document records its `origin` and an `audit` of the `.docx`. | `ir fetch` |
-| `src/info_retrieval/specdoc.py` | Parse one specification into clauses with addresses `<spec>@<version>#<clause>`: `parse` reads a `.docx` (headings: styles `Heading n` and 3GPP's `Hn`; text: runs, including those in smart tags, content controls, simple fields, hyperlinks and tracked insertions), `parse_markdown` a GSMA/3GPP `raw.md`; same record, `parser` says which. `audit` lists a `.docx`'s paragraph styles and any text `parse` leaves out. `compare` and `sample` check one parse against the other. `table_elements` lists a file's tables in `table_index` order; `read_cells` reads cells back from the file through their locators. | `sources.py`, `ir check-parse` |
-| `src/info_retrieval/tables.py` | Lossless table records: grid cells with spans (`from_docx`; `from_markdown` for pipe tables), each cell's paragraphs (`paragraph`: text, marks, objects, style), nested tables, header and NOTE rows, caption binding (`bind`), in-text references (`references`). Two views: `to_html` (lossless; `from_html` reads it back) and `render` (lossy, inside clause text). For the fidelity check, an independent XML reader (`source_cells`, `source_inventory`) and `stored_inventory`, `round_trip`. Holds the `.docx` text primitive `text_of`. | `specdoc.py`, `ir check-tables` |
+| `src/info_retrieval/cli.py` | The `ir` command. One subcommand per stage (`fetch`, `check-parse`, `check-tables`, `check-toc`, `manifest`, `retrieve`, `evaluate`), `lock-hashes` (record download hashes) and `status` (train-split numbers where a run has a train split; test numbers labelled report only). Subcommands come from one `COMMANDS` registry. All file layout decisions live here. | `dvc.yaml`, people, agents |
+| `src/info_retrieval/sources.py` | Download pinned source data (named files only) and convert it to the collection layout. Two kinds: `huggingface` (one converter function per dataset: `telco_dpr`, `gsma_3gpp`) and `tgpp` (3GPP specifications at explicit versions; a version the archive has only as `.doc` is parsed from the file listed under `mirror`: the GSMA/3GPP mirror's original `.docx` when it has one, its `raw.md` only when no `.docx` exists anywhere). Each document records its `origin` and an `audit` of the `.docx`. Downloads retry 429, 5xx and timeouts with backoff (honouring Retry-After); a non-hash revision must resolve to a commit; every download must match `sources.lock.json`; a version with no file, several files or no clause fails the fetch unless listed under `allow_empty`. `.docx` tables of contents go to `toc.jsonl`. | `ir fetch`, `ir lock-hashes` |
+| `src/info_retrieval/specdoc.py` | Parse one specification into clauses with addresses `<spec>@<version>#<clause>`: `parse` reads a `.docx` (headings: styles `Heading n` and 3GPP's `Hn`; text: runs, including those in the containers `TEXT_CONTAINERS` — hyperlink, smartTag, sdt, ins, moveTo, fldSimple, customXml; deletions and moved-from text excluded; a numbered heading typed with a space is split like one with a tab), `parse_markdown` a GSMA/3GPP `raw.md`; same record, `parser` says which. `audit` lists a `.docx`'s paragraph styles, any text `parse` leaves out and space-numbered headings; `toc` reads the document's own table of contents. `compare` and `sample` check one parse against the other. `table_elements` lists a file's tables in `table_index` order. | `sources.py`, `ir check-parse`, `ir check-toc` |
+| `src/info_retrieval/tables.py` | Lossless table records: grid cells with spans (`from_docx`; `from_markdown` for pipe tables), each cell's paragraphs (`paragraph`: text, marks, objects, style), nested tables, header and NOTE rows, caption binding (`bind`), in-text references (`reference_matches`). Two views: `to_html` (lossless; `from_html` reads it back) and `render` (lossy, inside clause text). For the fidelity check, an independent XML reader (`source_cells`, `source_inventory`) and `stored_inventory`, `round_trip`. Holds the `.docx` text primitive `text_of`. | `specdoc.py`, `ir check-tables` |
 | `src/info_retrieval/collection.py` | Read collections (BEIR layout; the indexed text is the run's `fields` joined) and read/write TREC run files. | every stage |
 | `src/info_retrieval/hashing.py` | SHA-256 of files and JSON objects; build and verify a data manifest. | `ir manifest`, `ir retrieve` |
 | `src/info_retrieval/bm25.py` | BM25 retrieval (bm25s), optional Snowball stemming (PyStemmer). | `ir retrieve` |
@@ -102,6 +103,14 @@ the tuple: git commit, `dvc.lock`, and the files under `results/<experiment>/`.
   clause, duplicate labels, references and dangling ones, span and nesting counts, pass flags
   for `sources.nas_specs.table_check.rule`, and for documents in the mirror the table counts
   by clause where they differ. `_table_sample.jsonl` holds a few tables per type by eye.
+- **Sources lock:** `sources.lock.json` beside `params.yaml` maps each source to
+  `{path below data/<source>/raw: sha256}` for every file it downloads; `source.json` records
+  the observed `sha256` of each download. A 3GPP archive that changes upstream shows as a
+  failed fetch and then as a reviewed diff of this file.
+- **Contents check:** `toc.jsonl` (`spec`, `version`, `level`, `number`, `title`) holds the
+  entries of each `.docx`'s own table of contents (body paragraphs in style `toc n`);
+  `results/sources/nas_specs_toc_check.json` compares them with the clauses both ways, per
+  document, with the contents' depth, the clauses deeper than it, and the exceptions by category.
 - **Table fidelity:** `results/sources/nas_specs_table_fidelity.json`
   (`experiments/p3_table_fidelity.yaml`) holds per .docx-parsed document every table read from
   the XML by `source_cells` / `source_inventory` and compared with its record: inventory counts
@@ -141,7 +150,8 @@ the tuple: git commit, `dvc.lock`, and the files under `results/<experiment>/`.
 | A retrieval method | Add one module beside `bm25.py` returning a `Run`, and select it in `cmd_retrieve` | Add a framework or a base class before there are two methods |
 | A measure | Add its ir-measures name to `measures` in `params.yaml` | Implement a metric by hand |
 | A table layout or table field | Change `tables.py` (`from_docx`, `render`) and its test; the check and sample pick it up | Format tables anywhere else |
-| A pipeline step | Add an `ir` subcommand and a stage in `dvc.yaml` | Add a file under `scripts/` |
+| A pipeline step | Add an `ir` subcommand to `COMMANDS` and a stage in `dvc.yaml` listing every module the handler uses (`tests/unit/test_dvc_deps.py` checks it) | Add a file under `scripts/` |
+| A downloaded file or a changed upstream file | Fetch it, review the failure's observed sha256, run `ir lock-hashes <source>` and commit `sources.lock.json` | Edit hashes by hand or skip the check |
 | An analysis or figure | Add a marimo notebook that reads `results/` | Compute reported numbers in a notebook |
 | A figure of the model | Declare a `view` in `docs/model/Views.sysml` (its `expose`, `filter` and view kind decide what is drawn), render it with `python -m prettyview render <export> --all --theme modern,mono --config docs/model/prettyview.json -o docs/model/views --check`, and commit both SVGs. For a PDF: `rsvg-convert -f pdf view.svg -o view.pdf` (CI writes these to its artifact) | Draw or edit a figure by hand, or add a layout file |
 | A drawing convention for metadata | Add a mapping to `docs/model/prettyview.json` | Write it into PrettyView |

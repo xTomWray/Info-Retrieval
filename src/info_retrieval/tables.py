@@ -23,7 +23,9 @@ W = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
 M = "{http://schemas.openxmlformats.org/officeDocument/2006/math}"
 # Paragraph children whose runs are visible text. python-docx's paragraph.text reads only
 # w:r and w:hyperlink, and so drops e.g. "APN" held in a w:smartTag in 24.301 headings.
-TEXT_CONTAINERS = {"hyperlink", "smartTag", "sdt", "sdtContent", "ins", "fldSimple", "customXml"}
+TEXT_CONTAINERS = {
+    *["hyperlink", "smartTag", "sdt", "sdtContent", "ins", "moveTo", "fldSimple", "customXml"]
+}
 CHARACTERS = {
     "tab": "\t",
     "ptab": "\t",
@@ -392,11 +394,6 @@ def reference_matches(text: str) -> list[re.Match[str]]:
         for m in REFERENCE.finditer(text)
         if not EXTERNAL_BEFORE.search(text[max(0, m.start() - 40) : m.start()])
     ]
-
-
-def references(text: str) -> list[str]:
-    """Labels of in-text references "table x.y.z" that do not point to another specification."""
-    return [m.group(1) for m in reference_matches(text)]
 
 
 def _content(p: Record) -> str:
