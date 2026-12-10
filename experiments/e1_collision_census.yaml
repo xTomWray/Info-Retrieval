@@ -1,6 +1,182 @@
 id: e1_collision_census
-title: Census of near-identical clauses that differ by release, specification or scope
-status: planned
-hypothesis: A material share of clauses in 3GPP protocol specifications have a near-identical twin with a different address.
-decision_rule: If fewer than about 5 percent of clauses have a harmful collision, drop this direction.
-blocked_by: A census stage over the parsed clauses of the nas_specs source.
+title: Census of near-identical passages that differ by release, specification or scope
+status: run
+hypothesis: >-
+  3GPP specifications contain many passages that are identical or near-identical in wording
+  but differ in address (release/version, specification, or clause scope), and a meaningful
+  share of those differ in a substantive detail, so retrieving the wrong copy gives a wrong
+  answer.
+decision_rule: >-
+  H = share of in-scope clauses with at least one HARMFUL near-identical (similarity >= 0.90)
+  partner at a different address, under the masked normalisation, over all axes. H < 5%: the
+  collision thesis is dropped as the paper's centre; 5-15%: weak; >= 15%: supports it.
+# Registered before the first run of the census stage. Thresholds are not changed after
+# seeing results; corrections are appended entries.
+design:
+  units: >-
+    (a) Clauses of nas_specs (9 documents: TS 24.501 x5 versions, TS 24.301 x4), each with its
+    own text (corpus.jsonl `text`: the clause body without its sub-clauses), tables in the lossy
+    rendering; the "[<table address>]" marker lines our parser inserts are removed. (b) Table
+    records of nas_specs, separately: the texts of all cells (header included) in row order.
+  exclusions: >-
+    Counted per reason: unnumbered clauses (foreword, contents, introduction, other slugs);
+    clauses of a change-history annex (title ending "Change history") and their tables; tables
+    before the first heading (cover); clauses whose title or whole text is Void / Spare /
+    Reserved; units with fewer than 20 tokens after normalisation.
+  tokens: >-
+    Matches of #?[A-Za-z0-9]+(?:[._\-'/][A-Za-z0-9]+)* in the text; punctuation and whitespace
+    are dropped. Comparison is on lower-cased tokens.
+  normalisations: >-
+    unmasked: lower-cased tokens. masked (primary): as unmasked, with every REFERENCE token
+    replaced by <ref>. Both are reported everywhere.
+  token_classes: >-
+    Each token is classed on its original form, first match wins: REFERENCE - inside [ ], or a
+    dotted number with two or more dots, or a version string (v)d.d.d, or a token containing a
+    digit right after clause(s) / subclause(s) / table(s) / figure(s) / annex / TS / TR /
+    release / rel / version; MODAL - shall, should, may, can, cannot, must, not; IDENTIFIER - a
+    timer name T followed by 3-4 digits, #<digits>, a token with an underscore, or a token whose
+    letters (at least two) are all capitals; NUMBER - any other token containing a digit; OTHER.
+  similarity: >-
+    sim = 2M / (|a| + |b|) over the two token sequences, M the tokens matched by Python's
+    difflib.SequenceMatcher (autojunk off): one minus the normalised insertion/deletion
+    distance when the matcher finds the longest common subsequence. Chosen because it is
+    order-sensitive, symmetric, deterministic and gives the token diff used for the classes.
+    Thresholds: exact (normalised token sequences equal), near-identical >= 0.90, highly
+    similar >= 0.80.
+  candidates: >-
+    All same-spec, same-clause-number pairs across versions are compared directly. Other pairs
+    come from MinHash LSH over sets of masked word bigrams (128 hash functions, 32 bands of 4,
+    fixed seed), then a multiset upper bound on sim, then sim. Candidate recall is checked
+    against brute force on a deterministic sample of 500 in-scope clauses (lowest sha256 of
+    address) against every in-scope clause, for pairs with masked sim >= 0.80.
+  axes: >-
+    RELEASE_aligned: same spec, same clause number, different version. RELEASE_moved: same
+    spec, different version, different clause number. SPEC: 24.301 vs 24.501 of the same
+    release (major version). SCOPE: same document, different clauses. Pairs of different
+    specs and different releases are not counted. RELEASE is aligned or moved. For tables the
+    "number" is the caption label (else the owning clause and position).
+  harmful_and_confusable: >-
+    For a pair with sim >= 0.90 that is not exact: the differing tokens (difflib opcodes
+    replace/delete/insert, both sides) by class. HARMFUL if at least one differing token is
+    NUMBER, MODAL or IDENTIFIER. Exact duplicates at different addresses are CONFUSABLE
+    (reported separately, never harmful).
+  secondary: >-
+    Confusable share; shares at >= 0.80; tables; sizes of groups (connected components of
+    sim >= 0.90 pairs); per-axis breakdown; diff-class mix of harmful pairs; by clause depth
+    and by section (top-level clause 1-3 scope/references/definitions, 4 general, 5 and 6
+    procedures, 7 error handling, 8 messages, 9 information elements, 10 timers and
+    parameters, letters annexes); sensitivity of H to min tokens 10/20/40 and threshold
+    0.85/0.90/0.95 (reported; the primary stays as registered).
+  outputs: >-
+    results/e1_collision_census/metrics.json, pairs_sample.jsonl (30 harmful pairs and 10
+    confusable pairs, spread over axes, lowest sha256 of pair id, each with up to 300
+    characters of context around the first difference per side), minimal_pairs.jsonl (every
+    harmful pair, masked, by address only).
+outcome:
+  source: results/e1_collision_census/metrics.json at d9d3c47 (run 48460750361).
+  primary: >-
+    H (masked, clauses, overall) = 0.3723 of 6987 in-scope clauses: verdict "supports"
+    (>= 15%). By axis, masked: RELEASE 0.3326 (aligned 0.2452, moved 0.0953), SPEC 0.0488,
+    SCOPE 0.0920. Unmasked: overall 0.365, RELEASE 0.3286 (aligned 0.2452, moved 0.0903),
+    SPEC 0.0419, SCOPE 0.087.
+  secondary: >-
+    Confusable (exact twin elsewhere), masked: overall 0.7182, almost all RELEASE_aligned
+    (0.715). Any partner >= 0.80: 0.9705. Tables (2861 in scope): H 0.3219 (RELEASE 0.2835,
+    SPEC 0.0521, SCOPE 0.1129), confusable 0.8682. Harmful clause pairs: 9965 (aligned 1589,
+    moved 5675, scope 2215, spec 486); pairs containing IDENTIFIER 7340, MODAL 4449, NUMBER
+    1001, REFERENCE 575, OTHER 9269. minimal_pairs.jsonl lists 11288 harmful pairs (clauses
+    and tables). Excluded clauses: 2814 under 20 tokens, 160 void, 9 unnumbered, 9 change
+    history; tables: 222 short, 17 cover, 13 change history.
+  sensitivity: >-
+    Masked clause H by minimum tokens 10 / 20 / 40: 0.3528 / 0.3723 / 0.407; by threshold
+    0.85 / 0.90 / 0.95: 0.4869 / 0.3723 / 0.2158.
+  candidate_recall: >-
+    500 sampled clauses, brute force: 4443 pairs with masked sim >= 0.80, 4393 among the
+    candidates (recall 0.9887).
+  caveats: >-
+    Likely inflating: the IDENTIFIER class takes every all-capital token, so an abbreviation
+    added in a rephrased sentence (UE, IE) or an editorial fix ("containerIE" -> "container
+    IE", "DU" -> "PDU") makes a pair harmful; templated message clauses ("Message type /
+    Significance / Direction", about 24 tokens) are near-identical across many messages and
+    dominate RELEASE_moved and SCOPE; RELEASE_moved also pairs sibling clauses of another
+    version, not only renumbered ones. Likely deflating: 2814 clauses under 20 tokens are
+    out of scope; recall 0.9887; reference-only differences become exact under masking and
+    count as confusable. No threshold was changed after the run.
+robustness:
+  # Appended and registered before its run; the registered primary above stands as recorded.
+  # These measures bound how much of H is the breadth of the classifier. All mechanical.
+  denominator: >-
+    Pairs and units with a near-identical (>= 0.90), non-exact partner, split harmful / not
+    harmful (registered classifier), by axis; masked and unmasked; clauses and tables.
+  classifiers: >-
+    H_registered (as registered). H_numeric_modal: a differing token is NUMBER or MODAL.
+    H_strict: a differing token is NUMBER, MODAL or a strict identifier (T + 3-4 digits, #n, or
+    a token with an underscore); all-capital words alone no longer count. H_substitution: an
+    aligned substitution (same position in a replace block of the diff) NUMBER->NUMBER,
+    MODAL->MODAL or strict identifier->strict identifier, or "not" inserted or deleted;
+    such pairs are flagged minimal: true in minimal_pairs.jsonl.
+  editorial_filter: >-
+    Applied to every classifier as an extra row: a pair is not harmful if its two token
+    sequences joined without separators are equal (whitespace and punctuation edits such as
+    "containerIE" / "container IE"), or if the differing tokens of the two sides form equal
+    multisets (pure reordering). Reorder-only pairs are counted separately by axis, since a
+    reordering can be real (a message direction "UE to network" / "network to UE").
+  templates: >-
+    A template group is a connected component, of size >= 10, of clauses of one document
+    joined by masked sim >= 0.90. Every H is also reported with the clauses of template groups
+    removed (as units and as partners); the number of clauses removed is reported.
+  per_passage: >-
+    (a) H over single-release corpora: 24.501@15.7.0 + 24.301@15.8.0, 24.501@16.15.0 +
+    24.301@16.9.0, 24.501@17.18.1 + 24.301@17.12.0, 24.501@18.14.0 + 24.301@18.9.0, where
+    only SPEC and SCOPE pairs exist. (b) H over unique passages: units joined by exact (masked)
+    pairs across versions form one passage; a passage counts if one of its units has a harmful
+    partner in another passage.
+  release_moved: >-
+    A RELEASE_moved pair is a renumbering when, for each side, the clause with the same number
+    in the other version is absent or less similar (pairs below 0.80 count as less similar)
+    than the pair itself; otherwise a sibling. H is reported for both.
+  review_sheet: >-
+    results/e1_collision_census/review_sample.csv: 100 harmful (registered, masked, clause)
+    pairs, stratified by axis and by tier (in H_substitution / in H_strict only / registered
+    only), lowest sha256 of the pair id in each stratum, with both addresses, similarity, the
+    differing tokens, at most 200 characters of context per side, and empty columns
+    substantive (y/n) and note for people to fill. No model labels it.
+  reading: >-
+    "robustly supported" if H_substitution (masked, clauses, templates removed, editorial filter
+    off) >= 15% overall or >= 15% on RELEASE_aligned alone; "supported in a narrower form" if
+    5-15%; below 5%, the registered H was mostly the breadth of the classifier.
+robustness_outcome:
+  source: results/e1_collision_census/metrics.json at e74f962 (run 48463927395).
+  reading: >-
+    "supported in a narrower form": H_substitution (masked, clauses, templates removed) =
+    0.1256 overall and 0.1052 on RELEASE_aligned, both between 5% and 15%.
+  denominator: >-
+    Near-identical non-exact clause pairs between in-scope units (masked): RELEASE_aligned
+    1581 harmful / 1485 not, RELEASE_moved 5432 / 1834, SCOPE 2144 / 326, SPEC 416 / 27.
+    Units: 3954 of 6987 have a near-identical non-exact partner, 2601 a harmful one.
+  survival: >-
+    Of the 9573 registered-harmful clause pairs between in-scope units (the 9965 of the
+    primary entry include partners of 10-19 tokens): numeric_modal keeps 4973, strict 5037,
+    substitution 4337; with the editorial filter 4963 / 5027 / 4333; registered with the
+    editorial filter 7586 (1984 reorder-only pairs and 25 editorial pairs are near-identical).
+  H_masked_clauses: >-
+    overall / RELEASE_aligned / RELEASE_moved / SPEC / SCOPE - registered 0.3723 / 0.2452 /
+    0.0953 / 0.0488 / 0.092; strict 0.2403 / 0.1915 / 0.0404 / 0.0179 / 0.0386; numeric_modal
+    0.2336 / 0.1872 / 0.0392 / 0.0166 / 0.0364; substitution 0.1405 / 0.1013 / 0.0341 /
+    0.0107 / 0.0336; substitution without templates 0.1256 / 0.1052 / 0.0151 / 0.0111 /
+    0.0147. Unmasked substitution without templates 0.1225 overall. Tables: substitution
+    0.1024 overall (registered 0.3219).
+  templates: 14 template groups, 254 clauses removed.
+  per_passage: >-
+    Single-release corpora (SPEC and SCOPE only), registered / substitution: Rel-15 0.1313 /
+    0.0492, Rel-16 0.1261 / 0.0464, Rel-17 0.1455 / 0.0419, Rel-18 0.139 / 0.0409. Unique
+    passages (3493): registered 0.4498, strict 0.3361, substitution 0.1938 (RELEASE_aligned
+    0.1729).
+  release_moved: >-
+    14 near-identical moved pairs are renumberings and 7252 are siblings; H on renumbered pairs
+    0.0021 (registered), on siblings 0.0932.
+  review_sheet: results/e1_collision_census/review_sample.csv, 100 pairs, labels empty.
+  remaining_inflation: >-
+    H_substitution still counts a "not" that arrives inside an added sentence (new
+    requirements in a later release) as a negation; these are real differences but not
+    minimal pairs. The precision of every classifier is unknown until people label the sheet.

@@ -1,0 +1,2028 @@
+{
+  "candidate_pairs": 203933,
+  "candidate_recall": {
+    "found": 4393,
+    "pairs": 4443,
+    "recall": 0.9887,
+    "sample": 500
+  },
+  "census": true,
+  "excluded": {
+    "clause": {
+      "change history": 9,
+      "short": 2814,
+      "unnumbered": 9,
+      "void": 160
+    },
+    "table": {
+      "change history": 13,
+      "cover": 17,
+      "short": 222
+    }
+  },
+  "masked": {
+    "clause": {
+      "H": {
+        "RELEASE": 0.3326,
+        "RELEASE_aligned": 0.2452,
+        "RELEASE_moved": 0.0953,
+        "SCOPE": 0.092,
+        "SPEC": 0.0488,
+        "overall": 0.3723
+      },
+      "H_by_depth": {
+        "1": {
+          "H": 0.2258,
+          "units": 31
+        },
+        "2": {
+          "H": 0.4756,
+          "units": 328
+        },
+        "3": {
+          "H": 0.3732,
+          "units": 887
+        },
+        "4": {
+          "H": 0.3648,
+          "units": 4460
+        },
+        "5": {
+          "H": 0.4252,
+          "units": 849
+        },
+        "6": {
+          "H": 0.2764,
+          "units": 322
+        },
+        "7": {
+          "H": 0.2727,
+          "units": 110
+        }
+      },
+      "H_by_section": {
+        "annexes": {
+          "H": 0.3992,
+          "units": 248
+        },
+        "error handling": {
+          "H": 0.5674,
+          "units": 141
+        },
+        "general": {
+          "H": 0.4707,
+          "units": 529
+        },
+        "information elements": {
+          "H": 0.3523,
+          "units": 965
+        },
+        "messages": {
+          "H": 0.3477,
+          "units": 2295
+        },
+        "procedures": {
+          "H": 0.3655,
+          "units": 2750
+        },
+        "scope": {
+          "H": 0.5833,
+          "units": 36
+        },
+        "timers and parameters": {
+          "H": 0.3913,
+          "units": 23
+        }
+      },
+      "confusable": {
+        "RELEASE": 0.7168,
+        "RELEASE_aligned": 0.715,
+        "RELEASE_moved": 0.1098,
+        "SCOPE": 0.1063,
+        "SPEC": 0.0199,
+        "overall": 0.7182
+      },
+      "diff_mix": {
+        "harmful_pairs": 9965,
+        "pairs_by_axis": {
+          "RELEASE_aligned": 1589,
+          "RELEASE_moved": 5675,
+          "SCOPE": 2215,
+          "SPEC": 486
+        },
+        "pairs_with_class": {
+          "IDENTIFIER": 7340,
+          "MODAL": 4449,
+          "NUMBER": 1001,
+          "OTHER": 9269,
+          "REFERENCE": 575
+        },
+        "tokens_by_class": {
+          "IDENTIFIER": 40774,
+          "MODAL": 7096,
+          "NUMBER": 11186,
+          "OTHER": 147853,
+          "REFERENCE": 2337
+        }
+      },
+      "group_sizes": {
+        "1": 474,
+        "10": 21,
+        "11": 2,
+        "12": 10,
+        "13": 9,
+        "136": 1,
+        "14": 4,
+        "15": 8,
+        "16": 4,
+        "17": 1,
+        "18": 2,
+        "2": 383,
+        "20": 3,
+        "21": 1,
+        "26": 1,
+        "27": 1,
+        "29": 1,
+        "3": 294,
+        "4": 581,
+        "5": 276,
+        "52": 1,
+        "58": 1,
+        "6": 23,
+        "60": 1,
+        "7": 9,
+        "8": 48,
+        "9": 23
+      },
+      "similar": {
+        "RELEASE": 0.9658,
+        "RELEASE_aligned": 0.9618,
+        "RELEASE_moved": 0.2674,
+        "SCOPE": 0.2576,
+        "SPEC": 0.1209,
+        "overall": 0.9705
+      },
+      "units": 6987
+    },
+    "table": {
+      "H": {
+        "RELEASE": 0.2835,
+        "RELEASE_aligned": 0.1741,
+        "RELEASE_moved": 0.1185,
+        "SCOPE": 0.1129,
+        "SPEC": 0.0521,
+        "overall": 0.3219
+      },
+      "H_by_depth": {
+        "2": {
+          "H": 0.4211,
+          "units": 76
+        },
+        "3": {
+          "H": 0.2943,
+          "units": 265
+        },
+        "4": {
+          "H": 0.3226,
+          "units": 2514
+        },
+        "5": {
+          "H": 0.0,
+          "units": 6
+        }
+      },
+      "H_by_section": {
+        "annexes": {
+          "H": 0.2364,
+          "units": 165
+        },
+        "general": {
+          "H": 0.4048,
+          "units": 84
+        },
+        "information elements": {
+          "H": 0.2614,
+          "units": 2054
+        },
+        "messages": {
+          "H": 0.5594,
+          "units": 522
+        },
+        "timers and parameters": {
+          "H": 0.5278,
+          "units": 36
+        }
+      },
+      "confusable": {
+        "RELEASE": 0.8675,
+        "RELEASE_aligned": 0.8637,
+        "RELEASE_moved": 0.015,
+        "SCOPE": 0.007,
+        "SPEC": 0.0164,
+        "overall": 0.8682
+      },
+      "diff_mix": {
+        "harmful_pairs": 1786,
+        "pairs_by_axis": {
+          "RELEASE_aligned": 476,
+          "RELEASE_moved": 920,
+          "SCOPE": 273,
+          "SPEC": 117
+        },
+        "pairs_with_class": {
+          "IDENTIFIER": 1535,
+          "MODAL": 120,
+          "NUMBER": 1131,
+          "OTHER": 1487,
+          "REFERENCE": 451
+        },
+        "tokens_by_class": {
+          "IDENTIFIER": 5929,
+          "MODAL": 358,
+          "NUMBER": 5630,
+          "OTHER": 17876,
+          "REFERENCE": 694
+        }
+      },
+      "group_sizes": {
+        "1": 93,
+        "10": 10,
+        "12": 5,
+        "14": 1,
+        "15": 3,
+        "17": 1,
+        "18": 2,
+        "2": 169,
+        "20": 1,
+        "26": 1,
+        "3": 131,
+        "32": 1,
+        "4": 208,
+        "40": 1,
+        "5": 153,
+        "6": 5,
+        "7": 4,
+        "8": 14,
+        "9": 9
+      },
+      "similar": {
+        "RELEASE": 0.9878,
+        "RELEASE_aligned": 0.9829,
+        "RELEASE_moved": 0.3401,
+        "SCOPE": 0.3258,
+        "SPEC": 0.143,
+        "overall": 0.9895
+      },
+      "units": 2861
+    }
+  },
+  "robustness": {
+    "masked": {
+      "clause": {
+        "H": {
+          "numeric_modal": {
+            "RELEASE": 0.222,
+            "RELEASE_aligned": 0.1872,
+            "RELEASE_moved": 0.0392,
+            "SCOPE": 0.0364,
+            "SPEC": 0.0166,
+            "overall": 0.2336
+          },
+          "numeric_modal_editorial": {
+            "RELEASE": 0.2217,
+            "RELEASE_aligned": 0.1869,
+            "RELEASE_moved": 0.0392,
+            "SCOPE": 0.0364,
+            "SPEC": 0.0166,
+            "overall": 0.2333
+          },
+          "numeric_modal_editorial_no_templates": {
+            "RELEASE": 0.2099,
+            "RELEASE_aligned": 0.194,
+            "RELEASE_moved": 0.0205,
+            "SCOPE": 0.0175,
+            "SPEC": 0.0172,
+            "overall": 0.2219
+          },
+          "numeric_modal_no_templates": {
+            "RELEASE": 0.2102,
+            "RELEASE_aligned": 0.1943,
+            "RELEASE_moved": 0.0205,
+            "SCOPE": 0.0175,
+            "SPEC": 0.0172,
+            "overall": 0.2222
+          },
+          "registered": {
+            "RELEASE": 0.3326,
+            "RELEASE_aligned": 0.2452,
+            "RELEASE_moved": 0.0953,
+            "SCOPE": 0.092,
+            "SPEC": 0.0488,
+            "overall": 0.3723
+          },
+          "registered_editorial": {
+            "RELEASE": 0.3209,
+            "RELEASE_aligned": 0.2449,
+            "RELEASE_moved": 0.0839,
+            "SCOPE": 0.0783,
+            "SPEC": 0.0488,
+            "overall": 0.3605
+          },
+          "registered_editorial_no_templates": {
+            "RELEASE": 0.3128,
+            "RELEASE_aligned": 0.2541,
+            "RELEASE_moved": 0.0668,
+            "SCOPE": 0.061,
+            "SPEC": 0.042,
+            "overall": 0.3453
+          },
+          "registered_no_templates": {
+            "RELEASE": 0.3168,
+            "RELEASE_aligned": 0.2544,
+            "RELEASE_moved": 0.0705,
+            "SCOPE": 0.0671,
+            "SPEC": 0.042,
+            "overall": 0.3493
+          },
+          "strict": {
+            "RELEASE": 0.2274,
+            "RELEASE_aligned": 0.1915,
+            "RELEASE_moved": 0.0404,
+            "SCOPE": 0.0386,
+            "SPEC": 0.0179,
+            "overall": 0.2403
+          },
+          "strict_editorial": {
+            "RELEASE": 0.2271,
+            "RELEASE_aligned": 0.1912,
+            "RELEASE_moved": 0.0404,
+            "SCOPE": 0.0386,
+            "SPEC": 0.0179,
+            "overall": 0.24
+          },
+          "strict_editorial_no_templates": {
+            "RELEASE": 0.2155,
+            "RELEASE_aligned": 0.1984,
+            "RELEASE_moved": 0.0217,
+            "SCOPE": 0.0199,
+            "SPEC": 0.0186,
+            "overall": 0.2289
+          },
+          "strict_no_templates": {
+            "RELEASE": 0.2158,
+            "RELEASE_aligned": 0.1987,
+            "RELEASE_moved": 0.0217,
+            "SCOPE": 0.0199,
+            "SPEC": 0.0186,
+            "overall": 0.2292
+          },
+          "substitution": {
+            "RELEASE": 0.1335,
+            "RELEASE_aligned": 0.1013,
+            "RELEASE_moved": 0.0341,
+            "SCOPE": 0.0336,
+            "SPEC": 0.0107,
+            "overall": 0.1405
+          },
+          "substitution_editorial": {
+            "RELEASE": 0.1335,
+            "RELEASE_aligned": 0.1013,
+            "RELEASE_moved": 0.0341,
+            "SCOPE": 0.0336,
+            "SPEC": 0.0107,
+            "overall": 0.1405
+          },
+          "substitution_editorial_no_templates": {
+            "RELEASE": 0.1184,
+            "RELEASE_aligned": 0.1052,
+            "RELEASE_moved": 0.0151,
+            "SCOPE": 0.0147,
+            "SPEC": 0.0111,
+            "overall": 0.1256
+          },
+          "substitution_no_templates": {
+            "RELEASE": 0.1184,
+            "RELEASE_aligned": 0.1052,
+            "RELEASE_moved": 0.0151,
+            "SCOPE": 0.0147,
+            "SPEC": 0.0111,
+            "overall": 0.1256
+          }
+        },
+        "H_moved_renumbered": {
+          "numeric_modal": 0.0011,
+          "registered": 0.0021,
+          "strict": 0.0011,
+          "substitution": 0.0007
+        },
+        "H_moved_sibling": {
+          "numeric_modal": 0.0381,
+          "registered": 0.0932,
+          "strict": 0.0392,
+          "substitution": 0.0333
+        },
+        "H_single_release": {
+          "24.501@15.7.0 + 24.301@15.8.0": {
+            "numeric_modal": {
+              "RELEASE": 0.0,
+              "RELEASE_aligned": 0.0,
+              "RELEASE_moved": 0.0,
+              "SCOPE": 0.0403,
+              "SPEC": 0.0145,
+              "overall": 0.0516
+            },
+            "registered": {
+              "RELEASE": 0.0,
+              "RELEASE_aligned": 0.0,
+              "RELEASE_moved": 0.0,
+              "SCOPE": 0.0983,
+              "SPEC": 0.0379,
+              "overall": 0.1313
+            },
+            "strict": {
+              "RELEASE": 0.0,
+              "RELEASE_aligned": 0.0,
+              "RELEASE_moved": 0.0,
+              "SCOPE": 0.0435,
+              "SPEC": 0.0161,
+              "overall": 0.0564
+            },
+            "substitution": {
+              "RELEASE": 0.0,
+              "RELEASE_aligned": 0.0,
+              "RELEASE_moved": 0.0,
+              "SCOPE": 0.0395,
+              "SPEC": 0.0129,
+              "overall": 0.0492
+            },
+            "units": 1241
+          },
+          "24.501@16.15.0 + 24.301@16.9.0": {
+            "numeric_modal": {
+              "RELEASE": 0.0,
+              "RELEASE_aligned": 0.0,
+              "RELEASE_moved": 0.0,
+              "SCOPE": 0.0409,
+              "SPEC": 0.0166,
+              "overall": 0.0527
+            },
+            "registered": {
+              "RELEASE": 0.0,
+              "RELEASE_aligned": 0.0,
+              "RELEASE_moved": 0.0,
+              "SCOPE": 0.097,
+              "SPEC": 0.0381,
+              "overall": 0.1261
+            },
+            "strict": {
+              "RELEASE": 0.0,
+              "RELEASE_aligned": 0.0,
+              "RELEASE_moved": 0.0,
+              "SCOPE": 0.0437,
+              "SPEC": 0.018,
+              "overall": 0.0568
+            },
+            "substitution": {
+              "RELEASE": 0.0,
+              "RELEASE_aligned": 0.0,
+              "RELEASE_moved": 0.0,
+              "SCOPE": 0.0388,
+              "SPEC": 0.0125,
+              "overall": 0.0464
+            },
+            "units": 1443
+          },
+          "24.501@17.18.1 + 24.301@17.12.0": {
+            "numeric_modal": {
+              "RELEASE": 0.0,
+              "RELEASE_aligned": 0.0,
+              "RELEASE_moved": 0.0,
+              "SCOPE": 0.0395,
+              "SPEC": 0.0173,
+              "overall": 0.053
+            },
+            "registered": {
+              "RELEASE": 0.0,
+              "RELEASE_aligned": 0.0,
+              "RELEASE_moved": 0.0,
+              "SCOPE": 0.0931,
+              "SPEC": 0.0598,
+              "overall": 0.1455
+            },
+            "strict": {
+              "RELEASE": 0.0,
+              "RELEASE_aligned": 0.0,
+              "RELEASE_moved": 0.0,
+              "SCOPE": 0.0419,
+              "SPEC": 0.0185,
+              "overall": 0.0567
+            },
+            "substitution": {
+              "RELEASE": 0.0,
+              "RELEASE_aligned": 0.0,
+              "RELEASE_moved": 0.0,
+              "SCOPE": 0.0358,
+              "SPEC": 0.0099,
+              "overall": 0.0419
+            },
+            "units": 1622
+          },
+          "24.501@18.14.0 + 24.301@18.9.0": {
+            "numeric_modal": {
+              "RELEASE": 0.0,
+              "RELEASE_aligned": 0.0,
+              "RELEASE_moved": 0.0,
+              "SCOPE": 0.0374,
+              "SPEC": 0.0181,
+              "overall": 0.0514
+            },
+            "registered": {
+              "RELEASE": 0.0,
+              "RELEASE_aligned": 0.0,
+              "RELEASE_moved": 0.0,
+              "SCOPE": 0.0911,
+              "SPEC": 0.0561,
+              "overall": 0.139
+            },
+            "strict": {
+              "RELEASE": 0.0,
+              "RELEASE_aligned": 0.0,
+              "RELEASE_moved": 0.0,
+              "SCOPE": 0.0397,
+              "SPEC": 0.0193,
+              "overall": 0.0549
+            },
+            "substitution": {
+              "RELEASE": 0.0,
+              "RELEASE_aligned": 0.0,
+              "RELEASE_moved": 0.0,
+              "SCOPE": 0.0345,
+              "SPEC": 0.0099,
+              "overall": 0.0409
+            },
+            "units": 1712
+          }
+        },
+        "H_unique_passages": {
+          "numeric_modal": {
+            "RELEASE": 0.3166,
+            "RELEASE_aligned": 0.3015,
+            "RELEASE_moved": 0.0218,
+            "SCOPE": 0.0198,
+            "SPEC": 0.0126,
+            "overall": 0.3269
+          },
+          "passages": 3493,
+          "registered": {
+            "RELEASE": 0.4269,
+            "RELEASE_aligned": 0.3833,
+            "RELEASE_moved": 0.055,
+            "SCOPE": 0.0547,
+            "SPEC": 0.0266,
+            "overall": 0.4498
+          },
+          "strict": {
+            "RELEASE": 0.3252,
+            "RELEASE_aligned": 0.3083,
+            "RELEASE_moved": 0.0235,
+            "SCOPE": 0.0226,
+            "SPEC": 0.0132,
+            "overall": 0.3361
+          },
+          "substitution": {
+            "RELEASE": 0.1892,
+            "RELEASE_aligned": 0.1729,
+            "RELEASE_moved": 0.0183,
+            "SCOPE": 0.0177,
+            "SPEC": 0.0069,
+            "overall": 0.1938
+          }
+        },
+        "editorial_pairs": {
+          "RELEASE_aligned": 15,
+          "RELEASE_moved": 8,
+          "SCOPE": 2
+        },
+        "moved_pairs": {
+          "renumbered": 14,
+          "sibling": 7252
+        },
+        "near_nonexact_pairs": {
+          "RELEASE_aligned": {
+            "harmful": 1581,
+            "not_harmful": 1485
+          },
+          "RELEASE_moved": {
+            "harmful": 5432,
+            "not_harmful": 1834
+          },
+          "SCOPE": {
+            "harmful": 2144,
+            "not_harmful": 326
+          },
+          "SPEC": {
+            "harmful": 416,
+            "not_harmful": 27
+          }
+        },
+        "near_nonexact_units": {
+          "in_scope": 6987,
+          "with_any": 3954,
+          "with_harmful": 2601
+        },
+        "reorder_only_pairs": {
+          "RELEASE_aligned": 7,
+          "RELEASE_moved": 1236,
+          "SCOPE": 741
+        },
+        "survival_of_registered_pairs": {
+          "numeric_modal": 4973,
+          "numeric_modal_editorial": 4963,
+          "registered": 9573,
+          "registered_editorial": 7586,
+          "strict": 5037,
+          "strict_editorial": 5027,
+          "substitution": 4337,
+          "substitution_editorial": 4333
+        },
+        "template_groups": 14,
+        "template_units_removed": 254
+      },
+      "table": {
+        "H": {
+          "numeric_modal": {
+            "RELEASE": 0.2146,
+            "RELEASE_aligned": 0.1545,
+            "RELEASE_moved": 0.0671,
+            "SCOPE": 0.0626,
+            "SPEC": 0.0322,
+            "overall": 0.238
+          },
+          "numeric_modal_editorial": {
+            "RELEASE": 0.2111,
+            "RELEASE_aligned": 0.151,
+            "RELEASE_moved": 0.0671,
+            "SCOPE": 0.0626,
+            "SPEC": 0.0322,
+            "overall": 0.2345
+          },
+          "numeric_modal_editorial_no_templates": {
+            "RELEASE": 0.2111,
+            "RELEASE_aligned": 0.151,
+            "RELEASE_moved": 0.0671,
+            "SCOPE": 0.0626,
+            "SPEC": 0.0322,
+            "overall": 0.2345
+          },
+          "numeric_modal_no_templates": {
+            "RELEASE": 0.2146,
+            "RELEASE_aligned": 0.1545,
+            "RELEASE_moved": 0.0671,
+            "SCOPE": 0.0626,
+            "SPEC": 0.0322,
+            "overall": 0.238
+          },
+          "registered": {
+            "RELEASE": 0.2835,
+            "RELEASE_aligned": 0.1741,
+            "RELEASE_moved": 0.1185,
+            "SCOPE": 0.1129,
+            "SPEC": 0.0521,
+            "overall": 0.3219
+          },
+          "registered_editorial": {
+            "RELEASE": 0.28,
+            "RELEASE_aligned": 0.1706,
+            "RELEASE_moved": 0.1185,
+            "SCOPE": 0.1129,
+            "SPEC": 0.0521,
+            "overall": 0.3184
+          },
+          "registered_editorial_no_templates": {
+            "RELEASE": 0.28,
+            "RELEASE_aligned": 0.1706,
+            "RELEASE_moved": 0.1185,
+            "SCOPE": 0.1129,
+            "SPEC": 0.0521,
+            "overall": 0.3184
+          },
+          "registered_no_templates": {
+            "RELEASE": 0.2835,
+            "RELEASE_aligned": 0.1741,
+            "RELEASE_moved": 0.1185,
+            "SCOPE": 0.1129,
+            "SPEC": 0.0521,
+            "overall": 0.3219
+          },
+          "strict": {
+            "RELEASE": 0.2146,
+            "RELEASE_aligned": 0.1545,
+            "RELEASE_moved": 0.0671,
+            "SCOPE": 0.0626,
+            "SPEC": 0.0322,
+            "overall": 0.238
+          },
+          "strict_editorial": {
+            "RELEASE": 0.2111,
+            "RELEASE_aligned": 0.151,
+            "RELEASE_moved": 0.0671,
+            "SCOPE": 0.0626,
+            "SPEC": 0.0322,
+            "overall": 0.2345
+          },
+          "strict_editorial_no_templates": {
+            "RELEASE": 0.2111,
+            "RELEASE_aligned": 0.151,
+            "RELEASE_moved": 0.0671,
+            "SCOPE": 0.0626,
+            "SPEC": 0.0322,
+            "overall": 0.2345
+          },
+          "strict_no_templates": {
+            "RELEASE": 0.2146,
+            "RELEASE_aligned": 0.1545,
+            "RELEASE_moved": 0.0671,
+            "SCOPE": 0.0626,
+            "SPEC": 0.0322,
+            "overall": 0.238
+          },
+          "substitution": {
+            "RELEASE": 0.0916,
+            "RELEASE_aligned": 0.0577,
+            "RELEASE_moved": 0.0343,
+            "SCOPE": 0.0318,
+            "SPEC": 0.0119,
+            "overall": 0.1024
+          },
+          "substitution_editorial": {
+            "RELEASE": 0.0898,
+            "RELEASE_aligned": 0.0559,
+            "RELEASE_moved": 0.0343,
+            "SCOPE": 0.0318,
+            "SPEC": 0.0119,
+            "overall": 0.1007
+          },
+          "substitution_editorial_no_templates": {
+            "RELEASE": 0.0898,
+            "RELEASE_aligned": 0.0559,
+            "RELEASE_moved": 0.0343,
+            "SCOPE": 0.0318,
+            "SPEC": 0.0119,
+            "overall": 0.1007
+          },
+          "substitution_no_templates": {
+            "RELEASE": 0.0916,
+            "RELEASE_aligned": 0.0577,
+            "RELEASE_moved": 0.0343,
+            "SCOPE": 0.0318,
+            "SPEC": 0.0119,
+            "overall": 0.1024
+          }
+        },
+        "H_moved_renumbered": {
+          "numeric_modal": 0.0042,
+          "registered": 0.0276,
+          "strict": 0.0042,
+          "substitution": 0.0
+        },
+        "H_moved_sibling": {
+          "numeric_modal": 0.0629,
+          "registered": 0.0909,
+          "strict": 0.0629,
+          "substitution": 0.0343
+        },
+        "H_single_release": {
+          "24.501@15.7.0 + 24.301@15.8.0": {
+            "numeric_modal": {
+              "RELEASE": 0.0,
+              "RELEASE_aligned": 0.0,
+              "RELEASE_moved": 0.0,
+              "SCOPE": 0.073,
+              "SPEC": 0.0332,
+              "overall": 0.0951
+            },
+            "registered": {
+              "RELEASE": 0.0,
+              "RELEASE_aligned": 0.0,
+              "RELEASE_moved": 0.0,
+              "SCOPE": 0.1394,
+              "SPEC": 0.0465,
+              "overall": 0.1704
+            },
+            "strict": {
+              "RELEASE": 0.0,
+              "RELEASE_aligned": 0.0,
+              "RELEASE_moved": 0.0,
+              "SCOPE": 0.073,
+              "SPEC": 0.0332,
+              "overall": 0.0951
+            },
+            "substitution": {
+              "RELEASE": 0.0,
+              "RELEASE_aligned": 0.0,
+              "RELEASE_moved": 0.0,
+              "SCOPE": 0.0288,
+              "SPEC": 0.0133,
+              "overall": 0.042
+            },
+            "units": 452
+          },
+          "24.501@16.15.0 + 24.301@16.9.0": {
+            "numeric_modal": {
+              "RELEASE": 0.0,
+              "RELEASE_aligned": 0.0,
+              "RELEASE_moved": 0.0,
+              "SCOPE": 0.0729,
+              "SPEC": 0.0403,
+              "overall": 0.1036
+            },
+            "registered": {
+              "RELEASE": 0.0,
+              "RELEASE_aligned": 0.0,
+              "RELEASE_moved": 0.0,
+              "SCOPE": 0.1305,
+              "SPEC": 0.0633,
+              "overall": 0.1804
+            },
+            "strict": {
+              "RELEASE": 0.0,
+              "RELEASE_aligned": 0.0,
+              "RELEASE_moved": 0.0,
+              "SCOPE": 0.0729,
+              "SPEC": 0.0403,
+              "overall": 0.1036
+            },
+            "substitution": {
+              "RELEASE": 0.0,
+              "RELEASE_aligned": 0.0,
+              "RELEASE_moved": 0.0,
+              "SCOPE": 0.0345,
+              "SPEC": 0.0154,
+              "overall": 0.0499
+            },
+            "units": 521
+          },
+          "24.501@17.18.1 + 24.301@17.12.0": {
+            "numeric_modal": {
+              "RELEASE": 0.0,
+              "RELEASE_aligned": 0.0,
+              "RELEASE_moved": 0.0,
+              "SCOPE": 0.0629,
+              "SPEC": 0.033,
+              "overall": 0.0881
+            },
+            "registered": {
+              "RELEASE": 0.0,
+              "RELEASE_aligned": 0.0,
+              "RELEASE_moved": 0.0,
+              "SCOPE": 0.1179,
+              "SPEC": 0.0582,
+              "overall": 0.1651
+            },
+            "strict": {
+              "RELEASE": 0.0,
+              "RELEASE_aligned": 0.0,
+              "RELEASE_moved": 0.0,
+              "SCOPE": 0.0629,
+              "SPEC": 0.033,
+              "overall": 0.0881
+            },
+            "substitution": {
+              "RELEASE": 0.0,
+              "RELEASE_aligned": 0.0,
+              "RELEASE_moved": 0.0,
+              "SCOPE": 0.0314,
+              "SPEC": 0.0126,
+              "overall": 0.044
+            },
+            "units": 636
+          },
+          "24.501@18.14.0 + 24.301@18.9.0": {
+            "numeric_modal": {
+              "RELEASE": 0.0,
+              "RELEASE_aligned": 0.0,
+              "RELEASE_moved": 0.0,
+              "SCOPE": 0.0538,
+              "SPEC": 0.031,
+              "overall": 0.0781
+            },
+            "registered": {
+              "RELEASE": 0.0,
+              "RELEASE_aligned": 0.0,
+              "RELEASE_moved": 0.0,
+              "SCOPE": 0.0983,
+              "SPEC": 0.0525,
+              "overall": 0.1413
+            },
+            "strict": {
+              "RELEASE": 0.0,
+              "RELEASE_aligned": 0.0,
+              "RELEASE_moved": 0.0,
+              "SCOPE": 0.0538,
+              "SPEC": 0.031,
+              "overall": 0.0781
+            },
+            "substitution": {
+              "RELEASE": 0.0,
+              "RELEASE_aligned": 0.0,
+              "RELEASE_moved": 0.0,
+              "SCOPE": 0.0269,
+              "SPEC": 0.0108,
+              "overall": 0.0377
+            },
+            "units": 743
+          }
+        },
+        "H_unique_passages": {
+          "numeric_modal": {
+            "RELEASE": 0.2957,
+            "RELEASE_aligned": 0.2575,
+            "RELEASE_moved": 0.0497,
+            "SCOPE": 0.0488,
+            "SPEC": 0.0222,
+            "overall": 0.3117
+          },
+          "passages": 1126,
+          "registered": {
+            "RELEASE": 0.3561,
+            "RELEASE_aligned": 0.2886,
+            "RELEASE_moved": 0.0808,
+            "SCOPE": 0.0799,
+            "SPEC": 0.0373,
+            "overall": 0.3837
+          },
+          "strict": {
+            "RELEASE": 0.2957,
+            "RELEASE_aligned": 0.2575,
+            "RELEASE_moved": 0.0497,
+            "SCOPE": 0.0488,
+            "SPEC": 0.0222,
+            "overall": 0.3117
+          },
+          "substitution": {
+            "RELEASE": 0.1314,
+            "RELEASE_aligned": 0.1075,
+            "RELEASE_moved": 0.0249,
+            "SCOPE": 0.024,
+            "SPEC": 0.0089,
+            "overall": 0.1385
+          }
+        },
+        "editorial_pairs": {
+          "RELEASE_aligned": 12
+        },
+        "moved_pairs": {
+          "renumbered": 253,
+          "sibling": 929
+        },
+        "near_nonexact_pairs": {
+          "RELEASE_aligned": {
+            "harmful": 466,
+            "not_harmful": 206
+          },
+          "RELEASE_moved": {
+            "harmful": 888,
+            "not_harmful": 294
+          },
+          "SCOPE": {
+            "harmful": 264,
+            "not_harmful": 88
+          },
+          "SPEC": {
+            "harmful": 97,
+            "not_harmful": 9
+          }
+        },
+        "near_nonexact_units": {
+          "in_scope": 2861,
+          "with_any": 1219,
+          "with_harmful": 921
+        },
+        "reorder_only_pairs": {},
+        "survival_of_registered_pairs": {
+          "numeric_modal": 1135,
+          "numeric_modal_editorial": 1123,
+          "registered": 1715,
+          "registered_editorial": 1703,
+          "strict": 1135,
+          "strict_editorial": 1123,
+          "substitution": 436,
+          "substitution_editorial": 430
+        },
+        "template_groups": 0,
+        "template_units_removed": 0
+      }
+    },
+    "unmasked": {
+      "clause": {
+        "H": {
+          "numeric_modal": {
+            "RELEASE": 0.221,
+            "RELEASE_aligned": 0.1865,
+            "RELEASE_moved": 0.0378,
+            "SCOPE": 0.0349,
+            "SPEC": 0.0107,
+            "overall": 0.2304
+          },
+          "numeric_modal_editorial": {
+            "RELEASE": 0.2207,
+            "RELEASE_aligned": 0.1862,
+            "RELEASE_moved": 0.0378,
+            "SCOPE": 0.0349,
+            "SPEC": 0.0107,
+            "overall": 0.2301
+          },
+          "numeric_modal_editorial_no_templates": {
+            "RELEASE": 0.2088,
+            "RELEASE_aligned": 0.1932,
+            "RELEASE_moved": 0.019,
+            "SCOPE": 0.016,
+            "SPEC": 0.0111,
+            "overall": 0.2186
+          },
+          "numeric_modal_no_templates": {
+            "RELEASE": 0.2091,
+            "RELEASE_aligned": 0.1935,
+            "RELEASE_moved": 0.019,
+            "SCOPE": 0.016,
+            "SPEC": 0.0111,
+            "overall": 0.2189
+          },
+          "registered": {
+            "RELEASE": 0.3286,
+            "RELEASE_aligned": 0.2452,
+            "RELEASE_moved": 0.0903,
+            "SCOPE": 0.087,
+            "SPEC": 0.0419,
+            "overall": 0.365
+          },
+          "registered_editorial": {
+            "RELEASE": 0.3183,
+            "RELEASE_aligned": 0.2449,
+            "RELEASE_moved": 0.0803,
+            "SCOPE": 0.0747,
+            "SPEC": 0.0419,
+            "overall": 0.3547
+          },
+          "registered_editorial_no_templates": {
+            "RELEASE": 0.3101,
+            "RELEASE_aligned": 0.2541,
+            "RELEASE_moved": 0.0631,
+            "SCOPE": 0.0573,
+            "SPEC": 0.0349,
+            "overall": 0.3392
+          },
+          "registered_no_templates": {
+            "RELEASE": 0.3126,
+            "RELEASE_aligned": 0.2544,
+            "RELEASE_moved": 0.0653,
+            "SCOPE": 0.0619,
+            "SPEC": 0.0349,
+            "overall": 0.3417
+          },
+          "strict": {
+            "RELEASE": 0.2264,
+            "RELEASE_aligned": 0.1908,
+            "RELEASE_moved": 0.0389,
+            "SCOPE": 0.0372,
+            "SPEC": 0.0107,
+            "overall": 0.2359
+          },
+          "strict_editorial": {
+            "RELEASE": 0.2261,
+            "RELEASE_aligned": 0.1905,
+            "RELEASE_moved": 0.0389,
+            "SCOPE": 0.0372,
+            "SPEC": 0.0107,
+            "overall": 0.2356
+          },
+          "strict_editorial_no_templates": {
+            "RELEASE": 0.2145,
+            "RELEASE_aligned": 0.1977,
+            "RELEASE_moved": 0.0202,
+            "SCOPE": 0.0184,
+            "SPEC": 0.0111,
+            "overall": 0.2243
+          },
+          "strict_no_templates": {
+            "RELEASE": 0.2148,
+            "RELEASE_aligned": 0.198,
+            "RELEASE_moved": 0.0202,
+            "SCOPE": 0.0184,
+            "SPEC": 0.0111,
+            "overall": 0.2246
+          },
+          "substitution": {
+            "RELEASE": 0.1321,
+            "RELEASE_aligned": 0.1013,
+            "RELEASE_moved": 0.0326,
+            "SCOPE": 0.0323,
+            "SPEC": 0.006,
+            "overall": 0.1375
+          },
+          "substitution_editorial": {
+            "RELEASE": 0.1321,
+            "RELEASE_aligned": 0.1013,
+            "RELEASE_moved": 0.0326,
+            "SCOPE": 0.0323,
+            "SPEC": 0.006,
+            "overall": 0.1375
+          },
+          "substitution_editorial_no_templates": {
+            "RELEASE": 0.1169,
+            "RELEASE_aligned": 0.1052,
+            "RELEASE_moved": 0.0137,
+            "SCOPE": 0.0134,
+            "SPEC": 0.0062,
+            "overall": 0.1225
+          },
+          "substitution_no_templates": {
+            "RELEASE": 0.1169,
+            "RELEASE_aligned": 0.1052,
+            "RELEASE_moved": 0.0137,
+            "SCOPE": 0.0134,
+            "SPEC": 0.0062,
+            "overall": 0.1225
+          }
+        },
+        "H_moved_renumbered": {
+          "numeric_modal": 0.0011,
+          "registered": 0.0021,
+          "strict": 0.0011,
+          "substitution": 0.0007
+        },
+        "H_moved_sibling": {
+          "numeric_modal": 0.0366,
+          "registered": 0.0882,
+          "strict": 0.0378,
+          "substitution": 0.0319
+        },
+        "H_single_release": {
+          "24.501@15.7.0 + 24.301@15.8.0": {
+            "numeric_modal": {
+              "RELEASE": 0.0,
+              "RELEASE_aligned": 0.0,
+              "RELEASE_moved": 0.0,
+              "SCOPE": 0.0395,
+              "SPEC": 0.0113,
+              "overall": 0.0508
+            },
+            "registered": {
+              "RELEASE": 0.0,
+              "RELEASE_aligned": 0.0,
+              "RELEASE_moved": 0.0,
+              "SCOPE": 0.0927,
+              "SPEC": 0.0314,
+              "overall": 0.1225
+            },
+            "strict": {
+              "RELEASE": 0.0,
+              "RELEASE_aligned": 0.0,
+              "RELEASE_moved": 0.0,
+              "SCOPE": 0.0427,
+              "SPEC": 0.0113,
+              "overall": 0.054
+            },
+            "substitution": {
+              "RELEASE": 0.0,
+              "RELEASE_aligned": 0.0,
+              "RELEASE_moved": 0.0,
+              "SCOPE": 0.0387,
+              "SPEC": 0.0081,
+              "overall": 0.0467
+            },
+            "units": 1241
+          },
+          "24.501@16.15.0 + 24.301@16.9.0": {
+            "numeric_modal": {
+              "RELEASE": 0.0,
+              "RELEASE_aligned": 0.0,
+              "RELEASE_moved": 0.0,
+              "SCOPE": 0.0409,
+              "SPEC": 0.0111,
+              "overall": 0.0513
+            },
+            "registered": {
+              "RELEASE": 0.0,
+              "RELEASE_aligned": 0.0,
+              "RELEASE_moved": 0.0,
+              "SCOPE": 0.0929,
+              "SPEC": 0.0312,
+              "overall": 0.1192
+            },
+            "strict": {
+              "RELEASE": 0.0,
+              "RELEASE_aligned": 0.0,
+              "RELEASE_moved": 0.0,
+              "SCOPE": 0.0437,
+              "SPEC": 0.0111,
+              "overall": 0.0541
+            },
+            "substitution": {
+              "RELEASE": 0.0,
+              "RELEASE_aligned": 0.0,
+              "RELEASE_moved": 0.0,
+              "SCOPE": 0.0388,
+              "SPEC": 0.0069,
+              "overall": 0.045
+            },
+            "units": 1443
+          },
+          "24.501@17.18.1 + 24.301@17.12.0": {
+            "numeric_modal": {
+              "RELEASE": 0.0,
+              "RELEASE_aligned": 0.0,
+              "RELEASE_moved": 0.0,
+              "SCOPE": 0.0364,
+              "SPEC": 0.0099,
+              "overall": 0.0462
+            },
+            "registered": {
+              "RELEASE": 0.0,
+              "RELEASE_aligned": 0.0,
+              "RELEASE_moved": 0.0,
+              "SCOPE": 0.0882,
+              "SPEC": 0.0512,
+              "overall": 0.1356
+            },
+            "strict": {
+              "RELEASE": 0.0,
+              "RELEASE_aligned": 0.0,
+              "RELEASE_moved": 0.0,
+              "SCOPE": 0.0388,
+              "SPEC": 0.0099,
+              "overall": 0.0487
+            },
+            "substitution": {
+              "RELEASE": 0.0,
+              "RELEASE_aligned": 0.0,
+              "RELEASE_moved": 0.0,
+              "SCOPE": 0.0333,
+              "SPEC": 0.0049,
+              "overall": 0.0382
+            },
+            "units": 1622
+          },
+          "24.501@18.14.0 + 24.301@18.9.0": {
+            "numeric_modal": {
+              "RELEASE": 0.0,
+              "RELEASE_aligned": 0.0,
+              "RELEASE_moved": 0.0,
+              "SCOPE": 0.0362,
+              "SPEC": 0.0117,
+              "overall": 0.0467
+            },
+            "registered": {
+              "RELEASE": 0.0,
+              "RELEASE_aligned": 0.0,
+              "RELEASE_moved": 0.0,
+              "SCOPE": 0.0864,
+              "SPEC": 0.0502,
+              "overall": 0.1308
+            },
+            "strict": {
+              "RELEASE": 0.0,
+              "RELEASE_aligned": 0.0,
+              "RELEASE_moved": 0.0,
+              "SCOPE": 0.0386,
+              "SPEC": 0.0117,
+              "overall": 0.0491
+            },
+            "substitution": {
+              "RELEASE": 0.0,
+              "RELEASE_aligned": 0.0,
+              "RELEASE_moved": 0.0,
+              "SCOPE": 0.0333,
+              "SPEC": 0.0058,
+              "overall": 0.0386
+            },
+            "units": 1712
+          }
+        },
+        "H_unique_passages": {
+          "numeric_modal": {
+            "RELEASE": 0.3149,
+            "RELEASE_aligned": 0.2998,
+            "RELEASE_moved": 0.0196,
+            "SCOPE": 0.0179,
+            "SPEC": 0.0099,
+            "overall": 0.3237
+          },
+          "passages": 3519,
+          "registered": {
+            "RELEASE": 0.4228,
+            "RELEASE_aligned": 0.3819,
+            "RELEASE_moved": 0.0506,
+            "SCOPE": 0.0506,
+            "SPEC": 0.023,
+            "overall": 0.4436
+          },
+          "strict": {
+            "RELEASE": 0.3234,
+            "RELEASE_aligned": 0.3066,
+            "RELEASE_moved": 0.0213,
+            "SCOPE": 0.0207,
+            "SPEC": 0.0099,
+            "overall": 0.3322
+          },
+          "substitution": {
+            "RELEASE": 0.187,
+            "RELEASE_aligned": 0.1728,
+            "RELEASE_moved": 0.0162,
+            "SCOPE": 0.0162,
+            "SPEC": 0.0051,
+            "overall": 0.1912
+          }
+        },
+        "editorial_pairs": {
+          "RELEASE_aligned": 15,
+          "RELEASE_moved": 8,
+          "SCOPE": 2
+        },
+        "moved_pairs": {
+          "renumbered": 19,
+          "sibling": 7200
+        },
+        "near_nonexact_pairs": {
+          "RELEASE_aligned": {
+            "harmful": 1581,
+            "not_harmful": 1539
+          },
+          "RELEASE_moved": {
+            "harmful": 5380,
+            "not_harmful": 1839
+          },
+          "SCOPE": {
+            "harmful": 2124,
+            "not_harmful": 326
+          },
+          "SPEC": {
+            "harmful": 386,
+            "not_harmful": 53
+          }
+        },
+        "near_nonexact_units": {
+          "in_scope": 6987,
+          "with_any": 3974,
+          "with_harmful": 2550
+        },
+        "reorder_only_pairs": {
+          "RELEASE_aligned": 5,
+          "RELEASE_moved": 1216,
+          "SCOPE": 736
+        },
+        "survival_of_registered_pairs": {
+          "numeric_modal": 4928,
+          "numeric_modal_editorial": 4918,
+          "registered": 9471,
+          "registered_editorial": 7509,
+          "strict": 4987,
+          "strict_editorial": 4977,
+          "substitution": 4305,
+          "substitution_editorial": 4301
+        },
+        "template_groups": 14,
+        "template_units_removed": 254
+      },
+      "table": {
+        "H": {
+          "numeric_modal": {
+            "RELEASE": 0.2146,
+            "RELEASE_aligned": 0.1545,
+            "RELEASE_moved": 0.0671,
+            "SCOPE": 0.0626,
+            "SPEC": 0.0322,
+            "overall": 0.238
+          },
+          "numeric_modal_editorial": {
+            "RELEASE": 0.2111,
+            "RELEASE_aligned": 0.151,
+            "RELEASE_moved": 0.0671,
+            "SCOPE": 0.0626,
+            "SPEC": 0.0322,
+            "overall": 0.2345
+          },
+          "numeric_modal_editorial_no_templates": {
+            "RELEASE": 0.2111,
+            "RELEASE_aligned": 0.151,
+            "RELEASE_moved": 0.0671,
+            "SCOPE": 0.0626,
+            "SPEC": 0.0322,
+            "overall": 0.2345
+          },
+          "numeric_modal_no_templates": {
+            "RELEASE": 0.2146,
+            "RELEASE_aligned": 0.1545,
+            "RELEASE_moved": 0.0671,
+            "SCOPE": 0.0626,
+            "SPEC": 0.0322,
+            "overall": 0.238
+          },
+          "registered": {
+            "RELEASE": 0.2835,
+            "RELEASE_aligned": 0.1741,
+            "RELEASE_moved": 0.1185,
+            "SCOPE": 0.1129,
+            "SPEC": 0.0521,
+            "overall": 0.3219
+          },
+          "registered_editorial": {
+            "RELEASE": 0.28,
+            "RELEASE_aligned": 0.1706,
+            "RELEASE_moved": 0.1185,
+            "SCOPE": 0.1129,
+            "SPEC": 0.0521,
+            "overall": 0.3184
+          },
+          "registered_editorial_no_templates": {
+            "RELEASE": 0.28,
+            "RELEASE_aligned": 0.1706,
+            "RELEASE_moved": 0.1185,
+            "SCOPE": 0.1129,
+            "SPEC": 0.0521,
+            "overall": 0.3184
+          },
+          "registered_no_templates": {
+            "RELEASE": 0.2835,
+            "RELEASE_aligned": 0.1741,
+            "RELEASE_moved": 0.1185,
+            "SCOPE": 0.1129,
+            "SPEC": 0.0521,
+            "overall": 0.3219
+          },
+          "strict": {
+            "RELEASE": 0.2146,
+            "RELEASE_aligned": 0.1545,
+            "RELEASE_moved": 0.0671,
+            "SCOPE": 0.0626,
+            "SPEC": 0.0322,
+            "overall": 0.238
+          },
+          "strict_editorial": {
+            "RELEASE": 0.2111,
+            "RELEASE_aligned": 0.151,
+            "RELEASE_moved": 0.0671,
+            "SCOPE": 0.0626,
+            "SPEC": 0.0322,
+            "overall": 0.2345
+          },
+          "strict_editorial_no_templates": {
+            "RELEASE": 0.2111,
+            "RELEASE_aligned": 0.151,
+            "RELEASE_moved": 0.0671,
+            "SCOPE": 0.0626,
+            "SPEC": 0.0322,
+            "overall": 0.2345
+          },
+          "strict_no_templates": {
+            "RELEASE": 0.2146,
+            "RELEASE_aligned": 0.1545,
+            "RELEASE_moved": 0.0671,
+            "SCOPE": 0.0626,
+            "SPEC": 0.0322,
+            "overall": 0.238
+          },
+          "substitution": {
+            "RELEASE": 0.0916,
+            "RELEASE_aligned": 0.0577,
+            "RELEASE_moved": 0.0343,
+            "SCOPE": 0.0318,
+            "SPEC": 0.0119,
+            "overall": 0.1024
+          },
+          "substitution_editorial": {
+            "RELEASE": 0.0898,
+            "RELEASE_aligned": 0.0559,
+            "RELEASE_moved": 0.0343,
+            "SCOPE": 0.0318,
+            "SPEC": 0.0119,
+            "overall": 0.1007
+          },
+          "substitution_editorial_no_templates": {
+            "RELEASE": 0.0898,
+            "RELEASE_aligned": 0.0559,
+            "RELEASE_moved": 0.0343,
+            "SCOPE": 0.0318,
+            "SPEC": 0.0119,
+            "overall": 0.1007
+          },
+          "substitution_no_templates": {
+            "RELEASE": 0.0916,
+            "RELEASE_aligned": 0.0577,
+            "RELEASE_moved": 0.0343,
+            "SCOPE": 0.0318,
+            "SPEC": 0.0119,
+            "overall": 0.1024
+          }
+        },
+        "H_moved_renumbered": {
+          "numeric_modal": 0.0042,
+          "registered": 0.0276,
+          "strict": 0.0042,
+          "substitution": 0.0
+        },
+        "H_moved_sibling": {
+          "numeric_modal": 0.0629,
+          "registered": 0.0909,
+          "strict": 0.0629,
+          "substitution": 0.0343
+        },
+        "H_single_release": {
+          "24.501@15.7.0 + 24.301@15.8.0": {
+            "numeric_modal": {
+              "RELEASE": 0.0,
+              "RELEASE_aligned": 0.0,
+              "RELEASE_moved": 0.0,
+              "SCOPE": 0.073,
+              "SPEC": 0.0332,
+              "overall": 0.0951
+            },
+            "registered": {
+              "RELEASE": 0.0,
+              "RELEASE_aligned": 0.0,
+              "RELEASE_moved": 0.0,
+              "SCOPE": 0.1394,
+              "SPEC": 0.0465,
+              "overall": 0.1704
+            },
+            "strict": {
+              "RELEASE": 0.0,
+              "RELEASE_aligned": 0.0,
+              "RELEASE_moved": 0.0,
+              "SCOPE": 0.073,
+              "SPEC": 0.0332,
+              "overall": 0.0951
+            },
+            "substitution": {
+              "RELEASE": 0.0,
+              "RELEASE_aligned": 0.0,
+              "RELEASE_moved": 0.0,
+              "SCOPE": 0.0288,
+              "SPEC": 0.0133,
+              "overall": 0.042
+            },
+            "units": 452
+          },
+          "24.501@16.15.0 + 24.301@16.9.0": {
+            "numeric_modal": {
+              "RELEASE": 0.0,
+              "RELEASE_aligned": 0.0,
+              "RELEASE_moved": 0.0,
+              "SCOPE": 0.0729,
+              "SPEC": 0.0403,
+              "overall": 0.1036
+            },
+            "registered": {
+              "RELEASE": 0.0,
+              "RELEASE_aligned": 0.0,
+              "RELEASE_moved": 0.0,
+              "SCOPE": 0.1305,
+              "SPEC": 0.0633,
+              "overall": 0.1804
+            },
+            "strict": {
+              "RELEASE": 0.0,
+              "RELEASE_aligned": 0.0,
+              "RELEASE_moved": 0.0,
+              "SCOPE": 0.0729,
+              "SPEC": 0.0403,
+              "overall": 0.1036
+            },
+            "substitution": {
+              "RELEASE": 0.0,
+              "RELEASE_aligned": 0.0,
+              "RELEASE_moved": 0.0,
+              "SCOPE": 0.0345,
+              "SPEC": 0.0154,
+              "overall": 0.0499
+            },
+            "units": 521
+          },
+          "24.501@17.18.1 + 24.301@17.12.0": {
+            "numeric_modal": {
+              "RELEASE": 0.0,
+              "RELEASE_aligned": 0.0,
+              "RELEASE_moved": 0.0,
+              "SCOPE": 0.0629,
+              "SPEC": 0.033,
+              "overall": 0.0881
+            },
+            "registered": {
+              "RELEASE": 0.0,
+              "RELEASE_aligned": 0.0,
+              "RELEASE_moved": 0.0,
+              "SCOPE": 0.1179,
+              "SPEC": 0.0582,
+              "overall": 0.1651
+            },
+            "strict": {
+              "RELEASE": 0.0,
+              "RELEASE_aligned": 0.0,
+              "RELEASE_moved": 0.0,
+              "SCOPE": 0.0629,
+              "SPEC": 0.033,
+              "overall": 0.0881
+            },
+            "substitution": {
+              "RELEASE": 0.0,
+              "RELEASE_aligned": 0.0,
+              "RELEASE_moved": 0.0,
+              "SCOPE": 0.0314,
+              "SPEC": 0.0126,
+              "overall": 0.044
+            },
+            "units": 636
+          },
+          "24.501@18.14.0 + 24.301@18.9.0": {
+            "numeric_modal": {
+              "RELEASE": 0.0,
+              "RELEASE_aligned": 0.0,
+              "RELEASE_moved": 0.0,
+              "SCOPE": 0.0538,
+              "SPEC": 0.031,
+              "overall": 0.0781
+            },
+            "registered": {
+              "RELEASE": 0.0,
+              "RELEASE_aligned": 0.0,
+              "RELEASE_moved": 0.0,
+              "SCOPE": 0.0983,
+              "SPEC": 0.0525,
+              "overall": 0.1413
+            },
+            "strict": {
+              "RELEASE": 0.0,
+              "RELEASE_aligned": 0.0,
+              "RELEASE_moved": 0.0,
+              "SCOPE": 0.0538,
+              "SPEC": 0.031,
+              "overall": 0.0781
+            },
+            "substitution": {
+              "RELEASE": 0.0,
+              "RELEASE_aligned": 0.0,
+              "RELEASE_moved": 0.0,
+              "SCOPE": 0.0269,
+              "SPEC": 0.0108,
+              "overall": 0.0377
+            },
+            "units": 743
+          }
+        },
+        "H_unique_passages": {
+          "numeric_modal": {
+            "RELEASE": 0.295,
+            "RELEASE_aligned": 0.2569,
+            "RELEASE_moved": 0.0496,
+            "SCOPE": 0.0487,
+            "SPEC": 0.0221,
+            "overall": 0.3109
+          },
+          "passages": 1129,
+          "registered": {
+            "RELEASE": 0.3561,
+            "RELEASE_aligned": 0.2879,
+            "RELEASE_moved": 0.0815,
+            "SCOPE": 0.0806,
+            "SPEC": 0.0372,
+            "overall": 0.3835
+          },
+          "strict": {
+            "RELEASE": 0.295,
+            "RELEASE_aligned": 0.2569,
+            "RELEASE_moved": 0.0496,
+            "SCOPE": 0.0487,
+            "SPEC": 0.0221,
+            "overall": 0.3109
+          },
+          "substitution": {
+            "RELEASE": 0.1311,
+            "RELEASE_aligned": 0.1072,
+            "RELEASE_moved": 0.0248,
+            "SCOPE": 0.0239,
+            "SPEC": 0.0089,
+            "overall": 0.1382
+          }
+        },
+        "editorial_pairs": {
+          "RELEASE_aligned": 13
+        },
+        "moved_pairs": {
+          "renumbered": 253,
+          "sibling": 929
+        },
+        "near_nonexact_pairs": {
+          "RELEASE_aligned": {
+            "harmful": 466,
+            "not_harmful": 213
+          },
+          "RELEASE_moved": {
+            "harmful": 888,
+            "not_harmful": 294
+          },
+          "SCOPE": {
+            "harmful": 264,
+            "not_harmful": 88
+          },
+          "SPEC": {
+            "harmful": 97,
+            "not_harmful": 12
+          }
+        },
+        "near_nonexact_units": {
+          "in_scope": 2861,
+          "with_any": 1220,
+          "with_harmful": 921
+        },
+        "reorder_only_pairs": {},
+        "survival_of_registered_pairs": {
+          "numeric_modal": 1135,
+          "numeric_modal_editorial": 1123,
+          "registered": 1715,
+          "registered_editorial": 1703,
+          "strict": 1135,
+          "strict_editorial": 1123,
+          "substitution": 436,
+          "substitution_editorial": 430
+        },
+        "template_groups": 0,
+        "template_units_removed": 0
+      }
+    }
+  },
+  "robustness_reading": "supported in a narrower form",
+  "rule": {
+    "min_tokens": 20,
+    "near": 0.9,
+    "similar": 0.8
+  },
+  "sensitivity": {
+    "min_tokens": {
+      "10": 0.3528,
+      "20": 0.3723,
+      "40": 0.407
+    },
+    "threshold": {
+      "0.85": 0.4869,
+      "0.9": 0.3723,
+      "0.95": 0.2158
+    }
+  },
+  "unmasked": {
+    "clause": {
+      "H": {
+        "RELEASE": 0.3286,
+        "RELEASE_aligned": 0.2452,
+        "RELEASE_moved": 0.0903,
+        "SCOPE": 0.087,
+        "SPEC": 0.0419,
+        "overall": 0.365
+      },
+      "H_by_depth": {
+        "1": {
+          "H": 0.2258,
+          "units": 31
+        },
+        "2": {
+          "H": 0.4756,
+          "units": 328
+        },
+        "3": {
+          "H": 0.363,
+          "units": 887
+        },
+        "4": {
+          "H": 0.3576,
+          "units": 4460
+        },
+        "5": {
+          "H": 0.4252,
+          "units": 849
+        },
+        "6": {
+          "H": 0.2453,
+          "units": 322
+        },
+        "7": {
+          "H": 0.2727,
+          "units": 110
+        }
+      },
+      "H_by_section": {
+        "annexes": {
+          "H": 0.3992,
+          "units": 248
+        },
+        "error handling": {
+          "H": 0.5674,
+          "units": 141
+        },
+        "general": {
+          "H": 0.4707,
+          "units": 529
+        },
+        "information elements": {
+          "H": 0.3492,
+          "units": 965
+        },
+        "messages": {
+          "H": 0.3351,
+          "units": 2295
+        },
+        "procedures": {
+          "H": 0.3585,
+          "units": 2750
+        },
+        "scope": {
+          "H": 0.5833,
+          "units": 36
+        },
+        "timers and parameters": {
+          "H": 0.3913,
+          "units": 23
+        }
+      },
+      "confusable": {
+        "RELEASE": 0.7119,
+        "RELEASE_aligned": 0.7106,
+        "RELEASE_moved": 0.1088,
+        "SCOPE": 0.1063,
+        "SPEC": 0.0139,
+        "overall": 0.7133
+      },
+      "diff_mix": {
+        "harmful_pairs": 9863,
+        "pairs_by_axis": {
+          "RELEASE_aligned": 1589,
+          "RELEASE_moved": 5623,
+          "SCOPE": 2195,
+          "SPEC": 456
+        },
+        "pairs_with_class": {
+          "IDENTIFIER": 7254,
+          "MODAL": 4428,
+          "NUMBER": 974,
+          "OTHER": 9167,
+          "REFERENCE": 874
+        },
+        "tokens_by_class": {
+          "IDENTIFIER": 40122,
+          "MODAL": 7047,
+          "NUMBER": 11060,
+          "OTHER": 146705,
+          "REFERENCE": 4090
+        }
+      },
+      "group_sizes": {
+        "1": 474,
+        "10": 19,
+        "11": 3,
+        "12": 10,
+        "13": 8,
+        "136": 1,
+        "14": 3,
+        "15": 8,
+        "16": 4,
+        "17": 1,
+        "18": 2,
+        "2": 384,
+        "20": 3,
+        "21": 1,
+        "26": 1,
+        "27": 1,
+        "29": 1,
+        "3": 301,
+        "4": 583,
+        "5": 281,
+        "52": 1,
+        "58": 1,
+        "6": 21,
+        "60": 1,
+        "7": 8,
+        "8": 49,
+        "9": 22
+      },
+      "similar": {
+        "RELEASE": 0.9657,
+        "RELEASE_aligned": 0.9618,
+        "RELEASE_moved": 0.2578,
+        "SCOPE": 0.2492,
+        "SPEC": 0.1141,
+        "overall": 0.9699
+      },
+      "units": 6987
+    },
+    "table": {
+      "H": {
+        "RELEASE": 0.2835,
+        "RELEASE_aligned": 0.1741,
+        "RELEASE_moved": 0.1185,
+        "SCOPE": 0.1129,
+        "SPEC": 0.0521,
+        "overall": 0.3219
+      },
+      "H_by_depth": {
+        "2": {
+          "H": 0.4211,
+          "units": 76
+        },
+        "3": {
+          "H": 0.2943,
+          "units": 265
+        },
+        "4": {
+          "H": 0.3226,
+          "units": 2514
+        },
+        "5": {
+          "H": 0.0,
+          "units": 6
+        }
+      },
+      "H_by_section": {
+        "annexes": {
+          "H": 0.2364,
+          "units": 165
+        },
+        "general": {
+          "H": 0.4048,
+          "units": 84
+        },
+        "information elements": {
+          "H": 0.2614,
+          "units": 2054
+        },
+        "messages": {
+          "H": 0.5594,
+          "units": 522
+        },
+        "timers and parameters": {
+          "H": 0.5278,
+          "units": 36
+        }
+      },
+      "confusable": {
+        "RELEASE": 0.8665,
+        "RELEASE_aligned": 0.8626,
+        "RELEASE_moved": 0.015,
+        "SCOPE": 0.007,
+        "SPEC": 0.0147,
+        "overall": 0.8672
+      },
+      "diff_mix": {
+        "harmful_pairs": 1786,
+        "pairs_by_axis": {
+          "RELEASE_aligned": 476,
+          "RELEASE_moved": 920,
+          "SCOPE": 273,
+          "SPEC": 117
+        },
+        "pairs_with_class": {
+          "IDENTIFIER": 1535,
+          "MODAL": 120,
+          "NUMBER": 1131,
+          "OTHER": 1487,
+          "REFERENCE": 496
+        },
+        "tokens_by_class": {
+          "IDENTIFIER": 5929,
+          "MODAL": 358,
+          "NUMBER": 5630,
+          "OTHER": 17876,
+          "REFERENCE": 904
+        }
+      },
+      "group_sizes": {
+        "1": 94,
+        "10": 10,
+        "12": 5,
+        "14": 1,
+        "15": 3,
+        "17": 1,
+        "18": 2,
+        "2": 169,
+        "20": 1,
+        "26": 1,
+        "3": 132,
+        "32": 1,
+        "4": 207,
+        "40": 1,
+        "5": 153,
+        "6": 5,
+        "7": 4,
+        "8": 14,
+        "9": 9
+      },
+      "similar": {
+        "RELEASE": 0.9878,
+        "RELEASE_aligned": 0.9829,
+        "RELEASE_moved": 0.3401,
+        "SCOPE": 0.3258,
+        "SPEC": 0.1367,
+        "overall": 0.9895
+      },
+      "units": 2861
+    }
+  },
+  "verdict": "supports"
+}
