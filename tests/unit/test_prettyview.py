@@ -347,7 +347,6 @@ def test_unknown_layout_backend_is_refused(model: pv.Model) -> None:
         pv.render(model, "tea", {**CONFIG, "layout": "dot"})
 
 
-
 @pytest.mark.skipif(not ELK, reason="the ELK backend needs Node and npm ci --prefix prettyview/elk")
 def test_layout_defaults_by_view_kind(model: pv.Model) -> None:
     """ELK for action flow views, the builtin layout for the others; a view may override."""
