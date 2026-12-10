@@ -93,5 +93,25 @@
     "reproducibility": {
       "show_items": true
     }
+  },
+  "paper": {
+    "runExperimentFlow": {
+      "param_types": false
+    },
+    "segmentation": {
+      "layout": "builtin",
+      "param_types": false
+    },
+    "retrievalEvaluation": {
+      "collapse": [
+        "retrieve",
+        "evaluate"
+      ],
+      "param_types": false
+    },
+    "ingest": {
+      "layout": "builtin",
+      "param_types": false
+    }
   }
 }

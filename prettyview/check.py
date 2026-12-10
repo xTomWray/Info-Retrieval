@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from prettyview.common import MARGIN, MIN_TEXT, PRESETS, Point, Rect
+from prettyview.common import MARGIN, MIN_TEXT, PAGE_HEIGHT, PAPER, PRESETS, Point, Rect
 from prettyview.diagram import Diagram, Edge, Node, _all_nodes
 from prettyview.routing import (
     _anchor,
@@ -79,12 +79,14 @@ def check(diagram: Diagram, preset: str | None) -> list[str]:
                     problems.append(f"{e.kind} {e.label!r} and {f.kind} {f.label!r} share a line")
                     break
     if preset:
-        width = diagram.width + 2 * MARGIN
+        width, height = diagram.figure or (diagram.width + 2 * MARGIN, diagram.height)
         if width > PRESETS[preset] + 0.01:
             problems.append(
-                f"{width:.0f} pt wide; the {preset}-column preset allows "
+                f"{width:.0f} pt wide; the {preset} preset allows "
                 f"{PRESETS[preset]:.1f} pt without shrinking text below {MIN_TEXT:g} pt"
             )
+        if preset in PAPER and height > PAGE_HEIGHT + 0.01:
+            problems.append(f"{height:.0f} pt tall; a page allows {PAGE_HEIGHT:.0f} pt")
     return problems
 
 

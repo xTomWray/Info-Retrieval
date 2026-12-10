@@ -12,6 +12,7 @@ from prettyview.common import (
     GAP_Y,
     MARGIN,
     NAME,
+    PAPER,
     PRESETS,
     SMALL,
     Element,
@@ -128,6 +129,8 @@ TITLES = {
 def build(model: Model, view: Element, config: dict[str, Any]) -> Diagram:
     own = config.get("views", {}).get(model.name(view), {})  # settings for this view only
     config = {**config, **own}
+    if (config.get("preset") or "double") in PAPER:  # presentation options for paper only
+        config = {**config, **config.get("paper", {}).get(model.name(view), {})}
     kind = model.view_kind(view)
     exposed = model.exposed(view)
     title = f"{TITLES[kind]}  {model.name(view)}"
@@ -138,19 +141,22 @@ def build(model: Model, view: Element, config: dict[str, Any]) -> Diagram:
     else:
         diagram = _action(model, view, exposed, config)
     diagram.title = title
-    if config.get("layout", "builtin") == "elk":  # placement and routing by ELK (layout_elk.py)
+    # ELK for action flow views, PrettyView's own for the others, unless the config says
+    backend = config.get("layout") or ("elk" if kind == "action" else "builtin")
+    if backend == "elk":  # placement and routing by ELK (layout_elk.py)
         from prettyview import layout_elk
 
-        room = float(config.get("max_width", PRESETS[config.get("preset") or "double"]))
-        layout_elk.layout(diagram, room - 2 * MARGIN)
+        preset = config.get("preset") or "double"
+        room = float(config.get("max_width", PRESETS[preset]))
+        layout_elk.layout(diagram, room - 2 * MARGIN, paper=preset in PAPER)
         diagram.engine = layout_elk.engine()
-    elif config.get("layout", "builtin") == "builtin":
+    elif backend == "builtin":
         if kind == "action":
             _order_by_routes(diagram)
         route(diagram)
         place_labels(diagram)
     else:
-        raise PrettyViewError(f"layout {config['layout']!r}: use builtin or elk")
+        raise PrettyViewError(f"layout {backend!r}: use builtin or elk")
     diagram.legend = sorted(
         {i for n in _all_nodes(diagram) for i in n.style.legend}
         | {
@@ -413,7 +419,9 @@ def _action(model: Model, view: Element, exposed: list[Element], config: dict[st
             params += [p for p in _params(model, typed) if model.name(p) not in names]
     for p in params:
         side = "left" if p.get("direction") == "in" else "right"
-        pin = Pin(frame, model.name(p), str(p.get("direction")), _param_label(model, p), side)
+        pin = Pin(
+            frame, model.name(p), str(p.get("direction")), _param_label(model, p, config), side
+        )
         pin.frame = True
         frame.pins.append(pin)
         pins[(root["@id"], pin.name)] = pin
@@ -444,7 +452,8 @@ def _action(model: Model, view: Element, exposed: list[Element], config: dict[st
                     for x in model.members(m)
                     if (x["@type"] in ACTIONS or x["@type"] in CONTROL) and x["@id"] in shown
                 ]
-                if inner:
+                collapsed = model.name(m) in config.get("collapse", [])  # drawn as one box
+                if inner and not collapsed:
                     fill(node, m)
                 else:
                     _measure(node)
@@ -542,8 +551,9 @@ def _params(model: Model, definition: Element) -> list[Element]:
     return [m for m in model.members(definition) if m.get("direction") in ("in", "out", "inout")]
 
 
-def _param_label(model: Model, p: Element) -> str:
-    kind = model.type_label(p)
+def _param_label(model: Model, p: Element, config: dict[str, Any]) -> str:
+    """A frame parameter's label: name : Type, or the name alone with param_types false."""
+    kind = model.type_label(p) if config.get("param_types", True) else ""
     return model.name(p) + (f" : {kind}" if kind else "")
 
 

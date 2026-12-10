@@ -43,7 +43,10 @@ def text_width(text: str, size: float, bold: bool = False) -> float:
 # ---- style ------------------------------------------------------------------------------------
 
 FONT_STACK = "Helvetica, Arial, 'Liberation Sans', 'Nimbus Sans', sans-serif"
-PRESETS = {"single": 252.0, "double": 515.5}  # IEEE column widths, 3.5 in and 7.16 in, in pt
+PRESETS = {"single": 252.0, "double": 515.5, "screen": 960.0}  # widths in pt: IEEE 3.5 in and
+# 7.16 in columns (the paper presets), and a screen width for the status page and slides
+PAPER = ("single", "double")
+PAGE_HEIGHT = 700.0  # pt: what a paper figure may take of an IEEE page
 NAME, SMALL, MIN_TEXT = 8.0, 7.0, 7.0
 PAD, GAP_X, GAP_Y, MARGIN = 5.0, 34.0, 16.0, 6.0
 PIN = 5.0

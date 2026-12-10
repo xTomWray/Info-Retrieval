@@ -86,6 +86,7 @@ def svg(diagram: Diagram, model: Model, config: dict[str, Any], theme: Theme | N
     inner = max(diagram.width, legend_w, text_width(diagram.title, 8, True) + 24)
     width = inner + 2 * MARGIN
     height = diagram.height + 16 + 2 * MARGIN + legend_h
+    diagram.figure = (width, height)  # the whole figure, legend included, for --check
     view = str(diagram.view.get("qualifiedName") or model.name(diagram.view))
     meta = {
         "generator": f"PrettyView {__version__}",

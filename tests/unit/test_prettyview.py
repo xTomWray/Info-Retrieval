@@ -334,14 +334,47 @@ ELK = shutil.which("node") is not None and (PACKAGE / "elk" / "node_modules" / "
 @pytest.mark.skipif(not ELK, reason="the ELK backend needs Node and npm ci --prefix prettyview/elk")
 @pytest.mark.parametrize("view", ["kettleStructure", "kettleParts", "tea", "brewing", "kitchen"])
 def test_elk_backend(model: pv.Model, view: str) -> None:
-    config = {**CONFIG, "layout": "elk", "preset": "double"}
+    config = {**CONFIG, "layout": "elk", "preset": "screen"}
     first, diagram = pv.render(model, view, config)
     second, _ = pv.render(model, view, config)
     assert first == second  # byte-identical: ELK runs with a fixed seed
-    assert pv.check(diagram, "double") == []
+    assert pv.check(diagram, "screen") == []
     assert '"layout": {"integrity": "sha512-' in first.replace("&quot;", '"')
 
 
 def test_unknown_layout_backend_is_refused(model: pv.Model) -> None:
     with pytest.raises(pv.PrettyViewError, match="use builtin or elk"):
         pv.render(model, "tea", {**CONFIG, "layout": "dot"})
+
+
+
+@pytest.mark.skipif(not ELK, reason="the ELK backend needs Node and npm ci --prefix prettyview/elk")
+def test_layout_defaults_by_view_kind(model: pv.Model) -> None:
+    """ELK for action flow views, the builtin layout for the others; a view may override."""
+    config = {k: v for k, v in CONFIG.items() if k != "layout"}
+    assert pv.render(model, "tea", config)[1].engine["name"] == "elkjs"
+    assert pv.render(model, "kitchen", config)[1].engine["name"] == "builtin"
+    own = {**config, "views": {"tea": {"layout": "builtin"}}}
+    assert pv.render(model, "tea", own)[1].engine["name"] == "builtin"
+
+
+def test_paper_presentation_options(model: pv.Model) -> None:
+    """Options under "paper" apply to the paper presets only: collapse, param_types."""
+    paper = {"teaDetail": {"collapse": ["boil"], "param_types": False}}
+    config = {**CONFIG, "paper": paper}
+    _, on_paper = pv.render(model, "teaDetail", {**config, "preset": "double"})
+    _, on_screen = pv.render(model, "teaDetail", {**config, "preset": "screen"})
+
+    def boil(d: pv.Diagram) -> pv.Node:
+        return next(n for n in d.roots[0].walk() if n.lines and n.lines[0] == "boil : Boil")
+
+    assert boil(on_paper).children == [] and boil(on_screen).children != []
+    assert {p.label for p in on_paper.roots[0].pins} == {"water", "steam"}
+    assert {p.label for p in on_screen.roots[0].pins} == {"water : Water", "steam : Steam"}
+
+
+def test_page_height_is_checked(model: pv.Model) -> None:
+    _, diagram = pv.render(model, "tea", {**CONFIG, "preset": "double"})
+    diagram.figure = (200.0, 900.0)
+    assert "900 pt tall; a page allows 700 pt" in pv.check(diagram, "double")
+    assert pv.check(diagram, "screen") == []

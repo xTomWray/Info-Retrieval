@@ -134,6 +134,11 @@ jobs:
       # PrettyView: export the validated model, stamp it, draw every declared view (modern theme,
       # and mono as <view>.mono.svg), check the figures, and fail if the committed figures
       # differ from the ones drawn here.
+      - uses: actions/setup-node@v5  # ELK, the layout of action flow views (layout_elk.py)
+        with:
+          node-version: "22"
+      - name: Install the pinned elkjs
+        run: npm ci --prefix prettyview/elk --no-audit --no-fund
       - name: Export the validated model (OpenSysML api-json) and stamp it
         if: steps.lint_opensysml.outcome == 'success'
         run: |
@@ -147,9 +152,14 @@ jobs:
       - name: Render the views with PrettyView and check them
         id: prettyview
         if: steps.lint_opensysml.outcome == 'success'
+        # <view>.svg: screen preset (status page, slides), modern theme, must pass --check.
+        # <view>.paper.svg and <view>.mono.svg: IEEE double column; a view too large for a
+        # page is reported ("does not fit") but does not fail, so its split can be decided.
         run: |
-          python3 -m prettyview render out/export/model.json --all --theme modern,mono \
-            --config docs/model/prettyview.json -o out/render/prettyview --check
+          R="python3 -m prettyview render out/export/model.json --all --config docs/model/prettyview.json"
+          $R --preset screen --theme modern -o out/render/prettyview --check
+          $R --preset double --theme modern --suffix .paper -o out/render/prettyview --check --allow-oversize
+          $R --preset double --theme mono --suffix .mono -o out/render/prettyview --check --allow-oversize
           for f in out/render/prettyview/*.svg; do rsvg-convert -f pdf "$f" -o "${f%.svg}.pdf"; done
       - name: The committed figures are those of the validated model
         if: steps.prettyview.outcome == 'success'

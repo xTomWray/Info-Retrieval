@@ -41,7 +41,7 @@ def engine() -> dict[str, str]:
     return {"name": "elkjs", "version": package["version"], "integrity": package["integrity"]}
 
 
-def layout(diagram: Diagram, room: float) -> None:
+def layout(diagram: Diagram, room: float, paper: bool = True) -> None:
     """Place and route a built diagram with ELK. General views run top to bottom; the others
     are laid out left to right and top to bottom, and the one kept is the first that fits the
     width, then has fewer crossings, then the smaller area."""
@@ -59,13 +59,15 @@ def layout(diagram: Diagram, room: float) -> None:
         try:
             _run(diagram, *flows)
         except Unroutable:
-            scores.append((True, 10**6, True, 10**6, math.inf, flows))  # never chosen
+            scores.append((True, 10**6, True, True, 10**6, math.inf, flows))  # never chosen
             continue
         fits = diagram.width <= room + 0.01
-        tall = diagram.height > PAGE
+        tall = paper and diagram.height > PAGE
         problems = len(check(diagram, None))
         area = diagram.width * diagram.height
-        scores.append((not fits, problems, tall, crossings(diagram), area, flows))
+        # on screen, left to right is preferred; on paper, what fits the page
+        across = not paper and flows[0] != "RIGHT"
+        scores.append((not fits, problems, tall, across, crossings(diagram), area, flows))
     best = min(scores)[-1]
     if best != scores[-1][-1]:  # the diagram holds the last candidate run
         _run(diagram, *best)

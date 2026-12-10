@@ -17,6 +17,7 @@ from prettyview.model import Model
 from prettyview.theme import THEMES, load_theme
 from prettyview.views import build
 
+SIZE_ENDINGS = ("below 7 pt", "allows 700 pt")
 DESCRIPTION = "PrettyView: print-quality SVG diagrams of the views of a validated SysML v2 model."
 
 
@@ -51,12 +52,20 @@ def main(argv: list[str] | None = None) -> int:
     )
     rd.add_argument("--preset", choices=sorted(PRESETS), default=None)
     rd.add_argument(
+        "--suffix", default="", help="with --all and one theme: written as <view><suffix>.svg"
+    )
+    rd.add_argument(
         "--theme",
         help=f"{', '.join(sorted(THEMES))} or a theme file (default: the config's); with --all, "
         "several separated by commas: the first is written as <view>.svg, each other as "
         "<view>.<theme>.svg",
     )
     rd.add_argument("--check", action="store_true", help="fail on overlaps, crossings or size")
+    rd.add_argument(
+        "--allow-oversize",
+        action="store_true",
+        help="with --check: report a figure too large for the preset, but do not fail on it",
+    )
     args = parser.parse_args(argv)
     try:
         if args.command == "stamp":
@@ -83,6 +92,7 @@ def main(argv: list[str] | None = None) -> int:
                 text = svg(diagram, model, config, theme)
                 if args.output:
                     stem = name if k == 0 else f"{name}.{theme['name']}"
+                    stem = f"{name}{args.suffix}" if args.suffix and len(themes) == 1 else stem
                     target = args.output / f"{stem}.svg" if args.all else args.output
                     target.parent.mkdir(parents=True, exist_ok=True)
                     target.write_text(text, encoding="utf-8")
@@ -90,6 +100,10 @@ def main(argv: list[str] | None = None) -> int:
                     sys.stdout.write(text)
             if args.check:
                 problems = check(diagram, preset)
+                if args.allow_oversize:
+                    for p in [p for p in problems if p.endswith(SIZE_ENDINGS)]:
+                        print(f"{name}: does not fit: {p}", file=sys.stderr)
+                    problems = [p for p in problems if not p.endswith(SIZE_ENDINGS)]
                 for problem in problems:
                     print(f"{name}: {problem}", file=sys.stderr)
                 if problems:
