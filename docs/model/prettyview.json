@@ -49,7 +49,10 @@
         "from_type": true
       },
       "style": {
-        "dash": true
+        "dash": true,
+        "data": {
+          "store": "bucket (DVC remote)"
+        }
       },
       "legend": "dashed: kept in the private bucket"
     },
@@ -60,7 +63,10 @@
         "equals": "inOpenPR"
       },
       "style": {
-        "pill": "PR #{pr}"
+        "pill": "PR #{pr}",
+        "data": {
+          "status": "in open PR #{pr}"
+        }
       },
       "legend": "in an open pull request, not merged"
     },
@@ -72,7 +78,10 @@
       },
       "style": {
         "fill": true,
-        "keyword": "planned"
+        "keyword": "planned",
+        "data": {
+          "status": "planned"
+        }
       },
       "legend": "planned: no code yet"
     },
@@ -86,6 +95,19 @@
           "function": "{function}"
         },
         "tooltip": "{file} {function}"
+      }
+    },
+    {
+      "when": {
+        "metadata": "Storage",
+        "feature": "store",
+        "equals": "git",
+        "from_type": true
+      },
+      "style": {
+        "data": {
+          "store": "git"
+        }
       }
     }
   ],
