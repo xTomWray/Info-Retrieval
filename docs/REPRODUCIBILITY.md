@@ -9,6 +9,7 @@
 | Input and output hashes of every stage | `dvc.lock` (git) |
 | Per-file hashes of the dataset | `results/<id>/manifest.json` (git) |
 | Dataset origin and resolved commit | `data/<source>/source.json`, copied into `metadata.yaml` |
+| Expected sha256 of every downloaded file | `sources.lock.json` (git); the fetch fails on any difference |
 | Parser check against the GSMA/3GPP mirror | `results/sources/gsma_3gpp_parse_check.json` (git) |
 | Environment | `uv.lock` (git); library versions actually loaded are in `metadata.yaml` |
 | Ranked results | `results/<id>/run.trec` (DVC cache) |
@@ -35,6 +36,22 @@ The runner is fresh but it does not recompute everything: the workflow runs `dvc
 bucket before `dvc repro`. A stage whose dependencies and parameters still match `dvc.lock` is
 checked out from the bucket and skipped. To force a full recomputation, run `dvc repro --force`
 locally or change the stage's inputs.
+
+## Downloaded files
+
+Every file a source downloads (3GPP archive zips, mirror files, Hugging Face files at a pinned
+commit) must have the sha256 recorded for it in `sources.lock.json`, or `ir fetch` fails and
+lists the expected and observed hashes. To accept a deliberate change (a new file, or an
+upstream file that legitimately changed):
+
+```bash
+ir fetch <source>         # fails, listing the observed sha256 of each file
+ir lock-hashes <source>   # records the files now under data/<source>/raw
+git diff sources.lock.json   # review, then commit
+```
+
+A revision that is not a full commit hash must resolve through the hub, or the fetch fails.
+`ir retrieve` refuses to run when the collection differs from `results/<id>/manifest.json`.
 
 ## Data store
 

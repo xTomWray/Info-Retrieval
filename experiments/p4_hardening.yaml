@@ -1,0 +1,73 @@
+id: p4_hardening
+title: Hardening before the collision census - verified inputs and a table-of-contents parse check
+status: run
+hypothesis: >-
+  Our clause records agree with each specification's own table of contents, and every input
+  the pipeline downloads is exactly the one reviewed.
+decision_rule: >-
+  TOC check, per .docx-parsed document of nas_specs: 100% both ways - every entry of the
+  document's table of contents has a clause with the same number and the same normalised
+  title, and every clause down to the contents' depth appears in the contents - or each
+  exception is listed by address with its category. Hash check: every downloaded file matches
+  sources.lock.json, or the fetch fails.
+# Registered before the first run of the check_toc stage and of hash-verified fetches.
+design:
+  toc_source: >-
+    Audit evidence already committed (results/sources/nas_specs.json, audit.styles at main
+    008b468): every document has body paragraphs in styles "toc 1".."toc 8" (24.301 15.8.0 and
+    16.9.0 "TOC 1".."TOC 8"); 24.501 also has "toc 3" paragraphs inside table cells (change
+    history), which are not contents entries. Entries are body paragraphs (not table cells) in
+    a style named "toc n" in any case.
+  entry: >-
+    Text split on tabs; a trailing page number is dropped; number and title as for a heading
+    (text before the first tab; an "Annex X" entry gives number X and the whole text as
+    title; else a slug). A repeated number gets ~2 as clause numbers do.
+  normalised_title: whitespace collapsed and case folded; nothing else.
+  depth: >-
+    The largest number of dot-separated parts among numbered contents entries (A.1 counts 2).
+    Clauses deeper than that are out of scope and counted (clauses_deeper_than_toc).
+  categories: toc entry without clause; title differs; clause not in toc.
+  output: results/sources/nas_specs_toc_check.json (stage check_toc), shown in ir status.
+  hashes: >-
+    sources.lock.json (committed beside params.yaml) maps each source to the sha256 of every
+    file it downloads (path below data/<source>/raw). A fetch whose download differs, or has no
+    recorded hash, fails listing expected and observed hashes; `ir lock-hashes <source>`
+    records the files of the last fetch, deliberately, as a reviewed diff. The first run of
+    this branch is expected to fail on hashes, since none are recorded yet.
+corrections_to_the_instrument:
+  - id: T1
+    evidence: >-
+      First check_toc run 48455319892 (results at 75687a7) reported 7 documents, not 9:
+      24.301@15.8.0 and 16.9.0 (the mirror's .docx) give no contents entry, although their
+      audit shows 19 + 50 + ... "TOC n" paragraphs; their table of contents sits inside a
+      content control (w:sdt) and the reader took only direct children of the body. Its
+      "clause not in toc" exceptions (3 per 24.301 Rel-17/18 document, 24 to 26 per 24.501
+      Rel-17/18 document) are all headings in 3GPP's H6 style, which has no outline level.
+    change: >-
+      Contents entries are read from every paragraph outside tables, content controls
+      included. Clause locators record the heading style, and "clause not in toc" is split into
+      "clause not in toc" and "clause not in toc, style H6". Rule unchanged.
+outcome:
+  source: >-
+    results/sources/nas_specs_toc_check.json and results/sources/*.json at 8f3d3f3
+    (run 48457724002).
+  toc: >-
+    No clause is deeper than its document's contents (depth 6 for 24.301, 7 for 24.501), so
+    every clause is in scope. Passes: 24.301@15.8.0 (946 entries, 946 clauses, all matched both
+    ways), 24.301@16.9.0 (987/987), 24.501@15.7.0 (862/862), 24.501@16.15.0 (1087/1087). Fail
+    with listed exceptions: 24.301@17.12.0 (1032 entries, 1035 clauses; 3 H6 clauses not in the
+    contents), 24.301@18.9.0 (1045/1048; 3 H6), 24.501@17.18.1 (1245/1268; 24 H6 and one
+    contents entry "NOTE 6: ..." that is a note paragraph styled as a contents line),
+    24.501@18.13.0 and 18.14.0 (1347/1373; 26 H6 each). No title differs in any document; every
+    other clause and entry match.
+  hashes: >-
+    Expected first runs failed as registered: 48453206174 (telco_dpr, 5 files), 48453707463
+    (nas_specs, 9 archive zips and 2 mirror .docx), 48454292954 (gsma_3gpp, 5 raw.md), each
+    listing observed hashes that were then recorded in sources.lock.json (commits 4496bce,
+    d4ef434, 83e3ed1). From 48455319892 on every fetch matches; source.json
+    records the observed sha256 of all 21 downloads.
+  parser_items: >-
+    From the audit in results/sources/nas_specs.json: 0 headings numbered with a space in all
+    nine documents (now split anyway); 0 paragraphs with text in an unread container, moveTo
+    included, in body or cells (moveTo is now read); every version has exactly one .docx (more
+    than one now fails the fetch).
