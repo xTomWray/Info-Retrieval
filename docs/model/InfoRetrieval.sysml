@@ -1,4 +1,4 @@
-// The System view of the repository on main (008b468, with PRs #8-#10 merged).
+// The System view of the repository on main (the commit named in docs/model/SYNC.md).
 // Short names (<'A3'>) are the stable ids of the hand-drawn diagrams: an action or part keeps
 // its id on the usage the diagram draws, an item on its definition.
 package InfoRetrieval {

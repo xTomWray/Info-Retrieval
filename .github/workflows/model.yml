@@ -1,28 +1,18 @@
 name: Model
 
-# Validates the SysML v2 model in docs/model/ with two independent tools and renders every
-# declared view with each. Runs on every pull request that touches the model, whatever its base
-# branch (ci.yml only runs on pull requests into main), and on demand.
+# PrettyView and the SysML v2 model, kept apart from the research CI (ci.yml), which never runs
+# them, so nothing here can fail a research pull request. This workflow:
+# - lints, type-checks and tests PrettyView;
+# - checks that docs/model/Config.sysml is the one generated from params.yaml;
+# - validates the model with two independent tools, exports and stamps it;
+# - draws every declared view with PrettyView and fails if docs/model/views/ differs;
+# - renders every view with both tools for comparison.
+# It runs for every pull request into `prettyview` and every push to it, and for pull requests
+# and pushes to main only when they touch PrettyView's paths (decided by the `scope` job).
 on:
   pull_request:
-    paths:
-      - "docs/model/**"
-      - "prettyview/**"
-      - "tests/fixtures/prettyview/**"
-      - "tests/unit/test_prettyview.py"
-      - "params.yaml"  # docs/model/Config.sysml is generated from it
-      - "experiments/e0_telco_dpr_bm25.yaml"  # names the working baseline run
-      - ".github/workflows/model.yml"
   push:
-    branches: [main]
-    paths:
-      - "docs/model/**"
-      - "prettyview/**"
-      - "tests/fixtures/prettyview/**"
-      - "tests/unit/test_prettyview.py"
-      - "params.yaml"  # docs/model/Config.sysml is generated from it
-      - "experiments/e0_telco_dpr_bm25.yaml"  # names the working baseline run
-      - ".github/workflows/model.yml"
+    branches: [main, prettyview]
   workflow_dispatch:
 
 permissions:
@@ -38,7 +28,62 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  scope:
+    name: Does this change concern PrettyView?
+    runs-on: ubuntu-latest
+    outputs:
+      run: ${{ steps.decide.outputs.run }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+      - id: decide
+        env:
+          EVENT: ${{ github.event_name }}
+          REF: ${{ github.ref }}
+          BASE_REF: ${{ github.base_ref }}
+          PR_BASE: ${{ github.event.pull_request.base.sha }}
+          PR_HEAD: ${{ github.event.pull_request.head.sha }}
+          BEFORE: ${{ github.event.before }}
+          AFTER: ${{ github.sha }}
+        run: |
+          owned='^(prettyview/|docs/model/|tests/fixtures/prettyview/|tests/unit/test_prettyview\.py|tests/unit/test_model_config\.py|\.github/workflows/model\.yml)'
+          case "$EVENT:$BASE_REF:$REF" in
+            workflow_dispatch:*|pull_request:prettyview:*|push::refs/heads/prettyview)
+              echo "run=true" >> "$GITHUB_OUTPUT"; exit 0;;
+            pull_request:*) range="$PR_BASE...$PR_HEAD";;
+            *) range="$BEFORE..$AFTER";;
+          esac
+          if git diff --name-only "$range" | grep -qE "$owned"; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "run=false" >> "$GITHUB_OUTPUT"
+          fi
+
+  prettyview:
+    name: PrettyView lint, type-check, tests
+    needs: scope
+    if: needs.scope.outputs.run == 'true'
+    runs-on: ubuntu-latest
+    env:
+      PRETTYVIEW_TESTS: "1"  # tests/unit/test_prettyview.py and test_model_config.py run only here
+      OWNED: prettyview docs/model tests/unit/test_prettyview.py tests/unit/test_model_config.py
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: pip install uv && uv sync --locked --extra dev
+      # Paths named on the command line are checked even though pyproject.toml excludes them
+      # from the repository-wide ruff run.
+      - run: uv run ruff check --no-fix $OWNED
+      - run: uv run ruff format --check $OWNED
+      - run: uv run mypy prettyview/
+      - run: uv run pytest tests/unit/test_prettyview.py tests/unit/test_model_config.py -q
+
   sysml:
+    needs: scope
+    if: needs.scope.outputs.run == 'true'
     name: Validate and render the SysML v2 model
     runs-on: ubuntu-latest
     env:
@@ -94,8 +139,6 @@ jobs:
             --library out/export/model.library.json --validator OpenSysML \
             --validator-version "$(sysml -version | head -1 | sed 's/^sysml //')" \
             -o out/export/model.stamp.json $MODEL
-      - name: PrettyView tests (golden files, determinism, checks, refusal)
-        run: pip install pytest && python3 -m pytest tests/unit/test_prettyview.py
       - name: Render the views with PrettyView and check them
         id: prettyview
         if: steps.lint_opensysml.outcome == 'success'

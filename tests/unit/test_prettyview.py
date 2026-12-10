@@ -3,6 +3,7 @@
 import itertools
 import json
 import math
+import os
 import re
 from pathlib import Path
 
@@ -10,6 +11,12 @@ import prettyview as pv
 import pytest
 from prettyview.check import crossings
 from prettyview.theme import THEMES, contrast, graphic_pairs, lab, load_theme, text_pairs
+
+# PrettyView's tests run in .github/workflows/model.yml (which sets PRETTYVIEW_TESTS=1), never in
+# the research CI, so they cannot fail a research pull request.
+pytestmark = pytest.mark.skipif(
+    os.environ.get("PRETTYVIEW_TESTS") != "1", reason="PrettyView tests run in the Model workflow"
+)
 
 FIXTURE = Path(__file__).parent.parent / "fixtures" / "prettyview"
 EXPORT = FIXTURE / "tiny.json"
