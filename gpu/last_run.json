@@ -1,14 +1,23 @@
 {
   "configurations": [
     {
-      "finished": "2026-12-10T05:58:40+00:00",
+      "commit": "33c23c0",
+      "finished": "2026-12-10T05:58:44+00:00",
       "id": "smoke_k5",
       "stage": "evaluate@smoke",
       "started": "2026-12-10T05:58:32+00:00",
       "status": "ran"
+    },
+    {
+      "finished": "2026-12-10T06:00:46+00:00",
+      "id": "smoke_k10",
+      "stage": "evaluate@smoke",
+      "started": "2026-12-10T06:00:44+00:00",
+      "status": "stopped-by-flag"
     }
   ],
   "dry_run": false,
+  "finished": "2026-12-10T06:00:46+00:00",
   "queue": "smoke",
   "run_id": "48483599819",
   "runner": "hosted",
