@@ -1,4 +1,5 @@
 {
+  "layout": "builtin",
   "short_names": true,
   "compartments": {
     "interconnection": [

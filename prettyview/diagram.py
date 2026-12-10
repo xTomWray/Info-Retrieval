@@ -95,6 +95,7 @@ class Diagram:
     problems: list[str] = field(default_factory=list)
     junctions: list[Point] = field(default_factory=list)
     omitted: list[str] = field(default_factory=list)
+    figure: tuple[float, float] | None = None  # the drawn figure's size, once drawn
     engine: dict[str, str] = field(
         default_factory=lambda: {"name": "builtin"}
     )  # the layout  # model elements the view could not draw
