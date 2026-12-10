@@ -1,26 +1,22 @@
 {
   "configurations": [
     {
-      "commit": "fd6fa76",
-      "finished": "2026-12-10T05:56:32+00:00",
+      "finished": "2026-12-10T05:57:46+00:00",
       "id": "smoke_k5",
       "stage": "evaluate@smoke",
-      "started": "2026-12-10T05:56:23+00:00",
-      "status": "ran"
+      "started": "2026-12-10T05:57:43+00:00",
+      "status": "stopped-by-flag"
     },
     {
-      "commit": "f6ee504",
-      "finished": "2026-12-10T05:56:39+00:00",
       "id": "smoke_k10",
       "stage": "evaluate@smoke",
-      "started": "2026-12-10T05:56:32+00:00",
-      "status": "ran"
+      "status": "stopped-by-flag"
     }
   ],
   "dry_run": false,
-  "finished": "2026-12-10T05:56:39+00:00",
+  "finished": "2026-12-10T05:57:46+00:00",
   "queue": "smoke",
-  "run_id": "48483310587",
+  "run_id": "48483500220",
   "runner": "hosted",
-  "started": "2026-12-10T05:56:23+00:00"
+  "started": "2026-12-10T05:57:43+00:00"
 }
