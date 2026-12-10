@@ -1,22 +1,16 @@
 {
   "configurations": [
     {
-      "finished": "2026-12-10T05:57:46+00:00",
+      "finished": "2026-12-10T05:58:40+00:00",
       "id": "smoke_k5",
       "stage": "evaluate@smoke",
-      "started": "2026-12-10T05:57:43+00:00",
-      "status": "stopped-by-flag"
-    },
-    {
-      "id": "smoke_k10",
-      "stage": "evaluate@smoke",
-      "status": "stopped-by-flag"
+      "started": "2026-12-10T05:58:32+00:00",
+      "status": "ran"
     }
   ],
   "dry_run": false,
-  "finished": "2026-12-10T05:57:46+00:00",
   "queue": "smoke",
-  "run_id": "48483500220",
+  "run_id": "48483599819",
   "runner": "hosted",
-  "started": "2026-12-10T05:57:43+00:00"
+  "started": "2026-12-10T05:58:32+00:00"
 }
