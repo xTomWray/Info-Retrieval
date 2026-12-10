@@ -44,12 +44,12 @@ stages:
         runs.smoke.fields:
         - title
         - text
-        runs.smoke.k: 5
+        runs.smoke.k: 10
     outs:
     - path: results/smoke/metadata.yaml
       hash: md5
-      md5: ea40f27f8478f4a180a1bcdfe31acccc
-      size: 924
+      md5: c70a2052c8c9f1a4db50d3366c49cc48
+      size: 925
     - path: results/smoke/run.trec
       hash: md5
       md5: 1903e4dcc68bce76c42494a1dc1661cc

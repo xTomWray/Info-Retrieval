@@ -1,10 +1,18 @@
 {
   "configurations": [
     {
-      "finished": "2026-12-10T05:56:29+00:00",
+      "commit": "fd6fa76",
+      "finished": "2026-12-10T05:56:32+00:00",
       "id": "smoke_k5",
       "stage": "evaluate@smoke",
       "started": "2026-12-10T05:56:23+00:00",
+      "status": "ran"
+    },
+    {
+      "finished": "2026-12-10T05:56:37+00:00",
+      "id": "smoke_k10",
+      "stage": "evaluate@smoke",
+      "started": "2026-12-10T05:56:32+00:00",
       "status": "ran"
     }
   ],
