@@ -107,6 +107,10 @@ the queue's name, runner `gpu`. Results are committed to that branch; merge them
 request. Running the same queue again skips what is already committed, so after a stop, run
 it again.
 
+**Pull requests.** GitHub filters pull request paths on the pull request's whole diff, so
+once a pull request changes anything under `gpu/`, every later push to it starts a GPU queue
+run on `ubuntu-latest` (a dry run unless the queue file says `dry_run: false`).
+
 **Soft stop and restart.**
 - Web: Actions > **GPU switch** > Run workflow > `off` (or `on`). Or open the branch
   `gpu-control`, file `gpu/ENABLED`, edit (pencil), write `false` or `true`, commit.
