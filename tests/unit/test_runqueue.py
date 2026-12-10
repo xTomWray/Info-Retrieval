@@ -37,9 +37,10 @@ def test_gpu_idle() -> None:
 def test_set_params_changes_only_the_value() -> None:
     text = Path("params.yaml").read_text(encoding="utf-8")
     assert runqueue.set_params(text, {}) == text  # params.yaml is kept in the round-trip layout
-    changed = runqueue.set_params(text, {"runs.smoke.k": 5})
+    k = yaml.safe_load(text)["runs"]["smoke"]["k"]
+    changed = runqueue.set_params(text, {"runs.smoke.k": k + 1})
     diff = [(a, b) for a, b in zip(text.splitlines(), changed.splitlines(), strict=True) if a != b]
-    assert diff == [("    k: 10", "    k: 5")]
+    assert diff == [(f"    k: {k}", f"    k: {k + 1}")]
     added = yaml.safe_load(runqueue.set_params(text, {"runs.new.bm25": {"k1": 0.9}}))
     assert added["runs"]["new"] == {"bm25": {"k1": 0.9}}
 
