@@ -3,26 +3,35 @@ stages:
   retrieve@smoke:
     cmd: ir retrieve smoke
     deps:
+    - path: results/smoke/manifest.json
+      hash: md5
+      md5: 5c22c3edb32af89c6daeeade319dc7b0
+      size: 372
     - path: src/info_retrieval/bm25.py
       hash: md5
-      md5: 8671a954373b869996deec7608d33f97
-      size: 1538
+      md5: 9f3e0012e6304aaa389c7de6f2ee7d84
+      size: 1816
     - path: src/info_retrieval/cli.py
       hash: md5
-      md5: 4dbb8db78fdf4f76bfe7f6cb655cffcd
-      size: 23995
+      md5: e0a6f914d8420802122b57571c4fadd3
+      size: 27400
     - path: src/info_retrieval/collection.py
       hash: md5
       md5: f78d548d52e8254ffdd6aabf647d7fc9
       size: 2106
-    - path: tests/fixtures/toy/corpus.jsonl
+    - path: src/info_retrieval/hashing.py
       hash: md5
-      md5: f3dbf34d317b2b186a9e34729c37dbec
-      size: 686
-    - path: tests/fixtures/toy/queries.jsonl
+      md5: ac2cd9ace9762dfd83c4331123cd4ac3
+      size: 1424
+    - path: src/info_retrieval/provenance.py
       hash: md5
-      md5: 30e0d20373e1907d65a3d6cf0cb565e9
-      size: 255
+      md5: 9ec4d15e202c3dfa6fd8545d29b68113
+      size: 1713
+    - path: tests/fixtures/toy
+      hash: md5
+      md5: e781927a422b0e12c51feb5875d0bdab.dir
+      size: 965
+      nfiles: 3
     params:
       params.yaml:
         runs.smoke.bm25:
@@ -39,7 +48,7 @@ stages:
     outs:
     - path: results/smoke/metadata.yaml
       hash: md5
-      md5: 7875f344d50650380494c0336702c7d0
+      md5: 023ad6cf9ad656abe8ff5ce34913baba
       size: 928
     - path: results/smoke/run.trec
       hash: md5
@@ -54,8 +63,8 @@ stages:
       size: 390
     - path: src/info_retrieval/cli.py
       hash: md5
-      md5: 4dbb8db78fdf4f76bfe7f6cb655cffcd
-      size: 23995
+      md5: e0a6f914d8420802122b57571c4fadd3
+      size: 27400
     - path: src/info_retrieval/collection.py
       hash: md5
       md5: f78d548d52e8254ffdd6aabf647d7fc9
@@ -89,6 +98,10 @@ stages:
   manifest@smoke:
     cmd: ir manifest smoke
     deps:
+    - path: src/info_retrieval/cli.py
+      hash: md5
+      md5: e0a6f914d8420802122b57571c4fadd3
+      size: 27400
     - path: src/info_retrieval/hashing.py
       hash: md5
       md5: ac2cd9ace9762dfd83c4331123cd4ac3
@@ -106,18 +119,30 @@ stages:
   fetch@telco_dpr:
     cmd: ir fetch telco_dpr
     deps:
+    - path: sources.lock.json
+      hash: md5
+      md5: 41e0a1939c22afb7e6ff90228b4cf359
+      size: 2198
+    - path: src/info_retrieval/cli.py
+      hash: md5
+      md5: e0a6f914d8420802122b57571c4fadd3
+      size: 27400
+    - path: src/info_retrieval/hashing.py
+      hash: md5
+      md5: ac2cd9ace9762dfd83c4331123cd4ac3
+      size: 1424
     - path: src/info_retrieval/sources.py
       hash: md5
-      md5: 1f536802fe089bfbd3f2283288513974
-      size: 10111
+      md5: 73124370f0f65ebdf48d496f4aa247b4
+      size: 14867
     - path: src/info_retrieval/specdoc.py
       hash: md5
-      md5: 99ab8ce55a6b242f014c85a1ff811bf5
-      size: 22888
+      md5: 19a2a0e2a9df896c614820eb924f16b5
+      size: 21672
     - path: src/info_retrieval/tables.py
       hash: md5
-      md5: f43238bae010e611b22138d0c4deb0b2
-      size: 29559
+      md5: 9b5e0d6ecfdce1a6474d778cd8c1bb5c
+      size: 29382
     params:
       params.yaml:
         sources.telco_dpr:
@@ -135,21 +160,25 @@ stages:
     outs:
     - path: data/telco_dpr
       hash: md5
-      md5: 0e0763250d3a1f34eb728b0ebfa19d2e.dir
-      size: 31427031
+      md5: 12525bab169fdc6412e2e1c995da2b93.dir
+      size: 31427574
       nfiles: 10
     - path: results/sources/telco_dpr.json
       hash: md5
-      md5: a7eff6c209e8dc374e8838550de344dd
-      size: 447
+      md5: 4b1285fca356e7751ffb10fc9b7eb791
+      size: 990
   manifest@e0_telco_dpr_bm25:
     cmd: ir manifest e0_telco_dpr_bm25
     deps:
     - path: data/telco_dpr
       hash: md5
-      md5: 0e0763250d3a1f34eb728b0ebfa19d2e.dir
-      size: 31427031
+      md5: 12525bab169fdc6412e2e1c995da2b93.dir
+      size: 31427574
       nfiles: 10
+    - path: src/info_retrieval/cli.py
+      hash: md5
+      md5: e0a6f914d8420802122b57571c4fadd3
+      size: 27400
     - path: src/info_retrieval/hashing.py
       hash: md5
       md5: ac2cd9ace9762dfd83c4331123cd4ac3
@@ -157,31 +186,40 @@ stages:
     outs:
     - path: results/e0_telco_dpr_bm25/manifest.json
       hash: md5
-      md5: 7cae6dccad80b470b99e4560d25c2af2
+      md5: 4d16891ba166fa0cf4a831ea6489538d
       size: 1374
   retrieve@e0_telco_dpr_bm25:
     cmd: ir retrieve e0_telco_dpr_bm25
     deps:
-    - path: data/telco_dpr/corpus.jsonl
+    - path: data/telco_dpr
       hash: md5
-      md5: 10c4c4bf98ece5bc53262ee7e5759ca5
-      size: 25485804
-    - path: data/telco_dpr/queries.jsonl
+      md5: 12525bab169fdc6412e2e1c995da2b93.dir
+      size: 31427574
+      nfiles: 10
+    - path: results/e0_telco_dpr_bm25/manifest.json
       hash: md5
-      md5: e3c0cbd0622fa4a26876e9f66a09c11e
-      size: 317019
+      md5: 4d16891ba166fa0cf4a831ea6489538d
+      size: 1374
     - path: src/info_retrieval/bm25.py
       hash: md5
-      md5: 8671a954373b869996deec7608d33f97
-      size: 1538
+      md5: 9f3e0012e6304aaa389c7de6f2ee7d84
+      size: 1816
     - path: src/info_retrieval/cli.py
       hash: md5
-      md5: 4dbb8db78fdf4f76bfe7f6cb655cffcd
-      size: 23995
+      md5: e0a6f914d8420802122b57571c4fadd3
+      size: 27400
     - path: src/info_retrieval/collection.py
       hash: md5
       md5: f78d548d52e8254ffdd6aabf647d7fc9
       size: 2106
+    - path: src/info_retrieval/hashing.py
+      hash: md5
+      md5: ac2cd9ace9762dfd83c4331123cd4ac3
+      size: 1424
+    - path: src/info_retrieval/provenance.py
+      hash: md5
+      md5: 9ec4d15e202c3dfa6fd8545d29b68113
+      size: 1713
     params:
       params.yaml:
         runs.e0_telco_dpr_bm25.bm25:
@@ -197,8 +235,8 @@ stages:
     outs:
     - path: results/e0_telco_dpr_bm25/metadata.yaml
       hash: md5
-      md5: 9f04054b38b6dd866302dd2cb06cae16
-      size: 1247
+      md5: 4a328dfa13818ce86d918a934e4d005b
+      size: 1769
     - path: results/e0_telco_dpr_bm25/run.trec
       hash: md5
       md5: da8a15a8d67a2dcf45031670daedacd9
@@ -208,8 +246,8 @@ stages:
     deps:
     - path: data/telco_dpr
       hash: md5
-      md5: 0e0763250d3a1f34eb728b0ebfa19d2e.dir
-      size: 31427031
+      md5: 12525bab169fdc6412e2e1c995da2b93.dir
+      size: 31427574
       nfiles: 10
     - path: results/e0_telco_dpr_bm25/run.trec
       hash: md5
@@ -217,8 +255,8 @@ stages:
       size: 1854741
     - path: src/info_retrieval/cli.py
       hash: md5
-      md5: 4dbb8db78fdf4f76bfe7f6cb655cffcd
-      size: 23995
+      md5: e0a6f914d8420802122b57571c4fadd3
+      size: 27400
     - path: src/info_retrieval/collection.py
       hash: md5
       md5: f78d548d52e8254ffdd6aabf647d7fc9
@@ -247,18 +285,30 @@ stages:
   fetch@nas_specs:
     cmd: ir fetch nas_specs
     deps:
+    - path: sources.lock.json
+      hash: md5
+      md5: 41e0a1939c22afb7e6ff90228b4cf359
+      size: 2198
+    - path: src/info_retrieval/cli.py
+      hash: md5
+      md5: e0a6f914d8420802122b57571c4fadd3
+      size: 27400
+    - path: src/info_retrieval/hashing.py
+      hash: md5
+      md5: ac2cd9ace9762dfd83c4331123cd4ac3
+      size: 1424
     - path: src/info_retrieval/sources.py
       hash: md5
-      md5: 1f536802fe089bfbd3f2283288513974
-      size: 10111
+      md5: 73124370f0f65ebdf48d496f4aa247b4
+      size: 14867
     - path: src/info_retrieval/specdoc.py
       hash: md5
-      md5: 99ab8ce55a6b242f014c85a1ff811bf5
-      size: 22888
+      md5: 19a2a0e2a9df896c614820eb924f16b5
+      size: 21672
     - path: src/info_retrieval/tables.py
       hash: md5
-      md5: f43238bae010e611b22138d0c4deb0b2
-      size: 29559
+      md5: 9b5e0d6ecfdce1a6474d778cd8c1bb5c
+      size: 29382
     params:
       params.yaml:
         sources.nas_specs:
@@ -300,21 +350,25 @@ stages:
     outs:
     - path: data/nas_specs
       hash: md5
-      md5: 2866e3b66e9f4cb5f660d1348501ee79.dir
-      size: 114713742
-      nfiles: 14
+      md5: cd321ed1ddb9b6a3da455fe09611ad9a.dir
+      size: 115624599
+      nfiles: 15
     - path: results/sources/nas_specs.json
       hash: md5
-      md5: 6cc09d320e7f01847e67020869d43e36
-      size: 35795
+      md5: e7964bc7000ca96bea552f654027593c
+      size: 19248
   manifest@e0_telco_dpr_bm25__stem:
     cmd: ir manifest e0_telco_dpr_bm25__stem
     deps:
     - path: data/telco_dpr
       hash: md5
-      md5: 0e0763250d3a1f34eb728b0ebfa19d2e.dir
-      size: 31427031
+      md5: 12525bab169fdc6412e2e1c995da2b93.dir
+      size: 31427574
       nfiles: 10
+    - path: src/info_retrieval/cli.py
+      hash: md5
+      md5: e0a6f914d8420802122b57571c4fadd3
+      size: 27400
     - path: src/info_retrieval/hashing.py
       hash: md5
       md5: ac2cd9ace9762dfd83c4331123cd4ac3
@@ -322,16 +376,20 @@ stages:
     outs:
     - path: results/e0_telco_dpr_bm25__stem/manifest.json
       hash: md5
-      md5: 7cae6dccad80b470b99e4560d25c2af2
+      md5: 4d16891ba166fa0cf4a831ea6489538d
       size: 1374
   manifest@e0_telco_dpr_bm25__k09b04:
     cmd: ir manifest e0_telco_dpr_bm25__k09b04
     deps:
     - path: data/telco_dpr
       hash: md5
-      md5: 0e0763250d3a1f34eb728b0ebfa19d2e.dir
-      size: 31427031
+      md5: 12525bab169fdc6412e2e1c995da2b93.dir
+      size: 31427574
       nfiles: 10
+    - path: src/info_retrieval/cli.py
+      hash: md5
+      md5: e0a6f914d8420802122b57571c4fadd3
+      size: 27400
     - path: src/info_retrieval/hashing.py
       hash: md5
       md5: ac2cd9ace9762dfd83c4331123cd4ac3
@@ -339,16 +397,20 @@ stages:
     outs:
     - path: results/e0_telco_dpr_bm25__k09b04/manifest.json
       hash: md5
-      md5: 7cae6dccad80b470b99e4560d25c2af2
+      md5: 4d16891ba166fa0cf4a831ea6489538d
       size: 1374
   manifest@e0_telco_dpr_bm25__stem_k09b04:
     cmd: ir manifest e0_telco_dpr_bm25__stem_k09b04
     deps:
     - path: data/telco_dpr
       hash: md5
-      md5: 0e0763250d3a1f34eb728b0ebfa19d2e.dir
-      size: 31427031
+      md5: 12525bab169fdc6412e2e1c995da2b93.dir
+      size: 31427574
       nfiles: 10
+    - path: src/info_retrieval/cli.py
+      hash: md5
+      md5: e0a6f914d8420802122b57571c4fadd3
+      size: 27400
     - path: src/info_retrieval/hashing.py
       hash: md5
       md5: ac2cd9ace9762dfd83c4331123cd4ac3
@@ -356,16 +418,20 @@ stages:
     outs:
     - path: results/e0_telco_dpr_bm25__stem_k09b04/manifest.json
       hash: md5
-      md5: 7cae6dccad80b470b99e4560d25c2af2
+      md5: 4d16891ba166fa0cf4a831ea6489538d
       size: 1374
   manifest@e0_telco_dpr_bm25__sec:
     cmd: ir manifest e0_telco_dpr_bm25__sec
     deps:
     - path: data/telco_dpr
       hash: md5
-      md5: 0e0763250d3a1f34eb728b0ebfa19d2e.dir
-      size: 31427031
+      md5: 12525bab169fdc6412e2e1c995da2b93.dir
+      size: 31427574
       nfiles: 10
+    - path: src/info_retrieval/cli.py
+      hash: md5
+      md5: e0a6f914d8420802122b57571c4fadd3
+      size: 27400
     - path: src/info_retrieval/hashing.py
       hash: md5
       md5: ac2cd9ace9762dfd83c4331123cd4ac3
@@ -373,16 +439,20 @@ stages:
     outs:
     - path: results/e0_telco_dpr_bm25__sec/manifest.json
       hash: md5
-      md5: 7cae6dccad80b470b99e4560d25c2af2
+      md5: 4d16891ba166fa0cf4a831ea6489538d
       size: 1374
   manifest@e0_telco_dpr_bm25__sec_stem:
     cmd: ir manifest e0_telco_dpr_bm25__sec_stem
     deps:
     - path: data/telco_dpr
       hash: md5
-      md5: 0e0763250d3a1f34eb728b0ebfa19d2e.dir
-      size: 31427031
+      md5: 12525bab169fdc6412e2e1c995da2b93.dir
+      size: 31427574
       nfiles: 10
+    - path: src/info_retrieval/cli.py
+      hash: md5
+      md5: e0a6f914d8420802122b57571c4fadd3
+      size: 27400
     - path: src/info_retrieval/hashing.py
       hash: md5
       md5: ac2cd9ace9762dfd83c4331123cd4ac3
@@ -390,16 +460,20 @@ stages:
     outs:
     - path: results/e0_telco_dpr_bm25__sec_stem/manifest.json
       hash: md5
-      md5: 7cae6dccad80b470b99e4560d25c2af2
+      md5: 4d16891ba166fa0cf4a831ea6489538d
       size: 1374
   manifest@e0_telco_dpr_bm25__sec_k09b04:
     cmd: ir manifest e0_telco_dpr_bm25__sec_k09b04
     deps:
     - path: data/telco_dpr
       hash: md5
-      md5: 0e0763250d3a1f34eb728b0ebfa19d2e.dir
-      size: 31427031
+      md5: 12525bab169fdc6412e2e1c995da2b93.dir
+      size: 31427574
       nfiles: 10
+    - path: src/info_retrieval/cli.py
+      hash: md5
+      md5: e0a6f914d8420802122b57571c4fadd3
+      size: 27400
     - path: src/info_retrieval/hashing.py
       hash: md5
       md5: ac2cd9ace9762dfd83c4331123cd4ac3
@@ -407,16 +481,20 @@ stages:
     outs:
     - path: results/e0_telco_dpr_bm25__sec_k09b04/manifest.json
       hash: md5
-      md5: 7cae6dccad80b470b99e4560d25c2af2
+      md5: 4d16891ba166fa0cf4a831ea6489538d
       size: 1374
   manifest@e0_telco_dpr_bm25__sec_stem_k09b04:
     cmd: ir manifest e0_telco_dpr_bm25__sec_stem_k09b04
     deps:
     - path: data/telco_dpr
       hash: md5
-      md5: 0e0763250d3a1f34eb728b0ebfa19d2e.dir
-      size: 31427031
+      md5: 12525bab169fdc6412e2e1c995da2b93.dir
+      size: 31427574
       nfiles: 10
+    - path: src/info_retrieval/cli.py
+      hash: md5
+      md5: e0a6f914d8420802122b57571c4fadd3
+      size: 27400
     - path: src/info_retrieval/hashing.py
       hash: md5
       md5: ac2cd9ace9762dfd83c4331123cd4ac3
@@ -424,16 +502,20 @@ stages:
     outs:
     - path: results/e0_telco_dpr_bm25__sec_stem_k09b04/manifest.json
       hash: md5
-      md5: 7cae6dccad80b470b99e4560d25c2af2
+      md5: 4d16891ba166fa0cf4a831ea6489538d
       size: 1374
   manifest@e0_telco_dpr_bm25__sum:
     cmd: ir manifest e0_telco_dpr_bm25__sum
     deps:
     - path: data/telco_dpr
       hash: md5
-      md5: 0e0763250d3a1f34eb728b0ebfa19d2e.dir
-      size: 31427031
+      md5: 12525bab169fdc6412e2e1c995da2b93.dir
+      size: 31427574
       nfiles: 10
+    - path: src/info_retrieval/cli.py
+      hash: md5
+      md5: e0a6f914d8420802122b57571c4fadd3
+      size: 27400
     - path: src/info_retrieval/hashing.py
       hash: md5
       md5: ac2cd9ace9762dfd83c4331123cd4ac3
@@ -441,16 +523,20 @@ stages:
     outs:
     - path: results/e0_telco_dpr_bm25__sum/manifest.json
       hash: md5
-      md5: 7cae6dccad80b470b99e4560d25c2af2
+      md5: 4d16891ba166fa0cf4a831ea6489538d
       size: 1374
   manifest@e0_telco_dpr_bm25__sum_stem:
     cmd: ir manifest e0_telco_dpr_bm25__sum_stem
     deps:
     - path: data/telco_dpr
       hash: md5
-      md5: 0e0763250d3a1f34eb728b0ebfa19d2e.dir
-      size: 31427031
+      md5: 12525bab169fdc6412e2e1c995da2b93.dir
+      size: 31427574
       nfiles: 10
+    - path: src/info_retrieval/cli.py
+      hash: md5
+      md5: e0a6f914d8420802122b57571c4fadd3
+      size: 27400
     - path: src/info_retrieval/hashing.py
       hash: md5
       md5: ac2cd9ace9762dfd83c4331123cd4ac3
@@ -458,16 +544,20 @@ stages:
     outs:
     - path: results/e0_telco_dpr_bm25__sum_stem/manifest.json
       hash: md5
-      md5: 7cae6dccad80b470b99e4560d25c2af2
+      md5: 4d16891ba166fa0cf4a831ea6489538d
       size: 1374
   manifest@e0_telco_dpr_bm25__sum_k09b04:
     cmd: ir manifest e0_telco_dpr_bm25__sum_k09b04
     deps:
     - path: data/telco_dpr
       hash: md5
-      md5: 0e0763250d3a1f34eb728b0ebfa19d2e.dir
-      size: 31427031
+      md5: 12525bab169fdc6412e2e1c995da2b93.dir
+      size: 31427574
       nfiles: 10
+    - path: src/info_retrieval/cli.py
+      hash: md5
+      md5: e0a6f914d8420802122b57571c4fadd3
+      size: 27400
     - path: src/info_retrieval/hashing.py
       hash: md5
       md5: ac2cd9ace9762dfd83c4331123cd4ac3
@@ -475,16 +565,20 @@ stages:
     outs:
     - path: results/e0_telco_dpr_bm25__sum_k09b04/manifest.json
       hash: md5
-      md5: 7cae6dccad80b470b99e4560d25c2af2
+      md5: 4d16891ba166fa0cf4a831ea6489538d
       size: 1374
   manifest@e0_telco_dpr_bm25__sum_stem_k09b04:
     cmd: ir manifest e0_telco_dpr_bm25__sum_stem_k09b04
     deps:
     - path: data/telco_dpr
       hash: md5
-      md5: 0e0763250d3a1f34eb728b0ebfa19d2e.dir
-      size: 31427031
+      md5: 12525bab169fdc6412e2e1c995da2b93.dir
+      size: 31427574
       nfiles: 10
+    - path: src/info_retrieval/cli.py
+      hash: md5
+      md5: e0a6f914d8420802122b57571c4fadd3
+      size: 27400
     - path: src/info_retrieval/hashing.py
       hash: md5
       md5: ac2cd9ace9762dfd83c4331123cd4ac3
@@ -492,16 +586,20 @@ stages:
     outs:
     - path: results/e0_telco_dpr_bm25__sum_stem_k09b04/manifest.json
       hash: md5
-      md5: 7cae6dccad80b470b99e4560d25c2af2
+      md5: 4d16891ba166fa0cf4a831ea6489538d
       size: 1374
   manifest@e0_telco_dpr_bm25__secsum:
     cmd: ir manifest e0_telco_dpr_bm25__secsum
     deps:
     - path: data/telco_dpr
       hash: md5
-      md5: 0e0763250d3a1f34eb728b0ebfa19d2e.dir
-      size: 31427031
+      md5: 12525bab169fdc6412e2e1c995da2b93.dir
+      size: 31427574
       nfiles: 10
+    - path: src/info_retrieval/cli.py
+      hash: md5
+      md5: e0a6f914d8420802122b57571c4fadd3
+      size: 27400
     - path: src/info_retrieval/hashing.py
       hash: md5
       md5: ac2cd9ace9762dfd83c4331123cd4ac3
@@ -509,16 +607,20 @@ stages:
     outs:
     - path: results/e0_telco_dpr_bm25__secsum/manifest.json
       hash: md5
-      md5: 7cae6dccad80b470b99e4560d25c2af2
+      md5: 4d16891ba166fa0cf4a831ea6489538d
       size: 1374
   manifest@e0_telco_dpr_bm25__secsum_stem:
     cmd: ir manifest e0_telco_dpr_bm25__secsum_stem
     deps:
     - path: data/telco_dpr
       hash: md5
-      md5: 0e0763250d3a1f34eb728b0ebfa19d2e.dir
-      size: 31427031
+      md5: 12525bab169fdc6412e2e1c995da2b93.dir
+      size: 31427574
       nfiles: 10
+    - path: src/info_retrieval/cli.py
+      hash: md5
+      md5: e0a6f914d8420802122b57571c4fadd3
+      size: 27400
     - path: src/info_retrieval/hashing.py
       hash: md5
       md5: ac2cd9ace9762dfd83c4331123cd4ac3
@@ -526,16 +628,20 @@ stages:
     outs:
     - path: results/e0_telco_dpr_bm25__secsum_stem/manifest.json
       hash: md5
-      md5: 7cae6dccad80b470b99e4560d25c2af2
+      md5: 4d16891ba166fa0cf4a831ea6489538d
       size: 1374
   manifest@e0_telco_dpr_bm25__secsum_k09b04:
     cmd: ir manifest e0_telco_dpr_bm25__secsum_k09b04
     deps:
     - path: data/telco_dpr
       hash: md5
-      md5: 0e0763250d3a1f34eb728b0ebfa19d2e.dir
-      size: 31427031
+      md5: 12525bab169fdc6412e2e1c995da2b93.dir
+      size: 31427574
       nfiles: 10
+    - path: src/info_retrieval/cli.py
+      hash: md5
+      md5: e0a6f914d8420802122b57571c4fadd3
+      size: 27400
     - path: src/info_retrieval/hashing.py
       hash: md5
       md5: ac2cd9ace9762dfd83c4331123cd4ac3
@@ -543,16 +649,20 @@ stages:
     outs:
     - path: results/e0_telco_dpr_bm25__secsum_k09b04/manifest.json
       hash: md5
-      md5: 7cae6dccad80b470b99e4560d25c2af2
+      md5: 4d16891ba166fa0cf4a831ea6489538d
       size: 1374
   manifest@e0_telco_dpr_bm25__secsum_stem_k09b04:
     cmd: ir manifest e0_telco_dpr_bm25__secsum_stem_k09b04
     deps:
     - path: data/telco_dpr
       hash: md5
-      md5: 0e0763250d3a1f34eb728b0ebfa19d2e.dir
-      size: 31427031
+      md5: 12525bab169fdc6412e2e1c995da2b93.dir
+      size: 31427574
       nfiles: 10
+    - path: src/info_retrieval/cli.py
+      hash: md5
+      md5: e0a6f914d8420802122b57571c4fadd3
+      size: 27400
     - path: src/info_retrieval/hashing.py
       hash: md5
       md5: ac2cd9ace9762dfd83c4331123cd4ac3
@@ -560,31 +670,40 @@ stages:
     outs:
     - path: results/e0_telco_dpr_bm25__secsum_stem_k09b04/manifest.json
       hash: md5
-      md5: 7cae6dccad80b470b99e4560d25c2af2
+      md5: 4d16891ba166fa0cf4a831ea6489538d
       size: 1374
   retrieve@e0_telco_dpr_bm25__stem:
     cmd: ir retrieve e0_telco_dpr_bm25__stem
     deps:
-    - path: data/telco_dpr/corpus.jsonl
+    - path: data/telco_dpr
       hash: md5
-      md5: 10c4c4bf98ece5bc53262ee7e5759ca5
-      size: 25485804
-    - path: data/telco_dpr/queries.jsonl
+      md5: 12525bab169fdc6412e2e1c995da2b93.dir
+      size: 31427574
+      nfiles: 10
+    - path: results/e0_telco_dpr_bm25__stem/manifest.json
       hash: md5
-      md5: e3c0cbd0622fa4a26876e9f66a09c11e
-      size: 317019
+      md5: 4d16891ba166fa0cf4a831ea6489538d
+      size: 1374
     - path: src/info_retrieval/bm25.py
       hash: md5
-      md5: 8671a954373b869996deec7608d33f97
-      size: 1538
+      md5: 9f3e0012e6304aaa389c7de6f2ee7d84
+      size: 1816
     - path: src/info_retrieval/cli.py
       hash: md5
-      md5: 4dbb8db78fdf4f76bfe7f6cb655cffcd
-      size: 23995
+      md5: e0a6f914d8420802122b57571c4fadd3
+      size: 27400
     - path: src/info_retrieval/collection.py
       hash: md5
       md5: f78d548d52e8254ffdd6aabf647d7fc9
       size: 2106
+    - path: src/info_retrieval/hashing.py
+      hash: md5
+      md5: ac2cd9ace9762dfd83c4331123cd4ac3
+      size: 1424
+    - path: src/info_retrieval/provenance.py
+      hash: md5
+      md5: 9ec4d15e202c3dfa6fd8545d29b68113
+      size: 1713
     params:
       params.yaml:
         runs.e0_telco_dpr_bm25__stem.bm25:
@@ -600,8 +719,8 @@ stages:
     outs:
     - path: results/e0_telco_dpr_bm25__stem/metadata.yaml
       hash: md5
-      md5: 4cbfdf349d41354ce25293dcd32362b3
-      size: 1262
+      md5: 476d2b942baab85d87884f5fa6dc973e
+      size: 1784
     - path: results/e0_telco_dpr_bm25__stem/run.trec
       hash: md5
       md5: b6beac0864f3f12bc494901e2f3cd3e4
@@ -609,26 +728,35 @@ stages:
   retrieve@e0_telco_dpr_bm25__k09b04:
     cmd: ir retrieve e0_telco_dpr_bm25__k09b04
     deps:
-    - path: data/telco_dpr/corpus.jsonl
+    - path: data/telco_dpr
       hash: md5
-      md5: 10c4c4bf98ece5bc53262ee7e5759ca5
-      size: 25485804
-    - path: data/telco_dpr/queries.jsonl
+      md5: 12525bab169fdc6412e2e1c995da2b93.dir
+      size: 31427574
+      nfiles: 10
+    - path: results/e0_telco_dpr_bm25__k09b04/manifest.json
       hash: md5
-      md5: e3c0cbd0622fa4a26876e9f66a09c11e
-      size: 317019
+      md5: 4d16891ba166fa0cf4a831ea6489538d
+      size: 1374
     - path: src/info_retrieval/bm25.py
       hash: md5
-      md5: 8671a954373b869996deec7608d33f97
-      size: 1538
+      md5: 9f3e0012e6304aaa389c7de6f2ee7d84
+      size: 1816
     - path: src/info_retrieval/cli.py
       hash: md5
-      md5: 4dbb8db78fdf4f76bfe7f6cb655cffcd
-      size: 23995
+      md5: e0a6f914d8420802122b57571c4fadd3
+      size: 27400
     - path: src/info_retrieval/collection.py
       hash: md5
       md5: f78d548d52e8254ffdd6aabf647d7fc9
       size: 2106
+    - path: src/info_retrieval/hashing.py
+      hash: md5
+      md5: ac2cd9ace9762dfd83c4331123cd4ac3
+      size: 1424
+    - path: src/info_retrieval/provenance.py
+      hash: md5
+      md5: 9ec4d15e202c3dfa6fd8545d29b68113
+      size: 1713
     params:
       params.yaml:
         runs.e0_telco_dpr_bm25__k09b04.bm25:
@@ -644,8 +772,8 @@ stages:
     outs:
     - path: results/e0_telco_dpr_bm25__k09b04/metadata.yaml
       hash: md5
-      md5: 526bfff59936654eeb5a29ba9f4a769e
-      size: 1262
+      md5: 3d2fb1dd3e270ca4c893fa2f35b3b3c2
+      size: 1784
     - path: results/e0_telco_dpr_bm25__k09b04/run.trec
       hash: md5
       md5: 0caf4c809c26c78e6287545a193acdfb
@@ -653,26 +781,35 @@ stages:
   retrieve@e0_telco_dpr_bm25__stem_k09b04:
     cmd: ir retrieve e0_telco_dpr_bm25__stem_k09b04
     deps:
-    - path: data/telco_dpr/corpus.jsonl
+    - path: data/telco_dpr
       hash: md5
-      md5: 10c4c4bf98ece5bc53262ee7e5759ca5
-      size: 25485804
-    - path: data/telco_dpr/queries.jsonl
+      md5: 12525bab169fdc6412e2e1c995da2b93.dir
+      size: 31427574
+      nfiles: 10
+    - path: results/e0_telco_dpr_bm25__stem_k09b04/manifest.json
       hash: md5
-      md5: e3c0cbd0622fa4a26876e9f66a09c11e
-      size: 317019
+      md5: 4d16891ba166fa0cf4a831ea6489538d
+      size: 1374
     - path: src/info_retrieval/bm25.py
       hash: md5
-      md5: 8671a954373b869996deec7608d33f97
-      size: 1538
+      md5: 9f3e0012e6304aaa389c7de6f2ee7d84
+      size: 1816
     - path: src/info_retrieval/cli.py
       hash: md5
-      md5: 4dbb8db78fdf4f76bfe7f6cb655cffcd
-      size: 23995
+      md5: e0a6f914d8420802122b57571c4fadd3
+      size: 27400
     - path: src/info_retrieval/collection.py
       hash: md5
       md5: f78d548d52e8254ffdd6aabf647d7fc9
       size: 2106
+    - path: src/info_retrieval/hashing.py
+      hash: md5
+      md5: ac2cd9ace9762dfd83c4331123cd4ac3
+      size: 1424
+    - path: src/info_retrieval/provenance.py
+      hash: md5
+      md5: 9ec4d15e202c3dfa6fd8545d29b68113
+      size: 1713
     params:
       params.yaml:
         runs.e0_telco_dpr_bm25__stem_k09b04.bm25:
@@ -688,8 +825,8 @@ stages:
     outs:
     - path: results/e0_telco_dpr_bm25__stem_k09b04/metadata.yaml
       hash: md5
-      md5: 69410298970c943302a8e8ab17ad3e0f
-      size: 1275
+      md5: a90ce3ab478b3ef064ac6a5a9fc00629
+      size: 1797
     - path: results/e0_telco_dpr_bm25__stem_k09b04/run.trec
       hash: md5
       md5: 8c9fa9584296e1096825b8c36f301929
@@ -697,26 +834,35 @@ stages:
   retrieve@e0_telco_dpr_bm25__sec:
     cmd: ir retrieve e0_telco_dpr_bm25__sec
     deps:
-    - path: data/telco_dpr/corpus.jsonl
+    - path: data/telco_dpr
       hash: md5
-      md5: 10c4c4bf98ece5bc53262ee7e5759ca5
-      size: 25485804
-    - path: data/telco_dpr/queries.jsonl
+      md5: 12525bab169fdc6412e2e1c995da2b93.dir
+      size: 31427574
+      nfiles: 10
+    - path: results/e0_telco_dpr_bm25__sec/manifest.json
       hash: md5
-      md5: e3c0cbd0622fa4a26876e9f66a09c11e
-      size: 317019
+      md5: 4d16891ba166fa0cf4a831ea6489538d
+      size: 1374
     - path: src/info_retrieval/bm25.py
       hash: md5
-      md5: 8671a954373b869996deec7608d33f97
-      size: 1538
+      md5: 9f3e0012e6304aaa389c7de6f2ee7d84
+      size: 1816
     - path: src/info_retrieval/cli.py
       hash: md5
-      md5: 4dbb8db78fdf4f76bfe7f6cb655cffcd
-      size: 23995
+      md5: e0a6f914d8420802122b57571c4fadd3
+      size: 27400
     - path: src/info_retrieval/collection.py
       hash: md5
       md5: f78d548d52e8254ffdd6aabf647d7fc9
       size: 2106
+    - path: src/info_retrieval/hashing.py
+      hash: md5
+      md5: ac2cd9ace9762dfd83c4331123cd4ac3
+      size: 1424
+    - path: src/info_retrieval/provenance.py
+      hash: md5
+      md5: 9ec4d15e202c3dfa6fd8545d29b68113
+      size: 1713
     params:
       params.yaml:
         runs.e0_telco_dpr_bm25__sec.bm25:
@@ -733,8 +879,8 @@ stages:
     outs:
     - path: results/e0_telco_dpr_bm25__sec/metadata.yaml
       hash: md5
-      md5: 0a0077ca1a7758db4acc2dfff93bdfbf
-      size: 1271
+      md5: b2350b05585b40bc0c95d8c763f8cd16
+      size: 1793
     - path: results/e0_telco_dpr_bm25__sec/run.trec
       hash: md5
       md5: 5eb8640c061fdc5d92f87732d6a11bcb
@@ -742,26 +888,35 @@ stages:
   retrieve@e0_telco_dpr_bm25__sec_stem:
     cmd: ir retrieve e0_telco_dpr_bm25__sec_stem
     deps:
-    - path: data/telco_dpr/corpus.jsonl
+    - path: data/telco_dpr
       hash: md5
-      md5: 10c4c4bf98ece5bc53262ee7e5759ca5
-      size: 25485804
-    - path: data/telco_dpr/queries.jsonl
+      md5: 12525bab169fdc6412e2e1c995da2b93.dir
+      size: 31427574
+      nfiles: 10
+    - path: results/e0_telco_dpr_bm25__sec_stem/manifest.json
       hash: md5
-      md5: e3c0cbd0622fa4a26876e9f66a09c11e
-      size: 317019
+      md5: 4d16891ba166fa0cf4a831ea6489538d
+      size: 1374
     - path: src/info_retrieval/bm25.py
       hash: md5
-      md5: 8671a954373b869996deec7608d33f97
-      size: 1538
+      md5: 9f3e0012e6304aaa389c7de6f2ee7d84
+      size: 1816
     - path: src/info_retrieval/cli.py
       hash: md5
-      md5: 4dbb8db78fdf4f76bfe7f6cb655cffcd
-      size: 23995
+      md5: e0a6f914d8420802122b57571c4fadd3
+      size: 27400
     - path: src/info_retrieval/collection.py
       hash: md5
       md5: f78d548d52e8254ffdd6aabf647d7fc9
       size: 2106
+    - path: src/info_retrieval/hashing.py
+      hash: md5
+      md5: ac2cd9ace9762dfd83c4331123cd4ac3
+      size: 1424
+    - path: src/info_retrieval/provenance.py
+      hash: md5
+      md5: 9ec4d15e202c3dfa6fd8545d29b68113
+      size: 1713
     params:
       params.yaml:
         runs.e0_telco_dpr_bm25__sec_stem.bm25:
@@ -778,8 +933,8 @@ stages:
     outs:
     - path: results/e0_telco_dpr_bm25__sec_stem/metadata.yaml
       hash: md5
-      md5: 4f79fceb2767c7254cd4aa513e652d6c
-      size: 1284
+      md5: a3ccd3a72361f28d960da62d4f7b1b01
+      size: 1806
     - path: results/e0_telco_dpr_bm25__sec_stem/run.trec
       hash: md5
       md5: 31326bf39cf923c8e1865535fdb65224
@@ -787,26 +942,35 @@ stages:
   retrieve@e0_telco_dpr_bm25__sec_k09b04:
     cmd: ir retrieve e0_telco_dpr_bm25__sec_k09b04
     deps:
-    - path: data/telco_dpr/corpus.jsonl
+    - path: data/telco_dpr
       hash: md5
-      md5: 10c4c4bf98ece5bc53262ee7e5759ca5
-      size: 25485804
-    - path: data/telco_dpr/queries.jsonl
+      md5: 12525bab169fdc6412e2e1c995da2b93.dir
+      size: 31427574
+      nfiles: 10
+    - path: results/e0_telco_dpr_bm25__sec_k09b04/manifest.json
       hash: md5
-      md5: e3c0cbd0622fa4a26876e9f66a09c11e
-      size: 317019
+      md5: 4d16891ba166fa0cf4a831ea6489538d
+      size: 1374
     - path: src/info_retrieval/bm25.py
       hash: md5
-      md5: 8671a954373b869996deec7608d33f97
-      size: 1538
+      md5: 9f3e0012e6304aaa389c7de6f2ee7d84
+      size: 1816
     - path: src/info_retrieval/cli.py
       hash: md5
-      md5: 4dbb8db78fdf4f76bfe7f6cb655cffcd
-      size: 23995
+      md5: e0a6f914d8420802122b57571c4fadd3
+      size: 27400
     - path: src/info_retrieval/collection.py
       hash: md5
       md5: f78d548d52e8254ffdd6aabf647d7fc9
       size: 2106
+    - path: src/info_retrieval/hashing.py
+      hash: md5
+      md5: ac2cd9ace9762dfd83c4331123cd4ac3
+      size: 1424
+    - path: src/info_retrieval/provenance.py
+      hash: md5
+      md5: 9ec4d15e202c3dfa6fd8545d29b68113
+      size: 1713
     params:
       params.yaml:
         runs.e0_telco_dpr_bm25__sec_k09b04.bm25:
@@ -823,8 +987,8 @@ stages:
     outs:
     - path: results/e0_telco_dpr_bm25__sec_k09b04/metadata.yaml
       hash: md5
-      md5: 534b2585a57e21f68488abb181976058
-      size: 1284
+      md5: 12312af1dc3a31bd57ac17f20499af0a
+      size: 1806
     - path: results/e0_telco_dpr_bm25__sec_k09b04/run.trec
       hash: md5
       md5: c0e4e556a6f51a30f8ac649262b62c55
@@ -832,26 +996,35 @@ stages:
   retrieve@e0_telco_dpr_bm25__sec_stem_k09b04:
     cmd: ir retrieve e0_telco_dpr_bm25__sec_stem_k09b04
     deps:
-    - path: data/telco_dpr/corpus.jsonl
+    - path: data/telco_dpr
       hash: md5
-      md5: 10c4c4bf98ece5bc53262ee7e5759ca5
-      size: 25485804
-    - path: data/telco_dpr/queries.jsonl
+      md5: 12525bab169fdc6412e2e1c995da2b93.dir
+      size: 31427574
+      nfiles: 10
+    - path: results/e0_telco_dpr_bm25__sec_stem_k09b04/manifest.json
       hash: md5
-      md5: e3c0cbd0622fa4a26876e9f66a09c11e
-      size: 317019
+      md5: 4d16891ba166fa0cf4a831ea6489538d
+      size: 1374
     - path: src/info_retrieval/bm25.py
       hash: md5
-      md5: 8671a954373b869996deec7608d33f97
-      size: 1538
+      md5: 9f3e0012e6304aaa389c7de6f2ee7d84
+      size: 1816
     - path: src/info_retrieval/cli.py
       hash: md5
-      md5: 4dbb8db78fdf4f76bfe7f6cb655cffcd
-      size: 23995
+      md5: e0a6f914d8420802122b57571c4fadd3
+      size: 27400
     - path: src/info_retrieval/collection.py
       hash: md5
       md5: f78d548d52e8254ffdd6aabf647d7fc9
       size: 2106
+    - path: src/info_retrieval/hashing.py
+      hash: md5
+      md5: ac2cd9ace9762dfd83c4331123cd4ac3
+      size: 1424
+    - path: src/info_retrieval/provenance.py
+      hash: md5
+      md5: 9ec4d15e202c3dfa6fd8545d29b68113
+      size: 1713
     params:
       params.yaml:
         runs.e0_telco_dpr_bm25__sec_stem_k09b04.bm25:
@@ -868,8 +1041,8 @@ stages:
     outs:
     - path: results/e0_telco_dpr_bm25__sec_stem_k09b04/metadata.yaml
       hash: md5
-      md5: 295de87ab62856b5d270b11f6c710556
-      size: 1297
+      md5: 6adbe568e5e6e8050bc92f0a9d43bd17
+      size: 1819
     - path: results/e0_telco_dpr_bm25__sec_stem_k09b04/run.trec
       hash: md5
       md5: 99694698ac1f0c39905df72b287cc9c2
@@ -877,26 +1050,35 @@ stages:
   retrieve@e0_telco_dpr_bm25__sum:
     cmd: ir retrieve e0_telco_dpr_bm25__sum
     deps:
-    - path: data/telco_dpr/corpus.jsonl
+    - path: data/telco_dpr
       hash: md5
-      md5: 10c4c4bf98ece5bc53262ee7e5759ca5
-      size: 25485804
-    - path: data/telco_dpr/queries.jsonl
+      md5: 12525bab169fdc6412e2e1c995da2b93.dir
+      size: 31427574
+      nfiles: 10
+    - path: results/e0_telco_dpr_bm25__sum/manifest.json
       hash: md5
-      md5: e3c0cbd0622fa4a26876e9f66a09c11e
-      size: 317019
+      md5: 4d16891ba166fa0cf4a831ea6489538d
+      size: 1374
     - path: src/info_retrieval/bm25.py
       hash: md5
-      md5: 8671a954373b869996deec7608d33f97
-      size: 1538
+      md5: 9f3e0012e6304aaa389c7de6f2ee7d84
+      size: 1816
     - path: src/info_retrieval/cli.py
       hash: md5
-      md5: 4dbb8db78fdf4f76bfe7f6cb655cffcd
-      size: 23995
+      md5: e0a6f914d8420802122b57571c4fadd3
+      size: 27400
     - path: src/info_retrieval/collection.py
       hash: md5
       md5: f78d548d52e8254ffdd6aabf647d7fc9
       size: 2106
+    - path: src/info_retrieval/hashing.py
+      hash: md5
+      md5: ac2cd9ace9762dfd83c4331123cd4ac3
+      size: 1424
+    - path: src/info_retrieval/provenance.py
+      hash: md5
+      md5: 9ec4d15e202c3dfa6fd8545d29b68113
+      size: 1713
     params:
       params.yaml:
         runs.e0_telco_dpr_bm25__sum.bm25:
@@ -913,8 +1095,8 @@ stages:
     outs:
     - path: results/e0_telco_dpr_bm25__sum/metadata.yaml
       hash: md5
-      md5: c14d92ae2742f86d385b15d7a70d41a0
-      size: 1277
+      md5: c9221b6cf8fe50908873498bfb7ce14b
+      size: 1799
     - path: results/e0_telco_dpr_bm25__sum/run.trec
       hash: md5
       md5: 328e701788a903e2435f61f0dbbd947e
@@ -922,26 +1104,35 @@ stages:
   retrieve@e0_telco_dpr_bm25__sum_stem:
     cmd: ir retrieve e0_telco_dpr_bm25__sum_stem
     deps:
-    - path: data/telco_dpr/corpus.jsonl
+    - path: data/telco_dpr
       hash: md5
-      md5: 10c4c4bf98ece5bc53262ee7e5759ca5
-      size: 25485804
-    - path: data/telco_dpr/queries.jsonl
+      md5: 12525bab169fdc6412e2e1c995da2b93.dir
+      size: 31427574
+      nfiles: 10
+    - path: results/e0_telco_dpr_bm25__sum_stem/manifest.json
       hash: md5
-      md5: e3c0cbd0622fa4a26876e9f66a09c11e
-      size: 317019
+      md5: 4d16891ba166fa0cf4a831ea6489538d
+      size: 1374
     - path: src/info_retrieval/bm25.py
       hash: md5
-      md5: 8671a954373b869996deec7608d33f97
-      size: 1538
+      md5: 9f3e0012e6304aaa389c7de6f2ee7d84
+      size: 1816
     - path: src/info_retrieval/cli.py
       hash: md5
-      md5: 4dbb8db78fdf4f76bfe7f6cb655cffcd
-      size: 23995
+      md5: e0a6f914d8420802122b57571c4fadd3
+      size: 27400
     - path: src/info_retrieval/collection.py
       hash: md5
       md5: f78d548d52e8254ffdd6aabf647d7fc9
       size: 2106
+    - path: src/info_retrieval/hashing.py
+      hash: md5
+      md5: ac2cd9ace9762dfd83c4331123cd4ac3
+      size: 1424
+    - path: src/info_retrieval/provenance.py
+      hash: md5
+      md5: 9ec4d15e202c3dfa6fd8545d29b68113
+      size: 1713
     params:
       params.yaml:
         runs.e0_telco_dpr_bm25__sum_stem.bm25:
@@ -958,8 +1149,8 @@ stages:
     outs:
     - path: results/e0_telco_dpr_bm25__sum_stem/metadata.yaml
       hash: md5
-      md5: 0eeb93844e9c46f3ba0e37a10ba8e516
-      size: 1290
+      md5: fc43704457aebca10a63c689de2e325b
+      size: 1812
     - path: results/e0_telco_dpr_bm25__sum_stem/run.trec
       hash: md5
       md5: 2d1b4aa6ea2ee96bd983e3aa74d777de
@@ -967,26 +1158,35 @@ stages:
   retrieve@e0_telco_dpr_bm25__sum_k09b04:
     cmd: ir retrieve e0_telco_dpr_bm25__sum_k09b04
     deps:
-    - path: data/telco_dpr/corpus.jsonl
+    - path: data/telco_dpr
       hash: md5
-      md5: 10c4c4bf98ece5bc53262ee7e5759ca5
-      size: 25485804
-    - path: data/telco_dpr/queries.jsonl
+      md5: 12525bab169fdc6412e2e1c995da2b93.dir
+      size: 31427574
+      nfiles: 10
+    - path: results/e0_telco_dpr_bm25__sum_k09b04/manifest.json
       hash: md5
-      md5: e3c0cbd0622fa4a26876e9f66a09c11e
-      size: 317019
+      md5: 4d16891ba166fa0cf4a831ea6489538d
+      size: 1374
     - path: src/info_retrieval/bm25.py
       hash: md5
-      md5: 8671a954373b869996deec7608d33f97
-      size: 1538
+      md5: 9f3e0012e6304aaa389c7de6f2ee7d84
+      size: 1816
     - path: src/info_retrieval/cli.py
       hash: md5
-      md5: 4dbb8db78fdf4f76bfe7f6cb655cffcd
-      size: 23995
+      md5: e0a6f914d8420802122b57571c4fadd3
+      size: 27400
     - path: src/info_retrieval/collection.py
       hash: md5
       md5: f78d548d52e8254ffdd6aabf647d7fc9
       size: 2106
+    - path: src/info_retrieval/hashing.py
+      hash: md5
+      md5: ac2cd9ace9762dfd83c4331123cd4ac3
+      size: 1424
+    - path: src/info_retrieval/provenance.py
+      hash: md5
+      md5: 9ec4d15e202c3dfa6fd8545d29b68113
+      size: 1713
     params:
       params.yaml:
         runs.e0_telco_dpr_bm25__sum_k09b04.bm25:
@@ -1003,8 +1203,8 @@ stages:
     outs:
     - path: results/e0_telco_dpr_bm25__sum_k09b04/metadata.yaml
       hash: md5
-      md5: 2f494ae45ea208ff37a9feca20f38acb
-      size: 1290
+      md5: d7f8f8096e34da3139b2c53229ac7d6d
+      size: 1812
     - path: results/e0_telco_dpr_bm25__sum_k09b04/run.trec
       hash: md5
       md5: 22e27da11f044eb31a773b271c7823dc
@@ -1012,26 +1212,35 @@ stages:
   retrieve@e0_telco_dpr_bm25__sum_stem_k09b04:
     cmd: ir retrieve e0_telco_dpr_bm25__sum_stem_k09b04
     deps:
-    - path: data/telco_dpr/corpus.jsonl
+    - path: data/telco_dpr
       hash: md5
-      md5: 10c4c4bf98ece5bc53262ee7e5759ca5
-      size: 25485804
-    - path: data/telco_dpr/queries.jsonl
+      md5: 12525bab169fdc6412e2e1c995da2b93.dir
+      size: 31427574
+      nfiles: 10
+    - path: results/e0_telco_dpr_bm25__sum_stem_k09b04/manifest.json
       hash: md5
-      md5: e3c0cbd0622fa4a26876e9f66a09c11e
-      size: 317019
+      md5: 4d16891ba166fa0cf4a831ea6489538d
+      size: 1374
     - path: src/info_retrieval/bm25.py
       hash: md5
-      md5: 8671a954373b869996deec7608d33f97
-      size: 1538
+      md5: 9f3e0012e6304aaa389c7de6f2ee7d84
+      size: 1816
     - path: src/info_retrieval/cli.py
       hash: md5
-      md5: 4dbb8db78fdf4f76bfe7f6cb655cffcd
-      size: 23995
+      md5: e0a6f914d8420802122b57571c4fadd3
+      size: 27400
     - path: src/info_retrieval/collection.py
       hash: md5
       md5: f78d548d52e8254ffdd6aabf647d7fc9
       size: 2106
+    - path: src/info_retrieval/hashing.py
+      hash: md5
+      md5: ac2cd9ace9762dfd83c4331123cd4ac3
+      size: 1424
+    - path: src/info_retrieval/provenance.py
+      hash: md5
+      md5: 9ec4d15e202c3dfa6fd8545d29b68113
+      size: 1713
     params:
       params.yaml:
         runs.e0_telco_dpr_bm25__sum_stem_k09b04.bm25:
@@ -1048,8 +1257,8 @@ stages:
     outs:
     - path: results/e0_telco_dpr_bm25__sum_stem_k09b04/metadata.yaml
       hash: md5
-      md5: 60f844b1e95442b654265afa348fd112
-      size: 1303
+      md5: 516ffc90b100153a914528fa4ce6feb0
+      size: 1825
     - path: results/e0_telco_dpr_bm25__sum_stem_k09b04/run.trec
       hash: md5
       md5: 345d38e3706358126c5b241c7ce98a93
@@ -1057,26 +1266,35 @@ stages:
   retrieve@e0_telco_dpr_bm25__secsum:
     cmd: ir retrieve e0_telco_dpr_bm25__secsum
     deps:
-    - path: data/telco_dpr/corpus.jsonl
+    - path: data/telco_dpr
       hash: md5
-      md5: 10c4c4bf98ece5bc53262ee7e5759ca5
-      size: 25485804
-    - path: data/telco_dpr/queries.jsonl
+      md5: 12525bab169fdc6412e2e1c995da2b93.dir
+      size: 31427574
+      nfiles: 10
+    - path: results/e0_telco_dpr_bm25__secsum/manifest.json
       hash: md5
-      md5: e3c0cbd0622fa4a26876e9f66a09c11e
-      size: 317019
+      md5: 4d16891ba166fa0cf4a831ea6489538d
+      size: 1374
     - path: src/info_retrieval/bm25.py
       hash: md5
-      md5: 8671a954373b869996deec7608d33f97
-      size: 1538
+      md5: 9f3e0012e6304aaa389c7de6f2ee7d84
+      size: 1816
     - path: src/info_retrieval/cli.py
       hash: md5
-      md5: 4dbb8db78fdf4f76bfe7f6cb655cffcd
-      size: 23995
+      md5: e0a6f914d8420802122b57571c4fadd3
+      size: 27400
     - path: src/info_retrieval/collection.py
       hash: md5
       md5: f78d548d52e8254ffdd6aabf647d7fc9
       size: 2106
+    - path: src/info_retrieval/hashing.py
+      hash: md5
+      md5: ac2cd9ace9762dfd83c4331123cd4ac3
+      size: 1424
+    - path: src/info_retrieval/provenance.py
+      hash: md5
+      md5: 9ec4d15e202c3dfa6fd8545d29b68113
+      size: 1713
     params:
       params.yaml:
         runs.e0_telco_dpr_bm25__secsum.bm25:
@@ -1094,8 +1312,8 @@ stages:
     outs:
     - path: results/e0_telco_dpr_bm25__secsum/metadata.yaml
       hash: md5
-      md5: 3046cadfa487129fabeab3e763da963d
-      size: 1297
+      md5: 0c009429ff72738c16c6a27b1af5bc90
+      size: 1819
     - path: results/e0_telco_dpr_bm25__secsum/run.trec
       hash: md5
       md5: 0d2f39696fe48ea455808a2ca94e8746
@@ -1103,26 +1321,35 @@ stages:
   retrieve@e0_telco_dpr_bm25__secsum_stem:
     cmd: ir retrieve e0_telco_dpr_bm25__secsum_stem
     deps:
-    - path: data/telco_dpr/corpus.jsonl
+    - path: data/telco_dpr
       hash: md5
-      md5: 10c4c4bf98ece5bc53262ee7e5759ca5
-      size: 25485804
-    - path: data/telco_dpr/queries.jsonl
+      md5: 12525bab169fdc6412e2e1c995da2b93.dir
+      size: 31427574
+      nfiles: 10
+    - path: results/e0_telco_dpr_bm25__secsum_stem/manifest.json
       hash: md5
-      md5: e3c0cbd0622fa4a26876e9f66a09c11e
-      size: 317019
+      md5: 4d16891ba166fa0cf4a831ea6489538d
+      size: 1374
     - path: src/info_retrieval/bm25.py
       hash: md5
-      md5: 8671a954373b869996deec7608d33f97
-      size: 1538
+      md5: 9f3e0012e6304aaa389c7de6f2ee7d84
+      size: 1816
     - path: src/info_retrieval/cli.py
       hash: md5
-      md5: 4dbb8db78fdf4f76bfe7f6cb655cffcd
-      size: 23995
+      md5: e0a6f914d8420802122b57571c4fadd3
+      size: 27400
     - path: src/info_retrieval/collection.py
       hash: md5
       md5: f78d548d52e8254ffdd6aabf647d7fc9
       size: 2106
+    - path: src/info_retrieval/hashing.py
+      hash: md5
+      md5: ac2cd9ace9762dfd83c4331123cd4ac3
+      size: 1424
+    - path: src/info_retrieval/provenance.py
+      hash: md5
+      md5: 9ec4d15e202c3dfa6fd8545d29b68113
+      size: 1713
     params:
       params.yaml:
         runs.e0_telco_dpr_bm25__secsum_stem.bm25:
@@ -1140,8 +1367,8 @@ stages:
     outs:
     - path: results/e0_telco_dpr_bm25__secsum_stem/metadata.yaml
       hash: md5
-      md5: f381d1508a342e8ba099bcb404be0255
-      size: 1310
+      md5: 91d0c847bd382a9682e65d5c473f634c
+      size: 1832
     - path: results/e0_telco_dpr_bm25__secsum_stem/run.trec
       hash: md5
       md5: fa05cabf122808fbba58bb0480011f99
@@ -1149,26 +1376,35 @@ stages:
   retrieve@e0_telco_dpr_bm25__secsum_k09b04:
     cmd: ir retrieve e0_telco_dpr_bm25__secsum_k09b04
     deps:
-    - path: data/telco_dpr/corpus.jsonl
+    - path: data/telco_dpr
       hash: md5
-      md5: 10c4c4bf98ece5bc53262ee7e5759ca5
-      size: 25485804
-    - path: data/telco_dpr/queries.jsonl
+      md5: 12525bab169fdc6412e2e1c995da2b93.dir
+      size: 31427574
+      nfiles: 10
+    - path: results/e0_telco_dpr_bm25__secsum_k09b04/manifest.json
       hash: md5
-      md5: e3c0cbd0622fa4a26876e9f66a09c11e
-      size: 317019
+      md5: 4d16891ba166fa0cf4a831ea6489538d
+      size: 1374
     - path: src/info_retrieval/bm25.py
       hash: md5
-      md5: 8671a954373b869996deec7608d33f97
-      size: 1538
+      md5: 9f3e0012e6304aaa389c7de6f2ee7d84
+      size: 1816
     - path: src/info_retrieval/cli.py
       hash: md5
-      md5: 4dbb8db78fdf4f76bfe7f6cb655cffcd
-      size: 23995
+      md5: e0a6f914d8420802122b57571c4fadd3
+      size: 27400
     - path: src/info_retrieval/collection.py
       hash: md5
       md5: f78d548d52e8254ffdd6aabf647d7fc9
       size: 2106
+    - path: src/info_retrieval/hashing.py
+      hash: md5
+      md5: ac2cd9ace9762dfd83c4331123cd4ac3
+      size: 1424
+    - path: src/info_retrieval/provenance.py
+      hash: md5
+      md5: 9ec4d15e202c3dfa6fd8545d29b68113
+      size: 1713
     params:
       params.yaml:
         runs.e0_telco_dpr_bm25__secsum_k09b04.bm25:
@@ -1186,8 +1422,8 @@ stages:
     outs:
     - path: results/e0_telco_dpr_bm25__secsum_k09b04/metadata.yaml
       hash: md5
-      md5: b80cc3db8ea3f233eea274cae6106c32
-      size: 1310
+      md5: a4b21e257d9b6f6a6b74962521a0603b
+      size: 1832
     - path: results/e0_telco_dpr_bm25__secsum_k09b04/run.trec
       hash: md5
       md5: bdb4fc3d8c067446568f00e5671557cb
@@ -1195,26 +1431,35 @@ stages:
   retrieve@e0_telco_dpr_bm25__secsum_stem_k09b04:
     cmd: ir retrieve e0_telco_dpr_bm25__secsum_stem_k09b04
     deps:
-    - path: data/telco_dpr/corpus.jsonl
+    - path: data/telco_dpr
       hash: md5
-      md5: 10c4c4bf98ece5bc53262ee7e5759ca5
-      size: 25485804
-    - path: data/telco_dpr/queries.jsonl
+      md5: 12525bab169fdc6412e2e1c995da2b93.dir
+      size: 31427574
+      nfiles: 10
+    - path: results/e0_telco_dpr_bm25__secsum_stem_k09b04/manifest.json
       hash: md5
-      md5: e3c0cbd0622fa4a26876e9f66a09c11e
-      size: 317019
+      md5: 4d16891ba166fa0cf4a831ea6489538d
+      size: 1374
     - path: src/info_retrieval/bm25.py
       hash: md5
-      md5: 8671a954373b869996deec7608d33f97
-      size: 1538
+      md5: 9f3e0012e6304aaa389c7de6f2ee7d84
+      size: 1816
     - path: src/info_retrieval/cli.py
       hash: md5
-      md5: 4dbb8db78fdf4f76bfe7f6cb655cffcd
-      size: 23995
+      md5: e0a6f914d8420802122b57571c4fadd3
+      size: 27400
     - path: src/info_retrieval/collection.py
       hash: md5
       md5: f78d548d52e8254ffdd6aabf647d7fc9
       size: 2106
+    - path: src/info_retrieval/hashing.py
+      hash: md5
+      md5: ac2cd9ace9762dfd83c4331123cd4ac3
+      size: 1424
+    - path: src/info_retrieval/provenance.py
+      hash: md5
+      md5: 9ec4d15e202c3dfa6fd8545d29b68113
+      size: 1713
     params:
       params.yaml:
         runs.e0_telco_dpr_bm25__secsum_stem_k09b04.bm25:
@@ -1232,8 +1477,8 @@ stages:
     outs:
     - path: results/e0_telco_dpr_bm25__secsum_stem_k09b04/metadata.yaml
       hash: md5
-      md5: d2fe65e992e6e7f2ecab8d03bb0e5d56
-      size: 1323
+      md5: dc7a4bf16142dc08ef4330c1437497c0
+      size: 1845
     - path: results/e0_telco_dpr_bm25__secsum_stem_k09b04/run.trec
       hash: md5
       md5: 6b05f7fa250e4edd5fee4b21da9aff53
@@ -1243,8 +1488,8 @@ stages:
     deps:
     - path: data/telco_dpr
       hash: md5
-      md5: 0e0763250d3a1f34eb728b0ebfa19d2e.dir
-      size: 31427031
+      md5: 12525bab169fdc6412e2e1c995da2b93.dir
+      size: 31427574
       nfiles: 10
     - path: results/e0_telco_dpr_bm25__stem/run.trec
       hash: md5
@@ -1252,8 +1497,8 @@ stages:
       size: 1959447
     - path: src/info_retrieval/cli.py
       hash: md5
-      md5: 4dbb8db78fdf4f76bfe7f6cb655cffcd
-      size: 23995
+      md5: e0a6f914d8420802122b57571c4fadd3
+      size: 27400
     - path: src/info_retrieval/collection.py
       hash: md5
       md5: f78d548d52e8254ffdd6aabf647d7fc9
@@ -1284,8 +1529,8 @@ stages:
     deps:
     - path: data/telco_dpr
       hash: md5
-      md5: 0e0763250d3a1f34eb728b0ebfa19d2e.dir
-      size: 31427031
+      md5: 12525bab169fdc6412e2e1c995da2b93.dir
+      size: 31427574
       nfiles: 10
     - path: results/e0_telco_dpr_bm25__k09b04/run.trec
       hash: md5
@@ -1293,8 +1538,8 @@ stages:
       size: 1997485
     - path: src/info_retrieval/cli.py
       hash: md5
-      md5: 4dbb8db78fdf4f76bfe7f6cb655cffcd
-      size: 23995
+      md5: e0a6f914d8420802122b57571c4fadd3
+      size: 27400
     - path: src/info_retrieval/collection.py
       hash: md5
       md5: f78d548d52e8254ffdd6aabf647d7fc9
@@ -1325,8 +1570,8 @@ stages:
     deps:
     - path: data/telco_dpr
       hash: md5
-      md5: 0e0763250d3a1f34eb728b0ebfa19d2e.dir
-      size: 31427031
+      md5: 12525bab169fdc6412e2e1c995da2b93.dir
+      size: 31427574
       nfiles: 10
     - path: results/e0_telco_dpr_bm25__stem_k09b04/run.trec
       hash: md5
@@ -1334,8 +1579,8 @@ stages:
       size: 2084819
     - path: src/info_retrieval/cli.py
       hash: md5
-      md5: 4dbb8db78fdf4f76bfe7f6cb655cffcd
-      size: 23995
+      md5: e0a6f914d8420802122b57571c4fadd3
+      size: 27400
     - path: src/info_retrieval/collection.py
       hash: md5
       md5: f78d548d52e8254ffdd6aabf647d7fc9
@@ -1366,8 +1611,8 @@ stages:
     deps:
     - path: data/telco_dpr
       hash: md5
-      md5: 0e0763250d3a1f34eb728b0ebfa19d2e.dir
-      size: 31427031
+      md5: 12525bab169fdc6412e2e1c995da2b93.dir
+      size: 31427574
       nfiles: 10
     - path: results/e0_telco_dpr_bm25__sec/run.trec
       hash: md5
@@ -1375,8 +1620,8 @@ stages:
       size: 1942150
     - path: src/info_retrieval/cli.py
       hash: md5
-      md5: 4dbb8db78fdf4f76bfe7f6cb655cffcd
-      size: 23995
+      md5: e0a6f914d8420802122b57571c4fadd3
+      size: 27400
     - path: src/info_retrieval/collection.py
       hash: md5
       md5: f78d548d52e8254ffdd6aabf647d7fc9
@@ -1407,8 +1652,8 @@ stages:
     deps:
     - path: data/telco_dpr
       hash: md5
-      md5: 0e0763250d3a1f34eb728b0ebfa19d2e.dir
-      size: 31427031
+      md5: 12525bab169fdc6412e2e1c995da2b93.dir
+      size: 31427574
       nfiles: 10
     - path: results/e0_telco_dpr_bm25__sec_stem/run.trec
       hash: md5
@@ -1416,8 +1661,8 @@ stages:
       size: 2029556
     - path: src/info_retrieval/cli.py
       hash: md5
-      md5: 4dbb8db78fdf4f76bfe7f6cb655cffcd
-      size: 23995
+      md5: e0a6f914d8420802122b57571c4fadd3
+      size: 27400
     - path: src/info_retrieval/collection.py
       hash: md5
       md5: f78d548d52e8254ffdd6aabf647d7fc9
@@ -1448,8 +1693,8 @@ stages:
     deps:
     - path: data/telco_dpr
       hash: md5
-      md5: 0e0763250d3a1f34eb728b0ebfa19d2e.dir
-      size: 31427031
+      md5: 12525bab169fdc6412e2e1c995da2b93.dir
+      size: 31427574
       nfiles: 10
     - path: results/e0_telco_dpr_bm25__sec_k09b04/run.trec
       hash: md5
@@ -1457,8 +1702,8 @@ stages:
       size: 2067386
     - path: src/info_retrieval/cli.py
       hash: md5
-      md5: 4dbb8db78fdf4f76bfe7f6cb655cffcd
-      size: 23995
+      md5: e0a6f914d8420802122b57571c4fadd3
+      size: 27400
     - path: src/info_retrieval/collection.py
       hash: md5
       md5: f78d548d52e8254ffdd6aabf647d7fc9
@@ -1489,8 +1734,8 @@ stages:
     deps:
     - path: data/telco_dpr
       hash: md5
-      md5: 0e0763250d3a1f34eb728b0ebfa19d2e.dir
-      size: 31427031
+      md5: 12525bab169fdc6412e2e1c995da2b93.dir
+      size: 31427574
       nfiles: 10
     - path: results/e0_telco_dpr_bm25__sec_stem_k09b04/run.trec
       hash: md5
@@ -1498,8 +1743,8 @@ stages:
       size: 2154663
     - path: src/info_retrieval/cli.py
       hash: md5
-      md5: 4dbb8db78fdf4f76bfe7f6cb655cffcd
-      size: 23995
+      md5: e0a6f914d8420802122b57571c4fadd3
+      size: 27400
     - path: src/info_retrieval/collection.py
       hash: md5
       md5: f78d548d52e8254ffdd6aabf647d7fc9
@@ -1530,8 +1775,8 @@ stages:
     deps:
     - path: data/telco_dpr
       hash: md5
-      md5: 0e0763250d3a1f34eb728b0ebfa19d2e.dir
-      size: 31427031
+      md5: 12525bab169fdc6412e2e1c995da2b93.dir
+      size: 31427574
       nfiles: 10
     - path: results/e0_telco_dpr_bm25__sum/run.trec
       hash: md5
@@ -1539,8 +1784,8 @@ stages:
       size: 1944840
     - path: src/info_retrieval/cli.py
       hash: md5
-      md5: 4dbb8db78fdf4f76bfe7f6cb655cffcd
-      size: 23995
+      md5: e0a6f914d8420802122b57571c4fadd3
+      size: 27400
     - path: src/info_retrieval/collection.py
       hash: md5
       md5: f78d548d52e8254ffdd6aabf647d7fc9
@@ -1571,8 +1816,8 @@ stages:
     deps:
     - path: data/telco_dpr
       hash: md5
-      md5: 0e0763250d3a1f34eb728b0ebfa19d2e.dir
-      size: 31427031
+      md5: 12525bab169fdc6412e2e1c995da2b93.dir
+      size: 31427574
       nfiles: 10
     - path: results/e0_telco_dpr_bm25__sum_stem/run.trec
       hash: md5
@@ -1580,8 +1825,8 @@ stages:
       size: 2032459
     - path: src/info_retrieval/cli.py
       hash: md5
-      md5: 4dbb8db78fdf4f76bfe7f6cb655cffcd
-      size: 23995
+      md5: e0a6f914d8420802122b57571c4fadd3
+      size: 27400
     - path: src/info_retrieval/collection.py
       hash: md5
       md5: f78d548d52e8254ffdd6aabf647d7fc9
@@ -1612,8 +1857,8 @@ stages:
     deps:
     - path: data/telco_dpr
       hash: md5
-      md5: 0e0763250d3a1f34eb728b0ebfa19d2e.dir
-      size: 31427031
+      md5: 12525bab169fdc6412e2e1c995da2b93.dir
+      size: 31427574
       nfiles: 10
     - path: results/e0_telco_dpr_bm25__sum_k09b04/run.trec
       hash: md5
@@ -1621,8 +1866,8 @@ stages:
       size: 2069457
     - path: src/info_retrieval/cli.py
       hash: md5
-      md5: 4dbb8db78fdf4f76bfe7f6cb655cffcd
-      size: 23995
+      md5: e0a6f914d8420802122b57571c4fadd3
+      size: 27400
     - path: src/info_retrieval/collection.py
       hash: md5
       md5: f78d548d52e8254ffdd6aabf647d7fc9
@@ -1653,8 +1898,8 @@ stages:
     deps:
     - path: data/telco_dpr
       hash: md5
-      md5: 0e0763250d3a1f34eb728b0ebfa19d2e.dir
-      size: 31427031
+      md5: 12525bab169fdc6412e2e1c995da2b93.dir
+      size: 31427574
       nfiles: 10
     - path: results/e0_telco_dpr_bm25__sum_stem_k09b04/run.trec
       hash: md5
@@ -1662,8 +1907,8 @@ stages:
       size: 2156809
     - path: src/info_retrieval/cli.py
       hash: md5
-      md5: 4dbb8db78fdf4f76bfe7f6cb655cffcd
-      size: 23995
+      md5: e0a6f914d8420802122b57571c4fadd3
+      size: 27400
     - path: src/info_retrieval/collection.py
       hash: md5
       md5: f78d548d52e8254ffdd6aabf647d7fc9
@@ -1694,8 +1939,8 @@ stages:
     deps:
     - path: data/telco_dpr
       hash: md5
-      md5: 0e0763250d3a1f34eb728b0ebfa19d2e.dir
-      size: 31427031
+      md5: 12525bab169fdc6412e2e1c995da2b93.dir
+      size: 31427574
       nfiles: 10
     - path: results/e0_telco_dpr_bm25__secsum/run.trec
       hash: md5
@@ -1703,8 +1948,8 @@ stages:
       size: 1997347
     - path: src/info_retrieval/cli.py
       hash: md5
-      md5: 4dbb8db78fdf4f76bfe7f6cb655cffcd
-      size: 23995
+      md5: e0a6f914d8420802122b57571c4fadd3
+      size: 27400
     - path: src/info_retrieval/collection.py
       hash: md5
       md5: f78d548d52e8254ffdd6aabf647d7fc9
@@ -1735,8 +1980,8 @@ stages:
     deps:
     - path: data/telco_dpr
       hash: md5
-      md5: 0e0763250d3a1f34eb728b0ebfa19d2e.dir
-      size: 31427031
+      md5: 12525bab169fdc6412e2e1c995da2b93.dir
+      size: 31427574
       nfiles: 10
     - path: results/e0_telco_dpr_bm25__secsum_stem/run.trec
       hash: md5
@@ -1744,8 +1989,8 @@ stages:
       size: 2084903
     - path: src/info_retrieval/cli.py
       hash: md5
-      md5: 4dbb8db78fdf4f76bfe7f6cb655cffcd
-      size: 23995
+      md5: e0a6f914d8420802122b57571c4fadd3
+      size: 27400
     - path: src/info_retrieval/collection.py
       hash: md5
       md5: f78d548d52e8254ffdd6aabf647d7fc9
@@ -1776,8 +2021,8 @@ stages:
     deps:
     - path: data/telco_dpr
       hash: md5
-      md5: 0e0763250d3a1f34eb728b0ebfa19d2e.dir
-      size: 31427031
+      md5: 12525bab169fdc6412e2e1c995da2b93.dir
+      size: 31427574
       nfiles: 10
     - path: results/e0_telco_dpr_bm25__secsum_k09b04/run.trec
       hash: md5
@@ -1785,8 +2030,8 @@ stages:
       size: 2121831
     - path: src/info_retrieval/cli.py
       hash: md5
-      md5: 4dbb8db78fdf4f76bfe7f6cb655cffcd
-      size: 23995
+      md5: e0a6f914d8420802122b57571c4fadd3
+      size: 27400
     - path: src/info_retrieval/collection.py
       hash: md5
       md5: f78d548d52e8254ffdd6aabf647d7fc9
@@ -1817,8 +2062,8 @@ stages:
     deps:
     - path: data/telco_dpr
       hash: md5
-      md5: 0e0763250d3a1f34eb728b0ebfa19d2e.dir
-      size: 31427031
+      md5: 12525bab169fdc6412e2e1c995da2b93.dir
+      size: 31427574
       nfiles: 10
     - path: results/e0_telco_dpr_bm25__secsum_stem_k09b04/run.trec
       hash: md5
@@ -1826,8 +2071,8 @@ stages:
       size: 2209221
     - path: src/info_retrieval/cli.py
       hash: md5
-      md5: 4dbb8db78fdf4f76bfe7f6cb655cffcd
-      size: 23995
+      md5: e0a6f914d8420802122b57571c4fadd3
+      size: 27400
     - path: src/info_retrieval/collection.py
       hash: md5
       md5: f78d548d52e8254ffdd6aabf647d7fc9
@@ -1858,9 +2103,13 @@ stages:
     deps:
     - path: data/telco_dpr
       hash: md5
-      md5: 0e0763250d3a1f34eb728b0ebfa19d2e.dir
-      size: 31427031
+      md5: 12525bab169fdc6412e2e1c995da2b93.dir
+      size: 31427574
       nfiles: 10
+    - path: src/info_retrieval/cli.py
+      hash: md5
+      md5: e0a6f914d8420802122b57571c4fadd3
+      size: 27400
     - path: src/info_retrieval/hashing.py
       hash: md5
       md5: ac2cd9ace9762dfd83c4331123cd4ac3
@@ -1868,16 +2117,20 @@ stages:
     outs:
     - path: results/e0_telco_dpr_bm25__sum_stem_robertson/manifest.json
       hash: md5
-      md5: 7cae6dccad80b470b99e4560d25c2af2
+      md5: 4d16891ba166fa0cf4a831ea6489538d
       size: 1374
   manifest@e0_telco_dpr_bm25__sum_stem_atire:
     cmd: ir manifest e0_telco_dpr_bm25__sum_stem_atire
     deps:
     - path: data/telco_dpr
       hash: md5
-      md5: 0e0763250d3a1f34eb728b0ebfa19d2e.dir
-      size: 31427031
+      md5: 12525bab169fdc6412e2e1c995da2b93.dir
+      size: 31427574
       nfiles: 10
+    - path: src/info_retrieval/cli.py
+      hash: md5
+      md5: e0a6f914d8420802122b57571c4fadd3
+      size: 27400
     - path: src/info_retrieval/hashing.py
       hash: md5
       md5: ac2cd9ace9762dfd83c4331123cd4ac3
@@ -1885,16 +2138,20 @@ stages:
     outs:
     - path: results/e0_telco_dpr_bm25__sum_stem_atire/manifest.json
       hash: md5
-      md5: 7cae6dccad80b470b99e4560d25c2af2
+      md5: 4d16891ba166fa0cf4a831ea6489538d
       size: 1374
   manifest@e0_telco_dpr_bm25__sum_stem_bm25l:
     cmd: ir manifest e0_telco_dpr_bm25__sum_stem_bm25l
     deps:
     - path: data/telco_dpr
       hash: md5
-      md5: 0e0763250d3a1f34eb728b0ebfa19d2e.dir
-      size: 31427031
+      md5: 12525bab169fdc6412e2e1c995da2b93.dir
+      size: 31427574
       nfiles: 10
+    - path: src/info_retrieval/cli.py
+      hash: md5
+      md5: e0a6f914d8420802122b57571c4fadd3
+      size: 27400
     - path: src/info_retrieval/hashing.py
       hash: md5
       md5: ac2cd9ace9762dfd83c4331123cd4ac3
@@ -1902,16 +2159,20 @@ stages:
     outs:
     - path: results/e0_telco_dpr_bm25__sum_stem_bm25l/manifest.json
       hash: md5
-      md5: 7cae6dccad80b470b99e4560d25c2af2
+      md5: 4d16891ba166fa0cf4a831ea6489538d
       size: 1374
   manifest@e0_telco_dpr_bm25__sum_stem_bm25plus:
     cmd: ir manifest e0_telco_dpr_bm25__sum_stem_bm25plus
     deps:
     - path: data/telco_dpr
       hash: md5
-      md5: 0e0763250d3a1f34eb728b0ebfa19d2e.dir
-      size: 31427031
+      md5: 12525bab169fdc6412e2e1c995da2b93.dir
+      size: 31427574
       nfiles: 10
+    - path: src/info_retrieval/cli.py
+      hash: md5
+      md5: e0a6f914d8420802122b57571c4fadd3
+      size: 27400
     - path: src/info_retrieval/hashing.py
       hash: md5
       md5: ac2cd9ace9762dfd83c4331123cd4ac3
@@ -1919,16 +2180,20 @@ stages:
     outs:
     - path: results/e0_telco_dpr_bm25__sum_stem_bm25plus/manifest.json
       hash: md5
-      md5: 7cae6dccad80b470b99e4560d25c2af2
+      md5: 4d16891ba166fa0cf4a831ea6489538d
       size: 1374
   manifest@e0_telco_dpr_bm25__sum_stem_nostop:
     cmd: ir manifest e0_telco_dpr_bm25__sum_stem_nostop
     deps:
     - path: data/telco_dpr
       hash: md5
-      md5: 0e0763250d3a1f34eb728b0ebfa19d2e.dir
-      size: 31427031
+      md5: 12525bab169fdc6412e2e1c995da2b93.dir
+      size: 31427574
       nfiles: 10
+    - path: src/info_retrieval/cli.py
+      hash: md5
+      md5: e0a6f914d8420802122b57571c4fadd3
+      size: 27400
     - path: src/info_retrieval/hashing.py
       hash: md5
       md5: ac2cd9ace9762dfd83c4331123cd4ac3
@@ -1936,16 +2201,20 @@ stages:
     outs:
     - path: results/e0_telco_dpr_bm25__sum_stem_nostop/manifest.json
       hash: md5
-      md5: 7cae6dccad80b470b99e4560d25c2af2
+      md5: 4d16891ba166fa0cf4a831ea6489538d
       size: 1374
   manifest@e0_telco_dpr_bm25__sumtab_stem:
     cmd: ir manifest e0_telco_dpr_bm25__sumtab_stem
     deps:
     - path: data/telco_dpr
       hash: md5
-      md5: 0e0763250d3a1f34eb728b0ebfa19d2e.dir
-      size: 31427031
+      md5: 12525bab169fdc6412e2e1c995da2b93.dir
+      size: 31427574
       nfiles: 10
+    - path: src/info_retrieval/cli.py
+      hash: md5
+      md5: e0a6f914d8420802122b57571c4fadd3
+      size: 27400
     - path: src/info_retrieval/hashing.py
       hash: md5
       md5: ac2cd9ace9762dfd83c4331123cd4ac3
@@ -1953,16 +2222,20 @@ stages:
     outs:
     - path: results/e0_telco_dpr_bm25__sumtab_stem/manifest.json
       hash: md5
-      md5: 7cae6dccad80b470b99e4560d25c2af2
+      md5: 4d16891ba166fa0cf4a831ea6489538d
       size: 1374
   manifest@e0_telco_dpr_bm25__docsum_stem:
     cmd: ir manifest e0_telco_dpr_bm25__docsum_stem
     deps:
     - path: data/telco_dpr
       hash: md5
-      md5: 0e0763250d3a1f34eb728b0ebfa19d2e.dir
-      size: 31427031
+      md5: 12525bab169fdc6412e2e1c995da2b93.dir
+      size: 31427574
       nfiles: 10
+    - path: src/info_retrieval/cli.py
+      hash: md5
+      md5: e0a6f914d8420802122b57571c4fadd3
+      size: 27400
     - path: src/info_retrieval/hashing.py
       hash: md5
       md5: ac2cd9ace9762dfd83c4331123cd4ac3
@@ -1970,16 +2243,20 @@ stages:
     outs:
     - path: results/e0_telco_dpr_bm25__docsum_stem/manifest.json
       hash: md5
-      md5: 7cae6dccad80b470b99e4560d25c2af2
+      md5: 4d16891ba166fa0cf4a831ea6489538d
       size: 1374
   manifest@e0_telco_dpr_bm25__sum_stem_k12:
     cmd: ir manifest e0_telco_dpr_bm25__sum_stem_k12
     deps:
     - path: data/telco_dpr
       hash: md5
-      md5: 0e0763250d3a1f34eb728b0ebfa19d2e.dir
-      size: 31427031
+      md5: 12525bab169fdc6412e2e1c995da2b93.dir
+      size: 31427574
       nfiles: 10
+    - path: src/info_retrieval/cli.py
+      hash: md5
+      md5: e0a6f914d8420802122b57571c4fadd3
+      size: 27400
     - path: src/info_retrieval/hashing.py
       hash: md5
       md5: ac2cd9ace9762dfd83c4331123cd4ac3
@@ -1987,16 +2264,20 @@ stages:
     outs:
     - path: results/e0_telco_dpr_bm25__sum_stem_k12/manifest.json
       hash: md5
-      md5: 7cae6dccad80b470b99e4560d25c2af2
+      md5: 4d16891ba166fa0cf4a831ea6489538d
       size: 1374
   manifest@e0_telco_dpr_bm25__sum_stem_k20:
     cmd: ir manifest e0_telco_dpr_bm25__sum_stem_k20
     deps:
     - path: data/telco_dpr
       hash: md5
-      md5: 0e0763250d3a1f34eb728b0ebfa19d2e.dir
-      size: 31427031
+      md5: 12525bab169fdc6412e2e1c995da2b93.dir
+      size: 31427574
       nfiles: 10
+    - path: src/info_retrieval/cli.py
+      hash: md5
+      md5: e0a6f914d8420802122b57571c4fadd3
+      size: 27400
     - path: src/info_retrieval/hashing.py
       hash: md5
       md5: ac2cd9ace9762dfd83c4331123cd4ac3
@@ -2004,16 +2285,20 @@ stages:
     outs:
     - path: results/e0_telco_dpr_bm25__sum_stem_k20/manifest.json
       hash: md5
-      md5: 7cae6dccad80b470b99e4560d25c2af2
+      md5: 4d16891ba166fa0cf4a831ea6489538d
       size: 1374
   manifest@e0_telco_dpr_bm25__sum_stem_k09:
     cmd: ir manifest e0_telco_dpr_bm25__sum_stem_k09
     deps:
     - path: data/telco_dpr
       hash: md5
-      md5: 0e0763250d3a1f34eb728b0ebfa19d2e.dir
-      size: 31427031
+      md5: 12525bab169fdc6412e2e1c995da2b93.dir
+      size: 31427574
       nfiles: 10
+    - path: src/info_retrieval/cli.py
+      hash: md5
+      md5: e0a6f914d8420802122b57571c4fadd3
+      size: 27400
     - path: src/info_retrieval/hashing.py
       hash: md5
       md5: ac2cd9ace9762dfd83c4331123cd4ac3
@@ -2021,31 +2306,40 @@ stages:
     outs:
     - path: results/e0_telco_dpr_bm25__sum_stem_k09/manifest.json
       hash: md5
-      md5: 7cae6dccad80b470b99e4560d25c2af2
+      md5: 4d16891ba166fa0cf4a831ea6489538d
       size: 1374
   retrieve@e0_telco_dpr_bm25__sum_stem_robertson:
     cmd: ir retrieve e0_telco_dpr_bm25__sum_stem_robertson
     deps:
-    - path: data/telco_dpr/corpus.jsonl
+    - path: data/telco_dpr
       hash: md5
-      md5: 10c4c4bf98ece5bc53262ee7e5759ca5
-      size: 25485804
-    - path: data/telco_dpr/queries.jsonl
+      md5: 12525bab169fdc6412e2e1c995da2b93.dir
+      size: 31427574
+      nfiles: 10
+    - path: results/e0_telco_dpr_bm25__sum_stem_robertson/manifest.json
       hash: md5
-      md5: e3c0cbd0622fa4a26876e9f66a09c11e
-      size: 317019
+      md5: 4d16891ba166fa0cf4a831ea6489538d
+      size: 1374
     - path: src/info_retrieval/bm25.py
       hash: md5
-      md5: 8671a954373b869996deec7608d33f97
-      size: 1538
+      md5: 9f3e0012e6304aaa389c7de6f2ee7d84
+      size: 1816
     - path: src/info_retrieval/cli.py
       hash: md5
-      md5: 4dbb8db78fdf4f76bfe7f6cb655cffcd
-      size: 23995
+      md5: e0a6f914d8420802122b57571c4fadd3
+      size: 27400
     - path: src/info_retrieval/collection.py
       hash: md5
       md5: f78d548d52e8254ffdd6aabf647d7fc9
       size: 2106
+    - path: src/info_retrieval/hashing.py
+      hash: md5
+      md5: ac2cd9ace9762dfd83c4331123cd4ac3
+      size: 1424
+    - path: src/info_retrieval/provenance.py
+      hash: md5
+      md5: 9ec4d15e202c3dfa6fd8545d29b68113
+      size: 1713
     params:
       params.yaml:
         runs.e0_telco_dpr_bm25__sum_stem_robertson.bm25:
@@ -2062,8 +2356,8 @@ stages:
     outs:
     - path: results/e0_telco_dpr_bm25__sum_stem_robertson/metadata.yaml
       hash: md5
-      md5: 786e6367639ceb8247eca23f86f1955a
-      size: 1313
+      md5: a085c37db4f0d0d4a708cddc03ffaea3
+      size: 1835
     - path: results/e0_telco_dpr_bm25__sum_stem_robertson/run.trec
       hash: md5
       md5: 3c722dec0f528da51f016d567dcd2c81
@@ -2071,26 +2365,35 @@ stages:
   retrieve@e0_telco_dpr_bm25__sum_stem_atire:
     cmd: ir retrieve e0_telco_dpr_bm25__sum_stem_atire
     deps:
-    - path: data/telco_dpr/corpus.jsonl
+    - path: data/telco_dpr
       hash: md5
-      md5: 10c4c4bf98ece5bc53262ee7e5759ca5
-      size: 25485804
-    - path: data/telco_dpr/queries.jsonl
+      md5: 12525bab169fdc6412e2e1c995da2b93.dir
+      size: 31427574
+      nfiles: 10
+    - path: results/e0_telco_dpr_bm25__sum_stem_atire/manifest.json
       hash: md5
-      md5: e3c0cbd0622fa4a26876e9f66a09c11e
-      size: 317019
+      md5: 4d16891ba166fa0cf4a831ea6489538d
+      size: 1374
     - path: src/info_retrieval/bm25.py
       hash: md5
-      md5: 8671a954373b869996deec7608d33f97
-      size: 1538
+      md5: 9f3e0012e6304aaa389c7de6f2ee7d84
+      size: 1816
     - path: src/info_retrieval/cli.py
       hash: md5
-      md5: 4dbb8db78fdf4f76bfe7f6cb655cffcd
-      size: 23995
+      md5: e0a6f914d8420802122b57571c4fadd3
+      size: 27400
     - path: src/info_retrieval/collection.py
       hash: md5
       md5: f78d548d52e8254ffdd6aabf647d7fc9
       size: 2106
+    - path: src/info_retrieval/hashing.py
+      hash: md5
+      md5: ac2cd9ace9762dfd83c4331123cd4ac3
+      size: 1424
+    - path: src/info_retrieval/provenance.py
+      hash: md5
+      md5: 9ec4d15e202c3dfa6fd8545d29b68113
+      size: 1713
     params:
       params.yaml:
         runs.e0_telco_dpr_bm25__sum_stem_atire.bm25:
@@ -2107,8 +2410,8 @@ stages:
     outs:
     - path: results/e0_telco_dpr_bm25__sum_stem_atire/metadata.yaml
       hash: md5
-      md5: 0cc3e27f4af4fcb927766f5890bac834
-      size: 1301
+      md5: 0ee6282d6ed653fc55fd772eed105677
+      size: 1823
     - path: results/e0_telco_dpr_bm25__sum_stem_atire/run.trec
       hash: md5
       md5: b54aff49677caa1d3b67e0301bc63dcf
@@ -2116,26 +2419,35 @@ stages:
   retrieve@e0_telco_dpr_bm25__sum_stem_bm25l:
     cmd: ir retrieve e0_telco_dpr_bm25__sum_stem_bm25l
     deps:
-    - path: data/telco_dpr/corpus.jsonl
+    - path: data/telco_dpr
       hash: md5
-      md5: 10c4c4bf98ece5bc53262ee7e5759ca5
-      size: 25485804
-    - path: data/telco_dpr/queries.jsonl
+      md5: 12525bab169fdc6412e2e1c995da2b93.dir
+      size: 31427574
+      nfiles: 10
+    - path: results/e0_telco_dpr_bm25__sum_stem_bm25l/manifest.json
       hash: md5
-      md5: e3c0cbd0622fa4a26876e9f66a09c11e
-      size: 317019
+      md5: 4d16891ba166fa0cf4a831ea6489538d
+      size: 1374
     - path: src/info_retrieval/bm25.py
       hash: md5
-      md5: 8671a954373b869996deec7608d33f97
-      size: 1538
+      md5: 9f3e0012e6304aaa389c7de6f2ee7d84
+      size: 1816
     - path: src/info_retrieval/cli.py
       hash: md5
-      md5: 4dbb8db78fdf4f76bfe7f6cb655cffcd
-      size: 23995
+      md5: e0a6f914d8420802122b57571c4fadd3
+      size: 27400
     - path: src/info_retrieval/collection.py
       hash: md5
       md5: f78d548d52e8254ffdd6aabf647d7fc9
       size: 2106
+    - path: src/info_retrieval/hashing.py
+      hash: md5
+      md5: ac2cd9ace9762dfd83c4331123cd4ac3
+      size: 1424
+    - path: src/info_retrieval/provenance.py
+      hash: md5
+      md5: 9ec4d15e202c3dfa6fd8545d29b68113
+      size: 1713
     params:
       params.yaml:
         runs.e0_telco_dpr_bm25__sum_stem_bm25l.bm25:
@@ -2152,8 +2464,8 @@ stages:
     outs:
     - path: results/e0_telco_dpr_bm25__sum_stem_bm25l/metadata.yaml
       hash: md5
-      md5: 4f6be75679cf8e77e6604f9bba80818d
-      size: 1301
+      md5: 464b3a55a1b7eb62ee95e32c101688c5
+      size: 1823
     - path: results/e0_telco_dpr_bm25__sum_stem_bm25l/run.trec
       hash: md5
       md5: 6ab6e19b1195b1a690cabce9b540a8e0
@@ -2161,26 +2473,35 @@ stages:
   retrieve@e0_telco_dpr_bm25__sum_stem_bm25plus:
     cmd: ir retrieve e0_telco_dpr_bm25__sum_stem_bm25plus
     deps:
-    - path: data/telco_dpr/corpus.jsonl
+    - path: data/telco_dpr
       hash: md5
-      md5: 10c4c4bf98ece5bc53262ee7e5759ca5
-      size: 25485804
-    - path: data/telco_dpr/queries.jsonl
+      md5: 12525bab169fdc6412e2e1c995da2b93.dir
+      size: 31427574
+      nfiles: 10
+    - path: results/e0_telco_dpr_bm25__sum_stem_bm25plus/manifest.json
       hash: md5
-      md5: e3c0cbd0622fa4a26876e9f66a09c11e
-      size: 317019
+      md5: 4d16891ba166fa0cf4a831ea6489538d
+      size: 1374
     - path: src/info_retrieval/bm25.py
       hash: md5
-      md5: 8671a954373b869996deec7608d33f97
-      size: 1538
+      md5: 9f3e0012e6304aaa389c7de6f2ee7d84
+      size: 1816
     - path: src/info_retrieval/cli.py
       hash: md5
-      md5: 4dbb8db78fdf4f76bfe7f6cb655cffcd
-      size: 23995
+      md5: e0a6f914d8420802122b57571c4fadd3
+      size: 27400
     - path: src/info_retrieval/collection.py
       hash: md5
       md5: f78d548d52e8254ffdd6aabf647d7fc9
       size: 2106
+    - path: src/info_retrieval/hashing.py
+      hash: md5
+      md5: ac2cd9ace9762dfd83c4331123cd4ac3
+      size: 1424
+    - path: src/info_retrieval/provenance.py
+      hash: md5
+      md5: 9ec4d15e202c3dfa6fd8545d29b68113
+      size: 1713
     params:
       params.yaml:
         runs.e0_telco_dpr_bm25__sum_stem_bm25plus.bm25:
@@ -2197,8 +2518,8 @@ stages:
     outs:
     - path: results/e0_telco_dpr_bm25__sum_stem_bm25plus/metadata.yaml
       hash: md5
-      md5: 99fcaa94972d11c5a96dfcd2f64ec48b
-      size: 1307
+      md5: 86138f1e7f0ea0d50063308ca95b9106
+      size: 1829
     - path: results/e0_telco_dpr_bm25__sum_stem_bm25plus/run.trec
       hash: md5
       md5: 70f3824e17962ea1951140e98066f3dc
@@ -2206,26 +2527,35 @@ stages:
   retrieve@e0_telco_dpr_bm25__sum_stem_nostop:
     cmd: ir retrieve e0_telco_dpr_bm25__sum_stem_nostop
     deps:
-    - path: data/telco_dpr/corpus.jsonl
+    - path: data/telco_dpr
       hash: md5
-      md5: 10c4c4bf98ece5bc53262ee7e5759ca5
-      size: 25485804
-    - path: data/telco_dpr/queries.jsonl
+      md5: 12525bab169fdc6412e2e1c995da2b93.dir
+      size: 31427574
+      nfiles: 10
+    - path: results/e0_telco_dpr_bm25__sum_stem_nostop/manifest.json
       hash: md5
-      md5: e3c0cbd0622fa4a26876e9f66a09c11e
-      size: 317019
+      md5: 4d16891ba166fa0cf4a831ea6489538d
+      size: 1374
     - path: src/info_retrieval/bm25.py
       hash: md5
-      md5: 8671a954373b869996deec7608d33f97
-      size: 1538
+      md5: 9f3e0012e6304aaa389c7de6f2ee7d84
+      size: 1816
     - path: src/info_retrieval/cli.py
       hash: md5
-      md5: 4dbb8db78fdf4f76bfe7f6cb655cffcd
-      size: 23995
+      md5: e0a6f914d8420802122b57571c4fadd3
+      size: 27400
     - path: src/info_retrieval/collection.py
       hash: md5
       md5: f78d548d52e8254ffdd6aabf647d7fc9
       size: 2106
+    - path: src/info_retrieval/hashing.py
+      hash: md5
+      md5: ac2cd9ace9762dfd83c4331123cd4ac3
+      size: 1424
+    - path: src/info_retrieval/provenance.py
+      hash: md5
+      md5: 9ec4d15e202c3dfa6fd8545d29b68113
+      size: 1713
     params:
       params.yaml:
         runs.e0_telco_dpr_bm25__sum_stem_nostop.bm25:
@@ -2242,8 +2572,8 @@ stages:
     outs:
     - path: results/e0_telco_dpr_bm25__sum_stem_nostop/metadata.yaml
       hash: md5
-      md5: b3c03483af20ab52d612bec6f2d8b68d
-      size: 1306
+      md5: 68928be7a6f308be7bb9ecd6cf898a21
+      size: 1828
     - path: results/e0_telco_dpr_bm25__sum_stem_nostop/run.trec
       hash: md5
       md5: 818de8db45ee9a695e277a1d906020c3
@@ -2251,26 +2581,35 @@ stages:
   retrieve@e0_telco_dpr_bm25__sumtab_stem:
     cmd: ir retrieve e0_telco_dpr_bm25__sumtab_stem
     deps:
-    - path: data/telco_dpr/corpus.jsonl
+    - path: data/telco_dpr
       hash: md5
-      md5: 10c4c4bf98ece5bc53262ee7e5759ca5
-      size: 25485804
-    - path: data/telco_dpr/queries.jsonl
+      md5: 12525bab169fdc6412e2e1c995da2b93.dir
+      size: 31427574
+      nfiles: 10
+    - path: results/e0_telco_dpr_bm25__sumtab_stem/manifest.json
       hash: md5
-      md5: e3c0cbd0622fa4a26876e9f66a09c11e
-      size: 317019
+      md5: 4d16891ba166fa0cf4a831ea6489538d
+      size: 1374
     - path: src/info_retrieval/bm25.py
       hash: md5
-      md5: 8671a954373b869996deec7608d33f97
-      size: 1538
+      md5: 9f3e0012e6304aaa389c7de6f2ee7d84
+      size: 1816
     - path: src/info_retrieval/cli.py
       hash: md5
-      md5: 4dbb8db78fdf4f76bfe7f6cb655cffcd
-      size: 23995
+      md5: e0a6f914d8420802122b57571c4fadd3
+      size: 27400
     - path: src/info_retrieval/collection.py
       hash: md5
       md5: f78d548d52e8254ffdd6aabf647d7fc9
       size: 2106
+    - path: src/info_retrieval/hashing.py
+      hash: md5
+      md5: ac2cd9ace9762dfd83c4331123cd4ac3
+      size: 1424
+    - path: src/info_retrieval/provenance.py
+      hash: md5
+      md5: 9ec4d15e202c3dfa6fd8545d29b68113
+      size: 1713
     params:
       params.yaml:
         runs.e0_telco_dpr_bm25__sumtab_stem.bm25:
@@ -2288,8 +2627,8 @@ stages:
     outs:
     - path: results/e0_telco_dpr_bm25__sumtab_stem/metadata.yaml
       hash: md5
-      md5: 033fd759810c7dd9a42f804a93f08708
-      size: 1308
+      md5: 481c70fa0a0acc9cd4002e8ee747e74c
+      size: 1830
     - path: results/e0_telco_dpr_bm25__sumtab_stem/run.trec
       hash: md5
       md5: 0349b6722e01e3351ca1f66a0e8133dc
@@ -2297,26 +2636,35 @@ stages:
   retrieve@e0_telco_dpr_bm25__docsum_stem:
     cmd: ir retrieve e0_telco_dpr_bm25__docsum_stem
     deps:
-    - path: data/telco_dpr/corpus.jsonl
+    - path: data/telco_dpr
       hash: md5
-      md5: 10c4c4bf98ece5bc53262ee7e5759ca5
-      size: 25485804
-    - path: data/telco_dpr/queries.jsonl
+      md5: 12525bab169fdc6412e2e1c995da2b93.dir
+      size: 31427574
+      nfiles: 10
+    - path: results/e0_telco_dpr_bm25__docsum_stem/manifest.json
       hash: md5
-      md5: e3c0cbd0622fa4a26876e9f66a09c11e
-      size: 317019
+      md5: 4d16891ba166fa0cf4a831ea6489538d
+      size: 1374
     - path: src/info_retrieval/bm25.py
       hash: md5
-      md5: 8671a954373b869996deec7608d33f97
-      size: 1538
+      md5: 9f3e0012e6304aaa389c7de6f2ee7d84
+      size: 1816
     - path: src/info_retrieval/cli.py
       hash: md5
-      md5: 4dbb8db78fdf4f76bfe7f6cb655cffcd
-      size: 23995
+      md5: e0a6f914d8420802122b57571c4fadd3
+      size: 27400
     - path: src/info_retrieval/collection.py
       hash: md5
       md5: f78d548d52e8254ffdd6aabf647d7fc9
       size: 2106
+    - path: src/info_retrieval/hashing.py
+      hash: md5
+      md5: ac2cd9ace9762dfd83c4331123cd4ac3
+      size: 1424
+    - path: src/info_retrieval/provenance.py
+      hash: md5
+      md5: 9ec4d15e202c3dfa6fd8545d29b68113
+      size: 1713
     params:
       params.yaml:
         runs.e0_telco_dpr_bm25__docsum_stem.bm25:
@@ -2334,8 +2682,8 @@ stages:
     outs:
     - path: results/e0_telco_dpr_bm25__docsum_stem/metadata.yaml
       hash: md5
-      md5: ecb61b63c9ac236accb65b7f180b56fa
-      size: 1311
+      md5: 018085ff26f01c6bec6beb31a32f7323
+      size: 1833
     - path: results/e0_telco_dpr_bm25__docsum_stem/run.trec
       hash: md5
       md5: 8a39357fd8dc6ecd37f68427d17e053a
@@ -2343,26 +2691,35 @@ stages:
   retrieve@e0_telco_dpr_bm25__sum_stem_k12:
     cmd: ir retrieve e0_telco_dpr_bm25__sum_stem_k12
     deps:
-    - path: data/telco_dpr/corpus.jsonl
+    - path: data/telco_dpr
       hash: md5
-      md5: 10c4c4bf98ece5bc53262ee7e5759ca5
-      size: 25485804
-    - path: data/telco_dpr/queries.jsonl
+      md5: 12525bab169fdc6412e2e1c995da2b93.dir
+      size: 31427574
+      nfiles: 10
+    - path: results/e0_telco_dpr_bm25__sum_stem_k12/manifest.json
       hash: md5
-      md5: e3c0cbd0622fa4a26876e9f66a09c11e
-      size: 317019
+      md5: 4d16891ba166fa0cf4a831ea6489538d
+      size: 1374
     - path: src/info_retrieval/bm25.py
       hash: md5
-      md5: 8671a954373b869996deec7608d33f97
-      size: 1538
+      md5: 9f3e0012e6304aaa389c7de6f2ee7d84
+      size: 1816
     - path: src/info_retrieval/cli.py
       hash: md5
-      md5: 4dbb8db78fdf4f76bfe7f6cb655cffcd
-      size: 23995
+      md5: e0a6f914d8420802122b57571c4fadd3
+      size: 27400
     - path: src/info_retrieval/collection.py
       hash: md5
       md5: f78d548d52e8254ffdd6aabf647d7fc9
       size: 2106
+    - path: src/info_retrieval/hashing.py
+      hash: md5
+      md5: ac2cd9ace9762dfd83c4331123cd4ac3
+      size: 1424
+    - path: src/info_retrieval/provenance.py
+      hash: md5
+      md5: 9ec4d15e202c3dfa6fd8545d29b68113
+      size: 1713
     params:
       params.yaml:
         runs.e0_telco_dpr_bm25__sum_stem_k12.bm25:
@@ -2379,8 +2736,8 @@ stages:
     outs:
     - path: results/e0_telco_dpr_bm25__sum_stem_k12/metadata.yaml
       hash: md5
-      md5: 9c0c06b35bf8936c9a63860327067ce6
-      size: 1298
+      md5: 25a4e6087bb34113ceb72afca539e1cc
+      size: 1820
     - path: results/e0_telco_dpr_bm25__sum_stem_k12/run.trec
       hash: md5
       md5: 350408be5a4a493fe7f7706716fba408
@@ -2388,26 +2745,35 @@ stages:
   retrieve@e0_telco_dpr_bm25__sum_stem_k20:
     cmd: ir retrieve e0_telco_dpr_bm25__sum_stem_k20
     deps:
-    - path: data/telco_dpr/corpus.jsonl
+    - path: data/telco_dpr
       hash: md5
-      md5: 10c4c4bf98ece5bc53262ee7e5759ca5
-      size: 25485804
-    - path: data/telco_dpr/queries.jsonl
+      md5: 12525bab169fdc6412e2e1c995da2b93.dir
+      size: 31427574
+      nfiles: 10
+    - path: results/e0_telco_dpr_bm25__sum_stem_k20/manifest.json
       hash: md5
-      md5: e3c0cbd0622fa4a26876e9f66a09c11e
-      size: 317019
+      md5: 4d16891ba166fa0cf4a831ea6489538d
+      size: 1374
     - path: src/info_retrieval/bm25.py
       hash: md5
-      md5: 8671a954373b869996deec7608d33f97
-      size: 1538
+      md5: 9f3e0012e6304aaa389c7de6f2ee7d84
+      size: 1816
     - path: src/info_retrieval/cli.py
       hash: md5
-      md5: 4dbb8db78fdf4f76bfe7f6cb655cffcd
-      size: 23995
+      md5: e0a6f914d8420802122b57571c4fadd3
+      size: 27400
     - path: src/info_retrieval/collection.py
       hash: md5
       md5: f78d548d52e8254ffdd6aabf647d7fc9
       size: 2106
+    - path: src/info_retrieval/hashing.py
+      hash: md5
+      md5: ac2cd9ace9762dfd83c4331123cd4ac3
+      size: 1424
+    - path: src/info_retrieval/provenance.py
+      hash: md5
+      md5: 9ec4d15e202c3dfa6fd8545d29b68113
+      size: 1713
     params:
       params.yaml:
         runs.e0_telco_dpr_bm25__sum_stem_k20.bm25:
@@ -2424,8 +2790,8 @@ stages:
     outs:
     - path: results/e0_telco_dpr_bm25__sum_stem_k20/metadata.yaml
       hash: md5
-      md5: fc52c597d71387df29a9fae7820c0312
-      size: 1298
+      md5: c40d478d2a53c0bc90cd9ebf01ff1156
+      size: 1820
     - path: results/e0_telco_dpr_bm25__sum_stem_k20/run.trec
       hash: md5
       md5: ccc59ddd69a6d2c77fb78715cd1f086d
@@ -2433,26 +2799,35 @@ stages:
   retrieve@e0_telco_dpr_bm25__sum_stem_k09:
     cmd: ir retrieve e0_telco_dpr_bm25__sum_stem_k09
     deps:
-    - path: data/telco_dpr/corpus.jsonl
+    - path: data/telco_dpr
       hash: md5
-      md5: 10c4c4bf98ece5bc53262ee7e5759ca5
-      size: 25485804
-    - path: data/telco_dpr/queries.jsonl
+      md5: 12525bab169fdc6412e2e1c995da2b93.dir
+      size: 31427574
+      nfiles: 10
+    - path: results/e0_telco_dpr_bm25__sum_stem_k09/manifest.json
       hash: md5
-      md5: e3c0cbd0622fa4a26876e9f66a09c11e
-      size: 317019
+      md5: 4d16891ba166fa0cf4a831ea6489538d
+      size: 1374
     - path: src/info_retrieval/bm25.py
       hash: md5
-      md5: 8671a954373b869996deec7608d33f97
-      size: 1538
+      md5: 9f3e0012e6304aaa389c7de6f2ee7d84
+      size: 1816
     - path: src/info_retrieval/cli.py
       hash: md5
-      md5: 4dbb8db78fdf4f76bfe7f6cb655cffcd
-      size: 23995
+      md5: e0a6f914d8420802122b57571c4fadd3
+      size: 27400
     - path: src/info_retrieval/collection.py
       hash: md5
       md5: f78d548d52e8254ffdd6aabf647d7fc9
       size: 2106
+    - path: src/info_retrieval/hashing.py
+      hash: md5
+      md5: ac2cd9ace9762dfd83c4331123cd4ac3
+      size: 1424
+    - path: src/info_retrieval/provenance.py
+      hash: md5
+      md5: 9ec4d15e202c3dfa6fd8545d29b68113
+      size: 1713
     params:
       params.yaml:
         runs.e0_telco_dpr_bm25__sum_stem_k09.bm25:
@@ -2469,8 +2844,8 @@ stages:
     outs:
     - path: results/e0_telco_dpr_bm25__sum_stem_k09/metadata.yaml
       hash: md5
-      md5: f24f06559ac8d63452e0cd3e903e8890
-      size: 1298
+      md5: 77391a1edd20963f77b105febb719cbf
+      size: 1820
     - path: results/e0_telco_dpr_bm25__sum_stem_k09/run.trec
       hash: md5
       md5: bc5d6a433fb3a1bd085a20c3d7ec6a6a
@@ -2480,8 +2855,8 @@ stages:
     deps:
     - path: data/telco_dpr
       hash: md5
-      md5: 0e0763250d3a1f34eb728b0ebfa19d2e.dir
-      size: 31427031
+      md5: 12525bab169fdc6412e2e1c995da2b93.dir
+      size: 31427574
       nfiles: 10
     - path: results/e0_telco_dpr_bm25__sum_stem_robertson/run.trec
       hash: md5
@@ -2489,8 +2864,8 @@ stages:
       size: 2206273
     - path: src/info_retrieval/cli.py
       hash: md5
-      md5: 4dbb8db78fdf4f76bfe7f6cb655cffcd
-      size: 23995
+      md5: e0a6f914d8420802122b57571c4fadd3
+      size: 27400
     - path: src/info_retrieval/collection.py
       hash: md5
       md5: f78d548d52e8254ffdd6aabf647d7fc9
@@ -2521,8 +2896,8 @@ stages:
     deps:
     - path: data/telco_dpr
       hash: md5
-      md5: 0e0763250d3a1f34eb728b0ebfa19d2e.dir
-      size: 31427031
+      md5: 12525bab169fdc6412e2e1c995da2b93.dir
+      size: 31427574
       nfiles: 10
     - path: results/e0_telco_dpr_bm25__sum_stem_atire/run.trec
       hash: md5
@@ -2530,8 +2905,8 @@ stages:
       size: 2143006
     - path: src/info_retrieval/cli.py
       hash: md5
-      md5: 4dbb8db78fdf4f76bfe7f6cb655cffcd
-      size: 23995
+      md5: e0a6f914d8420802122b57571c4fadd3
+      size: 27400
     - path: src/info_retrieval/collection.py
       hash: md5
       md5: f78d548d52e8254ffdd6aabf647d7fc9
@@ -2562,8 +2937,8 @@ stages:
     deps:
     - path: data/telco_dpr
       hash: md5
-      md5: 0e0763250d3a1f34eb728b0ebfa19d2e.dir
-      size: 31427031
+      md5: 12525bab169fdc6412e2e1c995da2b93.dir
+      size: 31427574
       nfiles: 10
     - path: results/e0_telco_dpr_bm25__sum_stem_bm25l/run.trec
       hash: md5
@@ -2571,8 +2946,8 @@ stages:
       size: 2143203
     - path: src/info_retrieval/cli.py
       hash: md5
-      md5: 4dbb8db78fdf4f76bfe7f6cb655cffcd
-      size: 23995
+      md5: e0a6f914d8420802122b57571c4fadd3
+      size: 27400
     - path: src/info_retrieval/collection.py
       hash: md5
       md5: f78d548d52e8254ffdd6aabf647d7fc9
@@ -2603,8 +2978,8 @@ stages:
     deps:
     - path: data/telco_dpr
       hash: md5
-      md5: 0e0763250d3a1f34eb728b0ebfa19d2e.dir
-      size: 31427031
+      md5: 12525bab169fdc6412e2e1c995da2b93.dir
+      size: 31427574
       nfiles: 10
     - path: results/e0_telco_dpr_bm25__sum_stem_bm25plus/run.trec
       hash: md5
@@ -2612,8 +2987,8 @@ stages:
       size: 2195617
     - path: src/info_retrieval/cli.py
       hash: md5
-      md5: 4dbb8db78fdf4f76bfe7f6cb655cffcd
-      size: 23995
+      md5: e0a6f914d8420802122b57571c4fadd3
+      size: 27400
     - path: src/info_retrieval/collection.py
       hash: md5
       md5: f78d548d52e8254ffdd6aabf647d7fc9
@@ -2644,8 +3019,8 @@ stages:
     deps:
     - path: data/telco_dpr
       hash: md5
-      md5: 0e0763250d3a1f34eb728b0ebfa19d2e.dir
-      size: 31427031
+      md5: 12525bab169fdc6412e2e1c995da2b93.dir
+      size: 31427574
       nfiles: 10
     - path: results/e0_telco_dpr_bm25__sum_stem_nostop/run.trec
       hash: md5
@@ -2653,8 +3028,8 @@ stages:
       size: 2156052
     - path: src/info_retrieval/cli.py
       hash: md5
-      md5: 4dbb8db78fdf4f76bfe7f6cb655cffcd
-      size: 23995
+      md5: e0a6f914d8420802122b57571c4fadd3
+      size: 27400
     - path: src/info_retrieval/collection.py
       hash: md5
       md5: f78d548d52e8254ffdd6aabf647d7fc9
@@ -2685,8 +3060,8 @@ stages:
     deps:
     - path: data/telco_dpr
       hash: md5
-      md5: 0e0763250d3a1f34eb728b0ebfa19d2e.dir
-      size: 31427031
+      md5: 12525bab169fdc6412e2e1c995da2b93.dir
+      size: 31427574
       nfiles: 10
     - path: results/e0_telco_dpr_bm25__sumtab_stem/run.trec
       hash: md5
@@ -2694,8 +3069,8 @@ stages:
       size: 2085668
     - path: src/info_retrieval/cli.py
       hash: md5
-      md5: 4dbb8db78fdf4f76bfe7f6cb655cffcd
-      size: 23995
+      md5: e0a6f914d8420802122b57571c4fadd3
+      size: 27400
     - path: src/info_retrieval/collection.py
       hash: md5
       md5: f78d548d52e8254ffdd6aabf647d7fc9
@@ -2726,8 +3101,8 @@ stages:
     deps:
     - path: data/telco_dpr
       hash: md5
-      md5: 0e0763250d3a1f34eb728b0ebfa19d2e.dir
-      size: 31427031
+      md5: 12525bab169fdc6412e2e1c995da2b93.dir
+      size: 31427574
       nfiles: 10
     - path: results/e0_telco_dpr_bm25__docsum_stem/run.trec
       hash: md5
@@ -2735,8 +3110,8 @@ stages:
       size: 2084363
     - path: src/info_retrieval/cli.py
       hash: md5
-      md5: 4dbb8db78fdf4f76bfe7f6cb655cffcd
-      size: 23995
+      md5: e0a6f914d8420802122b57571c4fadd3
+      size: 27400
     - path: src/info_retrieval/collection.py
       hash: md5
       md5: f78d548d52e8254ffdd6aabf647d7fc9
@@ -2767,8 +3142,8 @@ stages:
     deps:
     - path: data/telco_dpr
       hash: md5
-      md5: 0e0763250d3a1f34eb728b0ebfa19d2e.dir
-      size: 31427031
+      md5: 12525bab169fdc6412e2e1c995da2b93.dir
+      size: 31427574
       nfiles: 10
     - path: results/e0_telco_dpr_bm25__sum_stem_k12/run.trec
       hash: md5
@@ -2776,8 +3151,8 @@ stages:
       size: 2103190
     - path: src/info_retrieval/cli.py
       hash: md5
-      md5: 4dbb8db78fdf4f76bfe7f6cb655cffcd
-      size: 23995
+      md5: e0a6f914d8420802122b57571c4fadd3
+      size: 27400
     - path: src/info_retrieval/collection.py
       hash: md5
       md5: f78d548d52e8254ffdd6aabf647d7fc9
@@ -2808,8 +3183,8 @@ stages:
     deps:
     - path: data/telco_dpr
       hash: md5
-      md5: 0e0763250d3a1f34eb728b0ebfa19d2e.dir
-      size: 31427031
+      md5: 12525bab169fdc6412e2e1c995da2b93.dir
+      size: 31427574
       nfiles: 10
     - path: results/e0_telco_dpr_bm25__sum_stem_k20/run.trec
       hash: md5
@@ -2817,8 +3192,8 @@ stages:
       size: 2100377
     - path: src/info_retrieval/cli.py
       hash: md5
-      md5: 4dbb8db78fdf4f76bfe7f6cb655cffcd
-      size: 23995
+      md5: e0a6f914d8420802122b57571c4fadd3
+      size: 27400
     - path: src/info_retrieval/collection.py
       hash: md5
       md5: f78d548d52e8254ffdd6aabf647d7fc9
@@ -2849,8 +3224,8 @@ stages:
     deps:
     - path: data/telco_dpr
       hash: md5
-      md5: 0e0763250d3a1f34eb728b0ebfa19d2e.dir
-      size: 31427031
+      md5: 12525bab169fdc6412e2e1c995da2b93.dir
+      size: 31427574
       nfiles: 10
     - path: results/e0_telco_dpr_bm25__sum_stem_k09/run.trec
       hash: md5
@@ -2858,8 +3233,8 @@ stages:
       size: 2104302
     - path: src/info_retrieval/cli.py
       hash: md5
-      md5: 4dbb8db78fdf4f76bfe7f6cb655cffcd
-      size: 23995
+      md5: e0a6f914d8420802122b57571c4fadd3
+      size: 27400
     - path: src/info_retrieval/collection.py
       hash: md5
       md5: f78d548d52e8254ffdd6aabf647d7fc9
@@ -2888,18 +3263,30 @@ stages:
   fetch@gsma_3gpp:
     cmd: ir fetch gsma_3gpp
     deps:
+    - path: sources.lock.json
+      hash: md5
+      md5: 41e0a1939c22afb7e6ff90228b4cf359
+      size: 2198
+    - path: src/info_retrieval/cli.py
+      hash: md5
+      md5: e0a6f914d8420802122b57571c4fadd3
+      size: 27400
+    - path: src/info_retrieval/hashing.py
+      hash: md5
+      md5: ac2cd9ace9762dfd83c4331123cd4ac3
+      size: 1424
     - path: src/info_retrieval/sources.py
       hash: md5
-      md5: 1f536802fe089bfbd3f2283288513974
-      size: 10111
+      md5: 73124370f0f65ebdf48d496f4aa247b4
+      size: 14867
     - path: src/info_retrieval/specdoc.py
       hash: md5
-      md5: 99ab8ce55a6b242f014c85a1ff811bf5
-      size: 22888
+      md5: 19a2a0e2a9df896c614820eb924f16b5
+      size: 21672
     - path: src/info_retrieval/tables.py
       hash: md5
-      md5: f43238bae010e611b22138d0c4deb0b2
-      size: 29559
+      md5: 9b5e0d6ecfdce1a6474d778cd8c1bb5c
+      size: 29382
     params:
       params.yaml:
         sources.gsma_3gpp:
@@ -2926,13 +3313,13 @@ stages:
     outs:
     - path: data/gsma_3gpp
       hash: md5
-      md5: b911ecf869bbfeffee8ea69d2a70494b.dir
-      size: 47332404
+      md5: ba50fe957d581f42acb1aa9b78842391.dir
+      size: 47332982
       nfiles: 8
     - path: results/sources/gsma_3gpp.json
       hash: md5
-      md5: 546f193d7406b5b1a2a153e6e256abd0
-      size: 9345
+      md5: c0def5d6ba6a3efb03e521a40b36c922
+      size: 9923
   check_parse:
     cmd: ir check-parse gsma_3gpp
     deps:
@@ -2946,12 +3333,16 @@ stages:
       size: 33511534
     - path: src/info_retrieval/cli.py
       hash: md5
-      md5: 4dbb8db78fdf4f76bfe7f6cb655cffcd
-      size: 23995
+      md5: e0a6f914d8420802122b57571c4fadd3
+      size: 27400
     - path: src/info_retrieval/specdoc.py
       hash: md5
-      md5: 99ab8ce55a6b242f014c85a1ff811bf5
-      size: 22888
+      md5: 19a2a0e2a9df896c614820eb924f16b5
+      size: 21672
+    - path: src/info_retrieval/tables.py
+      hash: md5
+      md5: 9b5e0d6ecfdce1a6474d778cd8c1bb5c
+      size: 29382
     params:
       params.yaml:
         sources.gsma_3gpp.check:
@@ -2981,21 +3372,21 @@ stages:
       size: 21649895
     - path: data/nas_specs
       hash: md5
-      md5: 2866e3b66e9f4cb5f660d1348501ee79.dir
-      size: 114713742
-      nfiles: 14
+      md5: cd321ed1ddb9b6a3da455fe09611ad9a.dir
+      size: 115624599
+      nfiles: 15
     - path: src/info_retrieval/cli.py
       hash: md5
-      md5: 4dbb8db78fdf4f76bfe7f6cb655cffcd
-      size: 23995
+      md5: e0a6f914d8420802122b57571c4fadd3
+      size: 27400
     - path: src/info_retrieval/specdoc.py
       hash: md5
-      md5: 99ab8ce55a6b242f014c85a1ff811bf5
-      size: 22888
+      md5: 19a2a0e2a9df896c614820eb924f16b5
+      size: 21672
     - path: src/info_retrieval/tables.py
       hash: md5
-      md5: f43238bae010e611b22138d0c4deb0b2
-      size: 29559
+      md5: 9b5e0d6ecfdce1a6474d778cd8c1bb5c
+      size: 29382
     params:
       params.yaml:
         sources.nas_specs.table_check:
@@ -3023,8 +3414,8 @@ stages:
       size: 24549
     - path: results/sources/nas_specs_table_sample.jsonl
       hash: md5
-      md5: 812a88044bceca86268db4229c890532
-      size: 239455
+      md5: 81b611d0c5abdd9b6c43cd61b6e67bbf
+      size: 239323
   eval_tables:
     cmd: ir eval-tables nas_specs
     deps:
@@ -3080,3 +3471,31 @@ stages:
       hash: md5
       md5: 8a23c79772cab786f7146a14773463ef
       size: 28140
+  check_toc:
+    cmd: ir check-toc nas_specs
+    deps:
+    - path: data/nas_specs/corpus.jsonl
+      hash: md5
+      md5: 1a38f7ad3c4694780de57018bfc055e4
+      size: 33511534
+    - path: data/nas_specs/toc.jsonl
+      hash: md5
+      md5: a5c402be819f6707a7e80d66fc22f5c4
+      size: 927404
+    - path: src/info_retrieval/cli.py
+      hash: md5
+      md5: e0a6f914d8420802122b57571c4fadd3
+      size: 27400
+    - path: src/info_retrieval/specdoc.py
+      hash: md5
+      md5: 19a2a0e2a9df896c614820eb924f16b5
+      size: 21672
+    - path: src/info_retrieval/tables.py
+      hash: md5
+      md5: 9b5e0d6ecfdce1a6474d778cd8c1bb5c
+      size: 29382
+    outs:
+    - path: results/sources/nas_specs_toc_check.json
+      hash: md5
+      md5: 284070d4d59f46531a3ed0ae1302e045
+      size: 11064

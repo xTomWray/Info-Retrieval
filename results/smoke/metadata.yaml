@@ -1,6 +1,6 @@
 tag: smoke
 platform:
-  operating system: Linux-7.0.0-1020-azure-x86_64-with-glibc2.43
+  operating system: Linux-7.0.0-1024-azure-x86_64-with-glibc2.43
   python: 3.12.16
   libraries:
     info-retrieval: 0.1.0
@@ -14,7 +14,7 @@ research goal:
   experiment: smoke
   description: The manifest, retrieve and evaluate stages run end to end and are deterministic.
 implementation:
-  commit: 2c5813ae81f1f155bea53395235a88b2631abdf5
+  commit: 83e3ed1fd7e948bbe55a8cf00a5f68b2c57760b5
   uncommitted code changes: false
 method:
   retrieval:

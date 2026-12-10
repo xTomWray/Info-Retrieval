@@ -1,0 +1,329 @@
+{
+  "documents": {
+    "24.301@17.12.0": {
+      "clauses": 1035,
+      "clauses_deeper_than_toc": 0,
+      "clauses_in_scope": 1035,
+      "clauses_matched": 1032,
+      "exceptions": {
+        "clause not in toc": {
+          "first": [
+            "24.301@17.12.0#5.6.2.2.1.1: General",
+            "24.301@17.12.0#5.6.2.2.1.2: Abnormal cases on the network side",
+            "24.301@17.12.0#5.6.2.2.1.3: Abnormal cases in the UE"
+          ],
+          "total": 3
+        },
+        "title differs": {
+          "first": [],
+          "total": 0
+        },
+        "toc entry without clause": {
+          "first": [],
+          "total": 0
+        }
+      },
+      "passes": false,
+      "toc_depth": 6,
+      "toc_entries": 1032,
+      "toc_levels": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        8
+      ],
+      "toc_matched": 1032
+    },
+    "24.301@18.9.0": {
+      "clauses": 1048,
+      "clauses_deeper_than_toc": 0,
+      "clauses_in_scope": 1048,
+      "clauses_matched": 1045,
+      "exceptions": {
+        "clause not in toc": {
+          "first": [
+            "24.301@18.9.0#5.6.2.2.1.1: General",
+            "24.301@18.9.0#5.6.2.2.1.2: Abnormal cases on the network side",
+            "24.301@18.9.0#5.6.2.2.1.3: Abnormal cases in the UE"
+          ],
+          "total": 3
+        },
+        "title differs": {
+          "first": [],
+          "total": 0
+        },
+        "toc entry without clause": {
+          "first": [],
+          "total": 0
+        }
+      },
+      "passes": false,
+      "toc_depth": 6,
+      "toc_entries": 1045,
+      "toc_levels": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        8
+      ],
+      "toc_matched": 1045
+    },
+    "24.501@15.7.0": {
+      "clauses": 862,
+      "clauses_deeper_than_toc": 0,
+      "clauses_in_scope": 862,
+      "clauses_matched": 862,
+      "exceptions": {
+        "clause not in toc": {
+          "first": [],
+          "total": 0
+        },
+        "title differs": {
+          "first": [],
+          "total": 0
+        },
+        "toc entry without clause": {
+          "first": [],
+          "total": 0
+        }
+      },
+      "passes": true,
+      "toc_depth": 7,
+      "toc_entries": 862,
+      "toc_levels": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "toc_matched": 862
+    },
+    "24.501@16.15.0": {
+      "clauses": 1087,
+      "clauses_deeper_than_toc": 0,
+      "clauses_in_scope": 1087,
+      "clauses_matched": 1087,
+      "exceptions": {
+        "clause not in toc": {
+          "first": [],
+          "total": 0
+        },
+        "title differs": {
+          "first": [],
+          "total": 0
+        },
+        "toc entry without clause": {
+          "first": [],
+          "total": 0
+        }
+      },
+      "passes": true,
+      "toc_depth": 7,
+      "toc_entries": 1087,
+      "toc_levels": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "toc_matched": 1087
+    },
+    "24.501@17.18.1": {
+      "clauses": 1268,
+      "clauses_deeper_than_toc": 0,
+      "clauses_in_scope": 1268,
+      "clauses_matched": 1244,
+      "exceptions": {
+        "clause not in toc": {
+          "first": [
+            "24.501@17.18.1#5.4.1.2.2.1: General",
+            "24.501@17.18.1#5.4.1.2.2.2: Initiation",
+            "24.501@17.18.1#5.4.1.2.2.3: UE successfully authenticates network",
+            "24.501@17.18.1#5.4.1.2.2.4: Errors when handling EAP-request/AKA'-challenge message",
+            "24.501@17.18.1#5.4.1.2.2.5: Network successfully authenticates UE",
+            "24.501@17.18.1#5.4.1.2.2.6: UE handling EAP-AKA' notification message",
+            "24.501@17.18.1#5.4.1.2.2.6A: EAP based Identification initiation by the network",
+            "24.501@17.18.1#5.4.1.2.2.6B: EAP based Identification response by the UE",
+            "24.501@17.18.1#5.4.1.2.2.7: Network sending EAP-success message",
+            "24.501@17.18.1#5.4.1.2.2.8: UE handling EAP-success message",
+            "24.501@17.18.1#5.4.1.2.2.9: Network not successfully authenticates UE",
+            "24.501@17.18.1#5.4.1.2.2.10: Network sending EAP-failure message",
+            "24.501@17.18.1#5.4.1.2.2.11: UE handling EAP-failure message",
+            "24.501@17.18.1#5.4.1.2.2.12: Abnormal cases in the UE",
+            "24.501@17.18.1#5.4.1.2.3.1: General",
+            "24.501@17.18.1#5.4.1.2.3A.1: General",
+            "24.501@17.18.1#5.4.1.2.3A.2: EAP-TTLS with two phases of authentication",
+            "24.501@17.18.1#5.4.1.2.3B.1: General",
+            "24.501@17.18.1#5.4.1.2.4.1: General",
+            "24.501@17.18.1#5.4.1.2.4.2: EAP message reliable transport procedure initiation by the network",
+            "24.501@17.18.1#5.4.1.2.4.4: Abnormal cases on the network side",
+            "24.501@17.18.1#5.4.1.2.4.5: Abnormal cases in the UE",
+            "24.501@17.18.1#5.4.1.2.5.1: General",
+            "24.501@17.18.1#5.4.1.2.5.2: EAP result message transport procedure initiation by the network"
+          ],
+          "total": 24
+        },
+        "title differs": {
+          "first": [],
+          "total": 0
+        },
+        "toc entry without clause": {
+          "first": [
+            "24.501@17.18.1#NOTE\u00a06:: For an multicast MBS session that has multiple MBS service areas, the MBS service areas are indicated to the UE using MBS service announcement as described in 3GPP TS 23.247 [53], which is out of scope of this specification."
+          ],
+          "total": 1
+        }
+      },
+      "passes": false,
+      "toc_depth": 7,
+      "toc_entries": 1245,
+      "toc_levels": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "toc_matched": 1244
+    },
+    "24.501@18.13.0": {
+      "clauses": 1373,
+      "clauses_deeper_than_toc": 0,
+      "clauses_in_scope": 1373,
+      "clauses_matched": 1347,
+      "exceptions": {
+        "clause not in toc": {
+          "first": [
+            "24.501@18.13.0#5.4.1.2.2.1: General",
+            "24.501@18.13.0#5.4.1.2.2.2: Initiation",
+            "24.501@18.13.0#5.4.1.2.2.3: UE successfully authenticates network",
+            "24.501@18.13.0#5.4.1.2.2.4: Errors when handling EAP-request/AKA'-challenge message",
+            "24.501@18.13.0#5.4.1.2.2.5: Network successfully authenticates UE",
+            "24.501@18.13.0#5.4.1.2.2.6: UE handling EAP-AKA' notification message",
+            "24.501@18.13.0#5.4.1.2.2.6A: EAP based Identification initiation by the network",
+            "24.501@18.13.0#5.4.1.2.2.6B: EAP based Identification response by the UE",
+            "24.501@18.13.0#5.4.1.2.2.7: Network sending EAP-success message",
+            "24.501@18.13.0#5.4.1.2.2.8: UE handling EAP-success message",
+            "24.501@18.13.0#5.4.1.2.2.9: Network not successfully authenticates UE",
+            "24.501@18.13.0#5.4.1.2.2.10: Network sending EAP-failure message",
+            "24.501@18.13.0#5.4.1.2.2.11: UE handling EAP-failure message",
+            "24.501@18.13.0#5.4.1.2.2.12: Abnormal cases in the UE",
+            "24.501@18.13.0#5.4.1.2.3.1: General",
+            "24.501@18.13.0#5.4.1.2.3A.1: General",
+            "24.501@18.13.0#5.4.1.2.3A.2: EAP-TTLS with two phases of authentication",
+            "24.501@18.13.0#5.4.1.2.3B.1: General",
+            "24.501@18.13.0#5.4.1.2.3C.1: General",
+            "24.501@18.13.0#5.4.1.2.4.1: General",
+            "24.501@18.13.0#5.4.1.2.4.2: EAP message reliable transport procedure initiation by the network",
+            "24.501@18.13.0#5.4.1.2.4.3: EAP message reliable transport procedure accepted by the UE",
+            "24.501@18.13.0#5.4.1.2.4.4: Abnormal cases on the network side",
+            "24.501@18.13.0#5.4.1.2.4.5: Abnormal cases in the UE",
+            "24.501@18.13.0#5.4.1.2.5.1: General",
+            "24.501@18.13.0#5.4.1.2.5.2: EAP result message transport procedure initiation by the network"
+          ],
+          "total": 26
+        },
+        "title differs": {
+          "first": [],
+          "total": 0
+        },
+        "toc entry without clause": {
+          "first": [],
+          "total": 0
+        }
+      },
+      "passes": false,
+      "toc_depth": 7,
+      "toc_entries": 1347,
+      "toc_levels": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "toc_matched": 1347
+    },
+    "24.501@18.14.0": {
+      "clauses": 1373,
+      "clauses_deeper_than_toc": 0,
+      "clauses_in_scope": 1373,
+      "clauses_matched": 1347,
+      "exceptions": {
+        "clause not in toc": {
+          "first": [
+            "24.501@18.14.0#5.4.1.2.2.1: General",
+            "24.501@18.14.0#5.4.1.2.2.2: Initiation",
+            "24.501@18.14.0#5.4.1.2.2.3: UE successfully authenticates network",
+            "24.501@18.14.0#5.4.1.2.2.4: Errors when handling EAP-request/AKA'-challenge message",
+            "24.501@18.14.0#5.4.1.2.2.5: Network successfully authenticates UE",
+            "24.501@18.14.0#5.4.1.2.2.6: UE handling EAP-AKA' notification message",
+            "24.501@18.14.0#5.4.1.2.2.6A: EAP based Identification initiation by the network",
+            "24.501@18.14.0#5.4.1.2.2.6B: EAP based Identification response by the UE",
+            "24.501@18.14.0#5.4.1.2.2.7: Network sending EAP-success message",
+            "24.501@18.14.0#5.4.1.2.2.8: UE handling EAP-success message",
+            "24.501@18.14.0#5.4.1.2.2.9: Network not successfully authenticates UE",
+            "24.501@18.14.0#5.4.1.2.2.10: Network sending EAP-failure message",
+            "24.501@18.14.0#5.4.1.2.2.11: UE handling EAP-failure message",
+            "24.501@18.14.0#5.4.1.2.2.12: Abnormal cases in the UE",
+            "24.501@18.14.0#5.4.1.2.3.1: General",
+            "24.501@18.14.0#5.4.1.2.3A.1: General",
+            "24.501@18.14.0#5.4.1.2.3A.2: EAP-TTLS with two phases of authentication",
+            "24.501@18.14.0#5.4.1.2.3B.1: General",
+            "24.501@18.14.0#5.4.1.2.3C.1: General",
+            "24.501@18.14.0#5.4.1.2.4.1: General",
+            "24.501@18.14.0#5.4.1.2.4.2: EAP message reliable transport procedure initiation by the network",
+            "24.501@18.14.0#5.4.1.2.4.3: EAP message reliable transport procedure accepted by the UE",
+            "24.501@18.14.0#5.4.1.2.4.4: Abnormal cases on the network side",
+            "24.501@18.14.0#5.4.1.2.4.5: Abnormal cases in the UE",
+            "24.501@18.14.0#5.4.1.2.5.1: General",
+            "24.501@18.14.0#5.4.1.2.5.2: EAP result message transport procedure initiation by the network"
+          ],
+          "total": 26
+        },
+        "title differs": {
+          "first": [],
+          "total": 0
+        },
+        "toc entry without clause": {
+          "first": [],
+          "total": 0
+        }
+      },
+      "passes": false,
+      "toc_depth": 7,
+      "toc_entries": 1347,
+      "toc_levels": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "toc_matched": 1347
+    }
+  }
+}
