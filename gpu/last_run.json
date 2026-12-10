@@ -8,7 +8,8 @@
       "status": "skipped-done"
     },
     {
-      "finished": "2026-12-10T06:01:45+00:00",
+      "commit": "21743ac",
+      "finished": "2026-12-10T06:01:47+00:00",
       "id": "smoke_k10",
       "stage": "evaluate@smoke",
       "started": "2026-12-10T06:01:36+00:00",
@@ -16,6 +17,7 @@
     }
   ],
   "dry_run": false,
+  "finished": "2026-12-10T06:01:47+00:00",
   "queue": "smoke",
   "run_id": "48484001181",
   "runner": "hosted",
