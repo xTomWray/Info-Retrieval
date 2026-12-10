@@ -1,5 +1,79 @@
 {
   "documents": {
+    "24.301@15.8.0": {
+      "clauses": 946,
+      "clauses_deeper_than_toc": 0,
+      "clauses_in_scope": 946,
+      "clauses_matched": 946,
+      "exceptions": {
+        "clause not in toc": {
+          "first": [],
+          "total": 0
+        },
+        "clause not in toc, style H6": {
+          "first": [],
+          "total": 0
+        },
+        "title differs": {
+          "first": [],
+          "total": 0
+        },
+        "toc entry without clause": {
+          "first": [],
+          "total": 0
+        }
+      },
+      "passes": true,
+      "toc_depth": 6,
+      "toc_entries": 946,
+      "toc_levels": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        8
+      ],
+      "toc_matched": 946
+    },
+    "24.301@16.9.0": {
+      "clauses": 987,
+      "clauses_deeper_than_toc": 0,
+      "clauses_in_scope": 987,
+      "clauses_matched": 987,
+      "exceptions": {
+        "clause not in toc": {
+          "first": [],
+          "total": 0
+        },
+        "clause not in toc, style H6": {
+          "first": [],
+          "total": 0
+        },
+        "title differs": {
+          "first": [],
+          "total": 0
+        },
+        "toc entry without clause": {
+          "first": [],
+          "total": 0
+        }
+      },
+      "passes": true,
+      "toc_depth": 6,
+      "toc_entries": 987,
+      "toc_levels": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        8
+      ],
+      "toc_matched": 987
+    },
     "24.301@17.12.0": {
       "clauses": 1035,
       "clauses_deeper_than_toc": 0,
@@ -7,6 +81,10 @@
       "clauses_matched": 1032,
       "exceptions": {
         "clause not in toc": {
+          "first": [],
+          "total": 0
+        },
+        "clause not in toc, style H6": {
           "first": [
             "24.301@17.12.0#5.6.2.2.1.1: General",
             "24.301@17.12.0#5.6.2.2.1.2: Abnormal cases on the network side",
@@ -44,6 +122,10 @@
       "clauses_matched": 1045,
       "exceptions": {
         "clause not in toc": {
+          "first": [],
+          "total": 0
+        },
+        "clause not in toc, style H6": {
           "first": [
             "24.301@18.9.0#5.6.2.2.1.1: General",
             "24.301@18.9.0#5.6.2.2.1.2: Abnormal cases on the network side",
@@ -84,6 +166,10 @@
           "first": [],
           "total": 0
         },
+        "clause not in toc, style H6": {
+          "first": [],
+          "total": 0
+        },
         "title differs": {
           "first": [],
           "total": 0
@@ -118,6 +204,10 @@
           "first": [],
           "total": 0
         },
+        "clause not in toc, style H6": {
+          "first": [],
+          "total": 0
+        },
         "title differs": {
           "first": [],
           "total": 0
@@ -149,6 +239,10 @@
       "clauses_matched": 1244,
       "exceptions": {
         "clause not in toc": {
+          "first": [],
+          "total": 0
+        },
+        "clause not in toc, style H6": {
           "first": [
             "24.501@17.18.1#5.4.1.2.2.1: General",
             "24.501@17.18.1#5.4.1.2.2.2: Initiation",
@@ -210,6 +304,10 @@
       "clauses_matched": 1347,
       "exceptions": {
         "clause not in toc": {
+          "first": [],
+          "total": 0
+        },
+        "clause not in toc, style H6": {
           "first": [
             "24.501@18.13.0#5.4.1.2.2.1: General",
             "24.501@18.13.0#5.4.1.2.2.2: Initiation",
@@ -271,6 +369,10 @@
       "clauses_matched": 1347,
       "exceptions": {
         "clause not in toc": {
+          "first": [],
+          "total": 0
+        },
+        "clause not in toc, style H6": {
           "first": [
             "24.501@18.14.0#5.4.1.2.2.1: General",
             "24.501@18.14.0#5.4.1.2.2.2: Initiation",
