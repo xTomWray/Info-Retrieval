@@ -74,6 +74,11 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install uv && uv sync --locked --extra dev
+      # The optional ELK layout backend (prettyview/layout_elk.py): Node and the pinned elkjs.
+      - uses: actions/setup-node@v5
+        with:
+          node-version: "22"
+      - run: npm ci --prefix prettyview/elk --no-audit --no-fund
       # Paths named on the command line are checked even though pyproject.toml excludes them
       # from the repository-wide ruff run.
       - run: uv run ruff check --no-fix $OWNED

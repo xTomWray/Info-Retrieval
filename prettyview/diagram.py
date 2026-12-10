@@ -26,6 +26,7 @@ class Pin:
     y: float = 0.0
     frame: bool = False
     fixed_side: str = ""  # a frame parameter's side, chosen by the layout search
+    label_at: Rect | None = None  # where a layout engine put the label (else the default)
 
     def rect(self) -> Rect:
         return (self.x - PIN / 2, self.y - PIN / 2, self.x + PIN / 2, self.y + PIN / 2)
@@ -50,6 +51,7 @@ class Node:
     frame: bool = False
     shape: str = ""  # a control node: start, done, decision, merge, fork or join
     pins_right: set[str] = field(default_factory=set)  # top/bottom sides whose pins sit right
+    text_dy: float = 0.0  # the name and compartments start this far down (labels above them)
 
     def rect(self) -> Rect:
         return (self.x, self.y, self.x + self.w, self.y + self.h)
@@ -92,7 +94,10 @@ class Diagram:
     height: float = 0.0
     problems: list[str] = field(default_factory=list)
     junctions: list[Point] = field(default_factory=list)
-    omitted: list[str] = field(default_factory=list)  # model elements the view could not draw
+    omitted: list[str] = field(default_factory=list)
+    engine: dict[str, str] = field(
+        default_factory=lambda: {"name": "builtin"}
+    )  # the layout  # model elements the view could not draw
 
 
 def _all_nodes(diagram: Diagram) -> list[Node]:
