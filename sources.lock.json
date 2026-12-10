@@ -1,4 +1,11 @@
 {
+  "gsma_3gpp": {
+    "marked/Rel-15/24_series/24301/raw.md": "3ab45f4b5d1f4706d0589beb13cec6b403a24826e795cfe72143ffd3040ac46e",
+    "marked/Rel-15/24_series/24501/raw.md": "cd9d05e803a0050244f930856ebf7a2a846a2d04fabb7c2ffb3639ebefa475b9",
+    "marked/Rel-16/24_series/24301/raw.md": "f59f3e54aca36d6bddc76be60e0ea450c81357b9e40f928c6eed776b5f719fee",
+    "marked/Rel-18/24_series/24301/raw.md": "ef1f9ed3e5661ec345da2679319038f8667324b6958c53f8cf7fcb4dbf2f682f",
+    "marked/Rel-18/24_series/24501/raw.md": "3f581c67c119818f92b9a5e49265b3151d0b2d8cb7f4063100f0bdbfceb5869e"
+  },
   "nas_specs": {
     "24301-f80.zip": "b22d13226f70cbe198ac558d4a5150295a41e456b320c2d7761e500a268d3eec",
     "24301-g90.zip": "26fc8996af8f9948b3ef749c19b44883071cbd78d944e570723ca8e11535bf12",
