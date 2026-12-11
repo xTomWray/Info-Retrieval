@@ -4,7 +4,7 @@ name: Experiments
 # branch, and keeps the full outputs (run files included) as an artifact. The DVC cache
 # is restored from earlier runs, so stages whose inputs match dvc.lock are not rerun.
 # Runs on every pull request that touches the pipeline, and on demand from the Actions tab.
-# All stages are CPU-only today; restrict the targets here once GPU stages are added.
+# Stages named gpu_* are left out: they run on the owner's GPU runner (.github/workflows/gpu.yml).
 on:
   workflow_dispatch:
     inputs:
@@ -43,8 +43,16 @@ jobs:
         run: |
           uv run dvc remote modify --local hf password "Bearer $HF_TOKEN"
           uv run dvc pull || true
+      # Stages named gpu_* need the GPU runner (gpu/queue/*.yaml, docs/GPU_RUNNER.md): left out.
       - name: Run pipeline
-        run: uv run dvc repro ${{ inputs.target }}
+        env:
+          TARGET: ${{ inputs.target }}
+        run: |
+          if [ -n "$TARGET" ]; then
+            uv run dvc repro "$TARGET"
+          else
+            uv run dvc repro $(uv run dvc stage list --name-only | grep -v '^gpu_')
+          fi
       - name: Status
         run: |
           uv run ir status

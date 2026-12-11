@@ -62,7 +62,8 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
-      - run: pip install uv && uv sync --locked --group gpu
+      # torch and the other GPU packages only on the GPU runner.
+      - run: pip install uv && uv sync --locked $([ "$RUNNER_KIND" = gpu ] && echo --group gpu)
       # On the GPU runner the DVC cache lives outside the workspace, so checkout's clean does
       # not delete it and earlier outputs need no download.
       - name: DVC cache and the bucket
