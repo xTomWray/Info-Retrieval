@@ -1,0 +1,151 @@
+{
+  "pairs_in_file": 9573,
+  "pairs_missing_unit": 0,
+  "tiers": {
+    "primary": {
+      "dropped": {
+        "W12 content: difference longer than window": 287,
+        "W12 content: window also in twin": 76,
+        "W12 cue clause: does not distinguish": 468,
+        "W12 cue release: does not distinguish": 42,
+        "W12 cue version: does not distinguish": 15,
+        "W24 content: difference longer than window": 201,
+        "W24 content: window also in twin": 52,
+        "W24 cue clause: does not distinguish": 468,
+        "W24 cue release: does not distinguish": 42,
+        "W24 cue version: does not distinguish": 15,
+        "W48 content: difference longer than window": 111,
+        "W48 content: short": 22,
+        "W48 content: window also in twin": 41,
+        "W48 cue clause: does not distinguish": 468,
+        "W48 cue release: does not distinguish": 34,
+        "W48 cue version: does not distinguish": 12,
+        "W48 shared: fewer than W shared tokens": 14
+      },
+      "groups": 236,
+      "pairs_after_cap": 533,
+      "pairs_before_cap": 4337,
+      "pairs_by_stratum_class_split": {
+        "RELEASE_aligned/identifier/dev": 8,
+        "RELEASE_aligned/identifier/held_out": 14,
+        "RELEASE_aligned/modal/dev": 192,
+        "RELEASE_aligned/modal/held_out": 174,
+        "RELEASE_aligned/number/dev": 34,
+        "RELEASE_aligned/number/held_out": 46,
+        "RELEASE_moved_renumbered/modal/held_out": 3,
+        "RELEASE_moved_sibling/identifier/dev": 2,
+        "RELEASE_moved_sibling/identifier/held_out": 3,
+        "RELEASE_moved_sibling/modal/dev": 9,
+        "RELEASE_moved_sibling/modal/held_out": 4,
+        "RELEASE_moved_sibling/number/dev": 6,
+        "RELEASE_moved_sibling/number/held_out": 1,
+        "SCOPE/identifier/dev": 1,
+        "SCOPE/identifier/held_out": 2,
+        "SCOPE/modal/dev": 6,
+        "SCOPE/modal/held_out": 2,
+        "SCOPE/number/dev": 2,
+        "SCOPE/number/held_out": 2,
+        "SPEC/identifier/dev": 5,
+        "SPEC/modal/dev": 1,
+        "SPEC/modal/held_out": 5,
+        "SPEC/number/dev": 6,
+        "SPEC/number/held_out": 5
+      },
+      "pairs_with_queries": 533,
+      "queries": {
+        "W12/address_clause": 130,
+        "W12/address_primary": 1066,
+        "W12/address_release": 982,
+        "W12/address_version": 1036,
+        "W12/ambiguous": 533,
+        "W12/content": 703,
+        "W24/address_clause": 130,
+        "W24/address_primary": 1066,
+        "W24/address_release": 982,
+        "W24/address_version": 1036,
+        "W24/ambiguous": 533,
+        "W24/content": 813,
+        "W48/address_clause": 102,
+        "W48/address_primary": 1038,
+        "W48/address_release": 970,
+        "W48/address_version": 1014,
+        "W48/ambiguous": 519,
+        "W48/content": 892
+      }
+    },
+    "registered_only": {
+      "dropped": {
+        "W24 content: difference longer than window": 15,
+        "W24 content: short": 32,
+        "W24 content: window also in twin": 15,
+        "W24 cue clause: does not distinguish": 284,
+        "W24 cue release: does not distinguish": 119,
+        "W24 cue version: does not distinguish": 47,
+        "W24 shared: fewer than W shared tokens": 23
+      },
+      "groups": 214,
+      "pairs_after_cap": 503,
+      "pairs_before_cap": 4536,
+      "pairs_by_stratum_class_split": {
+        "RELEASE_aligned/identifier/dev": 135,
+        "RELEASE_aligned/identifier/held_out": 151,
+        "RELEASE_moved_renumbered/identifier/dev": 3,
+        "RELEASE_moved_renumbered/identifier/held_out": 2,
+        "RELEASE_moved_sibling/identifier/dev": 54,
+        "RELEASE_moved_sibling/identifier/held_out": 40,
+        "SCOPE/identifier/dev": 25,
+        "SCOPE/identifier/held_out": 25,
+        "SPEC/identifier/dev": 40,
+        "SPEC/identifier/held_out": 28
+      },
+      "pairs_with_queries": 503,
+      "queries": {
+        "W24/address_clause": 392,
+        "W24/address_primary": 960,
+        "W24/address_release": 722,
+        "W24/address_version": 866,
+        "W24/ambiguous": 480,
+        "W24/content": 944
+      }
+    },
+    "strict_only": {
+      "dropped": {
+        "W24 content: difference longer than window": 160,
+        "W24 content: window also in twin": 96,
+        "W24 cue clause: does not distinguish": 467,
+        "W24 cue release: does not distinguish": 34,
+        "W24 cue version: does not distinguish": 6
+      },
+      "groups": 227,
+      "pairs_after_cap": 507,
+      "pairs_before_cap": 700,
+      "pairs_by_stratum_class_split": {
+        "RELEASE_aligned/identifier/dev": 9,
+        "RELEASE_aligned/identifier/held_out": 26,
+        "RELEASE_aligned/modal/dev": 61,
+        "RELEASE_aligned/modal/held_out": 76,
+        "RELEASE_aligned/number/dev": 160,
+        "RELEASE_aligned/number/held_out": 135,
+        "RELEASE_moved_renumbered/number/held_out": 1,
+        "RELEASE_moved_sibling/modal/dev": 1,
+        "RELEASE_moved_sibling/number/held_out": 9,
+        "SCOPE/number/held_out": 6,
+        "SPEC/modal/dev": 4,
+        "SPEC/modal/held_out": 6,
+        "SPEC/number/dev": 10,
+        "SPEC/number/held_out": 3
+      },
+      "pairs_with_queries": 507,
+      "queries": {
+        "W24/address_clause": 80,
+        "W24/address_primary": 1014,
+        "W24/address_release": 946,
+        "W24/address_version": 1002,
+        "W24/ambiguous": 507,
+        "W24/content": 758
+      }
+    }
+  },
+  "units": 6987,
+  "units_sha256": "32546d719e001c9c82b193d9a0fd5599af314508d138001f2c041050a5658317"
+}

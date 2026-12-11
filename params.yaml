@@ -144,3 +144,71 @@ runs:
   e0_telco_dpr_bm25__sum_stem_k12: {<<: *e0_r2, bm25: {<<: *e0_bm25, stemmer: english, k1: 1.2}}
   e0_telco_dpr_bm25__sum_stem_k20: {<<: *e0_r2, bm25: {<<: *e0_bm25, stemmer: english, k1: 2.0}}
   e0_telco_dpr_bm25__sum_stem_k09: {<<: *e0_r2, bm25: {<<: *e0_bm25, stemmer: english, k1: 0.9}}
+
+# E2 pair test (experiments/e2_pair_test.yaml, registered before the first run).
+# `runs` run on any runner (stage pairs_run@<name>); `gpu_runs`, `hybrid_runs` and `embed` only
+# in the GPU queue (stages gpu_*: gpu/queue/e2_dense.yaml).
+pairs:
+  source: nas_specs
+  pairs: results/e1_collision_census/minimal_pairs.jsonl
+  min_tokens: 20
+  windows: [12, 24, 48]
+  primary_window: 24
+  cap_per_group: 3
+  top: 100
+  bootstrap: {samples: 1000, seed: 20261211}
+  failures: 30
+  rrf_k: 60
+  retrievers:
+    bm25_stem: {kind: bm25, k1: 0.9, b: 0.75, method: lucene, stopwords: en, stemmer: english}
+    bm25_nostem: {kind: bm25, k1: 0.9, b: 0.75, method: lucene, stopwords: en, stemmer: null}
+    bm25_nostem_nostop: {kind: bm25, k1: 0.9, b: 0.75, method: lucene, stopwords: null, stemmer: null}
+    bge_small:
+      kind: dense
+      model: BAAI/bge-small-en-v1.5
+      revision: 5c38ec7c405ec4b44b94cc5a9bb96e735b38267a
+      query_prompt: "Represent this sentence for searching relevant passages: "
+      document_prompt: ""
+      max_tokens: 512
+      batch: 128
+    qwen3_06b:
+      kind: dense
+      model: Qwen/Qwen3-Embedding-0.6B
+      revision: 97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3
+      query_prompt: "Instruct: Given a web search query, retrieve relevant passages that answer the query\nQuery:"
+      document_prompt: ""
+      max_tokens: 512
+      batch: 32
+    otel_600m:
+      kind: dense
+      model: att/OTel-Embedding-600M
+      revision: 6c00d6ff1d3ea04195fca9b338ea439661a8165e
+      query_prompt: "Instruct: Given a telecom domain query, retrieve relevant passages that answer the query\nQuery:"
+      document_prompt: ""
+      max_tokens: 512
+      batch: 32
+    rrf_bge_small: {kind: hybrid, of: [bm25_stem, bge_small]}
+    rrf_qwen3_06b: {kind: hybrid, of: [bm25_stem, qwen3_06b]}
+    rrf_otel_600m: {kind: hybrid, of: [bm25_stem, otel_600m]}
+  runs:
+    bm25_stem__plain: {retriever: bm25_stem, units: plain}
+    bm25_stem__addressed: {retriever: bm25_stem, units: addressed}
+    bm25_nostem__plain: {retriever: bm25_nostem, units: plain}
+    bm25_nostem__addressed: {retriever: bm25_nostem, units: addressed}
+    bm25_nostem_nostop__plain: {retriever: bm25_nostem_nostop, units: plain}
+    bm25_nostem_nostop__addressed: {retriever: bm25_nostem_nostop, units: addressed}
+  embed: {bge_small: {}, qwen3_06b: {}, otel_600m: {}}
+  gpu_runs:
+    bge_small__plain: {retriever: bge_small, units: plain}
+    bge_small__addressed: {retriever: bge_small, units: addressed}
+    qwen3_06b__plain: {retriever: qwen3_06b, units: plain}
+    qwen3_06b__addressed: {retriever: qwen3_06b, units: addressed}
+    otel_600m__plain: {retriever: otel_600m, units: plain}
+    otel_600m__addressed: {retriever: otel_600m, units: addressed}
+  hybrid_runs:
+    rrf_bge_small__plain: {retriever: rrf_bge_small, units: plain, bm25: bm25_stem__plain, dense: bge_small__plain}
+    rrf_bge_small__addressed: {retriever: rrf_bge_small, units: addressed, bm25: bm25_stem__addressed, dense: bge_small__addressed}
+    rrf_qwen3_06b__plain: {retriever: rrf_qwen3_06b, units: plain, bm25: bm25_stem__plain, dense: qwen3_06b__plain}
+    rrf_qwen3_06b__addressed: {retriever: rrf_qwen3_06b, units: addressed, bm25: bm25_stem__addressed, dense: qwen3_06b__addressed}
+    rrf_otel_600m__plain: {retriever: rrf_otel_600m, units: plain, bm25: bm25_stem__plain, dense: otel_600m__plain}
+    rrf_otel_600m__addressed: {retriever: rrf_otel_600m, units: addressed, bm25: bm25_stem__addressed, dense: otel_600m__addressed}

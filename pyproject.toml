@@ -34,11 +34,15 @@ dev = [
     "types-PyYAML>=6.0",
 ]
 
-# Packages only the GPU runner needs (`uv sync --group gpu`, .github/workflows/gpu.yml). Empty
-# until a stage uses the GPU; torch and friends go here then, so the hosted runners never
-# install them.
+# Packages only the GPU runner needs (`uv sync --group gpu`; .github/workflows/gpu.yml installs
+# them only on the GPU runner, dense-check.yml on its own job). torch comes from PyPI, whose
+# Linux wheels are built for CUDA 13 (nvidia-* runtime wheels); the GPU PC's driver reports CUDA 13.3.
 [dependency-groups]
-gpu = []
+gpu = [
+    "torch==2.15.0",
+    "sentence-transformers==6.3.0",
+    "transformers==5.27.0",
+]
 
 [build-system]
 requires = ["setuptools>=68", "wheel"]
@@ -78,7 +82,17 @@ python_version = "3.12"
 mypy_path = ["src"]
 
 [[tool.mypy.overrides]]
-module = ["Stemmer", "bm25s.*", "docx.*", "ir_measures.*", "pyarrow.*"]
+module = [
+    "Stemmer",
+    "bm25s.*",
+    "docx.*",
+    "ir_measures.*",
+    "pyarrow.*",
+    "torch.*",
+    "sentence_transformers.*",
+    "transformers.*",
+    "huggingface_hub.*",
+]
 ignore_missing_imports = true
 
 # ── Pytest ────────────────────────────────────────────────────────────────────
