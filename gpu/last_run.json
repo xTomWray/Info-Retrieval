@@ -2,35 +2,29 @@
   "clock_offset_s": 117,
   "configurations": [
     {
-      "finished": "2026-12-11T03:36:38+00:00",
+      "finished": "2026-12-11T05:09:55+00:00",
       "gpu": {
         "gpus": [
           {
-            "free_mb": 21516.0,
-            "used_mb": 2811.0,
-            "util": 20.0
+            "free_mb": 21580.0,
+            "used_mb": 2747.0,
+            "util": 34.0
           }
         ],
         "limits": {
-          "max_util": 15,
+          "max_util": 100,
           "min_free_mb": 1000
         }
       },
       "id": "smoke_k5",
       "stage": "evaluate@smoke",
-      "started": "2026-12-11T03:36:34+00:00",
-      "status": "gpu-busy"
-    },
-    {
-      "id": "smoke_k10",
-      "stage": "evaluate@smoke",
-      "status": "gpu-busy"
+      "started": "2026-12-11T05:09:44+00:00",
+      "status": "ran"
     }
   ],
   "dry_run": false,
-  "finished": "2026-12-11T03:36:38+00:00",
   "queue": "smoke",
-  "run_id": "48707014306",
+  "run_id": "48718539871",
   "runner": "gpu",
-  "started": "2026-12-11T03:36:34+00:00"
+  "started": "2026-12-11T05:09:44+00:00"
 }
