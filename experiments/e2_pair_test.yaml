@@ -1,6 +1,6 @@
 id: e2_pair_test
 title: Pair test - does a retriever rank the right member of a near-identical pair first?
-status: registered
+status: BM25 run; dense and hybrid queued for the GPU runner
 hypothesis: >-
   Given a query about one member of a near-identical pair found by E1, retrievers often rank
   its twin as high or higher, unless the query carries an address the unit text also carries.
@@ -101,3 +101,25 @@ design:
     one-character tokens, so the version cue reaches BM25 only partly. The stopword list hides
     "not"/"no" from bm25_stem and bm25_nostem. Pairs are E1's near-duplicates within nine
     documents of two specifications only.
+# Appended after the BM25 run (pipeline run 48724615517, results at a87bf53). Rule unchanged.
+outcome_bm25:
+  pairs: >-
+    6,987 units; 9,573 clause pairs in E1's file, none missing a unit. After the cap of 3 per
+    group: primary 533 pairs from 4,337 (236 groups; dev 272, held_out 261), strict_only 507
+    from 700, registered_only 503 from 4,536. Primary by stratum: RELEASE_aligned 468,
+    RELEASE_moved_sibling 25, RELEASE_moved_renumbered 3, SPEC 22, SCOPE 15; by class: modal
+    396, number 102, identifier 35. The primary set is mostly RELEASE_aligned "not"
+    differences, many of them inside added sentences (E1's substitution rule), so per-stratum
+    cells other than RELEASE_aligned are small. 22,216 queries; W 24 drops: 201 content
+    directions whose difference is longer than 24 tokens, 52 whose window also occurs in the
+    twin.
+  held_out_W24_primary: >-
+    pairwise accuracy (95% CI). Q_content plain: bm25_stem 0.684 [0.633, 0.730], bm25_nostem
+    0.684 [0.635, 0.733], bm25_nostem_nostop 0.702 [0.654, 0.747]; paired 0.510 for each.
+    Q_address (primary cue) plain: 0.473 [0.452, 0.494], 0.475, 0.481 (paired 0.03); addressed:
+    0.895 [0.870, 0.920], 0.887, 0.889 (paired 0.78-0.80). Q_ambiguous plain, both members in
+    the top 10: 0.766, 0.793, 0.793.
+  expectations: >-
+    H1 (Q_address plain, RELEASE_aligned, < 0.70) supported for all three BM25 configurations
+    (bm25_stem CI [0.451, 0.494]). H2 (addressed - plain >= 0.20) supported (bm25_stem
+    [0.378, 0.447]). H3 awaits the dense runs.
