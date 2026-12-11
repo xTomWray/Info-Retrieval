@@ -1,4 +1,7 @@
 name: GPU queue
+run-name: >-
+  GPU queue ${{ github.event_name == 'workflow_dispatch' && inputs.queue || 'pull request' }}
+  on ${{ inputs.runner == 'gpu' && 'gpu' || 'hosted' }}${{ inputs.dry_run && ' (dry run)' || '' }}
 
 # Runs the configurations of gpu/queue/<name>.yaml in order on the self-hosted GPU runner
 # (labels self-hosted, linux, gpu), one commit of params.yaml + dvc.lock + results each, and

@@ -329,15 +329,37 @@ def _gpu_text(record: dict[str, Any]) -> str:
     return f"{seen} (limits: {', '.join(f'{k} {v}' for k, v in limits.items())})"
 
 
+def outcome(
+    records: list[dict[str, Any]], dry_run: bool, manual: bool
+) -> tuple[str, str | None, bool]:
+    """The headline ``N of M configurations ran: <id> <reason>, ...``, a warning when none ran
+    because of a stop (gpu-busy, flag, window), and whether the job should fail: only a manual,
+    live run in which nothing ran and the GPU was busy. A soft stop (flag, window) stays green."""
+    ran = sum(r["status"] == "ran" for r in records)
+    reasons = [
+        f"{r['id']} {r['status']}" + (f" ({_gpu_text(r)})" if r.get("gpu") else "")
+        for r in records
+        if r["status"] != "ran"
+    ]
+    headline = f"{ran} of {len(records)} configurations ran" + (" (dry run)" if dry_run else "")
+    if reasons:
+        headline += ": " + "; ".join(reasons)
+    stops = {r["status"] for r in records} & STOPS
+    warning = f"Nothing ran: {headline}" if not ran and stops else None
+    fail = manual and not dry_run and not ran and "gpu-busy" in stops
+    return headline, warning, fail
+
+
 def summary_markdown(meta: dict[str, Any], records: list[dict[str, Any]]) -> str:
-    """The job summary: one row per configuration."""
+    """The job summary: the headline, then one row per configuration."""
     rows = [
         f"| `{r['id']}` | `{r['stage']}` | {r['status']} | {r.get('commit', '')} | {_gpu_text(r)} |"
         for r in records
     ]
     mode = "dry run" if meta["dry_run"] else "live"
+    headline = outcome(records, meta["dry_run"], manual=False)[0]
     head = (
-        f"### GPU queue `{meta['queue']}` ({mode}, {meta['runner']})\n\n"
+        f"**{headline}**\n\n### GPU queue `{meta['queue']}` ({mode}, {meta['runner']})\n\n"
         "| configuration | stage | status | commit | GPU |\n|---|---|---|---|---|"
     )
     return "\n".join([head, *rows]) + "\n"

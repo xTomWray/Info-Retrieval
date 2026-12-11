@@ -64,6 +64,12 @@ Utilisation is the median of three samples one second apart, so a brief spike fr
 desktop does not block the queue. (`max_mem_mb`, a ceiling on used memory, is still read in
 old queue files.)
 
+**Utilisation.** A desktop in active use commonly shows 10-30% utilisation (20% in run
+48707014306, with 21,516 MiB still free), so `max_util` should only mean "nobody is training
+or gaming": 50 is a good value. Size `min_free_mb` to the experiment (what its model and
+batches need) and rely mainly on that. The smoke queue needs no GPU and uses
+`max_util: 100, min_free_mb: 1000`.
+
 **Clock.** The time window and the times in `gpu/last_run.json` use GitHub's clock (the
 `Date` header of one API call; `clock_offset_s` records how far the PC was off), because the
 WSL clock drifts, especially after the PC sleeps: in run 48680238993 it was about 2 minutes
@@ -110,7 +116,7 @@ Only if the runner should pick up jobs without an open window. Steps 2-4 above f
 
 ```yaml
 window: {days: [mon, tue, wed, thu, fri], start: "08:00", end: "17:00", tz: America/New_York}
-gpu_idle: {max_util: 15, min_free_mb: 12000}  # median GPU util % at most, free VRAM MiB at least
+gpu_idle: {max_util: 50, min_free_mb: 12000}  # median GPU util % at most, free VRAM MiB at least
 on_failure: stop        # or continue
 dry_run: true           # for runs started by a pull request
 pause: 0                # seconds between configurations
@@ -142,6 +148,18 @@ run on `ubuntu-latest` (a dry run unless the queue file says `dry_run: false`).
 **Hard stop.** Close the Ubuntu window running `./run.sh` (with the optional service: the
 desktop shortcut `GPU runner off`). While the runner is off, a GPU queue run waits in GitHub; after 24 hours waiting GitHub
 cancels it. A job killed by the hard stop shows as failed or cancelled in Actions.
+
+**Did it run? A green tick is not enough.** The run's name shows the queue and the runner.
+The first line of the job summary (the run's page) says `N of M configurations ran`, with the
+reason for each that did not. When none ran because of a stop, the run carries a yellow
+warning annotation. The colour follows one rule:
+
+- **Red** if a configuration failed, or if a manual, non-dry run ran nothing because the GPU
+  was busy (a busy GPU on an unattended run is almost always a mistake in `gpu_idle` or a
+  forgotten game).
+- **Green with a warning** if nothing ran because of the flag or the time window: those are
+  soft stops you asked for. Also for pull request runs and dry runs.
+- **Green** otherwise, including when everything was already done (`skipped-done`).
 
 **What each status in `gpu/last_run.json` and the job summary means.**
 

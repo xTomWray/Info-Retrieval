@@ -199,3 +199,36 @@ def test_time_comes_from_github_when_the_runner_clock_drifts(
     fx = runqueue.Effects("smoke", True, {}, lambda _r: None, env={})
     assert abs((fx.now() - github).total_seconds()) < 3
     assert fx.offset is not None and 114 < fx.offset.total_seconds() < 120
+
+
+def _records(*statuses: str) -> list[dict[str, Any]]:
+    return [{"id": f"c{i}", "stage": "s", "status": s} for i, s in enumerate(statuses)]
+
+
+def test_outcome_headline_warning_and_exit_rule() -> None:
+    busy = _records("gpu-busy", "gpu-busy")
+    busy[0]["gpu"] = {
+        "limits": {"max_util": 15, "min_free_mb": 1000},
+        "gpus": [{"util": 20.0, "used_mb": 2811.0, "free_mb": 21516.0}],
+    }
+    headline, warning, fail = runqueue.outcome(busy, dry_run=False, manual=True)
+    assert headline.startswith("0 of 2 configurations ran: c0 gpu-busy (util 20%")
+    assert warning and fail  # run 48707014306 would now be red
+    assert not runqueue.outcome(busy, dry_run=False, manual=False)[2]  # pull request: green
+    assert not runqueue.outcome(busy, dry_run=True, manual=True)[2]  # dry run: green
+    for soft in ("stopped-by-flag", "outside-window"):
+        _, warning, fail = runqueue.outcome(_records(soft, soft), dry_run=False, manual=True)
+        assert warning and not fail  # a soft stop is visible but stays green
+    headline, warning, fail = runqueue.outcome(
+        _records("ran", "gpu-busy"), dry_run=False, manual=True
+    )
+    assert headline == "1 of 2 configurations ran: c1 gpu-busy" and not warning and not fail
+    done = runqueue.outcome(_records("skipped-done"), dry_run=False, manual=True)
+    assert done == ("0 of 1 configurations ran: c0 skipped-done", None, False)
+
+
+def test_summary_starts_with_the_headline() -> None:
+    meta = {"queue": "q", "dry_run": True, "runner": "hosted"}
+    text = runqueue.summary_markdown(meta, _records("would-run", "skipped-done"))
+    first = text.splitlines()[0]
+    assert first == "**0 of 2 configurations ran (dry run): c0 would-run; c1 skipped-done**"

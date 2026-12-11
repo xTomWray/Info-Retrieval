@@ -14,7 +14,7 @@ research goal:
   experiment: e0_telco_dpr_bm25__sec_k09b04
   description: This harness reproduces the BM25 retrieval numbers reported for Telco-DPR.
 implementation:
-  commit: 7e77cfc0fad91c8c707b0f344ecd7edff4453869
+  commit: 1c203faba721eef504b07cb278d8a4444b35fc21
   uncommitted code changes: false
 method:
   retrieval:

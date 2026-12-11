@@ -834,7 +834,14 @@ def cmd_queue(name: str, dry_run: bool | None, hosted: bool) -> None:
             out.write(runqueue.summary_markdown(meta, records))
     for record in records:
         print(f"{record['id']}: {record['status']}")
-    if any(r["status"] == "failed" for r in records):
+    manual = os.environ.get("GITHUB_EVENT_NAME") == "workflow_dispatch"
+    headline, warning, fail = runqueue.outcome(records, dry, manual)
+    print(headline)
+    if warning:
+        print(f"::warning title=GPU queue {name}::{warning}")
+    if fail:
+        print(f"::error title=GPU queue {name}::the GPU was busy, so nothing ran")
+    if fail or any(r["status"] == "failed" for r in records):
         raise SystemExit(1)
 
 
