@@ -4115,3 +4115,63 @@ stages:
       hash: md5
       md5: e3f08aa52d942045e6843e20a6d27768
       size: 1591788
+  gpu_pairs@bge_small__addressed:
+    cmd: ir pairs-run bge_small__addressed
+    deps:
+    - path: data/nas_specs/corpus.jsonl
+      hash: md5
+      md5: e749c6607f7570af0c78173c27b4612a
+      size: 33730456
+    - path: results/e2_pair_test/embeddings/bge_small
+      hash: md5
+      md5: 22cb6dd1c6a3a20e3e9a7f646f25aba4.dir
+      size: 55588224
+      nfiles: 3
+    - path: results/e2_pair_test/pairs.json
+      hash: md5
+      md5: fa8d0fd943f02f7532ba392b2e59c0df
+      size: 5491
+    - path: results/e2_pair_test/queries.jsonl
+      hash: md5
+      md5: 49590cba3f83b35d66aff8849f99f705
+      size: 9962605
+    - path: src/info_retrieval/census.py
+      hash: md5
+      md5: b58419397122f8b6bcde607ce3543fad
+      size: 22271
+    - path: src/info_retrieval/cli.py
+      hash: md5
+      md5: d4d6b962252e686f284ecc0994ac5236
+      size: 48354
+    - path: src/info_retrieval/pairtest.py
+      hash: md5
+      md5: f901207f955c2e2822c2ce7d6350b216
+      size: 27442
+    - path: src/info_retrieval/specdoc.py
+      hash: md5
+      md5: e6931f0cd3df30c8097e4ff2fa69c2ba
+      size: 21868
+    - path: src/info_retrieval/tables.py
+      hash: md5
+      md5: 9b5e0d6ecfdce1a6474d778cd8c1bb5c
+      size: 29382
+    params:
+      params.yaml:
+        pairs.bootstrap:
+          samples: 1000
+          seed: 20261211
+        pairs.failures: 30
+        pairs.top: 100
+    outs:
+    - path: results/e2_pair_test/bge_small__addressed/failures_sample.jsonl
+      hash: md5
+      md5: df22a0fabaaf1d17aa2bd83ed4c07244
+      size: 10975
+    - path: results/e2_pair_test/bge_small__addressed/metrics.json
+      hash: md5
+      md5: 96d44b2ad88d0264827f852a207e94bf
+      size: 246027
+    - path: results/e2_pair_test/bge_small__addressed/rankings.npz
+      hash: md5
+      md5: 1c687efada9819ea12c724bedf6df9a5
+      size: 2191637

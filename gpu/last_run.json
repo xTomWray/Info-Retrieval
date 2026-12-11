@@ -2,7 +2,8 @@
   "clock_offset_s": 117,
   "configurations": [
     {
-      "finished": "2026-12-11T15:03:09+00:00",
+      "commit": "f154094",
+      "finished": "2026-12-11T15:03:14+00:00",
       "gpu": {
         "gpus": [
           {
@@ -19,6 +20,26 @@
       "id": "bge_small__plain",
       "stage": "gpu_pairs@bge_small__plain",
       "started": "2026-12-11T15:01:25+00:00",
+      "status": "ran"
+    },
+    {
+      "finished": "2026-12-11T15:03:54+00:00",
+      "gpu": {
+        "gpus": [
+          {
+            "free_mb": 22160.0,
+            "used_mb": 2167.0,
+            "util": 38.0
+          }
+        ],
+        "limits": {
+          "max_util": 50,
+          "min_free_mb": 8000
+        }
+      },
+      "id": "bge_small__addressed",
+      "stage": "gpu_pairs@bge_small__addressed",
+      "started": "2026-12-11T15:03:14+00:00",
       "status": "ran"
     }
   ],
