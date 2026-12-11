@@ -44,7 +44,8 @@
       "status": "ran"
     },
     {
-      "finished": "2026-12-11T15:09:06+00:00",
+      "commit": "8f77090",
+      "finished": "2026-12-11T15:09:12+00:00",
       "gpu": {
         "gpus": [
           {
@@ -61,6 +62,26 @@
       "id": "qwen3_06b__plain",
       "stage": "gpu_pairs@qwen3_06b__plain",
       "started": "2026-12-11T15:03:57+00:00",
+      "status": "ran"
+    },
+    {
+      "finished": "2026-12-11T15:09:53+00:00",
+      "gpu": {
+        "gpus": [
+          {
+            "free_mb": 22160.0,
+            "used_mb": 2167.0,
+            "util": 37.0
+          }
+        ],
+        "limits": {
+          "max_util": 50,
+          "min_free_mb": 8000
+        }
+      },
+      "id": "qwen3_06b__addressed",
+      "stage": "gpu_pairs@qwen3_06b__addressed",
+      "started": "2026-12-11T15:09:12+00:00",
       "status": "ran"
     }
   ],
