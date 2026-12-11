@@ -4175,3 +4175,119 @@ stages:
       hash: md5
       md5: 1c687efada9819ea12c724bedf6df9a5
       size: 2191637
+  gpu_embed@qwen3_06b:
+    cmd: ir pairs-embed qwen3_06b
+    deps:
+    - path: data/nas_specs/corpus.jsonl
+      hash: md5
+      md5: e749c6607f7570af0c78173c27b4612a
+      size: 33730456
+    - path: results/e2_pair_test/queries.jsonl
+      hash: md5
+      md5: 49590cba3f83b35d66aff8849f99f705
+      size: 9962605
+    - path: src/info_retrieval/census.py
+      hash: md5
+      md5: b58419397122f8b6bcde607ce3543fad
+      size: 22271
+    - path: src/info_retrieval/cli.py
+      hash: md5
+      md5: d4d6b962252e686f284ecc0994ac5236
+      size: 48354
+    - path: src/info_retrieval/dense.py
+      hash: md5
+      md5: 4d4f804445c4ae7499ec672c04929dcd
+      size: 13425
+    - path: src/info_retrieval/pairtest.py
+      hash: md5
+      md5: f901207f955c2e2822c2ce7d6350b216
+      size: 27442
+    - path: src/info_retrieval/specdoc.py
+      hash: md5
+      md5: e6931f0cd3df30c8097e4ff2fa69c2ba
+      size: 21868
+    - path: src/info_retrieval/tables.py
+      hash: md5
+      md5: 9b5e0d6ecfdce1a6474d778cd8c1bb5c
+      size: 29382
+    params:
+      params.yaml:
+        pairs.retrievers.qwen3_06b:
+          kind: dense
+          model: Qwen/Qwen3-Embedding-0.6B
+          revision: 97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3
+          query_prompt: "Instruct: Given a web search query, retrieve relevant passages
+            that answer the query\nQuery:"
+          document_prompt: ''
+          max_tokens: 512
+          batch: 32
+    outs:
+    - path: results/e2_pair_test/embeddings/qwen3_06b
+      hash: md5
+      md5: 79db7b6f80116c998e9d82beb209004a.dir
+      size: 148234624
+      nfiles: 3
+    - path: results/e2_pair_test/embeddings/qwen3_06b.json
+      hash: md5
+      md5: 8738ad5b8c0ccd5c4e98857c2db82acc
+      size: 1908
+  gpu_pairs@qwen3_06b__plain:
+    cmd: ir pairs-run qwen3_06b__plain
+    deps:
+    - path: data/nas_specs/corpus.jsonl
+      hash: md5
+      md5: e749c6607f7570af0c78173c27b4612a
+      size: 33730456
+    - path: results/e2_pair_test/embeddings/qwen3_06b
+      hash: md5
+      md5: 79db7b6f80116c998e9d82beb209004a.dir
+      size: 148234624
+      nfiles: 3
+    - path: results/e2_pair_test/pairs.json
+      hash: md5
+      md5: fa8d0fd943f02f7532ba392b2e59c0df
+      size: 5491
+    - path: results/e2_pair_test/queries.jsonl
+      hash: md5
+      md5: 49590cba3f83b35d66aff8849f99f705
+      size: 9962605
+    - path: src/info_retrieval/census.py
+      hash: md5
+      md5: b58419397122f8b6bcde607ce3543fad
+      size: 22271
+    - path: src/info_retrieval/cli.py
+      hash: md5
+      md5: d4d6b962252e686f284ecc0994ac5236
+      size: 48354
+    - path: src/info_retrieval/pairtest.py
+      hash: md5
+      md5: f901207f955c2e2822c2ce7d6350b216
+      size: 27442
+    - path: src/info_retrieval/specdoc.py
+      hash: md5
+      md5: e6931f0cd3df30c8097e4ff2fa69c2ba
+      size: 21868
+    - path: src/info_retrieval/tables.py
+      hash: md5
+      md5: 9b5e0d6ecfdce1a6474d778cd8c1bb5c
+      size: 29382
+    params:
+      params.yaml:
+        pairs.bootstrap:
+          samples: 1000
+          seed: 20261211
+        pairs.failures: 30
+        pairs.top: 100
+    outs:
+    - path: results/e2_pair_test/qwen3_06b__plain/failures_sample.jsonl
+      hash: md5
+      md5: 23058f10499efa0eabb6013cd79a225e
+      size: 11016
+    - path: results/e2_pair_test/qwen3_06b__plain/metrics.json
+      hash: md5
+      md5: 829d7d37712ba317b9270b3903822562
+      size: 245938
+    - path: results/e2_pair_test/qwen3_06b__plain/rankings.npz
+      hash: md5
+      md5: 594bd2c0b4e7433d9748dab2fb5e6cc8
+      size: 1401560
