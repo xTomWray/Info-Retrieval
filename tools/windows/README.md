@@ -1,5 +1,8 @@
 # GPU runner shortcuts for the Windows desktop
 
+Only for the optional always-on service (`docs/GPU_RUNNER.md`); the default on-demand runner
+needs none of this: closing its Ubuntu window is the hard stop.
+
 Three files for the PC that hosts the GPU runner in WSL2 (setup: `docs/GPU_RUNNER.md`).
 
 | File | Does |

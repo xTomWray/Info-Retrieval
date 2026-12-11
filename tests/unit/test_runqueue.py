@@ -26,12 +26,25 @@ def test_window() -> None:
     assert not runqueue.in_window(WEDNESDAY_10, {**WINDOW, "tz": "Asia/Tokyo"})  # 00:00 there
 
 
-def test_gpu_idle() -> None:
-    limits = {"max_util": 10, "max_mem_mb": 2000}
-    assert runqueue.gpu_idle("3, 812\n", limits)
-    assert not runqueue.gpu_idle("97, 812\n", limits)
-    assert not runqueue.gpu_idle("0, 812\n0, 20000\n", limits)
-    assert not runqueue.gpu_idle("", limits)
+DESKTOP = "3, 2755, 21821\n"  # the owner's idle Windows desktop on the RTX 3090
+
+
+def test_gpu_idle_needs_free_memory_and_low_median_utilisation() -> None:
+    smoke = {"max_util": 15, "min_free_mb": 1000}
+    ok, seen = runqueue.gpu_idle([DESKTOP] * 3, smoke)
+    assert ok and seen == {
+        "limits": smoke,
+        "gpus": [{"util": 3.0, "used_mb": 2755.0, "free_mb": 21821.0}],
+    }
+    assert not runqueue.gpu_idle([DESKTOP] * 3, {"max_util": 15, "min_free_mb": 22000})[0]
+    # one desktop spike among three samples does not block; a sustained load does
+    assert runqueue.gpu_idle(["3, 2755, 21821", "90, 2755, 21821", "4, 2755, 21821"], smoke)[0]
+    busy, seen = runqueue.gpu_idle(["90, 2755, 21821", "95, 2755, 21821", "4, 2755, 21821"], smoke)
+    assert not busy and seen["gpus"][0]["util"] == 90.0
+    # the old key still works
+    assert not runqueue.gpu_idle([DESKTOP], {"max_util": 15, "max_mem_mb": 2000})[0]
+    assert not runqueue.gpu_idle(["", "", ""], smoke)[0]
+    assert not runqueue.gpu_idle(["3, 2755, 21821\n3, 100, 24000"] * 3, {"min_free_mb": 22000})[0]
 
 
 def test_set_params_changes_only_the_value() -> None:
@@ -76,7 +89,7 @@ class Fake:
         return Hooks(
             flag=lambda: self.flags.pop(0),
             now=lambda: self.now,
-            gpu=lambda: self.gpu_ok,
+            gpu=lambda: (self.gpu_ok, {"limits": {"min_free_mb": 1000}, "gpus": []}),
             prepare=lambda c: c.id in self.done,
             execute=self.execute,
             commit=lambda c, _records: self.commits.append(c.id) is None,
@@ -129,6 +142,19 @@ def test_outside_window_and_busy_gpu_stop() -> None:
     assert statuses(Fake(gpu=False)) == ["gpu-busy"] * 3
 
 
+def test_gpu_reading_is_recorded_and_summarised() -> None:
+    fake = Fake(gpu=False)
+    found = runqueue.run(CONFIGS, dict(runqueue.DEFAULTS), fake.hooks(), False)
+    assert found[0]["gpu"] == {"limits": {"min_free_mb": 1000}, "gpus": []}
+    assert "gpu" not in found[1]  # never checked: the queue stopped before it
+    found[0]["gpu"] = {
+        "limits": {"max_util": 15, "min_free_mb": 1000},
+        "gpus": [{"util": 3.0, "used_mb": 2755.0, "free_mb": 21821.0}],
+    }
+    text = runqueue.summary_markdown({"queue": "q", "dry_run": False, "runner": "gpu"}, found)
+    assert "util 3%, used 2755 MiB, free 21821 MiB (limits: max_util 15, min_free_mb 1000)" in text
+
+
 def test_failure_stops_by_default_or_continues() -> None:
     fake = Fake(fail={"a"})
     assert statuses(fake) == ["failed", "not-started", "not-started"]
@@ -151,3 +177,25 @@ def test_queue_files_load(tmp_path: Path) -> None:
     bad.write_text("configurations: [{id: a, stage: s}, {id: a, stage: s}]\n")
     with pytest.raises(SystemExit):
         runqueue.load(bad)
+
+
+def test_time_comes_from_github_when_the_runner_clock_drifts(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    from email.utils import format_datetime
+
+    github = datetime.now(UTC) + runqueue.timedelta(seconds=117)  # run 48680238993's drift
+
+    class Reply:
+        headers = {"Date": format_datetime(github, usegmt=True)}
+
+        def __enter__(self) -> "Reply":
+            return self
+
+        def __exit__(self, *_: object) -> None:
+            return None
+
+    monkeypatch.setattr(runqueue.urllib.request, "urlopen", lambda *_a, **_k: Reply())
+    fx = runqueue.Effects("smoke", True, {}, lambda _r: None, env={})
+    assert abs((fx.now() - github).total_seconds()) < 3
+    assert fx.offset is not None and 114 < fx.offset.total_seconds() < 120

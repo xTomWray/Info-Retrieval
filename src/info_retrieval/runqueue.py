@@ -10,13 +10,15 @@ configurations stay in the file and run next time.
 import io
 import json
 import os
+import statistics
 import subprocess
 import time
 import urllib.error
 import urllib.request
 from collections.abc import Callable
 from dataclasses import dataclass, field
-from datetime import UTC, datetime
+from datetime import UTC, datetime, timedelta
+from email.utils import parsedate_to_datetime
 from pathlib import Path
 from typing import Any
 from zoneinfo import ZoneInfo
@@ -31,7 +33,7 @@ FLAG = {"branch": "gpu-control", "path": "gpu/ENABLED"}
 DAYS = ["mon", "tue", "wed", "thu", "fri", "sat", "sun"]
 DEFAULTS: dict[str, Any] = {
     "window": "always",
-    "gpu_idle": {"max_util": 10, "max_mem_mb": 2000},
+    "gpu_idle": {"max_util": 15, "min_free_mb": 4000},
     "on_failure": "stop",
     "dry_run": True,  # used only when the trigger does not say (a pull request)
     "pause": 0,  # seconds to wait before each configuration after the first
@@ -66,13 +68,26 @@ def in_window(now: datetime, window: Any) -> bool:
     return DAYS[local.weekday()] in days and window["start"] <= hhmm < window["end"]
 
 
-def gpu_idle(smi: str, limits: dict[str, Any]) -> bool:
-    """``nvidia-smi --query-gpu=utilization.gpu,memory.used --format=csv,noheader,nounits``:
-    idle when every GPU is under both limits."""
-    rows = [[float(x) for x in line.split(",")] for line in smi.strip().splitlines()]
-    return bool(rows) and all(
-        u <= limits["max_util"] and m <= limits["max_mem_mb"] for u, m in rows
-    )
+SMI_QUERY = "--query-gpu=utilization.gpu,memory.used,memory.free"
+
+
+def gpu_idle(samples: list[str], limits: dict[str, Any]) -> tuple[bool, dict[str, Any]]:
+    """Samples of ``nvidia-smi {SMI_QUERY} --format=csv,noheader,nounits`` (one line per GPU).
+    Idle when, on every GPU, the median utilisation is at most ``max_util`` and the free memory
+    of the last sample at least ``min_free_mb`` (and the used memory at most ``max_mem_mb``,
+    kept for old queue files). Returns the decision and what it was based on."""
+    parsed = [
+        [[float(x) for x in line.split(",")] for line in s.strip().splitlines()] for s in samples
+    ]
+    observed: dict[str, Any] = {"limits": dict(limits), "gpus": []}
+    ok = bool(parsed) and bool(parsed[-1])
+    for i, (_, used, free) in enumerate(parsed[-1] if ok else []):
+        util = statistics.median(sample[i][0] for sample in parsed)
+        observed["gpus"].append({"util": util, "used_mb": used, "free_mb": free})
+        ok = ok and util <= limits.get("max_util", 15)
+        ok = ok and free >= limits.get("min_free_mb", 0)
+        ok = ok and used <= limits.get("max_mem_mb", float("inf"))
+    return ok, observed
 
 
 def set_params(text: str, overrides: dict[str, Any]) -> str:
@@ -118,7 +133,7 @@ class Hooks:
 
     flag: Callable[[], bool]
     now: Callable[[], datetime]
-    gpu: Callable[[], bool]
+    gpu: Callable[[], tuple[bool, dict[str, Any]]]
     prepare: Callable[[Config], bool]
     execute: Callable[[Config], bool]
     commit: Callable[[Config, list[dict[str, Any]]], bool]
@@ -147,7 +162,7 @@ def run(
             record["status"] = stop = "stopped-by-flag"
         elif not in_window(hooks.now(), settings["window"]):
             record["status"] = stop = "outside-window"
-        elif not hooks.gpu():
+        elif not _gpu_ok(hooks, record):
             record["status"] = stop = "gpu-busy"
         elif dry_run:
             record["status"] = "would-run"
@@ -161,6 +176,13 @@ def run(
             hooks.reset()
         record["finished"] = _stamp(hooks.now())
     return records
+
+
+def _gpu_ok(hooks: Hooks, record: dict[str, Any]) -> bool:
+    ok, observed = hooks.gpu()
+    if observed:
+        record["gpu"] = observed
+    return ok
 
 
 def _stamp(now: datetime) -> str:
@@ -182,6 +204,7 @@ class Effects:
     limits: dict[str, Any]
     summary: Callable[[list[dict[str, Any]]], None]
     env: dict[str, str] = field(default_factory=lambda: dict(os.environ))
+    offset: timedelta | None = None
 
     def flag(self) -> bool:
         """``true`` in ``gpu/ENABLED`` on ``gpu-control``; anything else, or no file, is off.
@@ -203,18 +226,49 @@ class Effects:
             print(f"flag: cannot read {FLAG['branch']}:{FLAG['path']} ({error}); treated as off")
             return False
 
-    def gpu(self) -> bool:
+    def gpu(self) -> tuple[bool, dict[str, Any]]:
+        """Three ``nvidia-smi`` samples one second apart; no check on a hosted runner."""
         if self.hosted:
-            return True
-        query = "--query-gpu=utilization.gpu,memory.used"
-        smi = subprocess.run(
-            ["nvidia-smi", query, "--format=csv,noheader,nounits"],
-            capture_output=True,
-            text=True,
-            check=False,
-        )
-        print(f"nvidia-smi: {smi.stdout.strip() or smi.stderr.strip()}")
-        return smi.returncode == 0 and gpu_idle(smi.stdout, self.limits)
+            return True, {}
+        samples = []
+        for i in range(3):
+            if i:
+                time.sleep(1)
+            smi = subprocess.run(
+                ["nvidia-smi", SMI_QUERY, "--format=csv,noheader,nounits"],
+                capture_output=True,
+                text=True,
+                check=False,
+            )
+            if smi.returncode:
+                print(f"nvidia-smi failed: {smi.stderr.strip()}")
+                return False, {"limits": dict(self.limits), "error": smi.stderr.strip()}
+            samples.append(smi.stdout)
+        ok, observed = gpu_idle(samples, self.limits)
+        print(f"GPU: {observed}")
+        return ok, observed
+
+    def now(self) -> datetime:
+        """GitHub's clock when it can be read (the ``Date`` header, once), else this machine's:
+        the time window must not depend on a drifting WSL clock."""
+        if self.offset is None:
+            self.offset = timedelta(0)
+            url = self.env.get("GITHUB_API_URL", "https://api.github.com") + "/zen"
+            request = urllib.request.Request(url)
+            if token := self.env.get("GITHUB_TOKEN"):
+                request.add_header("Authorization", f"Bearer {token}")
+            try:
+                try:
+                    with urllib.request.urlopen(request, timeout=30) as response:
+                        date = response.headers["Date"]
+                except urllib.error.HTTPError as refused:  # an error reply still has a Date
+                    date = refused.headers["Date"]
+                self.offset = parsedate_to_datetime(date) - datetime.now(UTC)
+            except (urllib.error.URLError, TimeoutError, TypeError, ValueError) as error:
+                print(f"clock: cannot read GitHub's Date header ({error}); using this machine's")
+            behind = round(self.offset.total_seconds())
+            print(f"clock: this machine is {behind} s behind GitHub (negative: ahead)")
+        return datetime.now(UTC) + self.offset
 
     def prepare(self, config: Config) -> bool:
         if config.set:
@@ -234,7 +288,7 @@ class Effects:
         return subprocess.run(["dvc", "repro", config.stage], check=False).returncode == 0
 
     def commit(self, config: Config, records: list[dict[str, Any]]) -> bool:
-        records[-1].update(status="ran", finished=_stamp(datetime.now(UTC)))
+        records[-1].update(status="ran", finished=_stamp(self.now()))
         self.summary(records)
         _git("add", "params.yaml", "dvc.lock", "results", str(LAST_RUN))
         run_id = self.env.get("GITHUB_RUN_ID", "local")
@@ -263,13 +317,27 @@ class Effects:
         _git("checkout", "--", "params.yaml", "dvc.lock", "results")
 
 
+def _gpu_text(record: dict[str, Any]) -> str:
+    gpu = record.get("gpu")
+    if not gpu:
+        return ""
+    limits = gpu["limits"]
+    seen = "; ".join(
+        f"util {g['util']:g}%, used {g['used_mb']:g} MiB, free {g['free_mb']:g} MiB"
+        for g in gpu.get("gpus", [])
+    ) or gpu.get("error", "")
+    return f"{seen} (limits: {', '.join(f'{k} {v}' for k, v in limits.items())})"
+
+
 def summary_markdown(meta: dict[str, Any], records: list[dict[str, Any]]) -> str:
     """The job summary: one row per configuration."""
     rows = [
-        f"| `{r['id']}` | `{r['stage']}` | {r['status']} | {r.get('commit', '')} |" for r in records
+        f"| `{r['id']}` | `{r['stage']}` | {r['status']} | {r.get('commit', '')} | {_gpu_text(r)} |"
+        for r in records
     ]
+    mode = "dry run" if meta["dry_run"] else "live"
     head = (
-        f"### GPU queue `{meta['queue']}` ({'dry run' if meta['dry_run'] else 'live'},"
-        f" {meta['runner']})\n\n| configuration | stage | status | commit |\n|---|---|---|---|"
+        f"### GPU queue `{meta['queue']}` ({mode}, {meta['runner']})\n\n"
+        "| configuration | stage | status | commit | GPU |\n|---|---|---|---|---|"
     )
     return "\n".join([head, *rows]) + "\n"
