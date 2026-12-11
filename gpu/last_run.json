@@ -1,25 +1,22 @@
 {
   "configurations": [
     {
-      "finished": "2026-12-10T06:01:36+00:00",
+      "finished": "2026-12-11T00:15:42+00:00",
       "id": "smoke_k5",
       "stage": "evaluate@smoke",
-      "started": "2026-12-10T06:01:34+00:00",
-      "status": "skipped-done"
+      "started": "2026-12-11T00:15:40+00:00",
+      "status": "gpu-busy"
     },
     {
-      "commit": "21743ac",
-      "finished": "2026-12-10T06:01:47+00:00",
       "id": "smoke_k10",
       "stage": "evaluate@smoke",
-      "started": "2026-12-10T06:01:36+00:00",
-      "status": "ran"
+      "status": "gpu-busy"
     }
   ],
   "dry_run": false,
-  "finished": "2026-12-10T06:01:47+00:00",
+  "finished": "2026-12-11T00:15:42+00:00",
   "queue": "smoke",
-  "run_id": "48484001181",
-  "runner": "hosted",
-  "started": "2026-12-10T06:01:34+00:00"
+  "run_id": "48680238993",
+  "runner": "gpu",
+  "started": "2026-12-11T00:15:40+00:00"
 }
