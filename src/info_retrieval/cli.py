@@ -13,7 +13,6 @@ import re
 import subprocess
 import zipfile
 from collections import Counter
-from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
@@ -804,7 +803,6 @@ def cmd_queue(name: str, dry_run: bool | None, hosted: bool) -> None:
         "dry_run": dry,
         "runner": "hosted" if hosted else "gpu",
         "run_id": os.environ.get("GITHUB_RUN_ID", "local"),
-        "started": datetime.now(UTC).isoformat(timespec="seconds"),
     }
 
     def write(records: list[dict[str, Any]]) -> None:
@@ -813,15 +811,17 @@ def cmd_queue(name: str, dry_run: bool | None, hosted: bool) -> None:
     fx = runqueue.Effects(name, hosted, settings["gpu_idle"], write)
     hooks = runqueue.Hooks(
         flag=fx.flag,
-        now=lambda: datetime.now(UTC),
+        now=fx.now,
         gpu=fx.gpu,
         prepare=fx.prepare,
         execute=fx.execute,
         commit=fx.commit,
         reset=fx.reset,
     )
+    meta["started"] = fx.now().isoformat(timespec="seconds")
+    meta["clock_offset_s"] = round(fx.offset.total_seconds()) if fx.offset is not None else 0
     records = runqueue.run(configs, settings, hooks, dry)
-    meta["finished"] = datetime.now(UTC).isoformat(timespec="seconds")
+    meta["finished"] = fx.now().isoformat(timespec="seconds")
     write(records)
     if not dry:
         subprocess.run(["git", "add", str(runqueue.LAST_RUN)], check=False)
