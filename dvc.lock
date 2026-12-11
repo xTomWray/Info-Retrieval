@@ -4527,3 +4527,72 @@ stages:
       hash: md5
       md5: 716fdcdce9b72e2eef3d3f75189d315e
       size: 2424188
+  gpu_hybrid@rrf_bge_small__plain:
+    cmd: ir pairs-run rrf_bge_small__plain
+    deps:
+    - path: data/nas_specs/corpus.jsonl
+      hash: md5
+      md5: e749c6607f7570af0c78173c27b4612a
+      size: 33730456
+    - path: results/e2_pair_test/bge_small__plain/rankings.npz
+      hash: md5
+      md5: e3f08aa52d942045e6843e20a6d27768
+      size: 1591788
+    - path: results/e2_pair_test/bm25_stem__plain/rankings.npz
+      hash: md5
+      md5: cc1df9ee6a36c3071138c7da44364968
+      size: 1386065
+    - path: results/e2_pair_test/pairs.json
+      hash: md5
+      md5: fa8d0fd943f02f7532ba392b2e59c0df
+      size: 5491
+    - path: results/e2_pair_test/queries.jsonl
+      hash: md5
+      md5: 49590cba3f83b35d66aff8849f99f705
+      size: 9962605
+    - path: src/info_retrieval/census.py
+      hash: md5
+      md5: b58419397122f8b6bcde607ce3543fad
+      size: 22271
+    - path: src/info_retrieval/cli.py
+      hash: md5
+      md5: d4d6b962252e686f284ecc0994ac5236
+      size: 48354
+    - path: src/info_retrieval/pairtest.py
+      hash: md5
+      md5: f901207f955c2e2822c2ce7d6350b216
+      size: 27442
+    - path: src/info_retrieval/specdoc.py
+      hash: md5
+      md5: e6931f0cd3df30c8097e4ff2fa69c2ba
+      size: 21868
+    - path: src/info_retrieval/tables.py
+      hash: md5
+      md5: 9b5e0d6ecfdce1a6474d778cd8c1bb5c
+      size: 29382
+    params:
+      params.yaml:
+        pairs.bootstrap:
+          samples: 1000
+          seed: 20261211
+        pairs.failures: 30
+        pairs.retrievers.rrf_bge_small:
+          kind: hybrid
+          of:
+          - bm25_stem
+          - bge_small
+        pairs.rrf_k: 60
+        pairs.top: 100
+    outs:
+    - path: results/e2_pair_test/rrf_bge_small__plain/failures_sample.jsonl
+      hash: md5
+      md5: 42dfd95f16e07d6f07c372cac8876f2e
+      size: 10830
+    - path: results/e2_pair_test/rrf_bge_small__plain/metrics.json
+      hash: md5
+      md5: ceef0684028738f5d4c7e8add89e023b
+      size: 245775
+    - path: results/e2_pair_test/rrf_bge_small__plain/rankings.npz
+      hash: md5
+      md5: 25e062161794f21d4fb42fd953e15836
+      size: 1986587
