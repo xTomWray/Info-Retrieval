@@ -123,3 +123,12 @@ outcome_bm25:
     H1 (Q_address plain, RELEASE_aligned, < 0.70) supported for all three BM25 configurations
     (bm25_stem CI [0.451, 0.494]). H2 (addressed - plain >= 0.20) supported (bm25_stem
     [0.378, 0.447]). H3 awaits the dense runs.
+# Appended 2026-12-11, before any dense run. Design unchanged.
+dense_environment: >-
+  The dense runs use torch 2.14.1 from PyPI (CUDA 13.0 build; cuda-toolkit 13.0.3.0,
+  cuda-bindings 13.5.1, nvidia-cudnn-cu13 9.24.0.43) with transformers 5.27.0,
+  sentence-transformers 6.3.0 and tokenizers 0.23.3, not torch 2.15.0: torch 2.15.0 segfaults
+  on the owner's WSL2 machine even on CPU paths (diagnose run 48781129804, recorded in
+  docs/GPU_RUNNER.md), while this environment passed every check there, the model on CUDA in
+  fp16 included. Models, revisions, prompts, truncation and fp16 are as registered; weights
+  are loaded with transformers' `dtype` argument and the loaded dtype is checked.

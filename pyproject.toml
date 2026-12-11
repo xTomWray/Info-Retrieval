@@ -35,13 +35,17 @@ dev = [
 ]
 
 # Packages only the GPU runner needs (`uv sync --group gpu`; .github/workflows/gpu.yml installs
-# them only on the GPU runner, dense-check.yml on its own job). torch comes from PyPI, whose
-# Linux wheels are built for CUDA 13 (nvidia-* runtime wheels); the GPU PC's driver reports CUDA 13.3.
+# them only on the GPU runner, dense-check.yml on its own job). torch 2.14.1 from PyPI (CUDA 13.0
+# wheels, nvidia-* runtime packages), the environment that passed every check of the diagnose
+# queue on the GPU PC (run 48781129804); torch 2.15.0 segfaults there even on CPU paths
+# (docs/GPU_RUNNER.md). Companion versions as that environment resolved them.
 [dependency-groups]
 gpu = [
-    "torch==2.15.0",
+    "torch==2.14.1",
+    "cuda-bindings==13.5.1",
     "sentence-transformers==6.3.0",
     "transformers==5.27.0",
+    "tokenizers==0.23.3",
 ]
 
 [build-system]

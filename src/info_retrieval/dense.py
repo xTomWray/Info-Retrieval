@@ -58,9 +58,12 @@ def load(spec: dict[str, Any], device: str | None = None) -> tuple[Any, dict[str
     folder = Path(snapshot_download(spec["model"], revision=revision))
     _step(f"loading on {device}, {dtype}")
     model = SentenceTransformer(
-        str(folder), device=device, model_kwargs={"torch_dtype": dtype}, trust_remote_code=False
+        str(folder), device=device, model_kwargs={"dtype": dtype}, trust_remote_code=False
     )
     model.max_seq_length = spec["max_tokens"]
+    loaded = next(model.parameters()).dtype
+    if loaded != dtype:
+        raise SystemExit(f"dense: asked for {dtype}, the weights loaded as {loaded}")
     record = {
         "model": spec["model"],
         "revision": revision,
@@ -222,7 +225,7 @@ CUDA_CHECKS = {
     ),
     "model on cuda, fp16 (as dense.load)": _LOAD
     + "model = SentenceTransformer(folder, device='cuda',"
-    + " model_kwargs={'torch_dtype': torch.float16})\n"
+    + " model_kwargs={'dtype': torch.float16})\n"
     + "model.max_seq_length = spec['max_tokens']\n"
     + _ENCODE,
 }

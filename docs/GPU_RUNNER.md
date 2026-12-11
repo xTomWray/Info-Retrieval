@@ -195,8 +195,41 @@ the same CUDA checks again in the candidate environments listed in `gpu/queue/di
 (another torch build or cuda-bindings, an environment switch), each in a fresh virtual
 environment, so the project's lock is unchanged. The job summary has one row per check (the
 first failure of each environment in bold) and `gpu/last_run.json` holds the full output under
-`diagnostics`. The run is red when any check fails; that is expected while a candidate fails.
-A candidate that passes everything is the one to move the lock to, in a pull request.
+`diagnostics`. The run is red when a system check or a check in the project's own environment fails; the
+other candidates are reported only. A candidate that passes everything is the one to move the
+lock to, in a pull request.
+
+**Run 48781129804 (Ubuntu 24.04.3 on WSL2, kernel 6.18.58.1, glibc 2.39, driver 610.88, RTX
+3090).** `cuInit` was fine in every environment, both through ctypes and through
+`cuda.bindings` (driver API 13030, one device), and the library mapped was WSL's own
+(`/usr/lib/wsl/drivers/nv_dispig.inf_amd64_…/libcuda.so.1.1`). torch 2.15.0 crashed (signal 11) in every
+environment, with cuda-bindings 13.5.1 or 13.3.1 and with `PYTORCH_NVML_BASED_CUDA_CHECK=1`:
+already in `torch.__config__.show()` (native `torch._C._show_config()`), in
+`torch.cuda.is_available()`, and even with the model on the CPU, so the fault is in torch
+2.15.0's native code on this machine, not in the CUDA driver. torch 2.14.1 from PyPI (CUDA 13.0)
+and torch 2.14.1+cu126 passed every check, the model on CUDA in fp16 included. The `gpu` group is
+pinned to torch 2.14.1 from PyPI with the versions that environment resolved (cuda-toolkit
+13.0.3.0, cuda-bindings 13.5.1, nvidia-cudnn-cu13 9.24.0.43, transformers 5.27.0,
+sentence-transformers 6.3.0, tokenizers 0.23.3). torch 2.15.0 stays a candidate in
+`gpu/queue/diagnose.yaml`, so a fixed release shows up as passing.
+
+**Linux NVIDIA libraries inside WSL.** The same run found a Linux driver library
+(`/usr/lib/x86_64-linux-gnu/libcuda.so.580.196.07`) and Ubuntu's apt CUDA 12.0 toolkit
+(`libcudart12` and others) installed inside WSL. NVIDIA's CUDA on WSL guide says to install
+only the Windows driver ("Do not install any Linux display driver in WSL"). They are not the
+cause here: `ldconfig` lists `/usr/lib/wsl/lib/libcuda.so.1` first, the process maps WSL's
+library, and the environment above passes. Removing them is **optional** and only tidies the
+system; look first, then remove the packages the first two commands name:
+```
+dpkg -S /usr/lib/x86_64-linux-gnu/libcuda.so.580.196.07   # the package with the Linux driver library
+dpkg -S /usr/lib/x86_64-linux-gnu/libcudart.so.12          # the apt CUDA 12.0 runtime
+dpkg -l | grep -iE 'nvidia|cuda'                           # everything NVIDIA/CUDA from apt
+sudo apt remove --purge <the packages named above>         # optional
+sudo apt autoremove                                        # optional
+```
+Afterwards, `ls /usr/lib/wsl/lib` must still list `libcuda.so.1` (it comes from the Windows
+driver, not from apt), and a `diagnose` run should pass as before.
+
 
 The message "No file hash info found for ... It won't be created" before a stage's first run
 is DVC saying that outputs which do not exist yet cannot be pulled; it is not an error (the
