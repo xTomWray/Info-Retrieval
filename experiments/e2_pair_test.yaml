@@ -1,0 +1,103 @@
+id: e2_pair_test
+title: Pair test - does a retriever rank the right member of a near-identical pair first?
+status: registered
+hypothesis: >-
+  Given a query about one member of a near-identical pair found by E1, retrievers often rank
+  its twin as high or higher, unless the query carries an address the unit text also carries.
+decision_rule: >-
+  No single verdict. Three registered expectations, each read on the held-out split, primary
+  tier, W = 24, as supported (the 95% bootstrap CI lies entirely on the stated side of the
+  threshold), refuted (entirely on the other side) or inconclusive (the CI contains the
+  threshold). A refuted expectation is a result, not a failure.
+  H1 - on Q_address (version cue) with `plain` units, pairwise accuracy on RELEASE_aligned
+  pairs is below 0.70 for every retriever. H2 - `addressed` units raise that same number by at
+  least 0.20 (difference addressed - plain, paired bootstrap). H3 - on Q_content with `plain`
+  units, each dense retriever's paired accuracy is at least 0.10 below BM25's (bm25_stem, the
+  e0 working baseline; bm25_nostem reported beside it).
+# Registered before the first run of any e2 stage. Nothing here is changed after results are
+# seen; corrections are appended entries. No language model writes any label, query or
+# judgement in this experiment: every query is cut mechanically from the specification text.
+design:
+  corpus: >-
+    The haystack is every in-scope clause unit of nas_specs (nine documents), built exactly as
+    in E1 (census.units: own text, "[<table address>]" lines removed, exclusions unnumbered /
+    change history / void, at least 20 tokens). Two unit variants, both indexed in full:
+    `plain` = the unit text; `addressed` = a first line
+    "TS <spec> version <version> (Release <n>) clause <number> <title>" then the text.
+    Table records are not a corpus in this round (left for a follow-up).
+  pairs: >-
+    From results/e1_collision_census/minimal_pairs.jsonl (E1, committed), clause pairs only.
+    Tiers: primary = `minimal: true` (aligned substitution); secondary strict_only = E1's
+    strict classifier but not substitution; secondary registered_only = E1-harmful but not
+    strict (strict recomputed with census.compare, masked). Axes as in E1; RELEASE_moved is
+    split into sibling (one member's clause number exists in the other's version with a text at
+    least as similar, E1's robustness rule) and renumbered; strata reported: RELEASE_aligned,
+    RELEASE_moved_sibling, RELEASE_moved_renumbered, SPEC, SCOPE.
+  groups_and_cap: >-
+    A group is a connected component of the graph of all clause pairs in minimal_pairs.jsonl
+    (all tiers), named by its smallest address. Per tier, at most 3 pairs per group are kept:
+    the 3 with the smallest sha256("<a>|<b>").
+  split: >-
+    dev if the first hex digit of sha256(group name) is 0-7, else held_out (about 50/50; a
+    group never straddles). Anything chosen after seeing results (e.g. header wording) is
+    chosen on dev; held-out is reported once per retriever configuration.
+  diff_class: >-
+    Tokens and masking as E1 (census.tokenize; REFERENCE -> <ref>). The pair's substantive
+    difference is the first difflib opcode (masked sequences of a and b) that qualifies for
+    its tier: primary - a substitution as E1 defines it ("not" on one side only, or an aligned
+    NUMBER / MODAL / STRICT_ID token replaced by another of the same class); strict_only - an
+    opcode with a NUMBER, MODAL or STRICT_ID token; registered_only - an opcode with a NUMBER,
+    MODAL or IDENTIFIER token. Class = number / modal / identifier, from that token ("not"
+    counts as modal).
+  queries: >-
+    Built per ordered pair (gold G, twin T) and its reverse, for W in {12, 24, 48} (primary 24;
+    secondary tiers at W = 24 only). Verbatim, never paraphrased.
+    Q_content: W consecutive tokens of G containing G's side of the substantive difference,
+    centred on it where possible and shifted inward at the unit's edges; the query is G's text
+    from the first to the last of those tokens, whitespace collapsed. No address. Dropped (and
+    counted) when G has fewer than W tokens, when G's side of the difference is longer than W,
+    or when the window, masked, occurs contiguously in T (it does not distinguish G).
+    Q_address: the shared window - the W tokens nearest the difference (in a's order) that are
+    matched by difflib AND identical, unmasked, in both members, so it is the same text for G
+    and T - prefixed by an address cue for G. Three cue forms, each reported separately and
+    only on pairs where it distinguishes G from T: release ("Release <n>"), version ("TS <spec>
+    version <version>"), clause ("TS <spec> clause <number>"). The cue that distinguishes on
+    the pair's axis is reported as primary: version for RELEASE and SPEC, clause for SCOPE.
+    Dropped when fewer than W shared tokens exist.
+    Q_ambiguous: the shared window alone, once per unordered pair; no gold.
+  retrievers: >-
+    BM25 (bm25s, lucene): bm25_stem = the e0 working baseline (english stemmer, k1 0.9, b 0.75,
+    stopwords en); bm25_nostem = the same without stemming (numbers and identifiers matter);
+    bm25_nostem_nostop = without stemming and without stopwords (secondary; the en stopword
+    list contains "not" and "no", which hides modal pairs from the first two). Dense, on the
+    owner's GPU: BAAI/bge-small-en-v1.5, Qwen/Qwen3-Embedding-0.6B, att/OTel-Embedding-600M,
+    pinned by revision in params.yaml, each with the query/document prompts its model card or
+    config prescribes, normalised embeddings, exact search (matrix product), every input
+    truncated at 512 tokens (counts of truncated units and queries recorded). Hybrid: RRF
+    (k = 60) of bm25_stem and each dense run over their top 100.
+  measures: >-
+    Per retriever x unit variant x query type (and cue) x W, overall, per axis stratum and per
+    diff class, on dev and held_out, primary tier (secondary tiers: W 24, overall and per
+    axis). Ranks are over the full corpus, pessimistic on ties (a unit's rank counts every
+    other unit scoring at least as high). pairwise accuracy: the gold is in the top 100 and
+    strictly above the twin (twin outside the top 100 counts as below); ties and
+    both-outside-top-100 count as wrong and are reported separately. paired accuracy: both
+    directions of a pair correct (NevIR-style). Success@1 and MRR@10 of the gold; twin at rank
+    1. Q_ambiguous: both members in the top 5 / top 10, either member at rank 1, and which
+    member ranks first (a, b, neither). 95% bootstrap CIs over pairs (1000 resamples, seed
+    20261211, the same resample indices for every configuration, so differences are paired)
+    for pairwise and paired accuracy of the headline cells.
+  outputs: >-
+    results/e2_pair_test/pairs.json (counts after capping and drops, by tier, axis, class and
+    split); results/e2_pair_test/<retriever>__<units>/metrics.json; rankings (top 100 per
+    query) and the queries in the DVC cache only (they hold specification text);
+    failures_sample.jsonl, 30 per configuration (both addresses, query type, query text cut
+    to 200 characters, ranks of gold and twin).
+  limitations: >-
+    Q_content is a verbatim window of the gold's text, so lexical retrievers are favoured on
+    it by construction; it measures sensitivity to the distinguishing token, not realistic
+    question answering. Q_address queries are bags of shared tokens (differing tokens
+    removed), not fluent text. BM25 tokenisation splits "24.501" into "24" and "501" and drops
+    one-character tokens, so the version cue reaches BM25 only partly. The stopword list hides
+    "not"/"no" from bm25_stem and bm25_nostem. Pairs are E1's near-duplicates within nine
+    documents of two specifications only.
