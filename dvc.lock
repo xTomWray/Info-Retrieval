@@ -4872,3 +4872,72 @@ stages:
       hash: md5
       md5: 563f4d5cf5087391a1e0813807f4de3a
       size: 2003798
+  gpu_hybrid@rrf_otel_600m__addressed:
+    cmd: ir pairs-run rrf_otel_600m__addressed
+    deps:
+    - path: data/nas_specs/corpus.jsonl
+      hash: md5
+      md5: e749c6607f7570af0c78173c27b4612a
+      size: 33730456
+    - path: results/e2_pair_test/bm25_stem__addressed/rankings.npz
+      hash: md5
+      md5: 5dcbcf26042a59b766a4031b459fd843
+      size: 1558427
+    - path: results/e2_pair_test/otel_600m__addressed/rankings.npz
+      hash: md5
+      md5: 716fdcdce9b72e2eef3d3f75189d315e
+      size: 2424188
+    - path: results/e2_pair_test/pairs.json
+      hash: md5
+      md5: fa8d0fd943f02f7532ba392b2e59c0df
+      size: 5491
+    - path: results/e2_pair_test/queries.jsonl
+      hash: md5
+      md5: 49590cba3f83b35d66aff8849f99f705
+      size: 9962605
+    - path: src/info_retrieval/census.py
+      hash: md5
+      md5: b58419397122f8b6bcde607ce3543fad
+      size: 22271
+    - path: src/info_retrieval/cli.py
+      hash: md5
+      md5: d4d6b962252e686f284ecc0994ac5236
+      size: 48354
+    - path: src/info_retrieval/pairtest.py
+      hash: md5
+      md5: f901207f955c2e2822c2ce7d6350b216
+      size: 27442
+    - path: src/info_retrieval/specdoc.py
+      hash: md5
+      md5: e6931f0cd3df30c8097e4ff2fa69c2ba
+      size: 21868
+    - path: src/info_retrieval/tables.py
+      hash: md5
+      md5: 9b5e0d6ecfdce1a6474d778cd8c1bb5c
+      size: 29382
+    params:
+      params.yaml:
+        pairs.bootstrap:
+          samples: 1000
+          seed: 20261211
+        pairs.failures: 30
+        pairs.retrievers.rrf_otel_600m:
+          kind: hybrid
+          of:
+          - bm25_stem
+          - otel_600m
+        pairs.rrf_k: 60
+        pairs.top: 100
+    outs:
+    - path: results/e2_pair_test/rrf_otel_600m__addressed/failures_sample.jsonl
+      hash: md5
+      md5: 81dec39f5baad5fd292447a8c84b5a17
+      size: 11020
+    - path: results/e2_pair_test/rrf_otel_600m__addressed/metrics.json
+      hash: md5
+      md5: 544baeb459c9905a93634849b18f320a
+      size: 246111
+    - path: results/e2_pair_test/rrf_otel_600m__addressed/rankings.npz
+      hash: md5
+      md5: 1f8a76c7a9cd74d8ccac59ed7944d60e
+      size: 2161138
