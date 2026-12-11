@@ -179,6 +179,29 @@ to 100 more wait). Each configuration is committed on its own, so a stop loses a
 in progress. A job may run at most 23 hours (`timeout-minutes`: the workflow's token lasts 24
 hours, and the last push needs it); split longer queues.
 
+## When a GPU job crashes
+
+Every GPU queue job runs with `PYTHONFAULTHANDLER=1`, so a crash in native code (exit -11,
+SIGSEGV) prints the Python stack of every thread in the log. `dense.load` prints each step
+(`dense: ...`, flushed) and stops with a readable error when torch cannot use CUDA; a
+registered GPU configuration never falls back to the CPU.
+
+To find the cause, run the diagnose queue: Actions > **GPU queue** > **Run workflow** > queue
+`diagnose`, runner `gpu`. It runs, each in its own process, the system checks (driver, WSL
+libraries, which `libcuda` the loader finds, other copies, system CUDA packages), then
+`cuInit` through ctypes and through `cuda.bindings`, torch, `torch.cuda.is_available()`, a
+tensor op, fp16, cudnn, transformers, sentence-transformers and the model on CPU and CUDA, and
+the same CUDA checks again in the candidate environments listed in `gpu/queue/diagnose.yaml`
+(another torch build or cuda-bindings, an environment switch), each in a fresh virtual
+environment, so the project's lock is unchanged. The job summary has one row per check (the
+first failure of each environment in bold) and `gpu/last_run.json` holds the full output under
+`diagnostics`. The run is red when any check fails; that is expected while a candidate fails.
+A candidate that passes everything is the one to move the lock to, in a pull request.
+
+The message "No file hash info found for ... It won't be created" before a stage's first run
+is DVC saying that outputs which do not exist yet cannot be pulled; it is not an error (the
+queue pulls with `--allow-missing`).
+
 ## Security
 
 - **Private repository only.** Anyone who can run a workflow on this repository can run code

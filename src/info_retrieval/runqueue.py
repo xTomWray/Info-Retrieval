@@ -52,7 +52,9 @@ def load(path: Path) -> tuple[dict[str, Any], list[Config]]:
     """A queue file: settings (``DEFAULTS`` filled in) and its configurations in order."""
     raw: dict[str, Any] = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
     settings = {**DEFAULTS, **{k: v for k, v in raw.items() if k != "configurations"}}
-    configs = [Config(c["id"], c["stage"], c.get("set") or {}) for c in raw["configurations"]]
+    configs = [
+        Config(c["id"], c["stage"], c.get("set") or {}) for c in raw.get("configurations") or []
+    ]
     if len({c.id for c in configs}) != len(configs):
         raise SystemExit(f"{path}: configuration ids must be unique")
     return settings, configs
@@ -284,7 +286,12 @@ class Effects:
 
     def execute(self, config: Config) -> bool:
         if self.env.get("HF_TOKEN"):
-            subprocess.run(["dvc", "pull", "--with-deps", config.stage], check=False)
+            # --allow-missing: the stage's own outputs do not exist before its first run, so
+            # they cannot be pulled; that is not an error.
+            print(f"pulling the inputs of {config.stage} from the bucket", flush=True)
+            subprocess.run(
+                ["dvc", "pull", "--allow-missing", "--with-deps", config.stage], check=False
+            )
         return subprocess.run(["dvc", "repro", config.stage], check=False).returncode == 0
 
     def commit(self, config: Config, records: list[dict[str, Any]]) -> bool:
@@ -348,6 +355,27 @@ def outcome(
     warning = f"Nothing ran: {headline}" if not ran and stops else None
     fail = manual and not dry_run and not ran and "gpu-busy" in stops
     return headline, warning, fail
+
+
+def diagnostics_markdown(checks: list[dict[str, Any]]) -> str:
+    """The diagnose queue's table: one row per check, the first crash in bold."""
+    firsts: dict[str, str] = {}
+    for c in checks:
+        if c["status"] != "ok":
+            firsts.setdefault(c.get("candidate", ""), c["check"])
+    rows = []
+    for c in checks:
+        where = c.get("candidate", "")
+        retry = c.get("retry_one_thread", {}).get("status")
+        name = f"**{c['check']}**" if firsts.get(where) == c["check"] else c["check"]
+        last = c["output"].strip().splitlines()[-1:] or [""]
+        text = last[0][:150].replace("|", "/")
+        rows.append(f"| {where} | {name} | {c['status']} ({c['code']}) | {retry or ''} | {text} |")
+    head = (
+        "### GPU diagnostics\n\n"
+        "| environment | check | status (exit) | retried, 1 thread | last line |"
+    )
+    return "\n".join([head, "|---|---|---|---|---|", *rows]) + "\n"
 
 
 def summary_markdown(meta: dict[str, Any], records: list[dict[str, Any]]) -> str:

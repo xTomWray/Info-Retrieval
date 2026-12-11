@@ -1,0 +1,32 @@
+# GPU diagnostics, no experiment (docs/GPU_RUNNER.md, "When a GPU job crashes"). Runs every
+# check of dense.diagnose, each in its own process: platform, glibc, driver, WSL libraries and
+# which libcuda the loader finds, cuInit through ctypes and through cuda.bindings, torch,
+# is_available, a tensor op, fp16, cudnn, transformers, sentence-transformers, the model named
+# below on CUDA in fp16 (and, in the project environment, on CPU, CUDA fp32 and through
+# dense.load + dense.encode as ir pairs-embed does). Status, exit code and output per check go
+# to gpu/last_run.json and the job summary; a crashed check is retried with one thread.
+# The candidates repeat the CUDA checks in their own virtual environments; the project's lock
+# is not changed by this queue. Actions > GPU queue > queue diagnose, runner gpu.
+window: always
+gpu_idle: {max_util: 100, min_free_mb: 1000}
+dry_run: true           # for runs started by a pull request; a manual run says it itself
+diagnose: bge_small     # a dense model in params.yaml pairs.retrievers
+candidates:
+  # The project environment as locked: torch 2.15.0 (CUDA 13.2), cuda-bindings 13.5.1.
+  - {name: lock}
+  # The same, with torch's documented NVML-based availability check (torch/cuda/__init__.py).
+  - {name: lock + PYTORCH_NVML_BASED_CUDA_CHECK, env: {PYTORCH_NVML_BASED_CUDA_CHECK: "1"}}
+  # torch 2.15.0 with cuda-bindings 13.3.1 (the CUDA version the driver reports is 13.3).
+  - name: torch 2.15.0 + cuda-bindings 13.3.1
+    install:
+      - ["torch==2.15.0", "cuda-bindings==13.3.1", "sentence-transformers==6.3.0", "transformers==5.27.0"]
+  # torch 2.14.1 from PyPI: the CUDA 13.0 build (PyPI's default CUDA until 2.15).
+  - name: torch 2.14.1 PyPI (CUDA 13.0)
+    install:
+      - ["torch==2.14.1", "sentence-transformers==6.3.0", "transformers==5.27.0"]
+  # torch 2.14 built for CUDA 12.6 from the PyTorch index: 2.15 has no CUDA 12 build.
+  - name: torch 2.14 cu126 (PyTorch index)
+    install:
+      - ["torch==2.14.*", "--index-url", "https://download.pytorch.org/whl/cu126"]
+      - ["sentence-transformers==6.3.0", "transformers==5.27.0"]
+configurations: []
