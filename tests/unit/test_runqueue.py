@@ -172,7 +172,10 @@ def test_dry_run_runs_nothing() -> None:
 def test_queue_files_load(tmp_path: Path) -> None:
     for path in Path("gpu/queue").glob("*.yaml"):
         settings, configs = runqueue.load(path)
-        assert configs and settings["on_failure"] in ("stop", "continue")
+        assert (configs or settings.get("diagnose")) and settings["on_failure"] in (
+            "stop",
+            "continue",
+        )
     bad = tmp_path / "q.yaml"
     bad.write_text("configurations: [{id: a, stage: s}, {id: a, stage: s}]\n")
     with pytest.raises(SystemExit):
@@ -232,3 +235,42 @@ def test_summary_starts_with_the_headline() -> None:
     text = runqueue.summary_markdown(meta, _records("would-run", "skipped-done"))
     first = text.splitlines()[0]
     assert first == "**0 of 2 configurations ran (dry run): c0 would-run; c1 skipped-done**"
+
+
+def test_a_crash_is_recorded_and_retried_with_one_thread(monkeypatch: pytest.MonkeyPatch) -> None:
+    from info_retrieval import dense
+
+    crash = "import os, signal; os.kill(os.getpid(), signal.SIGSEGV)"
+    monkeypatch.setattr(dense, "SHELL_CHECKS", {"echo": "echo hello"})
+    monkeypatch.setattr(
+        dense,
+        "CUDA_CHECKS",
+        {"fine": "print('ok')", "segfault": crash, "error": "raise SystemExit(3)"},
+    )
+    monkeypatch.setattr(dense, "PROJECT_CHECKS", {"project only": "print(1)"})
+    candidates = [
+        {"name": "lock"},
+        {"name": "switch", "env": {"X": 1}},
+        {"name": "broken", "install": [["--no-such-option"]]},
+    ]
+    checks = dense.diagnose({"model": "m"}, candidates, timeout=60)
+    found = [(c["candidate"], c["check"], c["status"], c["code"]) for c in checks]
+    assert found[:5] == [
+        ("system", "echo", "ok", 0),
+        ("lock", "fine", "ok", 0),
+        ("lock", "segfault", "crashed", -11),
+        ("lock", "error", "failed", 3),
+        ("lock", "project only", "ok", 0),
+    ]
+    assert [f[:3] for f in found[5:9]] == [
+        ("switch", "fine", "ok"),
+        ("switch", "segfault", "crashed"),
+        ("switch", "error", "failed"),
+        ("switch", "project only", "ok"),
+    ]
+    assert found[9][:3] == ("broken", "install", "failed") and len(found) == 10
+    assert checks[2]["retry_one_thread"]["status"] == "crashed"
+    assert "Fatal Python error" in checks[2]["output"]  # the faulthandler stack
+    table = runqueue.diagnostics_markdown(checks)
+    assert "| lock | **segfault** | crashed (-11) | crashed |" in table
+    assert "| broken | **install** | failed" in table

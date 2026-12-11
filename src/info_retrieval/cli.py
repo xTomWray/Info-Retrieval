@@ -843,6 +843,16 @@ def cmd_queue(name: str, dry_run: bool | None, hosted: bool) -> None:
     )
     meta["started"] = fx.now().isoformat(timespec="seconds")
     meta["clock_offset_s"] = round(fx.offset.total_seconds()) if fx.offset is not None else 0
+    checks: list[dict[str, Any]] = []
+    if settings.get("diagnose") and not dry:
+        from info_retrieval import dense
+
+        model = settings["diagnose"]
+        checks = dense.diagnose(
+            _pairs_config()["retrievers"][model], settings.get("candidates") or []
+        )
+        meta["diagnostics"] = {"model": model, "checks": checks}
+        write([])
     records = runqueue.run(configs, settings, hooks, dry)
     meta["finished"] = fx.now().isoformat(timespec="seconds")
     write(records)
@@ -855,6 +865,8 @@ def cmd_queue(name: str, dry_run: bool | None, hosted: bool) -> None:
     if path := os.environ.get("GITHUB_STEP_SUMMARY"):
         with open(path, "a", encoding="utf-8") as out:
             out.write(runqueue.summary_markdown(meta, records))
+            if checks:
+                out.write(runqueue.diagnostics_markdown(checks))
     for record in records:
         print(f"{record['id']}: {record['status']}")
     manual = os.environ.get("GITHUB_EVENT_NAME") == "workflow_dispatch"
@@ -864,7 +876,10 @@ def cmd_queue(name: str, dry_run: bool | None, hosted: bool) -> None:
         print(f"::warning title=GPU queue {name}::{warning}")
     if fail:
         print(f"::error title=GPU queue {name}::the GPU was busy, so nothing ran")
-    if fail or any(r["status"] == "failed" for r in records):
+    broken = [f"{c['candidate']}: {c['check']}" for c in checks if c["status"] != "ok"]
+    if broken:
+        print(f"::error title=GPU diagnostics::failed or crashed: {', '.join(broken)}")
+    if fail or broken or any(r["status"] == "failed" for r in records):
         raise SystemExit(1)
 
 

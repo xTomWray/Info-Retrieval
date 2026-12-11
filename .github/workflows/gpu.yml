@@ -45,6 +45,8 @@ jobs:
     timeout-minutes: ${{ inputs.runner == 'gpu' && 1380 || 60 }}
     env:
       RUNNER_KIND: ${{ inputs.runner == 'gpu' && 'gpu' || 'hosted' }}
+      # A crash in native code (e.g. a CUDA library) prints the Python stack of every thread.
+      PYTHONFAULTHANDLER: "1"
       GITHUB_TOKEN: ${{ github.token }}
       HF_TOKEN: ${{ secrets.HF_TOKEN }}
       HF_BUCKET: hf://buckets/xTomWray/IR-RAG-researchdata
