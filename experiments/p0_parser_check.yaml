@@ -116,3 +116,30 @@ outcome_2:
       w:r and w:hyperlink. Fixed: runs inside smart tags, content controls, simple fields,
       hyperlinks and insertions are read; skipped_text is now empty for all nine documents,
       and 24.301@18.9.0 6.3.6 reads "not due to APN based congestion control".
+# Correction for the record, 2026-12-10. Rule and thresholds unchanged.
+correction_2026_12_10:
+  finding: >-
+    outcome_2 (8477e86) no longer describes main. The committed
+    results/sources/gsma_3gpp_parse_check.json last changed at f5b29eb (pipeline run
+    47548575040), the first run after 7b59b4e "tables as structured records" (PR #9, merged as
+    6a13e10). Since then all five compared documents fail, on the length band; numbered and
+    matched counts are unchanged.
+  cause: >-
+    7b59b4e puts every table into the text of its clause as a "[<table address>]" line followed
+    by tables.render (the lossy pipe grid, spans repeated), for both parsers. Our .docx
+    records' grids are fuller than the mirror's Markdown tables, so clauses holding tables
+    grew more on our side, e.g. 24.301@18.9.0#9.9.3.13 (in the parse sample) went from 1012
+    ours / 1006 theirs characters to 2289 / 1128. The length ratio's 95th percentile went from
+    1.01-1.18 to 1.19-2.00; the median stayed 1.0. The check compares the clause text as
+    stored, so it now measures the table rendering as well as the parser.
+  current: >-
+    At f5b29eb, still the committed file on main. Within band (outside / one side empty):
+    24.501@15.7.0 0.8927 (91 / 3), was 0.9517; 24.301@18.9.0 0.9161 (87 / 4), was 0.9566;
+    24.501@18.13.0 0.8908 (144 / 4), was 0.9500; 24.301@16.9.0 0.8985 (100 / 5), was 0.9391;
+    24.301@15.8.0 0.9264 (19 / 0), unchanged (mirror truncated). Matched shares as in
+    outcome_2 (24.501@18.13.0 0.9614 of ours still fails that threshold; 24.301@15.8.0 0.273).
+    Passing: none of five (outcome_2: two).
+  not_done: >-
+    Not separated further: comparing clause text without the table renderings would show
+    whether the two earlier passes still hold; that is a change to the check's instrument
+    and would be registered first.

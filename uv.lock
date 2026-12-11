@@ -1367,6 +1367,7 @@ dependencies = [
     { name = "pystemmer" },
     { name = "python-docx" },
     { name = "pyyaml" },
+    { name = "ruamel-yaml" },
 ]
 
 [package.optional-dependencies]
@@ -1395,10 +1396,14 @@ requires-dist = [
     { name = "pytest-cov", marker = "extra == 'dev'", specifier = ">=5.0" },
     { name = "python-docx", specifier = ">=1.2" },
     { name = "pyyaml", specifier = ">=6.0" },
+    { name = "ruamel-yaml", specifier = ">=0.18" },
     { name = "ruff", marker = "extra == 'dev'", specifier = ">=0.4" },
     { name = "types-pyyaml", marker = "extra == 'dev'", specifier = ">=6.0" },
 ]
 provides-extras = ["dev"]
+
+[package.metadata.requires-dev]
+gpu = []
 
 [[package]]
 name = "iniconfig"

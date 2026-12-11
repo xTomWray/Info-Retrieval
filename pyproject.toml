@@ -17,6 +17,7 @@ dependencies = [
     "PyStemmer>=2.2",
     "python-docx>=1.2",
     "pyyaml>=6.0",
+    "ruamel.yaml>=0.18",
 ]
 
 [project.scripts]
@@ -32,6 +33,12 @@ dev = [
     "marimo>=0.20",
     "types-PyYAML>=6.0",
 ]
+
+# Packages only the GPU runner needs (`uv sync --group gpu`, .github/workflows/gpu.yml). Empty
+# until a stage uses the GPU; torch and friends go here then, so the hosted runners never
+# install them.
+[dependency-groups]
+gpu = []
 
 [build-system]
 requires = ["setuptools>=68", "wheel"]

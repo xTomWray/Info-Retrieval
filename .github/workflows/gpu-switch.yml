@@ -1,0 +1,43 @@
+name: GPU switch
+
+# The soft stop of the GPU queue (docs/GPU_RUNNER.md): writes `true` or `false` to
+# gpu/ENABLED on the branch gpu-control, creating the branch (one file, no history of main)
+# if it does not exist. The queue reads the file before each configuration: off lets the
+# configuration in progress finish and commit, then nothing further starts.
+# The default is off, so running it without choosing (e.g. from GitHub Mobile) stops the queue.
+on:
+  workflow_dispatch:
+    inputs:
+      state:
+        description: "on = let queued configurations start; off = soft stop"
+        type: choice
+        options: ["off", "on"]
+        default: "off"
+
+permissions:
+  contents: write
+
+jobs:
+  switch:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      REPO: ${{ github.repository }}
+      STATE: ${{ inputs.state }}
+    steps:
+      - run: |
+          value=$([ "$STATE" = on ] && echo true || echo false)
+          if ! gh api "repos/$REPO/branches/gpu-control" --silent 2>/dev/null; then
+            tree=$(gh api "repos/$REPO/git/trees" -f "tree[][path]=gpu/ENABLED" \
+              -f "tree[][mode]=100644" -f "tree[][type]=blob" -f "tree[][content]=$value" --jq .sha)
+            commit=$(gh api "repos/$REPO/git/commits" -f message="GPU switch: $STATE" \
+              -f tree="$tree" --jq .sha)
+            gh api "repos/$REPO/git/refs" -f ref=refs/heads/gpu-control -f sha="$commit" --silent
+          else
+            sha=$(gh api "repos/$REPO/contents/gpu/ENABLED?ref=gpu-control" --jq .sha 2>/dev/null || true)
+            gh api -X PUT "repos/$REPO/contents/gpu/ENABLED" -f message="GPU switch: $STATE" \
+              -f branch=gpu-control -f content="$(printf '%s\n' "$value" | base64)" \
+              ${sha:+-f sha="$sha"} --silent
+          fi
+          echo "gpu/ENABLED on gpu-control: $(gh api "repos/$REPO/contents/gpu/ENABLED?ref=gpu-control" \
+            -H 'Accept: application/vnd.github.raw')" | tee -a "$GITHUB_STEP_SUMMARY"
