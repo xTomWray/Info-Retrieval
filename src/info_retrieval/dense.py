@@ -38,7 +38,10 @@ def load(spec: dict[str, Any], device: str | None = None) -> tuple[Any, dict[str
         "device": device,
         "gpu": torch.cuda.get_device_name(0) if device == "cuda" else None,
         "dtype": str(dtype).replace("torch.", ""),
-        "dimension": model.get_sentence_embedding_dimension(),
+        "dimension": (
+            getattr(model, "get_embedding_dimension", None)
+            or model.get_sentence_embedding_dimension
+        )(),
         "max_tokens": spec["max_tokens"],
         "query_prompt": spec["query_prompt"],
         "document_prompt": spec["document_prompt"],

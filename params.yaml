@@ -166,7 +166,7 @@ pairs:
     bge_small:
       kind: dense
       model: BAAI/bge-small-en-v1.5
-      revision: ""  # pinned to a commit hash once dense-check.yml has printed it
+      revision: 5c38ec7c405ec4b44b94cc5a9bb96e735b38267a
       query_prompt: "Represent this sentence for searching relevant passages: "
       document_prompt: ""
       max_tokens: 512
@@ -174,7 +174,7 @@ pairs:
     qwen3_06b:
       kind: dense
       model: Qwen/Qwen3-Embedding-0.6B
-      revision: ""  # pinned to a commit hash once dense-check.yml has printed it
+      revision: 97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3
       query_prompt: "Instruct: Given a web search query, retrieve relevant passages that answer the query\nQuery:"
       document_prompt: ""
       max_tokens: 512
@@ -182,7 +182,7 @@ pairs:
     otel_600m:
       kind: dense
       model: att/OTel-Embedding-600M
-      revision: ""  # pinned to a commit hash once dense-check.yml has printed it
+      revision: 6c00d6ff1d3ea04195fca9b338ea439661a8165e
       query_prompt: "Instruct: Given a telecom domain query, retrieve relevant passages that answer the query\nQuery:"
       document_prompt: ""
       max_tokens: 512
