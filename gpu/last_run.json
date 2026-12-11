@@ -65,7 +65,8 @@
       "status": "ran"
     },
     {
-      "finished": "2026-12-11T15:09:53+00:00",
+      "commit": "e13fad8",
+      "finished": "2026-12-11T15:09:56+00:00",
       "gpu": {
         "gpus": [
           {
@@ -82,6 +83,26 @@
       "id": "qwen3_06b__addressed",
       "stage": "gpu_pairs@qwen3_06b__addressed",
       "started": "2026-12-11T15:09:12+00:00",
+      "status": "ran"
+    },
+    {
+      "finished": "2026-12-11T15:15:13+00:00",
+      "gpu": {
+        "gpus": [
+          {
+            "free_mb": 22161.0,
+            "used_mb": 2166.0,
+            "util": 39.0
+          }
+        ],
+        "limits": {
+          "max_util": 50,
+          "min_free_mb": 8000
+        }
+      },
+      "id": "otel_600m__plain",
+      "stage": "gpu_pairs@otel_600m__plain",
+      "started": "2026-12-11T15:09:56+00:00",
       "status": "ran"
     }
   ],

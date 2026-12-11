@@ -1,0 +1,46 @@
+{
+  "device": "cuda",
+  "dimension": 1024,
+  "document_prompt": "",
+  "dtype": "float16",
+  "encoded": {
+    "addressed": {
+      "n": 6987,
+      "seconds": 75.8,
+      "truncated": 2270
+    },
+    "plain": {
+      "n": 6987,
+      "seconds": 71.8,
+      "truncated": 2145
+    },
+    "queries": {
+      "n": 22216,
+      "seconds": 71.6,
+      "truncated": 0
+    }
+  },
+  "files_sha256": {
+    ".gitattributes": "34448b82c17d60fec9b65b1f093c115ddbaadc04beb1b0140b6bfed2e012a930",
+    "1_Pooling/config.json": "37bf193fa101f19101bfad9c31d3eb0f786e247b7b1e5cb7f007d730eed1ddbd",
+    "README.md": "19267dea0fc5780ba96db5ec440a7028bf4dd231129987dccb5c64ab8c07f4c4",
+    "config.json": "0e9e44e708c16f071e2dc7e80279ba93e4601e4821fd7823df796ae56250a1ee",
+    "config_sentence_transformers.json": "02a8606fccfc9d8bff262287fa3a9b48f20bb16806e76a772ed2faa8553db578",
+    "model.safetensors": "813187eb2cb34736582cdbb41267a04a856896d034c90d4a5d994aedd4f39d6e",
+    "modules.json": "84e40c8e006c9b1d6c122e02cba9b02458120b5fb0c87b746c41e0207cf642cf",
+    "sentence_bert_config.json": "6246af57bc260eb9e65954f7dcd77068017ccb7368e8410e6fab40263f99dd57",
+    "tokenizer.json": "8ad63d38e8252a5194653407e86feeb5cd2ffd2c35f0a83dafb7ccfe7fb41fbd",
+    "tokenizer_config.json": "7c2ebdbe1fa7ab9d679e90dcfb47b9ae944aa97dabf2497a3d1273e514906b8f"
+  },
+  "gpu": "NVIDIA GeForce RTX 3090",
+  "max_tokens": 512,
+  "model": "att/OTel-Embedding-600M",
+  "query_prompt": "Instruct: Given a telecom domain query, retrieve relevant passages that answer the query\nQuery:",
+  "revision": "6c00d6ff1d3ea04195fca9b338ea439661a8165e",
+  "versions": {
+    "cuda": "13.0",
+    "sentence_transformers": "6.3.0",
+    "torch": "2.14.1+cu130",
+    "transformers": "5.27.0"
+  }
+}

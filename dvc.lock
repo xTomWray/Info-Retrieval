@@ -4351,3 +4351,119 @@ stages:
       hash: md5
       md5: cc458656c3d3866e1bdd2dd30bf2f12d
       size: 2265438
+  gpu_embed@otel_600m:
+    cmd: ir pairs-embed otel_600m
+    deps:
+    - path: data/nas_specs/corpus.jsonl
+      hash: md5
+      md5: e749c6607f7570af0c78173c27b4612a
+      size: 33730456
+    - path: results/e2_pair_test/queries.jsonl
+      hash: md5
+      md5: 49590cba3f83b35d66aff8849f99f705
+      size: 9962605
+    - path: src/info_retrieval/census.py
+      hash: md5
+      md5: b58419397122f8b6bcde607ce3543fad
+      size: 22271
+    - path: src/info_retrieval/cli.py
+      hash: md5
+      md5: d4d6b962252e686f284ecc0994ac5236
+      size: 48354
+    - path: src/info_retrieval/dense.py
+      hash: md5
+      md5: 4d4f804445c4ae7499ec672c04929dcd
+      size: 13425
+    - path: src/info_retrieval/pairtest.py
+      hash: md5
+      md5: f901207f955c2e2822c2ce7d6350b216
+      size: 27442
+    - path: src/info_retrieval/specdoc.py
+      hash: md5
+      md5: e6931f0cd3df30c8097e4ff2fa69c2ba
+      size: 21868
+    - path: src/info_retrieval/tables.py
+      hash: md5
+      md5: 9b5e0d6ecfdce1a6474d778cd8c1bb5c
+      size: 29382
+    params:
+      params.yaml:
+        pairs.retrievers.otel_600m:
+          kind: dense
+          model: att/OTel-Embedding-600M
+          revision: 6c00d6ff1d3ea04195fca9b338ea439661a8165e
+          query_prompt: "Instruct: Given a telecom domain query, retrieve relevant
+            passages that answer the query\nQuery:"
+          document_prompt: ''
+          max_tokens: 512
+          batch: 32
+    outs:
+    - path: results/e2_pair_test/embeddings/otel_600m
+      hash: md5
+      md5: 04c5c9d6112df0929ac056299e63809f.dir
+      size: 148234624
+      nfiles: 3
+    - path: results/e2_pair_test/embeddings/otel_600m.json
+      hash: md5
+      md5: 3df525b0c024abe06afaec517cb33e9b
+      size: 1741
+  gpu_pairs@otel_600m__plain:
+    cmd: ir pairs-run otel_600m__plain
+    deps:
+    - path: data/nas_specs/corpus.jsonl
+      hash: md5
+      md5: e749c6607f7570af0c78173c27b4612a
+      size: 33730456
+    - path: results/e2_pair_test/embeddings/otel_600m
+      hash: md5
+      md5: 04c5c9d6112df0929ac056299e63809f.dir
+      size: 148234624
+      nfiles: 3
+    - path: results/e2_pair_test/pairs.json
+      hash: md5
+      md5: fa8d0fd943f02f7532ba392b2e59c0df
+      size: 5491
+    - path: results/e2_pair_test/queries.jsonl
+      hash: md5
+      md5: 49590cba3f83b35d66aff8849f99f705
+      size: 9962605
+    - path: src/info_retrieval/census.py
+      hash: md5
+      md5: b58419397122f8b6bcde607ce3543fad
+      size: 22271
+    - path: src/info_retrieval/cli.py
+      hash: md5
+      md5: d4d6b962252e686f284ecc0994ac5236
+      size: 48354
+    - path: src/info_retrieval/pairtest.py
+      hash: md5
+      md5: f901207f955c2e2822c2ce7d6350b216
+      size: 27442
+    - path: src/info_retrieval/specdoc.py
+      hash: md5
+      md5: e6931f0cd3df30c8097e4ff2fa69c2ba
+      size: 21868
+    - path: src/info_retrieval/tables.py
+      hash: md5
+      md5: 9b5e0d6ecfdce1a6474d778cd8c1bb5c
+      size: 29382
+    params:
+      params.yaml:
+        pairs.bootstrap:
+          samples: 1000
+          seed: 20261211
+        pairs.failures: 30
+        pairs.top: 100
+    outs:
+    - path: results/e2_pair_test/otel_600m__plain/failures_sample.jsonl
+      hash: md5
+      md5: 5fcc05c36bfbbf77c447d8745b829543
+      size: 11045
+    - path: results/e2_pair_test/otel_600m__plain/metrics.json
+      hash: md5
+      md5: b21bd1869b4055d60a9ef3c7c6769934
+      size: 246145
+    - path: results/e2_pair_test/otel_600m__plain/rankings.npz
+      hash: md5
+      md5: c887eee49fb7c2571762ccc4303e0465
+      size: 1458335
