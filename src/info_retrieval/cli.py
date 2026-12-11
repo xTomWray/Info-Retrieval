@@ -876,7 +876,14 @@ def cmd_queue(name: str, dry_run: bool | None, hosted: bool) -> None:
         print(f"::warning title=GPU queue {name}::{warning}")
     if fail:
         print(f"::error title=GPU queue {name}::the GPU was busy, so nothing ran")
-    broken = [f"{c['candidate']}: {c['check']}" for c in checks if c["status"] != "ok"]
+    # Red when the system checks or the project's own environment fail; the other candidates
+    # are there to compare and are reported only.
+    own = {"system", *[c["name"] for c in settings.get("candidates") or [] if not c.get("install")]}
+    broken = [
+        f"{c['candidate']}: {c['check']}"
+        for c in checks
+        if c["status"] != "ok" and c["candidate"] in own | {"lock"}
+    ]
     if broken:
         print(f"::error title=GPU diagnostics::failed or crashed: {', '.join(broken)}")
     if fail or broken or any(r["status"] == "failed" for r in records):
@@ -1000,6 +1007,15 @@ def cmd_pairs_check(model: str) -> None:
     for key, spec in config["retrievers"].items():
         if spec["kind"] == "dense":
             print(f"{key}: {spec['model']} head {dense.resolve(spec['model'])}")
+            loaded, record = dense.load(spec, device="cpu")
+            texts = ["The UE shall start timer T3510.", "The UE shall not start timer T3510."]
+            asked, _, _ = dense.encode(loaded, texts[:1], spec["query_prompt"], 2)
+            docs, _, _ = dense.encode(loaded, texts, spec["document_prompt"], 2)
+            print(
+                f"{key}: loads at {record['revision'][:7]} with {record['versions']},"
+                f" {record['dimension']} dims, query-document scores {(asked @ docs.T).round(4)}"
+            )
+            del loaded
     spec = dict(config["retrievers"][model])
     spec["revision"] = spec["revision"] or dense.resolve(spec["model"])
     units = _pair_units(config)

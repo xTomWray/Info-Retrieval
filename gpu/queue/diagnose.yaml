@@ -12,21 +12,12 @@ gpu_idle: {max_util: 100, min_free_mb: 1000}
 dry_run: true           # for runs started by a pull request; a manual run says it itself
 diagnose: bge_small     # a dense model in params.yaml pairs.retrievers
 candidates:
-  # The project environment as locked: torch 2.15.0 (CUDA 13.2), cuda-bindings 13.5.1.
+  # The project environment as locked: torch 2.14.1 from PyPI (CUDA 13.0), cuda-bindings 13.5.1.
+  # It passed every check in run 48781129804 as the candidate "torch 2.14.1 PyPI (CUDA 13.0)".
   - {name: lock}
-  # The same, with torch's documented NVML-based availability check (torch/cuda/__init__.py).
-  - {name: lock + PYTORCH_NVML_BASED_CUDA_CHECK, env: {PYTORCH_NVML_BASED_CUDA_CHECK: "1"}}
-  # torch 2.15.0 with cuda-bindings 13.3.1 (the CUDA version the driver reports is 13.3).
-  - name: torch 2.15.0 + cuda-bindings 13.3.1
+  # torch 2.15.0 crashed (-11) on this machine in run 48781129804, even on CPU paths; kept so
+  # a fixed release is noticed.
+  - name: torch 2.15.0 (crashed in run 48781129804)
     install:
-      - ["torch==2.15.0", "cuda-bindings==13.3.1", "sentence-transformers==6.3.0", "transformers==5.27.0"]
-  # torch 2.14.1 from PyPI: the CUDA 13.0 build (PyPI's default CUDA until 2.15).
-  - name: torch 2.14.1 PyPI (CUDA 13.0)
-    install:
-      - ["torch==2.14.1", "sentence-transformers==6.3.0", "transformers==5.27.0"]
-  # torch 2.14 built for CUDA 12.6 from the PyTorch index: 2.15 has no CUDA 12 build.
-  - name: torch 2.14 cu126 (PyTorch index)
-    install:
-      - ["torch==2.14.*", "--index-url", "https://download.pytorch.org/whl/cu126"]
-      - ["sentence-transformers==6.3.0", "transformers==5.27.0"]
+      - ["torch==2.15.0", "sentence-transformers==6.3.0", "transformers==5.27.0"]
 configurations: []
