@@ -3576,3 +3576,427 @@ stages:
       hash: md5
       md5: 547a7c4675946ffd1785f669a84e2148
       size: 91044
+  pairs:
+    cmd: ir pairs-build e2_pair_test
+    deps:
+    - path: data/nas_specs/corpus.jsonl
+      hash: md5
+      md5: e749c6607f7570af0c78173c27b4612a
+      size: 33730456
+    - path: results/e1_collision_census/minimal_pairs.jsonl
+      hash: md5
+      md5: 34cf7208d0bc986461605895d00af771
+      size: 2086700
+    - path: src/info_retrieval/census.py
+      hash: md5
+      md5: b58419397122f8b6bcde607ce3543fad
+      size: 22271
+    - path: src/info_retrieval/cli.py
+      hash: md5
+      md5: 87b7f7ace3ee81da6f0e0b864a113e6a
+      size: 46823
+    - path: src/info_retrieval/pairtest.py
+      hash: md5
+      md5: f901207f955c2e2822c2ce7d6350b216
+      size: 27442
+    - path: src/info_retrieval/specdoc.py
+      hash: md5
+      md5: e6931f0cd3df30c8097e4ff2fa69c2ba
+      size: 21868
+    - path: src/info_retrieval/tables.py
+      hash: md5
+      md5: 9b5e0d6ecfdce1a6474d778cd8c1bb5c
+      size: 29382
+    params:
+      params.yaml:
+        pairs.cap_per_group: 3
+        pairs.min_tokens: 20
+        pairs.pairs: results/e1_collision_census/minimal_pairs.jsonl
+        pairs.primary_window: 24
+        pairs.source: nas_specs
+        pairs.windows:
+        - 12
+        - 24
+        - 48
+    outs:
+    - path: results/e2_pair_test/pairs.json
+      hash: md5
+      md5: fa8d0fd943f02f7532ba392b2e59c0df
+      size: 5491
+    - path: results/e2_pair_test/queries.jsonl
+      hash: md5
+      md5: 49590cba3f83b35d66aff8849f99f705
+      size: 9962605
+  pairs_run@bm25_stem__plain:
+    cmd: ir pairs-run bm25_stem__plain
+    deps:
+    - path: data/nas_specs/corpus.jsonl
+      hash: md5
+      md5: e749c6607f7570af0c78173c27b4612a
+      size: 33730456
+    - path: results/e2_pair_test/pairs.json
+      hash: md5
+      md5: fa8d0fd943f02f7532ba392b2e59c0df
+      size: 5491
+    - path: results/e2_pair_test/queries.jsonl
+      hash: md5
+      md5: 49590cba3f83b35d66aff8849f99f705
+      size: 9962605
+    - path: src/info_retrieval/census.py
+      hash: md5
+      md5: b58419397122f8b6bcde607ce3543fad
+      size: 22271
+    - path: src/info_retrieval/cli.py
+      hash: md5
+      md5: 87b7f7ace3ee81da6f0e0b864a113e6a
+      size: 46823
+    - path: src/info_retrieval/pairtest.py
+      hash: md5
+      md5: f901207f955c2e2822c2ce7d6350b216
+      size: 27442
+    - path: src/info_retrieval/specdoc.py
+      hash: md5
+      md5: e6931f0cd3df30c8097e4ff2fa69c2ba
+      size: 21868
+    - path: src/info_retrieval/tables.py
+      hash: md5
+      md5: 9b5e0d6ecfdce1a6474d778cd8c1bb5c
+      size: 29382
+    params:
+      params.yaml:
+        pairs.bootstrap:
+          samples: 1000
+          seed: 20261211
+        pairs.failures: 30
+        pairs.retrievers.bm25_stem:
+          kind: bm25
+          k1: 0.9
+          b: 0.75
+          method: lucene
+          stopwords: en
+          stemmer: english
+        pairs.top: 100
+    outs:
+    - path: results/e2_pair_test/bm25_stem__plain/failures_sample.jsonl
+      hash: md5
+      md5: c1c2d61fd0ac6c14b363aced948e9e85
+      size: 10711
+    - path: results/e2_pair_test/bm25_stem__plain/metrics.json
+      hash: md5
+      md5: 542b24dfcc68d019bfa6d18639773f69
+      size: 245747
+    - path: results/e2_pair_test/bm25_stem__plain/rankings.npz
+      hash: md5
+      md5: cc1df9ee6a36c3071138c7da44364968
+      size: 1386065
+  pairs_run@bm25_stem__addressed:
+    cmd: ir pairs-run bm25_stem__addressed
+    deps:
+    - path: data/nas_specs/corpus.jsonl
+      hash: md5
+      md5: e749c6607f7570af0c78173c27b4612a
+      size: 33730456
+    - path: results/e2_pair_test/pairs.json
+      hash: md5
+      md5: fa8d0fd943f02f7532ba392b2e59c0df
+      size: 5491
+    - path: results/e2_pair_test/queries.jsonl
+      hash: md5
+      md5: 49590cba3f83b35d66aff8849f99f705
+      size: 9962605
+    - path: src/info_retrieval/census.py
+      hash: md5
+      md5: b58419397122f8b6bcde607ce3543fad
+      size: 22271
+    - path: src/info_retrieval/cli.py
+      hash: md5
+      md5: 87b7f7ace3ee81da6f0e0b864a113e6a
+      size: 46823
+    - path: src/info_retrieval/pairtest.py
+      hash: md5
+      md5: f901207f955c2e2822c2ce7d6350b216
+      size: 27442
+    - path: src/info_retrieval/specdoc.py
+      hash: md5
+      md5: e6931f0cd3df30c8097e4ff2fa69c2ba
+      size: 21868
+    - path: src/info_retrieval/tables.py
+      hash: md5
+      md5: 9b5e0d6ecfdce1a6474d778cd8c1bb5c
+      size: 29382
+    params:
+      params.yaml:
+        pairs.bootstrap:
+          samples: 1000
+          seed: 20261211
+        pairs.failures: 30
+        pairs.retrievers.bm25_stem:
+          kind: bm25
+          k1: 0.9
+          b: 0.75
+          method: lucene
+          stopwords: en
+          stemmer: english
+        pairs.top: 100
+    outs:
+    - path: results/e2_pair_test/bm25_stem__addressed/failures_sample.jsonl
+      hash: md5
+      md5: f9ac67cc42bd5f6af1d43d35af623a6f
+      size: 10837
+    - path: results/e2_pair_test/bm25_stem__addressed/metrics.json
+      hash: md5
+      md5: 1034d89f657b7e6f1f859e71332b543a
+      size: 245583
+    - path: results/e2_pair_test/bm25_stem__addressed/rankings.npz
+      hash: md5
+      md5: 5dcbcf26042a59b766a4031b459fd843
+      size: 1558427
+  pairs_run@bm25_nostem__plain:
+    cmd: ir pairs-run bm25_nostem__plain
+    deps:
+    - path: data/nas_specs/corpus.jsonl
+      hash: md5
+      md5: e749c6607f7570af0c78173c27b4612a
+      size: 33730456
+    - path: results/e2_pair_test/pairs.json
+      hash: md5
+      md5: fa8d0fd943f02f7532ba392b2e59c0df
+      size: 5491
+    - path: results/e2_pair_test/queries.jsonl
+      hash: md5
+      md5: 49590cba3f83b35d66aff8849f99f705
+      size: 9962605
+    - path: src/info_retrieval/census.py
+      hash: md5
+      md5: b58419397122f8b6bcde607ce3543fad
+      size: 22271
+    - path: src/info_retrieval/cli.py
+      hash: md5
+      md5: 87b7f7ace3ee81da6f0e0b864a113e6a
+      size: 46823
+    - path: src/info_retrieval/pairtest.py
+      hash: md5
+      md5: f901207f955c2e2822c2ce7d6350b216
+      size: 27442
+    - path: src/info_retrieval/specdoc.py
+      hash: md5
+      md5: e6931f0cd3df30c8097e4ff2fa69c2ba
+      size: 21868
+    - path: src/info_retrieval/tables.py
+      hash: md5
+      md5: 9b5e0d6ecfdce1a6474d778cd8c1bb5c
+      size: 29382
+    params:
+      params.yaml:
+        pairs.bootstrap:
+          samples: 1000
+          seed: 20261211
+        pairs.failures: 30
+        pairs.retrievers.bm25_nostem:
+          kind: bm25
+          k1: 0.9
+          b: 0.75
+          method: lucene
+          stopwords: en
+          stemmer:
+        pairs.top: 100
+    outs:
+    - path: results/e2_pair_test/bm25_nostem__plain/failures_sample.jsonl
+      hash: md5
+      md5: c450224420ae6f43836bd71b77b6f762
+      size: 10694
+    - path: results/e2_pair_test/bm25_nostem__plain/metrics.json
+      hash: md5
+      md5: 952c9fc2ac77b09e2d4153b45b578318
+      size: 245684
+    - path: results/e2_pair_test/bm25_nostem__plain/rankings.npz
+      hash: md5
+      md5: bb528257fc946e0e3f71cf0bad868b28
+      size: 1349180
+  pairs_run@bm25_nostem__addressed:
+    cmd: ir pairs-run bm25_nostem__addressed
+    deps:
+    - path: data/nas_specs/corpus.jsonl
+      hash: md5
+      md5: e749c6607f7570af0c78173c27b4612a
+      size: 33730456
+    - path: results/e2_pair_test/pairs.json
+      hash: md5
+      md5: fa8d0fd943f02f7532ba392b2e59c0df
+      size: 5491
+    - path: results/e2_pair_test/queries.jsonl
+      hash: md5
+      md5: 49590cba3f83b35d66aff8849f99f705
+      size: 9962605
+    - path: src/info_retrieval/census.py
+      hash: md5
+      md5: b58419397122f8b6bcde607ce3543fad
+      size: 22271
+    - path: src/info_retrieval/cli.py
+      hash: md5
+      md5: 87b7f7ace3ee81da6f0e0b864a113e6a
+      size: 46823
+    - path: src/info_retrieval/pairtest.py
+      hash: md5
+      md5: f901207f955c2e2822c2ce7d6350b216
+      size: 27442
+    - path: src/info_retrieval/specdoc.py
+      hash: md5
+      md5: e6931f0cd3df30c8097e4ff2fa69c2ba
+      size: 21868
+    - path: src/info_retrieval/tables.py
+      hash: md5
+      md5: 9b5e0d6ecfdce1a6474d778cd8c1bb5c
+      size: 29382
+    params:
+      params.yaml:
+        pairs.bootstrap:
+          samples: 1000
+          seed: 20261211
+        pairs.failures: 30
+        pairs.retrievers.bm25_nostem:
+          kind: bm25
+          k1: 0.9
+          b: 0.75
+          method: lucene
+          stopwords: en
+          stemmer:
+        pairs.top: 100
+    outs:
+    - path: results/e2_pair_test/bm25_nostem__addressed/failures_sample.jsonl
+      hash: md5
+      md5: 78f78f47e288450d3b1c4630196af756
+      size: 10808
+    - path: results/e2_pair_test/bm25_nostem__addressed/metrics.json
+      hash: md5
+      md5: 6916194e1acbc51698cffd3894480c7e
+      size: 245538
+    - path: results/e2_pair_test/bm25_nostem__addressed/rankings.npz
+      hash: md5
+      md5: f917b17692a3c3a94064b864a34f5980
+      size: 1533658
+  pairs_run@bm25_nostem_nostop__plain:
+    cmd: ir pairs-run bm25_nostem_nostop__plain
+    deps:
+    - path: data/nas_specs/corpus.jsonl
+      hash: md5
+      md5: e749c6607f7570af0c78173c27b4612a
+      size: 33730456
+    - path: results/e2_pair_test/pairs.json
+      hash: md5
+      md5: fa8d0fd943f02f7532ba392b2e59c0df
+      size: 5491
+    - path: results/e2_pair_test/queries.jsonl
+      hash: md5
+      md5: 49590cba3f83b35d66aff8849f99f705
+      size: 9962605
+    - path: src/info_retrieval/census.py
+      hash: md5
+      md5: b58419397122f8b6bcde607ce3543fad
+      size: 22271
+    - path: src/info_retrieval/cli.py
+      hash: md5
+      md5: 87b7f7ace3ee81da6f0e0b864a113e6a
+      size: 46823
+    - path: src/info_retrieval/pairtest.py
+      hash: md5
+      md5: f901207f955c2e2822c2ce7d6350b216
+      size: 27442
+    - path: src/info_retrieval/specdoc.py
+      hash: md5
+      md5: e6931f0cd3df30c8097e4ff2fa69c2ba
+      size: 21868
+    - path: src/info_retrieval/tables.py
+      hash: md5
+      md5: 9b5e0d6ecfdce1a6474d778cd8c1bb5c
+      size: 29382
+    params:
+      params.yaml:
+        pairs.bootstrap:
+          samples: 1000
+          seed: 20261211
+        pairs.failures: 30
+        pairs.retrievers.bm25_nostem_nostop:
+          kind: bm25
+          k1: 0.9
+          b: 0.75
+          method: lucene
+          stopwords:
+          stemmer:
+        pairs.top: 100
+    outs:
+    - path: results/e2_pair_test/bm25_nostem_nostop__plain/failures_sample.jsonl
+      hash: md5
+      md5: 9413af682cc68332d3fec6632ce237cc
+      size: 10692
+    - path: results/e2_pair_test/bm25_nostem_nostop__plain/metrics.json
+      hash: md5
+      md5: 161c1054532fda8fca568d3f609b2ac8
+      size: 245649
+    - path: results/e2_pair_test/bm25_nostem_nostop__plain/rankings.npz
+      hash: md5
+      md5: 44191375de4079d6ea546a465f3b4be0
+      size: 1360066
+  pairs_run@bm25_nostem_nostop__addressed:
+    cmd: ir pairs-run bm25_nostem_nostop__addressed
+    deps:
+    - path: data/nas_specs/corpus.jsonl
+      hash: md5
+      md5: e749c6607f7570af0c78173c27b4612a
+      size: 33730456
+    - path: results/e2_pair_test/pairs.json
+      hash: md5
+      md5: fa8d0fd943f02f7532ba392b2e59c0df
+      size: 5491
+    - path: results/e2_pair_test/queries.jsonl
+      hash: md5
+      md5: 49590cba3f83b35d66aff8849f99f705
+      size: 9962605
+    - path: src/info_retrieval/census.py
+      hash: md5
+      md5: b58419397122f8b6bcde607ce3543fad
+      size: 22271
+    - path: src/info_retrieval/cli.py
+      hash: md5
+      md5: 87b7f7ace3ee81da6f0e0b864a113e6a
+      size: 46823
+    - path: src/info_retrieval/pairtest.py
+      hash: md5
+      md5: f901207f955c2e2822c2ce7d6350b216
+      size: 27442
+    - path: src/info_retrieval/specdoc.py
+      hash: md5
+      md5: e6931f0cd3df30c8097e4ff2fa69c2ba
+      size: 21868
+    - path: src/info_retrieval/tables.py
+      hash: md5
+      md5: 9b5e0d6ecfdce1a6474d778cd8c1bb5c
+      size: 29382
+    params:
+      params.yaml:
+        pairs.bootstrap:
+          samples: 1000
+          seed: 20261211
+        pairs.failures: 30
+        pairs.retrievers.bm25_nostem_nostop:
+          kind: bm25
+          k1: 0.9
+          b: 0.75
+          method: lucene
+          stopwords:
+          stemmer:
+        pairs.top: 100
+    outs:
+    - path: 
+        results/e2_pair_test/bm25_nostem_nostop__addressed/failures_sample.jsonl
+      hash: md5
+      md5: c9e7b2f2ea51557e5b22c8e57a0da89b
+      size: 10809
+    - path: results/e2_pair_test/bm25_nostem_nostop__addressed/metrics.json
+      hash: md5
+      md5: a8973d2ec5b60d0679d97f1e92f4d547
+      size: 245473
+    - path: results/e2_pair_test/bm25_nostem_nostop__addressed/rankings.npz
+      hash: md5
+      md5: 99de55b177ccc5a7f848ca5f29b8ad18
+      size: 1533133
