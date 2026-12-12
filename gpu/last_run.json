@@ -2,7 +2,8 @@
   "clock_offset_s": 117,
   "configurations": [
     {
-      "finished": "2026-12-12T01:07:14+00:00",
+      "commit": "ea0a3f4",
+      "finished": "2026-12-12T01:07:18+00:00",
       "gpu": {
         "gpus": [
           {
@@ -19,6 +20,26 @@
       "id": "smoke_k5",
       "stage": "evaluate@smoke",
       "started": "2026-12-12T01:07:01+00:00",
+      "status": "ran"
+    },
+    {
+      "finished": "2026-12-12T01:07:28+00:00",
+      "gpu": {
+        "gpus": [
+          {
+            "free_mb": 21954.0,
+            "used_mb": 2373.0,
+            "util": 38.0
+          }
+        ],
+        "limits": {
+          "max_util": 100,
+          "min_free_mb": 1000
+        }
+      },
+      "id": "smoke_k10",
+      "stage": "evaluate@smoke",
+      "started": "2026-12-12T01:07:18+00:00",
       "status": "ran"
     }
   ],
