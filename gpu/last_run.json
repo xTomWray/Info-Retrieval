@@ -303,7 +303,8 @@
       "status": "ran"
     },
     {
-      "finished": "2026-12-12T06:17:12+00:00",
+      "commit": "cff23d4",
+      "finished": "2026-12-12T06:17:16+00:00",
       "gpu": {
         "gpus": [
           {
@@ -324,6 +325,7 @@
     }
   ],
   "dry_run": false,
+  "finished": "2026-12-12T06:17:16+00:00",
   "queue": "e2_dense_long",
   "run_id": "48931105214",
   "runner": "gpu",
