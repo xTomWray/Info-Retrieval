@@ -114,7 +114,8 @@
       "status": "ran"
     },
     {
-      "finished": "2026-12-12T05:05:10+00:00",
+      "commit": "28bb394",
+      "finished": "2026-12-12T05:05:11+00:00",
       "gpu": {
         "gpus": [
           {
@@ -131,6 +132,26 @@
       "id": "rrf_qwen3_06b__chunked",
       "stage": "gpu_hybrid@rrf_qwen3_06b__chunked",
       "started": "2026-12-12T05:04:33+00:00",
+      "status": "ran"
+    },
+    {
+      "finished": "2026-12-12T05:05:48+00:00",
+      "gpu": {
+        "gpus": [
+          {
+            "free_mb": 21903.0,
+            "used_mb": 2424.0,
+            "util": 4.0
+          }
+        ],
+        "limits": {
+          "max_util": 50,
+          "min_free_mb": 8000
+        }
+      },
+      "id": "rrf_qwen3_06b__addressed_chunked",
+      "stage": "gpu_hybrid@rrf_qwen3_06b__addressed_chunked",
+      "started": "2026-12-12T05:05:11+00:00",
       "status": "ran"
     }
   ],
