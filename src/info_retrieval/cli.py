@@ -2,7 +2,7 @@
 dvc.yaml calls one subcommand, whose body lives in the module that owns its logic (COMMANDS),
 so editing this file re-runs no stage. Besides the stages: status, queue, gpu-resume.
 
-Commands print a few lines at most; full records go to files under results/ (written by the stage modules).
+Commands print a few lines at most; the stage modules write full records under results/
 """
 
 import argparse
