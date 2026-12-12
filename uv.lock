@@ -1553,6 +1553,7 @@ source = { editable = "." }
 dependencies = [
     { name = "bm25s" },
     { name = "dvc" },
+    { name = "huggingface-hub" },
     { name = "ir-measures" },
     { name = "numpy" },
     { name = "pyarrow" },
@@ -1560,6 +1561,7 @@ dependencies = [
     { name = "python-docx" },
     { name = "pyyaml" },
     { name = "ruamel-yaml" },
+    { name = "tokenizers" },
 ]
 
 [package.optional-dependencies]
@@ -1586,6 +1588,7 @@ gpu = [
 requires-dist = [
     { name = "bm25s", specifier = ">=0.3" },
     { name = "dvc", specifier = ">=3.60" },
+    { name = "huggingface-hub", specifier = ">=0.30" },
     { name = "ir-measures", specifier = ">=0.4" },
     { name = "marimo", marker = "extra == 'dev'", specifier = ">=0.20" },
     { name = "mypy", marker = "extra == 'dev'", specifier = ">=1.10" },
@@ -1599,6 +1602,7 @@ requires-dist = [
     { name = "pyyaml", specifier = ">=6.0" },
     { name = "ruamel-yaml", specifier = ">=0.18" },
     { name = "ruff", marker = "extra == 'dev'", specifier = ">=0.4" },
+    { name = "tokenizers", specifier = "==0.23.3" },
     { name = "types-pyyaml", marker = "extra == 'dev'", specifier = ">=6.0" },
 ]
 provides-extras = ["dev"]

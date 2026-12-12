@@ -43,13 +43,27 @@ CONFIG: dict[str, Any] = {
             "stemmer": None,
         },
         "rrf": {"kind": "hybrid", "of": ["bm25_nostem", "bm25_nostem"]},
+        "toy_dense": {
+            "kind": "dense",
+            "model": "toy/model",
+            "revision": "0" * 40,
+            "max_tokens": 40,
+        },
     },
     "runs": {
         "bm25_nostem__plain": {"retriever": "bm25_nostem", "units": "plain"},
         "bm25_nostem__addressed": {"retriever": "bm25_nostem", "units": "addressed"},
+        "bm25_nostem__chunked": {
+            "retriever": "bm25_nostem",
+            "units": "chunked",
+            "chunker": "toy_dense",
+        },
     },
     "gpu_runs": {},
     "hybrid_runs": {"rrf__plain": {"retriever": "rrf", "units": "plain"}},
+    "chunk": {"size": 16, "overlap": 4},
+    "embed": {},
+    "followup_runs": {},
 }
 
 
@@ -110,8 +124,41 @@ def workdir(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
     return tmp_path
 
 
+class Encoding:
+    def __init__(self, ids: list[int], offsets: list[tuple[int, int]]) -> None:
+        self.ids, self.offsets = ids, offsets
+
+
+class Words:
+    """A stand-in tokenizer: one token per whitespace-separated word, plus [CLS] and [SEP]."""
+
+    def encode(self, text: str, add_special_tokens: bool = True) -> Encoding:
+        import re
+
+        spans = [m.span() for m in re.finditer(r"\S+", text)]
+        ids = list(range(len(spans)))
+        if add_special_tokens:
+            return Encoding([-1, *ids, -2], [(0, 0), *spans, (0, 0)])
+        return Encoding(ids, spans)
+
+    def encode_batch(self, found: list[str]) -> list[Encoding]:
+        return [self.encode(t) for t in found]
+
+    def no_padding(self) -> None:
+        pass
+
+    def no_truncation(self) -> None:
+        pass
+
+
+@pytest.fixture(autouse=True)
+def words(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(pairtest, "_load_tokenizer", lambda _spec: Words())
+
+
 def built(workdir: Path) -> tuple[list[dict[str, Any]], dict[str, Any]]:
     cli.main(["pairs-build", "e2_pair_test"])
+    cli.main(["pairs-spans", "e2_pair_test"])
     out = workdir / "results/e2_pair_test"
     queries = [json.loads(line) for line in (out / "queries.jsonl").open()]
     return queries, json.loads((out / "pairs.json").read_text())
@@ -261,3 +308,100 @@ def test_texts_and_header() -> None:
     assert pairtest.texts([unit], "plain") == ["Body."]
     with pytest.raises(ValueError):
         pairtest.texts([unit], "other")
+
+
+def test_spans_place_the_difference_in_tokens(workdir: Path) -> None:
+    built(workdir)
+    out = workdir / "results/e2_pair_test"
+    rows = {
+        (r["pair"], r["variant"]): (r["a"], r["b"])
+        for r in map(json.loads, (out / "spans.jsonl").open())
+    }
+    # "... with the value of 15 seconds": "15" is word 28 of BASE; [CLS] and [SEP] are counted
+    number = "24.501@15.7.0#5.1|24.501@16.15.0#5.1"
+    assert rows[(number, "plain")] == (30, 30)
+    header = len(pairtest.header({**pairtest.corpus(CLAUSES, 20)[0]}).split())
+    assert rows[(number, "addressed")] == (30 + header, 30 + header)
+    summary = json.loads((out / "spans.json").read_text())["toy/model"]["plain"]
+    assert summary["units"] == len(CLAUSES) and summary["units_truncated"]["512"] == 0
+
+
+def test_followup_measures_and_chunked_bm25(workdir: Path) -> None:
+    built(workdir)
+    for name in ("bm25_nostem__plain", "bm25_nostem__chunked"):
+        cli.main(["pairs-run", name])
+    out = workdir / "results/e2_pair_test"
+    plain = json.loads((out / "bm25_nostem__plain/metrics.json").read_text())["followup"]
+    held = plain["W24"]["content"]["held_out"]
+    assert (
+        held["conditional_both"]["n_queries"] == 6 and held["conditional_both"]["pairwise"] == 1.0
+    )
+    # BM25 is split at 512 for every model: every pair is in
+    span = held["by_span"]["toy/model"]
+    assert span["in"]["n_pairs"] == 3 and span["beyond"]["n_queries"] == 0
+    assert held["gold_rank"]["all"]["top_100"] == 1.0 and held["gold_rank"]["all"]["n"] == 6
+    # a model seeing 40 tokens: the number pair (token 30) is in, the "not" pair (behind 45
+    # words of filler) is beyond
+    config = {**CONFIG, "bootstrap": {"samples": 50, "seed": 1}}
+    queries = [json.loads(x) for x in (out / "queries.jsonl").open()]
+    ranked = dict(np.load(out / "bm25_nostem__plain/rankings.npz"))
+    rows = pairtest.outcomes(queries, ranked, 100)
+    index = pairtest.span_index([json.loads(x) for x in (out / "spans.jsonl").open()])
+    own = pairtest.followup(queries, rows, index, "plain", ("toy/model", 40), config)
+    split = own["W24"]["content"]["held_out"]["by_span"]["toy/model"]
+    assert split["in"]["n_pairs"] == 2 and split["beyond"]["n_pairs"] == 1
+    assert own["lengths"] == {"toy/model": 40}
+    assert "content_in_span:toy/model" in plain["replicates"]
+    chunked = json.loads((out / "bm25_nostem__chunked/metrics.json").read_text())
+    assert chunked["results"]["primary"]["W24"]["content"]["held_out"]["overall"]["n_queries"] == 6
+
+
+def test_chunks_cover_every_token_and_a_unit_scores_its_best_window() -> None:
+    unit = {
+        "text": " ".join(f"w{i}" for i in range(30)),
+        "spec": "24.501",
+        "version": "16.15.0",
+        "release": 16,
+        "clause": "5.1",
+        "title": "T",
+    }
+    windows, owners = pairtest.chunk([unit, {**unit, "text": "short"}], "chunked", Words(), 12, 3)
+    # budget 12 - 2 specials = 10 words per window, stride 7
+    assert windows[:4] == [
+        " ".join(f"w{i}" for i in range(0, 10)),
+        " ".join(f"w{i}" for i in range(7, 17)),
+        " ".join(f"w{i}" for i in range(14, 24)),
+        " ".join(f"w{i}" for i in range(21, 30)),
+    ]
+    assert owners.tolist() == [0, 0, 0, 0, 1]
+    addressed, _ = pairtest.chunk([unit], "addressed_chunked", Words(), 20, 3)
+    assert all(w.startswith(pairtest.header(unit) + "\n") for w in addressed)
+    scores = np.array([[0.1, 0.9, 0.2, 0.3, 0.5]])
+    best = pairtest.best_window(lambda lo, hi: scores[lo:hi], owners, 2)(0, 1)
+    assert best.tolist() == [[0.9, 0.5]]
+
+
+def test_h3_in_span_is_read_on_the_in_span_pairs() -> None:
+    ci = {"samples": 300, "seed": 3}
+    good = pairtest.bootstrap({f"p{i}": [True, True] for i in range(30)}, ci, keep=True)
+    bad = pairtest.bootstrap({f"p{i}": [False, False] for i in range(30)}, ci, keep=True)
+    key = "content_in_span:org/dense"
+
+    def metrics(kind: str, in_span: dict[str, Any], **config: Any) -> dict[str, Any]:
+        reps = {"content_overall": good["replicates"]}
+        return {
+            "config": {"kind": kind, **config},
+            "results": {"replicates": reps},
+            "followup": {"replicates": {key: in_span["replicates"]}},
+        }
+
+    found = {
+        "bm25_stem__plain": metrics("bm25", good),
+        "dense__plain": metrics("dense", good, model="org/dense", max_tokens=512),
+        "worse__plain": metrics("dense", bad, model="org/dense", max_tokens=512),
+        "long__plain": metrics("dense", bad, model="org/dense", max_tokens=2048),
+    }
+    readings = pairtest.hypotheses(found)["H3_in_span"]
+    assert readings["dense"]["reading"] == "refuted"  # no deficit where the difference is seen
+    assert readings["worse"]["reading"] == "supported"
+    assert "long" not in readings  # read at 512 only

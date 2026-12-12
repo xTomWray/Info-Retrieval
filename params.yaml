@@ -190,6 +190,58 @@ pairs:
     rrf_bge_small: {kind: hybrid, of: [bm25_stem, bge_small]}
     rrf_qwen3_06b: {kind: hybrid, of: [bm25_stem, qwen3_06b]}
     rrf_otel_600m: {kind: hybrid, of: [bm25_stem, otel_600m]}
+    qwen3_06b_2k:
+      kind: dense
+      model: Qwen/Qwen3-Embedding-0.6B
+      revision: 97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3
+      query_prompt: "Instruct: Given a web search query, retrieve relevant passages that answer the query\nQuery:"
+      document_prompt: ''
+      max_tokens: 2048
+      batch: 8
+    rrf_qwen3_06b_2k:
+      kind: hybrid
+      of:
+        - bm25_stem
+        - qwen3_06b_2k
+    qwen3_06b_8k:
+      kind: dense
+      model: Qwen/Qwen3-Embedding-0.6B
+      revision: 97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3
+      query_prompt: "Instruct: Given a web search query, retrieve relevant passages that answer the query\nQuery:"
+      document_prompt: ''
+      max_tokens: 8192
+      batch: 2
+    rrf_qwen3_06b_8k:
+      kind: hybrid
+      of:
+        - bm25_stem
+        - qwen3_06b_8k
+    otel_600m_2k:
+      kind: dense
+      model: att/OTel-Embedding-600M
+      revision: 6c00d6ff1d3ea04195fca9b338ea439661a8165e
+      query_prompt: "Instruct: Given a telecom domain query, retrieve relevant passages that answer the query\nQuery:"
+      document_prompt: ''
+      max_tokens: 2048
+      batch: 8
+    rrf_otel_600m_2k:
+      kind: hybrid
+      of:
+        - bm25_stem
+        - otel_600m_2k
+    otel_600m_8k:
+      kind: dense
+      model: att/OTel-Embedding-600M
+      revision: 6c00d6ff1d3ea04195fca9b338ea439661a8165e
+      query_prompt: "Instruct: Given a telecom domain query, retrieve relevant passages that answer the query\nQuery:"
+      document_prompt: ''
+      max_tokens: 8192
+      batch: 2
+    rrf_otel_600m_8k:
+      kind: hybrid
+      of:
+        - bm25_stem
+        - otel_600m_8k
   runs:
     bm25_stem__plain: {retriever: bm25_stem, units: plain}
     bm25_stem__addressed: {retriever: bm25_stem, units: addressed}
@@ -197,7 +249,23 @@ pairs:
     bm25_nostem__addressed: {retriever: bm25_nostem, units: addressed}
     bm25_nostem_nostop__plain: {retriever: bm25_nostem_nostop, units: plain}
     bm25_nostem_nostop__addressed: {retriever: bm25_nostem_nostop, units: addressed}
-  embed: {bge_small: {}, qwen3_06b: {}, otel_600m: {}}
+    bm25_stem__chunked:
+      retriever: bm25_stem
+      units: chunked
+      chunker: bge_small
+    bm25_stem__addressed_chunked:
+      retriever: bm25_stem
+      units: addressed_chunked
+      chunker: bge_small
+    bm25_nostem__chunked:
+      retriever: bm25_nostem
+      units: chunked
+      chunker: bge_small
+    bm25_nostem__addressed_chunked:
+      retriever: bm25_nostem
+      units: addressed_chunked
+      chunker: bge_small
+  embed: {bge_small: {chunks: [chunked, addressed_chunked]}, qwen3_06b: {chunks: [chunked, addressed_chunked]}, otel_600m: {chunks: [chunked, addressed_chunked]}, qwen3_06b_2k: {}, qwen3_06b_8k: {}, otel_600m_2k: {}, otel_600m_8k: {}}
   gpu_runs:
     bge_small__plain: {retriever: bge_small, units: plain}
     bge_small__addressed: {retriever: bge_small, units: addressed}
@@ -205,6 +273,48 @@ pairs:
     qwen3_06b__addressed: {retriever: qwen3_06b, units: addressed}
     otel_600m__plain: {retriever: otel_600m, units: plain}
     otel_600m__addressed: {retriever: otel_600m, units: addressed}
+    qwen3_06b_2k__plain:
+      retriever: qwen3_06b_2k
+      units: plain
+    qwen3_06b_2k__addressed:
+      retriever: qwen3_06b_2k
+      units: addressed
+    qwen3_06b_8k__plain:
+      retriever: qwen3_06b_8k
+      units: plain
+    qwen3_06b_8k__addressed:
+      retriever: qwen3_06b_8k
+      units: addressed
+    otel_600m_2k__plain:
+      retriever: otel_600m_2k
+      units: plain
+    otel_600m_2k__addressed:
+      retriever: otel_600m_2k
+      units: addressed
+    otel_600m_8k__plain:
+      retriever: otel_600m_8k
+      units: plain
+    otel_600m_8k__addressed:
+      retriever: otel_600m_8k
+      units: addressed
+    bge_small__chunked:
+      retriever: bge_small
+      units: chunked
+    bge_small__addressed_chunked:
+      retriever: bge_small
+      units: addressed_chunked
+    qwen3_06b__chunked:
+      retriever: qwen3_06b
+      units: chunked
+    qwen3_06b__addressed_chunked:
+      retriever: qwen3_06b
+      units: addressed_chunked
+    otel_600m__chunked:
+      retriever: otel_600m
+      units: chunked
+    otel_600m__addressed_chunked:
+      retriever: otel_600m
+      units: addressed_chunked
   hybrid_runs:
     rrf_bge_small__plain: {retriever: rrf_bge_small, units: plain, bm25: bm25_stem__plain, dense: bge_small__plain}
     rrf_bge_small__addressed: {retriever: rrf_bge_small, units: addressed, bm25: bm25_stem__addressed, dense: bge_small__addressed}
@@ -212,3 +322,89 @@ pairs:
     rrf_qwen3_06b__addressed: {retriever: rrf_qwen3_06b, units: addressed, bm25: bm25_stem__addressed, dense: qwen3_06b__addressed}
     rrf_otel_600m__plain: {retriever: rrf_otel_600m, units: plain, bm25: bm25_stem__plain, dense: otel_600m__plain}
     rrf_otel_600m__addressed: {retriever: rrf_otel_600m, units: addressed, bm25: bm25_stem__addressed, dense: otel_600m__addressed}
+    rrf_qwen3_06b_2k__plain:
+      retriever: rrf_qwen3_06b_2k
+      units: plain
+      bm25: bm25_stem__plain
+      dense: qwen3_06b_2k__plain
+    rrf_qwen3_06b_2k__addressed:
+      retriever: rrf_qwen3_06b_2k
+      units: addressed
+      bm25: bm25_stem__addressed
+      dense: qwen3_06b_2k__addressed
+    rrf_qwen3_06b_8k__plain:
+      retriever: rrf_qwen3_06b_8k
+      units: plain
+      bm25: bm25_stem__plain
+      dense: qwen3_06b_8k__plain
+    rrf_qwen3_06b_8k__addressed:
+      retriever: rrf_qwen3_06b_8k
+      units: addressed
+      bm25: bm25_stem__addressed
+      dense: qwen3_06b_8k__addressed
+    rrf_otel_600m_2k__plain:
+      retriever: rrf_otel_600m_2k
+      units: plain
+      bm25: bm25_stem__plain
+      dense: otel_600m_2k__plain
+    rrf_otel_600m_2k__addressed:
+      retriever: rrf_otel_600m_2k
+      units: addressed
+      bm25: bm25_stem__addressed
+      dense: otel_600m_2k__addressed
+    rrf_otel_600m_8k__plain:
+      retriever: rrf_otel_600m_8k
+      units: plain
+      bm25: bm25_stem__plain
+      dense: otel_600m_8k__plain
+    rrf_otel_600m_8k__addressed:
+      retriever: rrf_otel_600m_8k
+      units: addressed
+      bm25: bm25_stem__addressed
+      dense: otel_600m_8k__addressed
+    rrf_bge_small__chunked:
+      retriever: rrf_bge_small
+      units: chunked
+      bm25: bm25_stem__chunked
+      dense: bge_small__chunked
+    rrf_bge_small__addressed_chunked:
+      retriever: rrf_bge_small
+      units: addressed_chunked
+      bm25: bm25_stem__addressed_chunked
+      dense: bge_small__addressed_chunked
+    rrf_qwen3_06b__chunked:
+      retriever: rrf_qwen3_06b
+      units: chunked
+      bm25: bm25_stem__chunked
+      dense: qwen3_06b__chunked
+    rrf_qwen3_06b__addressed_chunked:
+      retriever: rrf_qwen3_06b
+      units: addressed_chunked
+      bm25: bm25_stem__addressed_chunked
+      dense: qwen3_06b__addressed_chunked
+    rrf_otel_600m__chunked:
+      retriever: rrf_otel_600m
+      units: chunked
+      bm25: bm25_stem__chunked
+      dense: otel_600m__chunked
+    rrf_otel_600m__addressed_chunked:
+      retriever: rrf_otel_600m
+      units: addressed_chunked
+      bm25: bm25_stem__addressed_chunked
+      dense: otel_600m__addressed_chunked
+  chunk:
+    size: 512
+    overlap: 64
+  followup_runs:
+    bge_small__plain: {}
+    bge_small__addressed: {}
+    qwen3_06b__plain: {}
+    qwen3_06b__addressed: {}
+    otel_600m__plain: {}
+    otel_600m__addressed: {}
+    rrf_bge_small__plain: {}
+    rrf_bge_small__addressed: {}
+    rrf_qwen3_06b__plain: {}
+    rrf_qwen3_06b__addressed: {}
+    rrf_otel_600m__plain: {}
+    rrf_otel_600m__addressed: {}

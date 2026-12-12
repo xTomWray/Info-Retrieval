@@ -678,7 +678,237 @@ def hypotheses(found: dict[str, dict[str, Any]]) -> dict[str, Any]:
             diff = np.array(base["paired"]) - np.array(content["paired"])
             lo, hi = interval(diff)
             out["H3"][retriever] = {"ci": [lo, hi], "reading": reading(lo, hi, False, 0.10)}
+    # Recorded beside H3 (followup_dense): the same difference on the pairs whose first
+    # difference lies inside 512 tokens of both members for that dense model.
+    out["H3_in_span"] = {}
+    base_f = found.get("bm25_stem__plain", {}).get("followup", {}).get("replicates", {})
+    for name, metrics in sorted(found.items()):
+        retriever, units = name.split("__")
+        config = metrics["config"]
+        if units != "plain" or config.get("kind") != "dense" or config.get("max_tokens") != 512:
+            continue
+        key = f"content_in_span:{config['model']}"
+        mine = metrics.get("followup", {}).get("replicates", {}).get(key)
+        if mine and key in base_f:
+            diff = np.array(base_f[key]["paired"]) - np.array(mine["paired"])
+            lo, hi = interval(diff)
+            out["H3_in_span"][retriever] = {
+                "ci": [lo, hi],
+                "reading": reading(lo, hi, False, 0.10),
+            }
     return out
+
+
+# ── Follow-up: truncation, conditional accuracy, chunks (followup_dense in the record) ─────
+
+LENGTHS = [512, 2048, 8192]
+DIRECTIONAL = ["content", "address_release", "address_version", "address_clause", "address_primary"]
+
+
+def _load_tokenizer(spec: dict[str, Any]) -> Any:
+    from tokenizers import Tokenizer
+
+    return Tokenizer.from_pretrained(spec["model"], revision=spec["revision"])
+
+
+def tokenizer(spec: dict[str, Any]) -> Any:
+    """A dense model's own tokenizer at its pinned revision (special tokens added on encode)."""
+    found = _load_tokenizer(spec)
+    # Count tokens, never pad or cut: some tokenizer.json files (OTel's) pad every input.
+    found.no_padding()
+    found.no_truncation()
+    return found
+
+
+def _diff_end(unit: Unit, lo: int, hi: int) -> int:
+    """Character offset in a unit's text just after the first token of its side of the
+    difference; for an empty side, the gap (where the twin's tokens would be)."""
+    tokens = unit["tokens"]
+    if hi > lo:
+        return int(tokens[lo][3])
+    return int(tokens[lo][2]) if lo < len(tokens) else len(unit["text"])
+
+
+def spans(
+    units: list[Unit], queries: list[Query], tokenizers: dict[str, Any]
+) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    """Per model (a model id) and unit variant: each pair's token position of its first
+    substantive difference in both members, and the units' lengths in tokens."""
+    pairs = {q["pair"]: (q["a"], q["b"], q["tier"]) for q in queries}
+    ends: dict[str, tuple[int, int]] = {}
+    for pair, (a, b, tier) in sorted(pairs.items()):
+        found = substantive(units[a], units[b], _opcodes(units[a], units[b]), tier)
+        if found is not None:
+            (i1, i2, j1, j2), _ = found
+            ends[pair] = (_diff_end(units[a], i1, i2), _diff_end(units[b], j1, j2))
+    rows: list[dict[str, Any]] = []
+    summary: dict[str, Any] = {}
+    for model, tok in tokenizers.items():
+        for variant in ("plain", "addressed"):
+            full = texts(units, variant)
+            shift = [len(full[i]) - len(u["text"]) for i, u in enumerate(units)]
+            lengths = np.array([len(e.ids) for e in tok.encode_batch(full)])
+            names = sorted(ends)
+            prefixes = []
+            for pair in names:
+                a, b, _ = pairs[pair]
+                prefixes += [
+                    full[a][: shift[a] + ends[pair][0]],
+                    full[b][: shift[b] + ends[pair][1]],
+                ]
+            counts = [len(e.ids) for e in tok.encode_batch(prefixes)]
+            for k, pair in enumerate(names):
+                rows.append(
+                    {
+                        "pair": pair,
+                        "model": model,
+                        "variant": variant,
+                        "a": counts[2 * k],
+                        "b": counts[2 * k + 1],
+                    }
+                )
+            far = {n: max(counts[2 * k], counts[2 * k + 1]) for k, n in enumerate(names)}
+            primary = {p for p, (_, _, t) in pairs.items() if t == "primary"}
+            summary.setdefault(model, {})[variant] = {
+                "units": len(units),
+                "length_tokens": {f"p{q}": int(np.percentile(lengths, q)) for q in (50, 90, 99)}
+                | {"max": int(lengths.max())},
+                "units_truncated": {str(n): int((lengths > n).sum()) for n in LENGTHS},
+                "primary_pairs_beyond": {
+                    str(n): sum(far[p] > n for p in primary if p in far) for n in LENGTHS
+                },
+                "primary_pairs": len(primary & set(far)),
+            }
+    return rows, summary
+
+
+def span_index(rows: list[dict[str, Any]]) -> dict[tuple[str, str, str], tuple[int, int]]:
+    return {(r["pair"], r["model"], r["variant"]): (r["a"], r["b"]) for r in rows}
+
+
+def chunk(
+    units: list[Unit], variant: str, tok: Any, size: int = 512, overlap: int = 64
+) -> tuple[list[str], np.ndarray]:
+    """Windows of at most ``size`` tokens (the tokenizer's own, special tokens counted) with
+    ``overlap`` tokens shared between neighbours; in ``addressed_chunked`` every window starts
+    with the address line. Returns the window texts and, for each, its unit's index."""
+    special = len(tok.encode("").ids)
+    found: list[str] = []
+    owners: list[int] = []
+    for i, unit in enumerate(units):
+        head = f"{header(unit)}\n" if variant == "addressed_chunked" else ""
+        budget = (
+            size - special - (len(tok.encode(head, add_special_tokens=False).ids) if head else 0)
+        )
+        offsets = tok.encode(unit["text"], add_special_tokens=False).offsets
+        if not offsets:
+            found.append(head + unit["text"])
+            owners.append(i)
+            continue
+        start = 0
+        while True:
+            end = min(start + budget, len(offsets))
+            found.append(head + unit["text"][offsets[start][0] : offsets[end - 1][1]])
+            owners.append(i)
+            if end == len(offsets):
+                break
+            start = end - overlap
+    return found, np.array(owners)
+
+
+def best_window(
+    scores: Callable[[int, int], np.ndarray], owners: np.ndarray, n_units: int
+) -> Callable[[int, int], np.ndarray]:
+    """A unit's score is its best window's (windows of a unit are contiguous, in unit order)."""
+    starts = np.flatnonzero(np.r_[True, owners[1:] != owners[:-1]])
+    assert len(starts) == n_units and (owners[starts] == np.arange(n_units)).all()
+
+    def reduced(lo: int, hi: int) -> np.ndarray:
+        return np.maximum.reduceat(np.asarray(scores(lo, hi)), starts, axis=1)
+
+    return reduced
+
+
+def followup(
+    queries: list[Query],
+    rows: list[dict[str, Any]],
+    index: dict[tuple[str, str, str], tuple[int, int]],
+    variant: str,
+    own: tuple[str, int] | None,
+    config: dict[str, Any],
+) -> dict[str, Any]:
+    """The follow-up measures of one configuration (primary tier): conditional pairwise
+    accuracy, every cell split in / beyond each model's encoded span, the gold's rank
+    distribution for Q_content, and bootstrap replicates of the in-span Q_content cells."""
+    top, ci, w0 = config["top"], config["bootstrap"], config["primary_window"]
+    base = "addressed" if variant.startswith("addressed") else "plain"
+    models = sorted({m for (_, m, _) in index})
+
+    def limit(model: str) -> int:
+        return own[1] if own and own[0] == model else 512
+
+    def inside(q: Query, model: str) -> bool | None:
+        found = index.get((q["pair"], model, base))
+        return None if found is None else max(found) <= limit(model)
+
+    out: dict[str, Any] = {"lengths": {m: limit(m) for m in models}, "variant": base}
+    groups: dict[tuple[Any, ...], list[int]] = defaultdict(list)
+    for i, q in enumerate(queries):
+        if q["tier"] == "primary" and q["type"] in DIRECTIONAL:
+            groups[(q["W"], q["type"], q["split"])].append(i)
+    replicates: dict[str, Any] = {}
+    for (width, qtype, part), members in sorted(groups.items()):
+        with_ci = ci if width == w0 and part == "held_out" else None
+
+        def cell(picked: list[int], with_ci: dict[str, Any] | None = with_ci) -> dict[str, Any]:
+            return _cell([queries[i] for i in picked], [rows[i] for i in picked], with_ci)
+
+        gold = {i: rows[i]["gold_rank"] for i in members}
+        twin = {i: rows[i]["twin_rank"] for i in members}
+        entry: dict[str, Any] = {
+            "conditional_any": cell([i for i in members if min(gold[i], twin[i]) <= top]),
+            "conditional_both": cell([i for i in members if max(gold[i], twin[i]) <= top]),
+            "by_span": {},
+        }
+        for model in models:
+            side = {i: inside(queries[i], model) for i in members}
+            entry["by_span"][model] = {
+                "in": cell([i for i in members if side[i] is True]),
+                "beyond": cell([i for i in members if side[i] is False]),
+            }
+            if qtype != "content":
+                continue
+            entry.setdefault("gold_rank", {})[model] = {
+                "in": _rank_distribution([gold[i] for i in members if side[i] is True], top),
+                "beyond": _rank_distribution([gold[i] for i in members if side[i] is False], top),
+            }
+            if with_ci is not None:
+                by_pair: dict[str, list[bool]] = defaultdict(list)
+                for i in members:
+                    if side[i] is True:
+                        by_pair[queries[i]["pair"]].append(rows[i]["outcome"] == "correct")
+                if by_pair:
+                    replicates[f"content_in_span:{model}"] = bootstrap(by_pair, ci, keep=True)[
+                        "replicates"
+                    ]
+        if qtype == "content":
+            entry.setdefault("gold_rank", {})["all"] = _rank_distribution(list(gold.values()), top)
+        out.setdefault(f"W{width}", {}).setdefault(qtype, {})[part] = entry
+    out["replicates"] = replicates
+    return out
+
+
+def _rank_distribution(found: list[int], top: int) -> dict[str, Any]:
+    if not found:
+        return {"n": 0}
+    values = np.array(found)
+    return {
+        "n": len(found),
+        "median": float(np.median(values)),
+        "at_1": _share(int((values == 1).sum()), len(found)),
+        "top_10": _share(int((values <= 10).sum()), len(found)),
+        "top_100": _share(int((values <= top).sum()), len(found)),
+    }
 
 
 PAIRS_ID = "e2_pair_test"
@@ -725,6 +955,10 @@ def pairs_embed(model: str) -> None:
         "addressed": (texts(units, "addressed"), spec["document_prompt"]),
         "queries": ([q["text"] for q in queries], spec["query_prompt"]),
     }
+    for variant in config["embed"][model].get("chunks", []):  # windows by the model's tokenizer
+        windows, owners = chunk(units, variant, tokenizer(spec), **config["chunk"])
+        np.save(out / f"{variant}_owners.npy", owners)
+        inputs[variant] = (windows, spec["document_prompt"])
     for name, (inputs_text, prompt) in inputs.items():
         found, truncated, seconds = dense.encode(loaded, inputs_text, prompt, spec["batch"])
         np.save(out / f"{name}.npy", found)
@@ -751,13 +985,20 @@ def pairs_run(name: str) -> None:
     a = np.array([q["a"] for q in queries])
     b = np.array([q["b"] for q in queries])
     top = config["top"]
-    if spec["kind"] == "bm25":
-        scores = bm25_scores(texts(units, run["units"]), [q["text"] for q in queries], spec)
+    variant = run["units"]
+    if spec["kind"] == "bm25" and variant.endswith("chunked"):
+        chunker = config["retrievers"][run["chunker"]]
+        windows, owners = chunk(units, variant, tokenizer(chunker), **config["chunk"])
+        scores = best_window(
+            bm25_scores(windows, [q["text"] for q in queries], spec), owners, len(units)
+        )
+    elif spec["kind"] == "bm25":
+        scores = bm25_scores(texts(units, variant), [q["text"] for q in queries], spec)
     elif spec["kind"] == "dense":
         folder = layout.RESULTS / PAIRS_ID / "embeddings" / run["retriever"]
-        scores = matrix_scores(
-            np.load(folder / "queries.npy"), np.load(folder / f"{run['units']}.npy")
-        )
+        scores = matrix_scores(np.load(folder / "queries.npy"), np.load(folder / f"{variant}.npy"))
+        if variant.endswith("chunked"):
+            scores = best_window(scores, np.load(folder / f"{variant}_owners.npy"), len(units))
     else:
         parts = [
             dict(np.load(layout.RESULTS / PAIRS_ID / f"{r}__{run['units']}" / "rankings.npz"))
@@ -783,12 +1024,106 @@ def pairs_run(name: str) -> None:
         "units": len(units),
         "queries": len(queries),
         "results": measure(queries, rows, config),
+        "followup": followup(queries, rows, _spans(), variant, own_span(config, spec), config),
     }
     layout.write_json(out / "metrics.json", metrics)
     sample = failures(queries, rows, units, config["failures"], config["primary_window"])
     with (out / "failures_sample.jsonl").open("w", encoding="utf-8") as handle:
         handle.writelines(json.dumps(f, sort_keys=True) + "\n" for f in sample)
     print(f"{name}: {headline(metrics, config['primary_window'])}")
+
+
+def own_span(config: dict[str, Any], spec: dict[str, Any]) -> tuple[str, int] | None:
+    """The model whose encoded span a configuration sees, and its length (hybrids: their
+    dense member's); None for BM25."""
+    if spec["kind"] == "hybrid":
+        dense = [config["retrievers"][r] for r in spec["of"]]
+        spec = next((d for d in dense if d["kind"] == "dense"), spec)
+    return (spec["model"], spec["max_tokens"]) if spec["kind"] == "dense" else None
+
+
+def _spans() -> dict[tuple[str, str, str], tuple[int, int]]:
+    return span_index(layout.read_jsonl(layout.RESULTS / PAIRS_ID / "spans.jsonl"))
+
+
+def pairs_spans(run_id: str) -> None:
+    """followup_dense: where each pair's first difference lies in every dense model's tokens."""
+    config = pairs_config()
+    units = pair_units(config)
+    queries = layout.read_jsonl(layout.RESULTS / run_id / "queries.jsonl")
+    models = {
+        spec["model"]: spec for spec in config["retrievers"].values() if spec["kind"] == "dense"
+    }
+    rows, summary = spans(units, queries, {m: tokenizer(spec) for m, spec in models.items()})
+    out = layout.RESULTS / run_id
+    layout.write_json(out / "spans.json", summary)
+    with (out / "spans.jsonl").open("w", encoding="utf-8") as handle:
+        handle.writelines(json.dumps(r, sort_keys=True) + "\n" for r in rows)
+    for model, variants in summary.items():
+        print(f"{model}: {variants['plain']['units_truncated']} units beyond 512/2048/8192")
+
+
+def pairs_followup(name: str) -> None:
+    """followup_dense for a configuration already run: the follow-up measures from its
+    committed rankings, into followup.json beside its metrics.json."""
+    config = pairs_config()
+    run = (config["runs"] | config["gpu_runs"] | config["hybrid_runs"])[name]
+    spec = config["retrievers"][run["retriever"]]
+    queries = layout.read_jsonl(layout.RESULTS / PAIRS_ID / "queries.jsonl")
+    folder = layout.RESULTS / PAIRS_ID / name
+    ranked = dict(np.load(folder / "rankings.npz"))
+    rows = outcomes(queries, ranked, config["top"])
+    found = followup(queries, rows, _spans(), run["units"], own_span(config, spec), config)
+    layout.write_json(folder / "followup.json", found)
+    content = found[f"W{config['primary_window']}"]["content"]["held_out"]
+    print(
+        f"{name}: held-out content pairwise, both members in the top 100:"
+        f" {content['conditional_both'].get('pairwise')}"
+    )
+
+
+def _check_sample(config: dict[str, Any]) -> tuple[list[Unit], list[Query]]:
+    """About 300 units (the members of 100 Q_content queries, then every n-th unit) and those
+    100 queries renumbered against them: the sample of the dense checks."""
+    units = pair_units(config)
+    queries, _ = build(units, layout.read_jsonl(Path(config["pairs"])), config)
+    chosen = [q for q in queries if q["type"] == "content" and q["W"] == config["primary_window"]]
+    chosen = chosen[:100]
+    members = sorted({q["a"] for q in chosen} | {q["b"] for q in chosen})
+    filler = [i for i in range(0, len(units), max(len(units) // 300, 1)) if i not in members]
+    keep = sorted(members + filler[: max(300 - len(members), 0)])
+    where = {old: new for new, old in enumerate(keep)}
+    small = [{**q, "qid": n, "a": where[q["a"]], "b": where[q["b"]]} for n, q in enumerate(chosen)]
+    return [units[i] for i in keep], small
+
+
+def precision_check(model: str) -> None:
+    """followup_dense sanity (3): the same 300 units and 100 queries embedded on the GPU in fp16
+    and in fp32; top-10 overlap and agreement of the pairwise outcome. Reported, not a gate."""
+    from info_retrieval import dense
+
+    config = pairs_config()
+    spec = config["retrievers"][model]
+    sample, small = _check_sample(config)
+    a = np.array([q["a"] for q in small])
+    b = np.array([q["b"] for q in small])
+    found = {}
+    for dtype in ("float16", "float32"):
+        loaded, _ = dense.load(spec, dtype=dtype)
+        docs, _, _ = dense.encode(loaded, texts(sample, "plain"), spec["document_prompt"], 8)
+        asked, _, _ = dense.encode(loaded, [q["text"] for q in small], spec["query_prompt"], 8)
+        ranked = rank(matrix_scores(asked, docs), len(small), a, b, 10)
+        found[dtype] = (ranked, outcomes(small, ranked, 10))
+        del loaded
+    (r16, o16), (r32, o32) = found["float16"], found["float32"]
+    overlap = np.mean(
+        [len(set(x) & set(y)) / 10 for x, y in zip(r16["top"], r32["top"], strict=True)]
+    )
+    agree = np.mean([x["outcome"] == y["outcome"] for x, y in zip(o16, o32, strict=True)])
+    print(
+        f"{model}: fp16 vs fp32 on {len(sample)} units: top-10 overlap {overlap:.3f},"
+        f" same pairwise outcome {agree:.3f} of {len(small)} queries"
+    )
 
 
 def pairs_check(model: str) -> None:
@@ -801,26 +1136,30 @@ def pairs_check(model: str) -> None:
         if spec["kind"] == "dense":
             print(f"{key}: {spec['model']} head {dense.resolve(spec['model'])}")
             loaded, record = dense.load(spec, device="cpu")
-            probe = ["The UE shall start timer T3510.", "The UE shall not start timer T3510."]
+            probe = [
+                "The UE shall start timer T3510.",
+                "The UE shall not start timer T3510.",
+                "Paris is the capital of France.",
+            ]
             asked, _, _ = dense.encode(loaded, probe[:1], spec["query_prompt"], 2)
             docs, _, _ = dense.encode(loaded, probe, spec["document_prompt"], 2)
             print(
                 f"{key}: loads at {record['revision'][:7]} with {record['versions']},"
-                f" {record['dimension']} dims, query-document scores {(asked @ docs.T).round(4)}"
+                f" {record['dimension']} dims; cosine of the query (with its prompt) to the same"
+                f" sentence, its negation and an unrelated one: {(asked @ docs.T).round(6)};"
+                f" norms {np.linalg.norm(np.vstack([asked, docs]), axis=1).round(6)}"
             )
+            for role, prompt in (
+                ("query", spec["query_prompt"]),
+                ("document", spec["document_prompt"]),
+            ):
+                ids = loaded.tokenize([prompt + probe[0]])["input_ids"][0].tolist()
+                first = loaded.tokenizer.convert_ids_to_tokens(ids[:14])
+                print(f"{key}: first tokens fed for a {role}: {first} ({len(ids)} in all)")
             del loaded
     spec = dict(config["retrievers"][model])
     spec["revision"] = spec["revision"] or dense.resolve(spec["model"])
-    units = pair_units(config)
-    queries, _ = build(units, layout.read_jsonl(Path(config["pairs"])), config)
-    chosen = [q for q in queries if q["type"] == "content" and q["W"] == config["primary_window"]]
-    chosen = chosen[:100]
-    members = sorted({q["a"] for q in chosen} | {q["b"] for q in chosen})
-    filler = [i for i in range(0, len(units), max(len(units) // 300, 1)) if i not in members]
-    keep = sorted(members + filler[: max(300 - len(members), 0)])
-    where = {old: new for new, old in enumerate(keep)}
-    sample = [units[i] for i in keep]
-    small = [{**q, "qid": n, "a": where[q["a"]], "b": where[q["b"]]} for n, q in enumerate(chosen)]
+    sample, small = _check_sample(config)
     loaded, record = dense.load(spec, device="cpu")
     docs, cut, seconds = dense.encode(loaded, texts(sample, "plain"), "", spec["batch"])
     asked, _, _ = dense.encode(loaded, [q["text"] for q in small], spec["query_prompt"], 16)

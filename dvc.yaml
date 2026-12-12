@@ -180,6 +180,7 @@ stages:
         - data/nas_specs/corpus.jsonl
         - results/e2_pair_test/queries.jsonl
         - results/e2_pair_test/pairs.json
+        - results/e2_pair_test/spans.jsonl
         - src/info_retrieval/census.py
         - src/info_retrieval/layout.py
         - src/info_retrieval/pairtest.py
@@ -189,6 +190,8 @@ stages:
         - pairs.top
         - pairs.bootstrap
         - pairs.failures
+        - pairs.chunk
+        - pairs.retrievers.bge_small
         - pairs.retrievers.${item.retriever}
       outs:
         - results/e2_pair_test/${key}/rankings.npz
@@ -211,6 +214,8 @@ stages:
         - src/info_retrieval/specdoc.py
         - src/info_retrieval/tables.py
       params:
+        - pairs.chunk
+        - pairs.embed.${key}
         - pairs.retrievers.${key}
       outs:
         - results/e2_pair_test/embeddings/${key}
@@ -225,6 +230,7 @@ stages:
         - data/nas_specs/corpus.jsonl
         - results/e2_pair_test/queries.jsonl
         - results/e2_pair_test/pairs.json
+        - results/e2_pair_test/spans.jsonl
         - results/e2_pair_test/embeddings/${item.retriever}
         - src/info_retrieval/census.py
         - src/info_retrieval/layout.py
@@ -250,6 +256,7 @@ stages:
         - data/nas_specs/corpus.jsonl
         - results/e2_pair_test/queries.jsonl
         - results/e2_pair_test/pairs.json
+        - results/e2_pair_test/spans.jsonl
         - results/e2_pair_test/${item.bm25}/rankings.npz
         - results/e2_pair_test/${item.dense}/rankings.npz
         - src/info_retrieval/census.py
@@ -268,4 +275,46 @@ stages:
         - results/e2_pair_test/${key}/metrics.json:
             cache: false
         - results/e2_pair_test/${key}/failures_sample.jsonl:
+            cache: false
+
+  # followup_dense (experiments/e2_pair_test.yaml): where the first difference lies in each
+  # dense model's tokens, and the follow-up measures of configurations already run, from their
+  # committed rankings. experiments.yml runs pairs_followup@* on their own (--single-item), so
+  # the GPU stages upstream of those rankings are never run on a hosted runner.
+  pairs_spans:
+    cmd: ir pairs-spans e2_pair_test
+    deps:
+      - data/nas_specs/corpus.jsonl
+      - results/e2_pair_test/queries.jsonl
+      - src/info_retrieval/census.py
+      - src/info_retrieval/layout.py
+      - src/info_retrieval/pairtest.py
+      - src/info_retrieval/specdoc.py
+      - src/info_retrieval/tables.py
+    params:
+      - pairs.retrievers
+    outs:
+      - results/e2_pair_test/spans.json:
+          cache: false
+      - results/e2_pair_test/spans.jsonl
+
+  pairs_followup:
+    foreach: ${pairs.followup_runs}
+    do:
+      cmd: ir pairs-followup ${key}
+      deps:
+        - results/e2_pair_test/queries.jsonl
+        - results/e2_pair_test/spans.jsonl
+        - results/e2_pair_test/${key}/rankings.npz
+        - src/info_retrieval/census.py
+        - src/info_retrieval/layout.py
+        - src/info_retrieval/pairtest.py
+        - src/info_retrieval/specdoc.py
+        - src/info_retrieval/tables.py
+      params:
+        - pairs.top
+        - pairs.bootstrap
+        - pairs.retrievers
+      outs:
+        - results/e2_pair_test/${key}/followup.json:
             cache: false

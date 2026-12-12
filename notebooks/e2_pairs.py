@@ -20,7 +20,14 @@ def _():
     found = {
         p.parent.name: json.loads(p.read_text()) for p in sorted(folder.glob("*/metrics.json"))
     }
-    return found, mo, pairtest, summary
+    for name, metrics in found.items():  # follow-up measures of runs made before them
+        extra = folder / name / "followup.json"
+        if "followup" not in metrics and extra.exists():
+            metrics["followup"] = json.loads(extra.read_text())
+    spans = (
+        json.loads((folder / "spans.json").read_text()) if (folder / "spans.json").exists() else {}
+    )
+    return found, mo, pairtest, spans, summary
 
 
 @app.cell
@@ -92,6 +99,53 @@ def _(found, mo, pairtest):
             for r, v in sorted(by.items())
         ],
         label="Registered expectations (held-out, primary tier, W 24)",
+    )
+
+
+@app.cell
+def _(mo, spans):
+    mo.ui.table(
+        [
+            {"model": m, "units": v[u]["units"], "variant": u}
+            | v[u]["length_tokens"]
+            | {f"units > {k}": n for k, n in v[u]["units_truncated"].items()}
+            | {f"primary pairs beyond {k}": n for k, n in v[u]["primary_pairs_beyond"].items()}
+            for m, v in spans.items()
+            for u in ("plain", "addressed")
+        ],
+        label="Unit lengths in each dense model's tokens (results/e2_pair_test/spans.json)",
+    )
+
+
+@app.cell
+def _(found, mo):
+    def followup_rows(qtype):
+        out = []
+        for name, metrics in found.items():
+            if "followup" not in metrics:
+                continue
+            cell = metrics["followup"]["W24"][qtype]["held_out"]
+            row = {"configuration": name, "query": qtype}
+            for key in ("conditional_any", "conditional_both"):
+                row[f"{key} pairwise"] = cell[key].get("pairwise")
+                row[f"{key} CI"] = cell[key].get("pairwise_ci")
+                row[f"{key} n"] = cell[key].get("n_queries")
+            for model, split in cell["by_span"].items():
+                short = model.split("/")[-1]
+                for side in ("in", "beyond"):
+                    row[f"{short} {side} pairwise"] = split[side].get("pairwise")
+                    row[f"{short} {side} paired"] = split[side].get("paired")
+                    row[f"{short} {side} n"] = split[side].get("n_pairs")
+            out.append(row)
+        return out
+
+    mo.vstack(
+        [
+            mo.ui.table(
+                followup_rows(q), label=f"Held-out, primary, W 24, {q}: conditional and in/beyond"
+            )
+            for q in ("content", "address_primary")
+        ]
     )
 
 

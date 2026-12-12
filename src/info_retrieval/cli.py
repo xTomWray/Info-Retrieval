@@ -78,6 +78,10 @@ def status_rows() -> list[tuple[str, str, str, str]]:
 def _pair_rows(status: str, stale: set[str] | None) -> list[tuple[str, str, str, str]]:
     """One row per E2 configuration, then the registered expectations as far as they can be read."""
     found = {p.parent.name: json.loads(p.read_text(encoding="utf-8")) for p in _pair_metrics()}
+    for name, metrics in found.items():  # follow-up measures of runs made before them
+        extra = layout.RESULTS / pairtest.PAIRS_ID / name / "followup.json"
+        if "followup" not in metrics and extra.exists():
+            metrics["followup"] = json.loads(extra.read_text(encoding="utf-8"))
     rows = []
     for name, metrics in sorted(found.items()):
         state = "unknown" if stale is None else ("stale" if name in stale else "up to date")
@@ -159,7 +163,9 @@ def cmd_queue(name: str | None, dry_run: bool | None, hosted: bool, branch: str 
     meta["started"] = fx.now().isoformat(timespec="seconds")
     meta["clock_offset_s"] = round(fx.offset.total_seconds()) if fx.offset is not None else 0
     checks: list[dict[str, Any]] = []
-    if settings.get("diagnose") and not dry:
+    if settings.get("diagnose") and not dry and not fx.flag():
+        print("::warning title=GPU diagnostics::the GPU switch is off: no diagnostics run")
+    elif settings.get("diagnose") and not dry:
         from info_retrieval import dense
 
         model = settings["diagnose"]
@@ -228,6 +234,8 @@ COMMANDS = {
     "pairs-build": pairtest.pairs_build,
     "pairs-embed": pairtest.pairs_embed,
     "pairs-run": pairtest.pairs_run,
+    "pairs-spans": pairtest.pairs_spans,
+    "pairs-followup": pairtest.pairs_followup,
     "pairs-check": pairtest.pairs_check,
     "manifest": hashing.manifest_stage,
     "retrieve": bm25.retrieve_stage,

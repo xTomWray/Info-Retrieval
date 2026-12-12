@@ -312,6 +312,7 @@ def test_resume_starts_only_pending_idle_branches(monkeypatch: pytest.MonkeyPatc
         "gpu-run/a/1": record("a", "stopped-by-flag"),
         "gpu-run/b/1": record("b", "ran"),
         "gpu-run/c/1": record("c", "gpu-busy"),
+        "gpu-run/a/2": record("a", "stopped-by-flag"),
     }
     calls: list[tuple[str, str]] = []
 
@@ -321,6 +322,7 @@ def test_resume_starts_only_pending_idle_branches(monkeypatch: pytest.MonkeyPatc
             names = [
                 "main",
                 "gpu-run/a/1",
+                "gpu-run/a/2",
                 "gpu-run/b/1",
                 "gpu-run/c/1",
                 "gpu-run/d/1",
@@ -330,6 +332,9 @@ def test_resume_starts_only_pending_idle_branches(monkeypatch: pytest.MonkeyPatc
         if "/contents/" in path:
             ref = path.split("ref=")[1].replace("%2F", "/")
             return (200, files[ref]) if ref in files else (404, None)
+        if "/compare/" in path:  # gpu-run/a/2 continues gpu-run/a/1
+            ahead = "gpu-run%2Fa%2F1...gpu-run%2Fa%2F2" in path
+            return 200, {"status": "ahead" if ahead else "diverged"}
         if "/actions/runs" in path:
             busy = "gpu-run%2Fc%2F1" in path and "status=queued" in path
             return 200, {"total_count": 1 if busy else 0}
@@ -338,7 +343,8 @@ def test_resume_starts_only_pending_idle_branches(monkeypatch: pytest.MonkeyPatc
 
     monkeypatch.setattr(runqueue, "_api", api)
     found = {r["branch"]: r["action"] for r in runqueue.resume({"GITHUB_REPOSITORY": "o/r"})}
-    assert found["gpu-run/a/1"] == "started"
+    assert found["gpu-run/a/1"] == "continued on gpu-run/a/2"
+    assert found["gpu-run/a/2"] == "started"
     assert found["gpu-run/b/1"] == "finished"
     assert found["gpu-run/c/1"] == "already waiting or running"
     assert found["gpu-run/d/1"] == "started"  # no record yet: never ran
