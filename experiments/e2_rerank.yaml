@@ -62,3 +62,26 @@ compute_amendment: >-
   pairs. Measures, expectations and both rerankers are unchanged; R1-R3 read the same cells
   (both-absent and rank cut-off now at 20 for the reranked list). bge-reranker-v2-m3
   resolved to commit 953dc6f... in that attempt; the full hash is recorded by the next run.
+# Appended 2026-12-12 BEFORE the next run. What happened so far, and the workload from now on.
+run_attempts: >-
+  Both queue runs (48964703492, 48974127997) were cancelled from outside the job, each
+  94 min 55 s after the Queue step started (10:48:49-12:23:43 and 12:32:40-14:07:35 UTC):
+  the log ends in "The operation was canceled" with no timeout message (the job's limit is
+  1,380 minutes) and no runner loss, so it was a cancel request, not the code, the runner or
+  a timeout; nothing in the repository acts at 95 minutes. The second run printed progress:
+  bge-reranker-v2-m3 scored 743,460 distinct pairs at 145 pairs/s (85 min) and finished its
+  configuration (results committed at 3491d7b, revision 953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e,
+  dev and held-out, top 20). Its held-out read-out was seen: R1 -0.123 [-0.180, -0.070],
+  R2 0.883 [0.856, 0.912], R3 0.558 [0.502, 0.609], all refuted. Qwen3-Reranker had run two
+  minutes when the cancel came.
+rerank_amendment: >-
+  Workload from now on: held-out E2 queries and the held-out control set only (the read-out
+  of R1-R3 is held-out; no choice is made on dev), top 20, so a reranker's projection at the
+  measured rate is about 40 minutes instead of 85. Scoring: pairs sorted by length and
+  batched by a token budget (rows x longest row <= 32,768 for bge, 16,384 for Qwen3), a timed
+  probe of 2,000 pairs printing pairs/s and the projected time first, scores written in
+  shards of 8,192 pairs to a folder on the runner outside the checkout (each job cleans the
+  checkout, so a shard there would not survive a restart) and read back on a rerun, a
+  progress line per shard. bge-reranker-v2-m3 is pinned to the commit its run recorded and
+  runs again under this workload (its held-out numbers should repeat; any difference from
+  fp16 batching will be reported). Measures and R1-R3 unchanged.
