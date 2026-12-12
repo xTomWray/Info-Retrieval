@@ -59,6 +59,17 @@ def test_address_picks_the_member() -> None:
 def test_diff_tokens_pick_the_member() -> None:
     d = resolver.resolve("the UE shall not start the registration procedure", [B, A])
     assert d["decision"] == "single" and d["addresses"] == [A["id"]] and d["rule"] == "diff"
+    # the side without "not" wins on the bigram across the gap; B and C are identical
+    d = resolver.resolve("the UE shall start the registration procedure", [A, B, C])
+    assert d["decision"] == "ambiguous" and set(d["addresses"]) == {B["id"], C["id"]}
+    assert d["diff"]["class"] == "identical_text"
+    row = resolver.outcome(
+        {"qid": 0, "pair": "p", "set": "e2", "type": "content", "a": 0, "b": 1, "gold": "b"},
+        d,
+        [0, 1, 2],
+        [A, B, C],
+    )
+    assert row["side_correct"] and not row["chosen"] and row["gold_in_family"]
 
 
 def test_ambiguous_with_classified_difference() -> None:

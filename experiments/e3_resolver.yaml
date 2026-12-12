@@ -109,3 +109,46 @@ design:
     family is the top-1's family: if retrieval ranks an unrelated clause first, the resolver
     does not look further. Address mentions quoted in the members' own text are ignored,
     which can drop a real cue that the body also quotes. Nine documents of two specifications.
+# Appended 2026-12-12 after the first (dev-only) run and BEFORE any held-out run. A1-A4, the
+# queries, the control set and k are unchanged.
+run_dev_1: >-
+  The first dev run was made by the hosted Experiments workflow (run 48955544653, results at
+  f728398), which main's workflow still started on pull requests touching the pipeline; it was
+  meant to run on the owner's PC (queue gpu/queue/e3_resolver.yaml). The stage is CPU-only and
+  deterministic, so the numbers do not depend on the machine. Dev, k = 20, gold in the top k:
+  Q_address primary chosen 0.702 [0.650, 0.754] (top-1 0.604); Q_content chosen 0.059
+  [0.037, 0.080] (top-1 0.312), unresolved 0.671; Q_ambiguous flagged with both 0.153
+  [0.111, 0.203]; control false ambiguity 0.206 [0.169, 0.246], harm 0.000. 6,521 of the
+  6,987 units have an E1 partner, so the control set has 486 clauses (243 on dev), not 600.
+dev_amendment:
+  what_was_seen: >-
+    Read from the failure sample (addresses only). (1) Every clause exists in up to five
+    versions of TS 24.501 and four of TS 24.301, most of them word for word, so a family
+    usually holds the gold, the twin and their identical copies. A Q_content window cannot
+    tell the gold from its identical copies: the best possible answer is ambiguous among them
+    (identical_text), which the registered "gold chosen" counts as unresolved. (2) The diff
+    rule compared sets of single tokens: a common word on one member's side of the diff (say
+    "the" inside an added sentence) also occurs in the shared text of the query, so shared
+    windows eliminated members they do not distinguish, and a deletion ("not" only in the
+    twin) gave the gold no evidence at all. (3) Most Q_address errors are the top-1 being a
+    different clause (often a sibling with similar text) in the right version, so the family
+    the resolver works on does not hold the gold; the address rule then picks that clause.
+  change: >-
+    Step (ii) uses token bigrams instead of tokens: a member's evidence against another is
+    the bigrams of its unmasked token sequence that touch a non-equal opcode (a changed token
+    with its neighbour; for an empty side, the bigram across the gap), less every bigram that
+    occurs anywhere in the other member. The query supports a member if its bigrams include
+    some of that member's evidence and none of the other's. Nothing else in the resolver
+    changes.
+  added_measures: >-
+    Reported beside the registered ones, not replacing them, and not used by A1-A4:
+    gold_in_family (the top-1's family holds the gold; measures split by it separate retrieval
+    failures from resolver failures); side_correct (Q_content and Q_address: every decided
+    address has the gold's text token for token, so a single exact copy of the gold or an
+    ambiguous answer among the gold's copies counts); flagged_sides (Q_ambiguous: the answer is
+    ambiguous and holds a unit with a's text and one with b's text); family_has_both; control
+    measures again among queries whose top-1 is the gold (top1_gold).
+  next: >-
+    A second dev run with this change (owner's PC). If it shows no defect in the code, the
+    held-out split is added (params resolver.splits: [dev, held_out]) in the run after it,
+    once, with no further change; any further change is appended here first.

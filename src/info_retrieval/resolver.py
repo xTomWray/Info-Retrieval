@@ -91,8 +91,10 @@ class Pairs:
         return self._sim[key]
 
     def diff(self, a: Unit, b: Unit) -> tuple[set[str], set[str], Counter[str]]:
-        """a's side and b's side of their difference (unmasked tokens, each side without the
-        tokens of the other) and the E1 classes of the differing tokens."""
+        """a's and b's evidence against each other and the E1 classes of the differing tokens.
+        A member's evidence: the token bigrams of its text that span a non-equal opcode (a
+        changed token with its neighbour, or the two tokens around a gap where the other has
+        tokens), less every bigram that occurs anywhere in the other's text."""
         key = (a["id"], b["id"])
         if key not in self._diff:
             sa, sb = census.sequence(a, False), census.sequence(b, False)
@@ -103,13 +105,23 @@ class Pairs:
             for tag, i1, i2, j1, j2 in ops:
                 if tag == "equal":
                     continue
-                one |= set(sa[i1:i2])
-                two |= set(sb[j1:j2])
+                one |= _spanning(sa, i1, i2)
+                two |= _spanning(sb, j1, j2)
                 classes.update(t[1] for t in a["tokens"][i1:i2])
                 classes.update(t[1] for t in b["tokens"][j1:j2])
-            self._diff[key] = (one - two, two - one, classes)
-            self._diff[(b["id"], a["id"])] = (two - one, one - two, classes)
+            one, two = one - _bigrams(sb), two - _bigrams(sa)
+            self._diff[key] = (one, two, classes)
+            self._diff[(b["id"], a["id"])] = (two, one, classes)
         return self._diff[key]
+
+
+def _bigrams(tokens: list[str]) -> set[str]:
+    return {f"{x} {y}" for x, y in zip(tokens, tokens[1:], strict=False)}
+
+
+def _spanning(tokens: list[str], lo: int, hi: int) -> set[str]:
+    """Bigrams touching tokens lo..hi-1, or the bigram across the gap at lo when lo == hi."""
+    return _bigrams(tokens[max(lo - 1, 0) : hi + 1])
 
 
 def families(candidates: list[Unit], near: float, pairs: Pairs) -> list[list[int]]:
@@ -160,8 +172,8 @@ def _narrow(query: str, members: list[Unit]) -> tuple[list[Unit], list[str], lis
 
 
 def _survivors(query: str, members: list[Unit], pairs: Pairs) -> list[Unit]:
-    """Step (ii): members that lose to no other on the query's diff tokens."""
-    asked = {t[0] for t in census.tokenize(query)}
+    """Step (ii): members that lose to no other on the query's diff bigrams."""
+    asked = _bigrams([t[0] for t in census.tokenize(query)])
     lost: set[int] = set()
     for i in range(len(members)):
         for j in range(i + 1, len(members)):
@@ -206,7 +218,12 @@ def resolve(
     pairs = pairs or Pairs(near)
     family = [candidates[i] for i in families(candidates, near, pairs)[0]]
     members, used, quoted = _narrow(query, family)
-    out: dict[str, Any] = {"family": len(family), "fields": used, "quoted": len(quoted)}
+    out: dict[str, Any] = {
+        "family": len(family),
+        "members": [m["id"] for m in family],
+        "fields": used,
+        "quoted": len(quoted),
+    }
     if len(members) == 1:
         rule = "address" if used and len(family) > 1 else "unique"
         return {**out, "decision": "single", "addresses": [members[0]["id"]], "rule": rule}
@@ -279,10 +296,23 @@ def _ci(rows: list[dict[str, Any]], key: str, boot: dict[str, Any]) -> list[floa
     return pairtest.bootstrap(by, boot)["pairwise_ci"] if by else None
 
 
-def outcome(q: dict[str, Any], d: Decision, top: list[int], units: list[Unit]) -> dict[str, Any]:
-    """One query's record: the decision against the gold (or both members)."""
+def outcome(
+    q: dict[str, Any],
+    d: Decision,
+    top: list[int],
+    units: list[Unit],
+    where: dict[str, Unit] | None = None,
+) -> dict[str, Any]:
+    """One query's record: the decision against the gold (or both members). The measures
+    added on dev (record: dev_amendment) are gold_in_family, side_correct and flagged_sides."""
     a, b = units[q["a"]]["id"], units[q["b"]]["id"]
     picked = d["addresses"]
+    where = where or {u["id"]: u for u in units}
+
+    def copies(x: str) -> set[str]:  # the decided addresses whose text is x's, token for token
+        text = census.sequence(where[x], False)
+        return {y for y in picked if census.sequence(where[y], False) == text}
+
     row: dict[str, Any] = {
         "qid": q["qid"],
         "pair": q["pair"],
@@ -300,6 +330,8 @@ def outcome(q: dict[str, Any], d: Decision, top: list[int], units: list[Unit]) -
             "single_member": single and picked[0] in (a, b),
             "single_other": single and picked[0] not in (a, b),
             "none": d["decision"] == "none",
+            "flagged_sides": d["decision"] == "ambiguous" and bool(copies(a)) and bool(copies(b)),
+            "family_has_both": a in d.get("members", []) and b in d.get("members", []),
         }
         return row
     gold = a if q["gold"] == "a" else b
@@ -310,6 +342,8 @@ def outcome(q: dict[str, Any], d: Decision, top: list[int], units: list[Unit]) -
         "unresolved": d["decision"] != "single",
         "gold_among": d["decision"] == "ambiguous" and gold in picked,
         "base_chosen": row["top1"] == gold,
+        "gold_in_family": gold in d.get("members", []),
+        "side_correct": bool(picked) and copies(gold) == set(picked),
     }
     if q["set"] == "control":
         row |= {
@@ -320,8 +354,24 @@ def outcome(q: dict[str, Any], d: Decision, top: list[int], units: list[Unit]) -
     return row
 
 
-GOLD_KEYS = ["chosen", "wrong", "unresolved", "gold_among", "base_chosen"]
-AMBIG_KEYS = ["flagged_both", "flagged_partial", "single_member", "single_other", "none"]
+GOLD_KEYS = [
+    "chosen",
+    "wrong",
+    "unresolved",
+    "gold_among",
+    "base_chosen",
+    "gold_in_family",
+    "side_correct",
+]
+AMBIG_KEYS = [
+    "flagged_both",
+    "flagged_partial",
+    "single_member",
+    "single_other",
+    "none",
+    "flagged_sides",
+    "family_has_both",
+]
 CONTROL_KEYS = ["false_ambiguity", "harm", "lost", "chosen", "wrong", "unresolved", "base_chosen"]
 
 
@@ -332,7 +382,8 @@ def _block(
     for key in keys:
         out[key] = _share(sum(bool(r[key]) for r in rows), len(rows))
     if boot is not None and rows:
-        heads = {"chosen", "base_chosen", "flagged_both", "false_ambiguity", "harm"} & set(keys)
+        heads = {"chosen", "base_chosen", "flagged_both", "false_ambiguity", "harm"}
+        heads = (heads | {"side_correct", "flagged_sides"}) & set(keys)
         out["ci"] = {key: _ci(rows, key, boot) for key in sorted(heads)}
     out["rules"] = dict(sorted(Counter(r["rule"] for r in rows).items()))
     return out
@@ -350,16 +401,23 @@ def measure(
         picked = [rows[i] for i in members]
         if kind == "control":
             entry = _block(picked, CONTROL_KEYS, boot)
+            entry["top1_gold"] = _block([r for r in picked if r["base_chosen"]], CONTROL_KEYS, None)
         elif qtype == "ambiguous":
             entry = {
                 "overall": _block(picked, AMBIG_KEYS, boot),
                 "both_in_top": _block([r for r in picked if r["both_in_top"]], AMBIG_KEYS, boot),
+                "family_has_both": _block(
+                    [r for r in picked if r["family_has_both"]], AMBIG_KEYS, None
+                ),
             }
         else:
             hit = [i for i in members if rows[i]["gold_in_top"]]
             entry = {
                 "overall": _block(picked, GOLD_KEYS, boot),
                 "gold_in_top": _block([rows[i] for i in hit], GOLD_KEYS, boot),
+                "gold_in_family": _block(
+                    [rows[i] for i in members if rows[i]["gold_in_family"]], GOLD_KEYS, None
+                ),
                 "by_stratum": _by(queries, rows, hit, "stratum"),
                 "by_class": _by(queries, rows, hit, "class"),
             }
@@ -369,6 +427,9 @@ def measure(
             rows[i] for (k, p, _), m in cells.items() if k == "control" and p == part for i in m
         ]
         by_type["pooled"] = _block(pooled, CONTROL_KEYS, boot)
+        by_type["pooled"]["top1_gold"] = _block(
+            [r for r in pooled if r["base_chosen"]], CONTROL_KEYS, None
+        )
     return out
 
 
@@ -435,6 +496,7 @@ def headline(metrics: dict[str, Any]) -> str:
         parts.append(
             f"{part} k={k}: address chosen={get('address_primary', 'gold_in_top', 'chosen')}"
             f" content chosen={get('content', 'gold_in_top', 'chosen')}"
+            f" side={get('content', 'gold_in_top', 'side_correct')}"
             f" (top-1 {get('content', 'gold_in_top', 'base_chosen')})"
             f" ambiguous both={get('ambiguous', 'both_in_top', 'flagged_both')}"
             f" control false-amb={ctl.get('false_ambiguity')} harm={ctl.get('harm')}"
@@ -533,6 +595,7 @@ def resolve_stage(run_id: str) -> None:
         ks[-1],
     )
     pairs = Pairs(rc["near"])
+    where = {u["id"]: u for u in units}
     out = layout.RESULTS / run_id
     out.mkdir(parents=True, exist_ok=True)
     results: dict[str, Any] = {}
@@ -543,7 +606,7 @@ def resolve_stage(run_id: str) -> None:
                 top = [int(x) for x in ranked["top"][i, :k]]
                 d = resolve(q["text"], [units[t] for t in top], rc["near"], pairs)
                 decisions.append(d)
-                rows.append(outcome(q, d, top, units))
+                rows.append(outcome(q, d, top, units, where))
                 handle.write(json.dumps({"k": k, **d, **rows[-1]}, sort_keys=True) + "\n")
             results[f"k{k}"] = measure(queries, rows, pc["bootstrap"])
             if k == rc["primary_k"]:
