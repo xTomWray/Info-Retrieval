@@ -23,7 +23,8 @@
       "status": "ran"
     },
     {
-      "finished": "2026-12-12T01:07:28+00:00",
+      "commit": "82dec15",
+      "finished": "2026-12-12T01:07:30+00:00",
       "gpu": {
         "gpus": [
           {
@@ -44,6 +45,7 @@
     }
   ],
   "dry_run": false,
+  "finished": "2026-12-12T01:07:30+00:00",
   "queue": "smoke",
   "run_id": "48910593584",
   "runner": "gpu",
