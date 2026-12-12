@@ -51,3 +51,12 @@ def test_rerank_stage_end_to_end(workdir: Path, monkeypatch: pytest.MonkeyPatch)
     assert set(metrics["resolver"]) == {"rerank", "bm25"}
     assert rerank.headline(metrics).startswith("rerank: content=")
     assert rerank.status_rows("x")[0][0] == "e2_rerank/toy"
+
+
+def test_score_returns_scores_in_the_given_order() -> None:
+    class Model:
+        def predict(self, pairs: list[tuple[str, str]], **_: Any) -> list[float]:
+            return [float(len(q) + len(w)) for q, w in pairs]
+
+    pairs = [("aaaa", "b"), ("a", "b"), ("aa", "bbbbbb")]
+    assert rerank.score(Model(), pairs, 2, step=2).tolist() == [5.0, 2.0, 8.0]

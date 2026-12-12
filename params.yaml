@@ -434,12 +434,12 @@ resolver_b:
 # E2-rerank (experiments/e2_rerank.yaml, registered before its first run).
 rerank:
   retrieval: bm25_nostem__addressed_chunked
-  depth: 30
+  depth: 20
   resolver_k: 20
   near: 0.90
   window: 24
   control: 600
   splits: [dev, held_out]
   models:
-    bge_reranker_v2_m3: {model: BAAI/bge-reranker-v2-m3, revision: null, max_tokens: 1024, batch: 64}
-    qwen3_reranker_06b: {model: Qwen/Qwen3-Reranker-0.6B, revision: null, max_tokens: 1024, batch: 32}
+    bge_reranker_v2_m3: {model: BAAI/bge-reranker-v2-m3, revision: null, max_tokens: 640, batch: 64}
+    qwen3_reranker_06b: {model: Qwen/Qwen3-Reranker-0.6B, revision: null, max_tokens: 640, batch: 32}

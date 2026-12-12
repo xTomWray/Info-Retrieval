@@ -64,9 +64,31 @@ def load(spec: dict[str, Any], device: str | None = None) -> tuple[Any, dict[str
     return model, record
 
 
-def score(model: Any, pairs: list[tuple[str, str]], batch: int) -> np.ndarray:
-    found = model.predict(pairs, batch_size=batch, show_progress_bar=False, convert_to_numpy=True)
-    return np.asarray(found, dtype=np.float32).reshape(len(pairs))
+def score(model: Any, pairs: list[tuple[str, str]], batch: int, step: int = 8192) -> np.ndarray:
+    """Scores of (query, window) pairs. Pairs are scored in order of length (less padding) in
+    chunks of ``step``, with a progress line per chunk; returned in the given order."""
+    import time
+
+    order = sorted(range(len(pairs)), key=lambda i: len(pairs[i][0]) + len(pairs[i][1]))
+    found = np.zeros(len(pairs), dtype=np.float32)
+    started = time.monotonic()
+    for lo in range(0, len(order), step):
+        part = order[lo : lo + step]
+        values = model.predict(
+            [pairs[i] for i in part],
+            batch_size=batch,
+            show_progress_bar=False,
+            convert_to_numpy=True,
+        )
+        found[part] = np.asarray(values, dtype=np.float32).reshape(len(part))
+        done = min(lo + step, len(order))
+        rate = done / max(time.monotonic() - started, 1e-9)
+        print(
+            f"rerank: {done} of {len(order)} pairs, {rate:.0f}/s,"
+            f" about {(len(order) - done) / max(rate, 1e-9) / 60:.0f} min left",
+            flush=True,
+        )
+    return found
 
 
 def reorder(
@@ -78,17 +100,22 @@ def reorder(
     starts = np.flatnonzero(np.r_[True, owners[1:] != owners[:-1]])
     ends = np.r_[starts[1:], len(owners)]
     span = {int(owners[s]): (int(s), int(e)) for s, e in zip(starts, ends, strict=True)}
-    pairs, where = [], []
+    index: dict[tuple[str, int], int] = {}  # one score per distinct (query text, window)
+    pairs: list[tuple[str, str]] = []
+    where: list[tuple[int, int, int]] = []
     for qi, row in enumerate(top):
         for ci, unit in enumerate(row):
             lo, hi = span[int(unit)]
             for w in range(lo, hi):
-                pairs.append((texts[qi], windows[w]))
-                where.append((qi, ci))
+                key = (texts[qi], w)
+                if key not in index:
+                    index[key] = len(pairs)
+                    pairs.append((texts[qi], windows[w]))
+                where.append((qi, ci, index[key]))
     found = scorer(pairs) if pairs else np.zeros(0)
     best = np.full(top.shape, BELOW, dtype=np.float64)
-    for (qi, ci), value in zip(where, found, strict=True):
-        best[qi, ci] = max(best[qi, ci], float(value))
+    for qi, ci, k in where:
+        best[qi, ci] = max(best[qi, ci], float(found[k]))
     order = np.argsort(-best, axis=1, kind="stable")
     return np.take_along_axis(top, order, axis=1), np.take_along_axis(best, order, axis=1)
 

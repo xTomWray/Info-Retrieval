@@ -50,3 +50,15 @@ design:
     Only BM25's top 30 is reordered: a gold that BM25 ranks lower cannot be recovered. The
     queries are verbatim windows (Q_content) or bags of shared tokens with a cue (Q_address),
     not questions; cross-encoders are trained on questions. Two rerankers, one GPU, fp16.
+# Appended 2026-12-12 after the first attempt and BEFORE any result. The first queue run
+# (48964703492) scored BM25's top 30 at up to 1,024 tokens with no progress output; it had
+# not finished the first reranker after 90 minutes when it was cancelled on the runner. No
+# measure was computed or seen. Changes, for run time only:
+compute_amendment: >-
+  The reranker sees BM25's top 20 (not 30), the resolver's k; pairs are cut at 640 tokens
+  (windows are at most 512 bge-small tokens plus the query); each distinct (query text,
+  window) pair is scored once (Q_address primary repeats the version or clause cue query
+  word for word); pairs are scored in order of length, with a progress line every 8,192
+  pairs. Measures, expectations and both rerankers are unchanged; R1-R3 read the same cells
+  (both-absent and rank cut-off now at 20 for the reranked list). bge-reranker-v2-m3
+  resolved to commit 953dc6f... in that attempt; the full hash is recorded by the next run.
