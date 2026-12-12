@@ -8863,8 +8863,8 @@ stages:
       size: 50609
     - path: src/info_retrieval/resolver.py
       hash: md5
-      md5: 3bd1df3c871229f9e55abe8f9be1f55b
-      size: 44791
+      md5: 16921541aba62230c2499c5e2d38b1f9
+      size: 45191
     - path: src/info_retrieval/specdoc.py
       hash: md5
       md5: e6931f0cd3df30c8097e4ff2fa69c2ba
