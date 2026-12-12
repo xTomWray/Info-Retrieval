@@ -1,6 +1,6 @@
 id: e3_resolver
 title: Collision-aware resolver - after retrieval, pick the right member of a near-identical family or say it is ambiguous
-status: registered; no run yet
+status: run (dev twice, held-out once); A1-A3 and A4 false ambiguity refuted, A4 harm supported
 hypothesis: >-
   A deterministic step after retrieval that groups the retrieved clauses into near-identical
   families and resolves each family by the query's address, else by the tokens on which the
@@ -166,3 +166,38 @@ run_dev_2: >-
   gold, and cues that do not pin one member (a clause cue across versions). Held-out is now
   added (params resolver.splits: [dev, held_out]) and run once, on the owner's PC, through a
   separate branch gpu-run/e3_resolver/heldout-<commit> so that no hosted run is started.
+# Appended 2026-12-12 after the held-out run (owner's PC, GPU queue run 48958995556, results at
+# b9101c2). Rules unchanged; numbers from results/e3_resolver/metrics.json at that commit.
+outcome:
+  held_out_k20: >-
+    Held-out, k = 20, gold (or both members) in the top k; 95% CIs over pairs / clauses.
+    Q_address primary (n 509): gold chosen 0.788 [0.743, 0.836], wrong 0.143, unresolved
+    0.069; the retriever's top-1 0.672 [0.630, 0.718]. Where the top-1's family holds the gold
+    (83%, n 423): chosen 0.948, wrong 0.000. Version cue 0.805 (family 0.969), release 0.639
+    (family 0.763), clause 0.020 (n 49; mostly unresolved: the clause number exists in several
+    versions). Q_content (n 372): chosen 0.280 [0.237, 0.326], top-1 0.315 [0.266, 0.365];
+    wrong 0.105, unresolved 0.616; side_correct (the gold or its exact copies) 0.417; in the
+    gold's family (n 293) wrong 0.000, side_correct 0.529. Q_ambiguous (n 243): flagged with
+    both 0.481 [0.420, 0.543]; single pick of a member 0.218, of another unit 0.091; 0.582
+    where the family holds both. Control (660 queries, 220 clauses): false ambiguity 0.267
+    [0.224, 0.311], harm 0.000 [0.000, 0.000], lost 0.000; among control queries whose top-1
+    is the gold (n 323) false ambiguity 0.000 and harm 0.000. k = 10 and 50 move every cell by
+    at most a few points (metrics.json).
+  expectations: >-
+    A1 (address >= 0.95) refuted: 0.788 [0.743, 0.836]. A2 (content >= 0.85) refuted: 0.280
+    [0.237, 0.326], below the top-1. A3 (ambiguous flagged with both >= 0.80) refuted: 0.481
+    [0.420, 0.543]. A4 false ambiguity (<= 0.05) refuted: 0.267 [0.224, 0.311]; A4 harm
+    (<= 0.01) supported: 0.000 [0.000, 0.000]. Dev agreed in direction on every one.
+  reading: >-
+    The resolver never picked a wrong member inside a family that held the gold (wrong 0.000
+    for every query type, conditional on the family), and it never turned a correct top-1 into
+    a wrong one on the control set. Its errors come from two places it does not control. (1)
+    Retrieval: in 17% of address queries and 21% of content queries the top-1 is another
+    clause (often a sibling with similar text), so the family worked on does not hold the
+    gold; this is also all of the control set's false ambiguity. (2) Identical copies: most
+    clauses exist word for word in several versions, so a content window can at best narrow
+    to the gold's copies (side_correct 0.53 in-family), and a clause or release cue often
+    leaves several versions. The expectations were set as if a family were the registered
+    pair; on this corpus a family is usually the pair plus its copies. Per stratum (address,
+    held-out): RELEASE_aligned 0.845 (n 458), SPEC 0.600 (n 20), SCOPE 0.000 (n 11),
+    RELEASE_moved 0.000-0.333 (n 20); the non-aligned strata are small.
