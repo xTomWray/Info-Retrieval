@@ -233,7 +233,8 @@
       "status": "ran"
     },
     {
-      "finished": "2026-12-12T09:22:52+00:00",
+      "commit": "d558fb3",
+      "finished": "2026-12-12T09:22:54+00:00",
       "gpu": {
         "gpus": [
           {
@@ -254,6 +255,7 @@
     }
   ],
   "dry_run": false,
+  "finished": "2026-12-12T09:22:54+00:00",
   "queue": "e2_dense_chunked",
   "run_id": "48954231567",
   "runner": "gpu",
