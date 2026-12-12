@@ -2,7 +2,8 @@
   "clock_offset_s": 117,
   "configurations": [
     {
-      "finished": "2026-12-12T12:34:23+00:00",
+      "commit": "815dba6",
+      "finished": "2026-12-12T12:34:25+00:00",
       "gpu": {
         "gpus": [
           {
@@ -23,6 +24,7 @@
     }
   ],
   "dry_run": false,
+  "finished": "2026-12-12T12:34:25+00:00",
   "queue": "e3_resolver",
   "run_id": "48968145365",
   "runner": "gpu",
