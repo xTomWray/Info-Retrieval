@@ -144,10 +144,16 @@ class Words:
     def encode_batch(self, found: list[str]) -> list[Encoding]:
         return [self.encode(t) for t in found]
 
+    def no_padding(self) -> None:
+        pass
+
+    def no_truncation(self) -> None:
+        pass
+
 
 @pytest.fixture(autouse=True)
 def words(monkeypatch: pytest.MonkeyPatch) -> None:
-    monkeypatch.setattr(pairtest, "tokenizer", lambda _spec: Words())
+    monkeypatch.setattr(pairtest, "_load_tokenizer", lambda _spec: Words())
 
 
 def built(workdir: Path) -> tuple[list[dict[str, Any]], dict[str, Any]]:

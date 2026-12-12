@@ -705,11 +705,19 @@ LENGTHS = [512, 2048, 8192]
 DIRECTIONAL = ["content", "address_release", "address_version", "address_clause", "address_primary"]
 
 
-def tokenizer(spec: dict[str, Any]) -> Any:
-    """A dense model's own tokenizer at its pinned revision (special tokens added on encode)."""
+def _load_tokenizer(spec: dict[str, Any]) -> Any:
     from tokenizers import Tokenizer
 
     return Tokenizer.from_pretrained(spec["model"], revision=spec["revision"])
+
+
+def tokenizer(spec: dict[str, Any]) -> Any:
+    """A dense model's own tokenizer at its pinned revision (special tokens added on encode)."""
+    found = _load_tokenizer(spec)
+    # Count tokens, never pad or cut: some tokenizer.json files (OTel's) pad every input.
+    found.no_padding()
+    found.no_truncation()
+    return found
 
 
 def _diff_end(unit: Unit, lo: int, hi: int) -> int:
