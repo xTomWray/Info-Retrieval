@@ -8905,3 +8905,68 @@ stages:
       hash: md5
       md5: d49ef5334cf49170b39032a76f22f48b
       size: 1773869
+  gpu_pairs@bge_small__addressed_chunked:
+    cmd: ir pairs-run bge_small__addressed_chunked
+    deps:
+    - path: data/nas_specs/corpus.jsonl
+      hash: md5
+      md5: e749c6607f7570af0c78173c27b4612a
+      size: 33730456
+    - path: results/e2_pair_test/embeddings/bge_small
+      hash: md5
+      md5: af17107b8e838f622e4ee163f75c8235.dir
+      size: 110896360
+      nfiles: 7
+    - path: results/e2_pair_test/pairs.json
+      hash: md5
+      md5: fa8d0fd943f02f7532ba392b2e59c0df
+      size: 5491
+    - path: results/e2_pair_test/queries.jsonl
+      hash: md5
+      md5: 49590cba3f83b35d66aff8849f99f705
+      size: 9962605
+    - path: results/e2_pair_test/spans.jsonl
+      hash: md5
+      md5: e9b48374b22f5fa9e2a257f8f1ef4d80
+      size: 1247971
+    - path: src/info_retrieval/census.py
+      hash: md5
+      md5: 650043c10a5fd489ff90cffc3164d3eb
+      size: 30252
+    - path: src/info_retrieval/layout.py
+      hash: md5
+      md5: e99def5d93c453b7431b12b8e79fb941
+      size: 1404
+    - path: src/info_retrieval/pairtest.py
+      hash: md5
+      md5: 7753fd9e939339d1a2fa5230368f206a
+      size: 50609
+    - path: src/info_retrieval/specdoc.py
+      hash: md5
+      md5: e6931f0cd3df30c8097e4ff2fa69c2ba
+      size: 21868
+    - path: src/info_retrieval/tables.py
+      hash: md5
+      md5: 9b5e0d6ecfdce1a6474d778cd8c1bb5c
+      size: 29382
+    params:
+      params.yaml:
+        pairs.bootstrap:
+          samples: 1000
+          seed: 20261211
+        pairs.failures: 30
+        pairs.top: 100
+    outs:
+    - path: 
+        results/e2_pair_test/bge_small__addressed_chunked/failures_sample.jsonl
+      hash: md5
+      md5: 19926284aa232196e6ca7a6b45d0a467
+      size: 10968
+    - path: results/e2_pair_test/bge_small__addressed_chunked/metrics.json
+      hash: md5
+      md5: e16397576f21831e843d00abe2d40883
+      size: 466873
+    - path: results/e2_pair_test/bge_small__addressed_chunked/rankings.npz
+      hash: md5
+      md5: 3e829fa337bff0c0e3eff257424ab7de
+      size: 2188560
