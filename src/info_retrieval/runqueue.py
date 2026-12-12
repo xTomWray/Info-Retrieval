@@ -468,6 +468,17 @@ def resume(env: dict[str, str], workflow: str = "gpu.yml") -> list[dict[str, Any
         except ValueError as error:
             record["action"] = f"skipped: {error}"
             continue
+        # A branch continued on another one (e.g. a retry pushed from its tip) is not restarted.
+        later = [
+            other
+            for other in branches
+            if other != branch
+            and other.startswith(f"{BRANCH_PREFIX}{queue}/")
+            and _compare(env, repo, branch, other) == "ahead"
+        ]
+        if later:
+            record["action"] = f"continued on {later[0]}"
+            continue
         quoted = urllib.parse.quote(branch, safe="")
         status, last = _api(env, "GET", f"/repos/{repo}/contents/{LAST_RUN}?ref={quoted}")
         if status == 200 and isinstance(last, dict) and "content" in last:
@@ -493,6 +504,14 @@ def resume(env: dict[str, str], workflow: str = "gpu.yml") -> list[dict[str, Any
         )
         record["action"] = "started" if status in (200, 204) else f"start failed (HTTP {status})"
     return records
+
+
+def _compare(env: dict[str, str], repo: str, base: str, head: str) -> str:
+    """GitHub's comparison of two branches: "ahead" when ``head`` contains ``base`` and more."""
+    left, right = (urllib.parse.quote(b, safe="") for b in (base, head))
+    path = f"/repos/{repo}/compare/{left}...{right}"
+    status, found = _api(env, "GET", path)
+    return str(found.get("status", "")) if status == 200 and isinstance(found, dict) else ""
 
 
 def pull_request(env: dict[str, str], branch: str, queue: str, summary: str) -> str:
