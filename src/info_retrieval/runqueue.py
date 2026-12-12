@@ -7,13 +7,16 @@ queue if the flag is off, outside the time window, or the GPU is busy. The remai
 configurations stay in the file and run next time.
 """
 
+import base64
 import io
 import json
 import os
+import re
 import statistics
 import subprocess
 import time
 import urllib.error
+import urllib.parse
 import urllib.request
 from collections.abc import Callable
 from dataclasses import dataclass, field
@@ -391,3 +394,128 @@ def summary_markdown(meta: dict[str, Any], records: list[dict[str, Any]]) -> str
         "| configuration | stage | status | commit | GPU |\n|---|---|---|---|---|"
     )
     return "\n".join([head, *rows]) + "\n"
+
+
+# ── Branch runs (docs/GPU_RUNNER.md, "Starting a queue") ──────────────────────────────────
+# A queue runs on a branch gpu-run/<queue>/<id>: a push of such a branch starts it, results are
+# committed to that branch only, and a pull request takes them to main. The GPU switch, set to
+# on, starts again every gpu-run branch whose queue is not finished.
+
+BRANCH_PREFIX = "gpu-run/"
+FINISHED = {"ran", "skipped-done"}
+NAME = re.compile(r"[A-Za-z0-9_.-]+")
+
+
+def branch_queue(branch: str) -> str:
+    """``gpu-run/<queue>/<id>`` -> ``<queue>``; anything else is refused."""
+    parts = branch.removeprefix(BRANCH_PREFIX).split("/")
+    if not branch.startswith(BRANCH_PREFIX) or len(parts) < 2 or not all(parts):
+        raise ValueError(f"{branch!r}: a queue branch is named {BRANCH_PREFIX}<queue>/<id>")
+    if not NAME.fullmatch(parts[0]):
+        raise ValueError(f"{branch!r}: {parts[0]!r} is not a queue name")
+    return parts[0]
+
+
+def pending(queue: str, last_run: dict[str, Any] | None) -> bool:
+    """Whether a branch's queue still has work: no live record of this queue on the branch, or
+    a configuration that did not run or finish (a diagnose queue: no diagnostics yet)."""
+    if not last_run or last_run.get("queue") != queue or last_run.get("dry_run"):
+        return True
+    configs = last_run.get("configurations") or []
+    if not configs:
+        return "diagnostics" not in last_run
+    return any(c.get("status") not in FINISHED for c in configs)
+
+
+def _api(
+    env: dict[str, str], method: str, path: str, body: dict[str, Any] | None = None
+) -> tuple[int, Any]:
+    """One GitHub REST call with the workflow's token: (status, parsed JSON or text)."""
+    url = f"{env.get('GITHUB_API_URL', 'https://api.github.com')}{path}"
+    data = json.dumps(body).encode() if body is not None else None
+    request = urllib.request.Request(url, data=data, method=method)
+    request.add_header("Accept", "application/vnd.github+json")
+    request.add_header("Authorization", f"Bearer {env['GITHUB_TOKEN']}")
+    try:
+        with urllib.request.urlopen(request, timeout=30) as response:
+            text = response.read().decode()
+            status = response.status
+    except urllib.error.HTTPError as error:
+        status, text = error.code, error.read().decode()
+    try:
+        return status, json.loads(text) if text else None
+    except json.JSONDecodeError:
+        return status, text
+
+
+def resume(env: dict[str, str], workflow: str = "gpu.yml") -> list[dict[str, Any]]:
+    """Start the GPU queue again on every gpu-run branch whose queue is pending and that has
+    no run waiting or in progress. One record per branch: queue, state, what was done."""
+    repo = env["GITHUB_REPOSITORY"]
+    branches: list[str] = []
+    for page in range(1, 20):
+        status, found = _api(env, "GET", f"/repos/{repo}/branches?per_page=100&page={page}")
+        names = [b["name"] for b in found] if status == 200 and found else []
+        branches += [n for n in names if n.startswith(BRANCH_PREFIX)]
+        if len(names) < 100:
+            break
+    records = []
+    for branch in sorted(branches):
+        record: dict[str, Any] = {"branch": branch}
+        records.append(record)
+        try:
+            queue = record["queue"] = branch_queue(branch)
+        except ValueError as error:
+            record["action"] = f"skipped: {error}"
+            continue
+        quoted = urllib.parse.quote(branch, safe="")
+        status, last = _api(env, "GET", f"/repos/{repo}/contents/{LAST_RUN}?ref={quoted}")
+        if status == 200 and isinstance(last, dict) and "content" in last:
+            last = json.loads(base64.b64decode(last["content"]))
+        else:
+            last = None
+        if not pending(queue, last):
+            record["action"] = "finished"
+            continue
+        busy = 0
+        for state in ("queued", "in_progress", "waiting"):
+            _, runs = _api(env, "GET", f"/repos/{repo}/actions/runs?branch={quoted}&status={state}")
+            busy += (runs or {}).get("total_count", 0) if isinstance(runs, dict) else 0
+        if busy:
+            record["action"] = "already waiting or running"
+            continue
+        inputs = {"queue": queue, "runner": "gpu", "dry_run": "false"}
+        status, _ = _api(
+            env,
+            "POST",
+            f"/repos/{repo}/actions/workflows/{workflow}/dispatches",
+            {"ref": branch, "inputs": inputs},
+        )
+        record["action"] = "started" if status in (200, 204) else f"start failed (HTTP {status})"
+    return records
+
+
+def pull_request(env: dict[str, str], branch: str, queue: str, summary: str) -> str:
+    """Open (or find) the pull request that takes a queue branch's results to main."""
+    repo = env["GITHUB_REPOSITORY"]
+    owner = repo.split("/")[0]
+    head = urllib.parse.quote(f"{owner}:{branch}", safe="")
+    status, found = _api(env, "GET", f"/repos/{repo}/pulls?head={head}&state=open")
+    if status == 200 and found:
+        return f"pull request #{found[0]['number']} is open"
+    _, info = _api(env, "GET", f"/repos/{repo}")
+    base = info.get("default_branch", "main") if isinstance(info, dict) else "main"
+    body = {
+        "title": f"GPU queue {queue}: results ({branch})",
+        "head": branch,
+        "base": base,
+        "body": f"Results of the GPU queue `{queue}`, committed on `{branch}`.\n\n{summary}",
+    }
+    status, made = _api(env, "POST", f"/repos/{repo}/pulls", body)
+    if status == 201 and isinstance(made, dict):
+        return f"pull request #{made['number']} opened"
+    return (
+        f"could not open a pull request (HTTP {status}): allow it under Settings > Actions >"
+        " General > Workflow permissions > Allow GitHub Actions to create and approve pull"
+        f" requests, or open one from {branch} by hand"
+    )
