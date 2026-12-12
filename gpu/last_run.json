@@ -156,7 +156,8 @@
       "status": "ran"
     },
     {
-      "finished": "2026-12-12T05:46:03+00:00",
+      "commit": "dcc305d",
+      "finished": "2026-12-12T05:46:14+00:00",
       "gpu": {
         "gpus": [
           {
@@ -173,6 +174,26 @@
       "id": "qwen3_06b_8k__plain",
       "stage": "gpu_pairs@qwen3_06b_8k__plain",
       "started": "2026-12-12T05:21:07+00:00",
+      "status": "ran"
+    },
+    {
+      "finished": "2026-12-12T05:47:00+00:00",
+      "gpu": {
+        "gpus": [
+          {
+            "free_mb": 21760.0,
+            "used_mb": 2567.0,
+            "util": 27.0
+          }
+        ],
+        "limits": {
+          "max_util": 50,
+          "min_free_mb": 12000
+        }
+      },
+      "id": "qwen3_06b_8k__addressed",
+      "stage": "gpu_pairs@qwen3_06b_8k__addressed",
+      "started": "2026-12-12T05:46:14+00:00",
       "status": "ran"
     }
   ],
