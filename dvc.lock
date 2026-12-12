@@ -8917,16 +8917,17 @@ stages:
           failures: 30
           splits:
           - dev
+          - held_out
     outs:
     - path: results/e3_resolver/decisions.jsonl
       hash: md5
-      md5: 2aef017ddcd72b82186e8b0d15390e34
-      size: 6280207
+      md5: 836ceca1b9716eec1f1c86f0e39a8146
+      size: 11937298
     - path: results/e3_resolver/failures_sample.jsonl
       hash: md5
-      md5: 1eaab23a3cdf3316f3028423e0b0843f
-      size: 122187
+      md5: 106cb8793be2a404209956e0df315b2e
+      size: 123498
     - path: results/e3_resolver/metrics.json
       hash: md5
-      md5: 8cf33d381d0a7bad54bfea490587a14d
-      size: 103196
+      md5: 82174179cfe3e8b84b32b12ed9e04889
+      size: 211748
