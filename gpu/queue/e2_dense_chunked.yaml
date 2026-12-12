@@ -8,6 +8,8 @@
 # windows of the 512 run. Estimates on the RTX 3090, fp16: bge_small about 2 minutes,
 # Qwen3 and OTel about 10-15 minutes each for the first configuration, the second 2-4 minutes,
 # each RRF 2-3 minutes. The whole queue: roughly 45 minutes. Batch sizes as at 512.
+# Run 48917529970 stopped at otel_600m__chunked: CUDA reported out of memory on the very first
+# weight (310 MB, the token embeddings) with 22.7 GB free; run again from where it stopped.
 window: always
 gpu_idle: {max_util: 50, min_free_mb: 8000}
 on_failure: stop
@@ -26,3 +28,13 @@ configurations:
   - {id: rrf_qwen3_06b__addressed_chunked, stage: gpu_hybrid@rrf_qwen3_06b__addressed_chunked}
   - {id: rrf_otel_600m__chunked, stage: gpu_hybrid@rrf_otel_600m__chunked}
   - {id: rrf_otel_600m__addressed_chunked, stage: gpu_hybrid@rrf_otel_600m__addressed_chunked}
+  # Appended after run 48954231567: the chunked runs added files to each model's embeddings
+  # folder, so the 512-token plain / addressed rankings of E2 (#26) depend on a folder whose
+  # hash changed. Ranking them again from the same folder records the current hashes in
+  # dvc.lock (their numbers are compared with main's in the pull request).
+  - {id: bge_small__plain, stage: gpu_pairs@bge_small__plain}
+  - {id: bge_small__addressed, stage: gpu_pairs@bge_small__addressed}
+  - {id: qwen3_06b__plain, stage: gpu_pairs@qwen3_06b__plain}
+  - {id: qwen3_06b__addressed, stage: gpu_pairs@qwen3_06b__addressed}
+  - {id: otel_600m__plain, stage: gpu_pairs@otel_600m__plain}
+  - {id: otel_600m__addressed, stage: gpu_pairs@otel_600m__addressed}
