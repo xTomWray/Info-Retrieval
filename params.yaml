@@ -408,3 +408,14 @@ pairs:
     rrf_qwen3_06b__addressed: {}
     rrf_otel_600m__plain: {}
     rrf_otel_600m__addressed: {}
+
+# E3 collision-aware resolver (experiments/e3_resolver.yaml, registered before its first run).
+resolver:
+  retrieval: bm25_nostem__addressed_chunked   # a configuration of pairs.runs
+  ks: [10, 20, 50]
+  primary_k: 20
+  near: 0.90           # E1's census.near
+  window: 24           # E2's primary W
+  control: 600
+  failures: 30
+  splits: [dev, held_out]   # held_out added once (record: run_dev_2)

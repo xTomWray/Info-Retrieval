@@ -200,6 +200,36 @@ stages:
         - results/e2_pair_test/${key}/failures_sample.jsonl:
             cache: false
 
+  resolve:
+    cmd: ir resolve e3_resolver
+    deps:
+      - data/nas_specs/corpus.jsonl
+      - results/e2_pair_test/queries.jsonl
+      - results/e2_pair_test/pairs.json
+      - src/info_retrieval/census.py
+      - src/info_retrieval/layout.py
+      - src/info_retrieval/pairtest.py
+      - src/info_retrieval/resolver.py
+      - src/info_retrieval/specdoc.py
+      - src/info_retrieval/tables.py
+    params:
+      - resolver
+      - census.perms
+      - census.bands
+      - census.seed
+      - pairs.min_tokens
+      - pairs.chunk
+      - pairs.bootstrap
+      - pairs.runs.bm25_nostem__addressed_chunked
+      - pairs.retrievers.bm25_nostem
+      - pairs.retrievers.bge_small
+    outs:
+      - results/e3_resolver/decisions.jsonl
+      - results/e3_resolver/metrics.json:
+          cache: false
+      - results/e3_resolver/failures_sample.jsonl:
+          cache: false
+
   gpu_embed:
     foreach: ${pairs.embed}
     do:
