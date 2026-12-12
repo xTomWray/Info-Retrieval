@@ -2,7 +2,8 @@
   "clock_offset_s": 116,
   "configurations": [
     {
-      "finished": "2026-12-12T10:10:08+00:00",
+      "commit": "f0bb6df",
+      "finished": "2026-12-12T10:10:11+00:00",
       "gpu": {
         "gpus": [
           {
@@ -19,6 +20,26 @@
       "id": "e3_rerun",
       "stage": "resolve",
       "started": "2026-12-12T10:04:05+00:00",
+      "status": "ran"
+    },
+    {
+      "finished": "2026-12-12T10:16:56+00:00",
+      "gpu": {
+        "gpus": [
+          {
+            "free_mb": 21808.0,
+            "used_mb": 2519.0,
+            "util": 3.0
+          }
+        ],
+        "limits": {
+          "max_util": 100,
+          "min_free_mb": 0
+        }
+      },
+      "id": "e3b_dev",
+      "stage": "resolve_b",
+      "started": "2026-12-12T10:10:11+00:00",
       "status": "ran"
     }
   ],

@@ -8931,3 +8931,99 @@ stages:
       hash: md5
       md5: 82174179cfe3e8b84b32b12ed9e04889
       size: 211748
+  resolve_b:
+    cmd: ir resolve-b e3b_resolver
+    deps:
+    - path: data/nas_specs/corpus.jsonl
+      hash: md5
+      md5: e749c6607f7570af0c78173c27b4612a
+      size: 33730456
+    - path: results/e2_pair_test/pairs.json
+      hash: md5
+      md5: fa8d0fd943f02f7532ba392b2e59c0df
+      size: 5491
+    - path: results/e2_pair_test/queries.jsonl
+      hash: md5
+      md5: 49590cba3f83b35d66aff8849f99f705
+      size: 9962605
+    - path: src/info_retrieval/census.py
+      hash: md5
+      md5: 650043c10a5fd489ff90cffc3164d3eb
+      size: 30252
+    - path: src/info_retrieval/layout.py
+      hash: md5
+      md5: e99def5d93c453b7431b12b8e79fb941
+      size: 1404
+    - path: src/info_retrieval/pairtest.py
+      hash: md5
+      md5: 7753fd9e939339d1a2fa5230368f206a
+      size: 50609
+    - path: src/info_retrieval/resolver.py
+      hash: md5
+      md5: 3bd1df3c871229f9e55abe8f9be1f55b
+      size: 44791
+    - path: src/info_retrieval/specdoc.py
+      hash: md5
+      md5: e6931f0cd3df30c8097e4ff2fa69c2ba
+      size: 21868
+    - path: src/info_retrieval/tables.py
+      hash: md5
+      md5: 9b5e0d6ecfdce1a6474d778cd8c1bb5c
+      size: 29382
+    params:
+      params.yaml:
+        census.bands: 32
+        census.perms: 128
+        census.seed: 20261209
+        pairs.bootstrap:
+          samples: 1000
+          seed: 20261211
+        pairs.chunk:
+          size: 512
+          overlap: 64
+        pairs.min_tokens: 20
+        pairs.retrievers.bge_small:
+          kind: dense
+          model: BAAI/bge-small-en-v1.5
+          revision: 5c38ec7c405ec4b44b94cc5a9bb96e735b38267a
+          query_prompt: 'Represent this sentence for searching relevant passages: '
+          document_prompt: ''
+          max_tokens: 512
+          batch: 128
+        pairs.retrievers.bm25_nostem:
+          kind: bm25
+          k1: 0.9
+          b: 0.75
+          method: lucene
+          stopwords: en
+          stemmer:
+        pairs.runs.bm25_nostem__addressed_chunked:
+          retriever: bm25_nostem
+          units: addressed_chunked
+          chunker: bge_small
+        resolver_b:
+          retrieval: bm25_nostem__addressed_chunked
+          ks:
+          - 10
+          - 20
+          - 50
+          primary_k: 20
+          near: 0.9
+          window: 24
+          control: 600
+          failures: 30
+          splits:
+          - dev
+    outs:
+    - path: results/e3b_resolver/decisions.jsonl
+      hash: md5
+      md5: 5585e4569bac9eac5f7361400e08aa3d
+      size: 7104658
+    - path: results/e3b_resolver/failures_sample.jsonl
+      hash: md5
+      md5: 7249175163ac718f70191d7b9203e222
+      size: 205464
+    - path: results/e3b_resolver/metrics.json
+      hash: md5
+      md5: 2addd779dee62c7bd5876e904b49e7cc
+      size: 162372
