@@ -11,22 +11,22 @@
     },
     "addressed_chunked": {
       "n": 19405,
-      "seconds": 235.3,
+      "seconds": 235.2,
       "truncated": 0
     },
     "chunked": {
       "n": 18128,
-      "seconds": 212.3,
+      "seconds": 211.9,
       "truncated": 0
     },
     "plain": {
       "n": 6987,
-      "seconds": 62.9,
+      "seconds": 62.4,
       "truncated": 2145
     },
     "queries": {
       "n": 22216,
-      "seconds": 63.1,
+      "seconds": 63.3,
       "truncated": 0
     }
   },
