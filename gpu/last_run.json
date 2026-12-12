@@ -1,35 +1,21 @@
 {
-  "clock_offset_s": 117,
+  "clock_offset_s": 116,
   "configurations": [
     {
-      "commit": "a95caee",
-      "finished": "2026-12-12T02:48:23+00:00",
-      "gpu": {
-        "gpus": [
-          {
-            "free_mb": 19332.0,
-            "used_mb": 4995.0,
-            "util": 15.0
-          }
-        ],
-        "limits": {
-          "max_util": 50,
-          "min_free_mb": 12000
-        }
-      },
+      "finished": "2026-12-12T05:07:21+00:00",
       "id": "qwen3_06b_2k__plain",
       "stage": "gpu_pairs@qwen3_06b_2k__plain",
-      "started": "2026-12-12T02:32:14+00:00",
-      "status": "ran"
+      "started": "2026-12-12T05:07:18+00:00",
+      "status": "skipped-done"
     },
     {
-      "finished": "2026-12-12T02:48:31+00:00",
+      "finished": "2026-12-12T05:08:04+00:00",
       "gpu": {
         "gpus": [
           {
-            "free_mb": 17847.0,
-            "used_mb": 6480.0,
-            "util": 73.0
+            "free_mb": 21908.0,
+            "used_mb": 2419.0,
+            "util": 4.0
           }
         ],
         "limits": {
@@ -39,84 +25,13 @@
       },
       "id": "qwen3_06b_2k__addressed",
       "stage": "gpu_pairs@qwen3_06b_2k__addressed",
-      "started": "2026-12-12T02:48:23+00:00",
-      "status": "gpu-busy"
-    },
-    {
-      "id": "otel_600m_2k__plain",
-      "stage": "gpu_pairs@otel_600m_2k__plain",
-      "status": "gpu-busy"
-    },
-    {
-      "id": "otel_600m_2k__addressed",
-      "stage": "gpu_pairs@otel_600m_2k__addressed",
-      "status": "gpu-busy"
-    },
-    {
-      "id": "rrf_qwen3_06b_2k__plain",
-      "stage": "gpu_hybrid@rrf_qwen3_06b_2k__plain",
-      "status": "gpu-busy"
-    },
-    {
-      "id": "rrf_qwen3_06b_2k__addressed",
-      "stage": "gpu_hybrid@rrf_qwen3_06b_2k__addressed",
-      "status": "gpu-busy"
-    },
-    {
-      "id": "rrf_otel_600m_2k__plain",
-      "stage": "gpu_hybrid@rrf_otel_600m_2k__plain",
-      "status": "gpu-busy"
-    },
-    {
-      "id": "rrf_otel_600m_2k__addressed",
-      "stage": "gpu_hybrid@rrf_otel_600m_2k__addressed",
-      "status": "gpu-busy"
-    },
-    {
-      "id": "qwen3_06b_8k__plain",
-      "stage": "gpu_pairs@qwen3_06b_8k__plain",
-      "status": "gpu-busy"
-    },
-    {
-      "id": "qwen3_06b_8k__addressed",
-      "stage": "gpu_pairs@qwen3_06b_8k__addressed",
-      "status": "gpu-busy"
-    },
-    {
-      "id": "otel_600m_8k__plain",
-      "stage": "gpu_pairs@otel_600m_8k__plain",
-      "status": "gpu-busy"
-    },
-    {
-      "id": "otel_600m_8k__addressed",
-      "stage": "gpu_pairs@otel_600m_8k__addressed",
-      "status": "gpu-busy"
-    },
-    {
-      "id": "rrf_qwen3_06b_8k__plain",
-      "stage": "gpu_hybrid@rrf_qwen3_06b_8k__plain",
-      "status": "gpu-busy"
-    },
-    {
-      "id": "rrf_qwen3_06b_8k__addressed",
-      "stage": "gpu_hybrid@rrf_qwen3_06b_8k__addressed",
-      "status": "gpu-busy"
-    },
-    {
-      "id": "rrf_otel_600m_8k__plain",
-      "stage": "gpu_hybrid@rrf_otel_600m_8k__plain",
-      "status": "gpu-busy"
-    },
-    {
-      "id": "rrf_otel_600m_8k__addressed",
-      "stage": "gpu_hybrid@rrf_otel_600m_8k__addressed",
-      "status": "gpu-busy"
+      "started": "2026-12-12T05:07:21+00:00",
+      "status": "ran"
     }
   ],
   "dry_run": false,
-  "finished": "2026-12-12T02:48:31+00:00",
   "queue": "e2_dense_long",
-  "run_id": "48917541847",
+  "run_id": "48931105214",
   "runner": "gpu",
-  "started": "2026-12-12T02:32:14+00:00"
+  "started": "2026-12-12T05:07:18+00:00"
 }

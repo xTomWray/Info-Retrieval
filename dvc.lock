@@ -7618,3 +7618,67 @@ stages:
       hash: md5
       md5: 28c674e22bc03efd6085b7832ca84770
       size: 1456418
+  gpu_pairs@qwen3_06b_2k__addressed:
+    cmd: ir pairs-run qwen3_06b_2k__addressed
+    deps:
+    - path: data/nas_specs/corpus.jsonl
+      hash: md5
+      md5: e749c6607f7570af0c78173c27b4612a
+      size: 33730456
+    - path: results/e2_pair_test/embeddings/qwen3_06b_2k
+      hash: md5
+      md5: e0d78bab981733b3fd19d60aa8f834b8.dir
+      size: 148234624
+      nfiles: 3
+    - path: results/e2_pair_test/pairs.json
+      hash: md5
+      md5: fa8d0fd943f02f7532ba392b2e59c0df
+      size: 5491
+    - path: results/e2_pair_test/queries.jsonl
+      hash: md5
+      md5: 49590cba3f83b35d66aff8849f99f705
+      size: 9962605
+    - path: results/e2_pair_test/spans.jsonl
+      hash: md5
+      md5: e9b48374b22f5fa9e2a257f8f1ef4d80
+      size: 1247971
+    - path: src/info_retrieval/census.py
+      hash: md5
+      md5: 650043c10a5fd489ff90cffc3164d3eb
+      size: 30252
+    - path: src/info_retrieval/layout.py
+      hash: md5
+      md5: e99def5d93c453b7431b12b8e79fb941
+      size: 1404
+    - path: src/info_retrieval/pairtest.py
+      hash: md5
+      md5: 7753fd9e939339d1a2fa5230368f206a
+      size: 50609
+    - path: src/info_retrieval/specdoc.py
+      hash: md5
+      md5: e6931f0cd3df30c8097e4ff2fa69c2ba
+      size: 21868
+    - path: src/info_retrieval/tables.py
+      hash: md5
+      md5: 9b5e0d6ecfdce1a6474d778cd8c1bb5c
+      size: 29382
+    params:
+      params.yaml:
+        pairs.bootstrap:
+          samples: 1000
+          seed: 20261211
+        pairs.failures: 30
+        pairs.top: 100
+    outs:
+    - path: results/e2_pair_test/qwen3_06b_2k__addressed/failures_sample.jsonl
+      hash: md5
+      md5: 2916ce8f3f091d9985f891d1030732c0
+      size: 11053
+    - path: results/e2_pair_test/qwen3_06b_2k__addressed/metrics.json
+      hash: md5
+      md5: b4b4866ce5bf74be5283d5f8ce692a94
+      size: 465198
+    - path: results/e2_pair_test/qwen3_06b_2k__addressed/rankings.npz
+      hash: md5
+      md5: 787c2366536b864f74aaa7e9cdb93f0d
+      size: 2277624
