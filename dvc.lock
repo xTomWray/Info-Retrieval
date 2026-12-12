@@ -3609,8 +3609,8 @@ stages:
       size: 1404
     - path: src/info_retrieval/pairtest.py
       hash: md5
-      md5: b258c9ee2c7cab70d7bd4fc50f57dc04
-      size: 34678
+      md5: 1d3fc464add8180e3b265f9de4dbea15
+      size: 50367
     - path: src/info_retrieval/specdoc.py
       hash: md5
       md5: e6931f0cd3df30c8097e4ff2fa69c2ba
@@ -3654,6 +3654,10 @@ stages:
       hash: md5
       md5: 49590cba3f83b35d66aff8849f99f705
       size: 9962605
+    - path: results/e2_pair_test/spans.jsonl
+      hash: md5
+      md5: d918e7e8128f68668704a715883a9a6e
+      size: 1255088
     - path: src/info_retrieval/census.py
       hash: md5
       md5: 650043c10a5fd489ff90cffc3164d3eb
@@ -3664,8 +3668,8 @@ stages:
       size: 1404
     - path: src/info_retrieval/pairtest.py
       hash: md5
-      md5: b258c9ee2c7cab70d7bd4fc50f57dc04
-      size: 34678
+      md5: 1d3fc464add8180e3b265f9de4dbea15
+      size: 50367
     - path: src/info_retrieval/specdoc.py
       hash: md5
       md5: e6931f0cd3df30c8097e4ff2fa69c2ba
@@ -3679,7 +3683,18 @@ stages:
         pairs.bootstrap:
           samples: 1000
           seed: 20261211
+        pairs.chunk:
+          size: 512
+          overlap: 64
         pairs.failures: 30
+        pairs.retrievers.bge_small:
+          kind: dense
+          model: BAAI/bge-small-en-v1.5
+          revision: 5c38ec7c405ec4b44b94cc5a9bb96e735b38267a
+          query_prompt: 'Represent this sentence for searching relevant passages: '
+          document_prompt: ''
+          max_tokens: 512
+          batch: 128
         pairs.retrievers.bm25_stem:
           kind: bm25
           k1: 0.9
@@ -3695,8 +3710,8 @@ stages:
       size: 10711
     - path: results/e2_pair_test/bm25_stem__plain/metrics.json
       hash: md5
-      md5: 542b24dfcc68d019bfa6d18639773f69
-      size: 245747
+      md5: b275f327b84ffb2485b1e4d77ede047b
+      size: 421076
     - path: results/e2_pair_test/bm25_stem__plain/rankings.npz
       hash: md5
       md5: cc1df9ee6a36c3071138c7da44364968
@@ -3716,6 +3731,10 @@ stages:
       hash: md5
       md5: 49590cba3f83b35d66aff8849f99f705
       size: 9962605
+    - path: results/e2_pair_test/spans.jsonl
+      hash: md5
+      md5: d918e7e8128f68668704a715883a9a6e
+      size: 1255088
     - path: src/info_retrieval/census.py
       hash: md5
       md5: 650043c10a5fd489ff90cffc3164d3eb
@@ -3726,8 +3745,8 @@ stages:
       size: 1404
     - path: src/info_retrieval/pairtest.py
       hash: md5
-      md5: b258c9ee2c7cab70d7bd4fc50f57dc04
-      size: 34678
+      md5: 1d3fc464add8180e3b265f9de4dbea15
+      size: 50367
     - path: src/info_retrieval/specdoc.py
       hash: md5
       md5: e6931f0cd3df30c8097e4ff2fa69c2ba
@@ -3741,7 +3760,18 @@ stages:
         pairs.bootstrap:
           samples: 1000
           seed: 20261211
+        pairs.chunk:
+          size: 512
+          overlap: 64
         pairs.failures: 30
+        pairs.retrievers.bge_small:
+          kind: dense
+          model: BAAI/bge-small-en-v1.5
+          revision: 5c38ec7c405ec4b44b94cc5a9bb96e735b38267a
+          query_prompt: 'Represent this sentence for searching relevant passages: '
+          document_prompt: ''
+          max_tokens: 512
+          batch: 128
         pairs.retrievers.bm25_stem:
           kind: bm25
           k1: 0.9
@@ -3757,8 +3787,8 @@ stages:
       size: 10837
     - path: results/e2_pair_test/bm25_stem__addressed/metrics.json
       hash: md5
-      md5: 1034d89f657b7e6f1f859e71332b543a
-      size: 245583
+      md5: 49a75a8734a308a10562117c14114863
+      size: 420574
     - path: results/e2_pair_test/bm25_stem__addressed/rankings.npz
       hash: md5
       md5: 5dcbcf26042a59b766a4031b459fd843
@@ -3778,6 +3808,10 @@ stages:
       hash: md5
       md5: 49590cba3f83b35d66aff8849f99f705
       size: 9962605
+    - path: results/e2_pair_test/spans.jsonl
+      hash: md5
+      md5: d918e7e8128f68668704a715883a9a6e
+      size: 1255088
     - path: src/info_retrieval/census.py
       hash: md5
       md5: 650043c10a5fd489ff90cffc3164d3eb
@@ -3788,8 +3822,8 @@ stages:
       size: 1404
     - path: src/info_retrieval/pairtest.py
       hash: md5
-      md5: b258c9ee2c7cab70d7bd4fc50f57dc04
-      size: 34678
+      md5: 1d3fc464add8180e3b265f9de4dbea15
+      size: 50367
     - path: src/info_retrieval/specdoc.py
       hash: md5
       md5: e6931f0cd3df30c8097e4ff2fa69c2ba
@@ -3803,7 +3837,18 @@ stages:
         pairs.bootstrap:
           samples: 1000
           seed: 20261211
+        pairs.chunk:
+          size: 512
+          overlap: 64
         pairs.failures: 30
+        pairs.retrievers.bge_small:
+          kind: dense
+          model: BAAI/bge-small-en-v1.5
+          revision: 5c38ec7c405ec4b44b94cc5a9bb96e735b38267a
+          query_prompt: 'Represent this sentence for searching relevant passages: '
+          document_prompt: ''
+          max_tokens: 512
+          batch: 128
         pairs.retrievers.bm25_nostem:
           kind: bm25
           k1: 0.9
@@ -3819,8 +3864,8 @@ stages:
       size: 10694
     - path: results/e2_pair_test/bm25_nostem__plain/metrics.json
       hash: md5
-      md5: 952c9fc2ac77b09e2d4153b45b578318
-      size: 245684
+      md5: 9f39defc82bf35368f0d7c0c4cf1acd6
+      size: 421069
     - path: results/e2_pair_test/bm25_nostem__plain/rankings.npz
       hash: md5
       md5: bb528257fc946e0e3f71cf0bad868b28
@@ -3840,6 +3885,10 @@ stages:
       hash: md5
       md5: 49590cba3f83b35d66aff8849f99f705
       size: 9962605
+    - path: results/e2_pair_test/spans.jsonl
+      hash: md5
+      md5: d918e7e8128f68668704a715883a9a6e
+      size: 1255088
     - path: src/info_retrieval/census.py
       hash: md5
       md5: 650043c10a5fd489ff90cffc3164d3eb
@@ -3850,8 +3899,8 @@ stages:
       size: 1404
     - path: src/info_retrieval/pairtest.py
       hash: md5
-      md5: b258c9ee2c7cab70d7bd4fc50f57dc04
-      size: 34678
+      md5: 1d3fc464add8180e3b265f9de4dbea15
+      size: 50367
     - path: src/info_retrieval/specdoc.py
       hash: md5
       md5: e6931f0cd3df30c8097e4ff2fa69c2ba
@@ -3865,7 +3914,18 @@ stages:
         pairs.bootstrap:
           samples: 1000
           seed: 20261211
+        pairs.chunk:
+          size: 512
+          overlap: 64
         pairs.failures: 30
+        pairs.retrievers.bge_small:
+          kind: dense
+          model: BAAI/bge-small-en-v1.5
+          revision: 5c38ec7c405ec4b44b94cc5a9bb96e735b38267a
+          query_prompt: 'Represent this sentence for searching relevant passages: '
+          document_prompt: ''
+          max_tokens: 512
+          batch: 128
         pairs.retrievers.bm25_nostem:
           kind: bm25
           k1: 0.9
@@ -3881,8 +3941,8 @@ stages:
       size: 10808
     - path: results/e2_pair_test/bm25_nostem__addressed/metrics.json
       hash: md5
-      md5: 6916194e1acbc51698cffd3894480c7e
-      size: 245538
+      md5: 9ec483e9e4e63c68bd88aa938080b9c4
+      size: 420575
     - path: results/e2_pair_test/bm25_nostem__addressed/rankings.npz
       hash: md5
       md5: f917b17692a3c3a94064b864a34f5980
@@ -3902,6 +3962,10 @@ stages:
       hash: md5
       md5: 49590cba3f83b35d66aff8849f99f705
       size: 9962605
+    - path: results/e2_pair_test/spans.jsonl
+      hash: md5
+      md5: d918e7e8128f68668704a715883a9a6e
+      size: 1255088
     - path: src/info_retrieval/census.py
       hash: md5
       md5: 650043c10a5fd489ff90cffc3164d3eb
@@ -3912,8 +3976,8 @@ stages:
       size: 1404
     - path: src/info_retrieval/pairtest.py
       hash: md5
-      md5: b258c9ee2c7cab70d7bd4fc50f57dc04
-      size: 34678
+      md5: 1d3fc464add8180e3b265f9de4dbea15
+      size: 50367
     - path: src/info_retrieval/specdoc.py
       hash: md5
       md5: e6931f0cd3df30c8097e4ff2fa69c2ba
@@ -3927,7 +3991,18 @@ stages:
         pairs.bootstrap:
           samples: 1000
           seed: 20261211
+        pairs.chunk:
+          size: 512
+          overlap: 64
         pairs.failures: 30
+        pairs.retrievers.bge_small:
+          kind: dense
+          model: BAAI/bge-small-en-v1.5
+          revision: 5c38ec7c405ec4b44b94cc5a9bb96e735b38267a
+          query_prompt: 'Represent this sentence for searching relevant passages: '
+          document_prompt: ''
+          max_tokens: 512
+          batch: 128
         pairs.retrievers.bm25_nostem_nostop:
           kind: bm25
           k1: 0.9
@@ -3943,8 +4018,8 @@ stages:
       size: 10692
     - path: results/e2_pair_test/bm25_nostem_nostop__plain/metrics.json
       hash: md5
-      md5: 161c1054532fda8fca568d3f609b2ac8
-      size: 245649
+      md5: c845f5ec4a7207c15b1552fb3ad0b173
+      size: 421024
     - path: results/e2_pair_test/bm25_nostem_nostop__plain/rankings.npz
       hash: md5
       md5: 44191375de4079d6ea546a465f3b4be0
@@ -3964,6 +4039,10 @@ stages:
       hash: md5
       md5: 49590cba3f83b35d66aff8849f99f705
       size: 9962605
+    - path: results/e2_pair_test/spans.jsonl
+      hash: md5
+      md5: d918e7e8128f68668704a715883a9a6e
+      size: 1255088
     - path: src/info_retrieval/census.py
       hash: md5
       md5: 650043c10a5fd489ff90cffc3164d3eb
@@ -3974,8 +4053,8 @@ stages:
       size: 1404
     - path: src/info_retrieval/pairtest.py
       hash: md5
-      md5: b258c9ee2c7cab70d7bd4fc50f57dc04
-      size: 34678
+      md5: 1d3fc464add8180e3b265f9de4dbea15
+      size: 50367
     - path: src/info_retrieval/specdoc.py
       hash: md5
       md5: e6931f0cd3df30c8097e4ff2fa69c2ba
@@ -3989,7 +4068,18 @@ stages:
         pairs.bootstrap:
           samples: 1000
           seed: 20261211
+        pairs.chunk:
+          size: 512
+          overlap: 64
         pairs.failures: 30
+        pairs.retrievers.bge_small:
+          kind: dense
+          model: BAAI/bge-small-en-v1.5
+          revision: 5c38ec7c405ec4b44b94cc5a9bb96e735b38267a
+          query_prompt: 'Represent this sentence for searching relevant passages: '
+          document_prompt: ''
+          max_tokens: 512
+          batch: 128
         pairs.retrievers.bm25_nostem_nostop:
           kind: bm25
           k1: 0.9
@@ -4006,8 +4096,8 @@ stages:
       size: 10809
     - path: results/e2_pair_test/bm25_nostem_nostop__addressed/metrics.json
       hash: md5
-      md5: a8973d2ec5b60d0679d97f1e92f4d547
-      size: 245473
+      md5: 596523a6abf2ad9bf2669cc82a577c12
+      size: 420371
     - path: results/e2_pair_test/bm25_nostem_nostop__addressed/rankings.npz
       hash: md5
       md5: 99de55b177ccc5a7f848ca5f29b8ad18
@@ -4953,3 +5043,2454 @@ stages:
       hash: md5
       md5: 1f8a76c7a9cd74d8ccac59ed7944d60e
       size: 2161138
+  pairs_spans:
+    cmd: ir pairs-spans e2_pair_test
+    deps:
+    - path: data/nas_specs/corpus.jsonl
+      hash: md5
+      md5: e749c6607f7570af0c78173c27b4612a
+      size: 33730456
+    - path: results/e2_pair_test/queries.jsonl
+      hash: md5
+      md5: 49590cba3f83b35d66aff8849f99f705
+      size: 9962605
+    - path: src/info_retrieval/census.py
+      hash: md5
+      md5: 650043c10a5fd489ff90cffc3164d3eb
+      size: 30252
+    - path: src/info_retrieval/layout.py
+      hash: md5
+      md5: e99def5d93c453b7431b12b8e79fb941
+      size: 1404
+    - path: src/info_retrieval/pairtest.py
+      hash: md5
+      md5: 1d3fc464add8180e3b265f9de4dbea15
+      size: 50367
+    - path: src/info_retrieval/specdoc.py
+      hash: md5
+      md5: e6931f0cd3df30c8097e4ff2fa69c2ba
+      size: 21868
+    - path: src/info_retrieval/tables.py
+      hash: md5
+      md5: 9b5e0d6ecfdce1a6474d778cd8c1bb5c
+      size: 29382
+    params:
+      params.yaml:
+        pairs.retrievers:
+          bm25_stem:
+            kind: bm25
+            k1: 0.9
+            b: 0.75
+            method: lucene
+            stopwords: en
+            stemmer: english
+          bm25_nostem:
+            kind: bm25
+            k1: 0.9
+            b: 0.75
+            method: lucene
+            stopwords: en
+            stemmer:
+          bm25_nostem_nostop:
+            kind: bm25
+            k1: 0.9
+            b: 0.75
+            method: lucene
+            stopwords:
+            stemmer:
+          bge_small:
+            kind: dense
+            model: BAAI/bge-small-en-v1.5
+            revision: 5c38ec7c405ec4b44b94cc5a9bb96e735b38267a
+            query_prompt: 'Represent this sentence for searching relevant passages: '
+            document_prompt: ''
+            max_tokens: 512
+            batch: 128
+          qwen3_06b:
+            kind: dense
+            model: Qwen/Qwen3-Embedding-0.6B
+            revision: 97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3
+            query_prompt: "Instruct: Given a web search query, retrieve relevant passages
+              that answer the query\nQuery:"
+            document_prompt: ''
+            max_tokens: 512
+            batch: 32
+          otel_600m:
+            kind: dense
+            model: att/OTel-Embedding-600M
+            revision: 6c00d6ff1d3ea04195fca9b338ea439661a8165e
+            query_prompt: "Instruct: Given a telecom domain query, retrieve relevant
+              passages that answer the query\nQuery:"
+            document_prompt: ''
+            max_tokens: 512
+            batch: 32
+          rrf_bge_small:
+            kind: hybrid
+            of:
+            - bm25_stem
+            - bge_small
+          rrf_qwen3_06b:
+            kind: hybrid
+            of:
+            - bm25_stem
+            - qwen3_06b
+          rrf_otel_600m:
+            kind: hybrid
+            of:
+            - bm25_stem
+            - otel_600m
+          qwen3_06b_2k:
+            kind: dense
+            model: Qwen/Qwen3-Embedding-0.6B
+            revision: 97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3
+            query_prompt: "Instruct: Given a web search query, retrieve relevant passages
+              that answer the query\nQuery:"
+            document_prompt: ''
+            max_tokens: 2048
+            batch: 8
+          rrf_qwen3_06b_2k:
+            kind: hybrid
+            of:
+            - bm25_stem
+            - qwen3_06b_2k
+          qwen3_06b_8k:
+            kind: dense
+            model: Qwen/Qwen3-Embedding-0.6B
+            revision: 97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3
+            query_prompt: "Instruct: Given a web search query, retrieve relevant passages
+              that answer the query\nQuery:"
+            document_prompt: ''
+            max_tokens: 8192
+            batch: 2
+          rrf_qwen3_06b_8k:
+            kind: hybrid
+            of:
+            - bm25_stem
+            - qwen3_06b_8k
+          otel_600m_2k:
+            kind: dense
+            model: att/OTel-Embedding-600M
+            revision: 6c00d6ff1d3ea04195fca9b338ea439661a8165e
+            query_prompt: "Instruct: Given a telecom domain query, retrieve relevant
+              passages that answer the query\nQuery:"
+            document_prompt: ''
+            max_tokens: 2048
+            batch: 8
+          rrf_otel_600m_2k:
+            kind: hybrid
+            of:
+            - bm25_stem
+            - otel_600m_2k
+          otel_600m_8k:
+            kind: dense
+            model: att/OTel-Embedding-600M
+            revision: 6c00d6ff1d3ea04195fca9b338ea439661a8165e
+            query_prompt: "Instruct: Given a telecom domain query, retrieve relevant
+              passages that answer the query\nQuery:"
+            document_prompt: ''
+            max_tokens: 8192
+            batch: 2
+          rrf_otel_600m_8k:
+            kind: hybrid
+            of:
+            - bm25_stem
+            - otel_600m_8k
+    outs:
+    - path: results/e2_pair_test/spans.json
+      hash: md5
+      md5: 47aeafbbdaa76e29e881ec87a796279c
+      size: 2419
+    - path: results/e2_pair_test/spans.jsonl
+      hash: md5
+      md5: d918e7e8128f68668704a715883a9a6e
+      size: 1255088
+  pairs_run@bm25_stem__chunked:
+    cmd: ir pairs-run bm25_stem__chunked
+    deps:
+    - path: data/nas_specs/corpus.jsonl
+      hash: md5
+      md5: e749c6607f7570af0c78173c27b4612a
+      size: 33730456
+    - path: results/e2_pair_test/pairs.json
+      hash: md5
+      md5: fa8d0fd943f02f7532ba392b2e59c0df
+      size: 5491
+    - path: results/e2_pair_test/queries.jsonl
+      hash: md5
+      md5: 49590cba3f83b35d66aff8849f99f705
+      size: 9962605
+    - path: results/e2_pair_test/spans.jsonl
+      hash: md5
+      md5: d918e7e8128f68668704a715883a9a6e
+      size: 1255088
+    - path: src/info_retrieval/census.py
+      hash: md5
+      md5: 650043c10a5fd489ff90cffc3164d3eb
+      size: 30252
+    - path: src/info_retrieval/layout.py
+      hash: md5
+      md5: e99def5d93c453b7431b12b8e79fb941
+      size: 1404
+    - path: src/info_retrieval/pairtest.py
+      hash: md5
+      md5: 1d3fc464add8180e3b265f9de4dbea15
+      size: 50367
+    - path: src/info_retrieval/specdoc.py
+      hash: md5
+      md5: e6931f0cd3df30c8097e4ff2fa69c2ba
+      size: 21868
+    - path: src/info_retrieval/tables.py
+      hash: md5
+      md5: 9b5e0d6ecfdce1a6474d778cd8c1bb5c
+      size: 29382
+    params:
+      params.yaml:
+        pairs.bootstrap:
+          samples: 1000
+          seed: 20261211
+        pairs.chunk:
+          size: 512
+          overlap: 64
+        pairs.failures: 30
+        pairs.retrievers.bge_small:
+          kind: dense
+          model: BAAI/bge-small-en-v1.5
+          revision: 5c38ec7c405ec4b44b94cc5a9bb96e735b38267a
+          query_prompt: 'Represent this sentence for searching relevant passages: '
+          document_prompt: ''
+          max_tokens: 512
+          batch: 128
+        pairs.retrievers.bm25_stem:
+          kind: bm25
+          k1: 0.9
+          b: 0.75
+          method: lucene
+          stopwords: en
+          stemmer: english
+        pairs.top: 100
+    outs:
+    - path: results/e2_pair_test/bm25_stem__chunked/failures_sample.jsonl
+      hash: md5
+      md5: 49818fb9f0cec1bda3b7806bc758ae4e
+      size: 10912
+    - path: results/e2_pair_test/bm25_stem__chunked/metrics.json
+      hash: md5
+      md5: f76f3c2f5bfb06c3ec33c315009af561
+      size: 420750
+    - path: results/e2_pair_test/bm25_stem__chunked/rankings.npz
+      hash: md5
+      md5: c4083fa596401a7afc875397ab6f0581
+      size: 1258130
+  pairs_run@bm25_stem__addressed_chunked:
+    cmd: ir pairs-run bm25_stem__addressed_chunked
+    deps:
+    - path: data/nas_specs/corpus.jsonl
+      hash: md5
+      md5: e749c6607f7570af0c78173c27b4612a
+      size: 33730456
+    - path: results/e2_pair_test/pairs.json
+      hash: md5
+      md5: fa8d0fd943f02f7532ba392b2e59c0df
+      size: 5491
+    - path: results/e2_pair_test/queries.jsonl
+      hash: md5
+      md5: 49590cba3f83b35d66aff8849f99f705
+      size: 9962605
+    - path: results/e2_pair_test/spans.jsonl
+      hash: md5
+      md5: d918e7e8128f68668704a715883a9a6e
+      size: 1255088
+    - path: src/info_retrieval/census.py
+      hash: md5
+      md5: 650043c10a5fd489ff90cffc3164d3eb
+      size: 30252
+    - path: src/info_retrieval/layout.py
+      hash: md5
+      md5: e99def5d93c453b7431b12b8e79fb941
+      size: 1404
+    - path: src/info_retrieval/pairtest.py
+      hash: md5
+      md5: 1d3fc464add8180e3b265f9de4dbea15
+      size: 50367
+    - path: src/info_retrieval/specdoc.py
+      hash: md5
+      md5: e6931f0cd3df30c8097e4ff2fa69c2ba
+      size: 21868
+    - path: src/info_retrieval/tables.py
+      hash: md5
+      md5: 9b5e0d6ecfdce1a6474d778cd8c1bb5c
+      size: 29382
+    params:
+      params.yaml:
+        pairs.bootstrap:
+          samples: 1000
+          seed: 20261211
+        pairs.chunk:
+          size: 512
+          overlap: 64
+        pairs.failures: 30
+        pairs.retrievers.bge_small:
+          kind: dense
+          model: BAAI/bge-small-en-v1.5
+          revision: 5c38ec7c405ec4b44b94cc5a9bb96e735b38267a
+          query_prompt: 'Represent this sentence for searching relevant passages: '
+          document_prompt: ''
+          max_tokens: 512
+          batch: 128
+        pairs.retrievers.bm25_stem:
+          kind: bm25
+          k1: 0.9
+          b: 0.75
+          method: lucene
+          stopwords: en
+          stemmer: english
+        pairs.top: 100
+    outs:
+    - path: 
+        results/e2_pair_test/bm25_stem__addressed_chunked/failures_sample.jsonl
+      hash: md5
+      md5: 1e4c60f0c2a04e82e8b31c08c1b8ae48
+      size: 11101
+    - path: results/e2_pair_test/bm25_stem__addressed_chunked/metrics.json
+      hash: md5
+      md5: 20d7324c68e55a328023b59f984076e1
+      size: 420333
+    - path: results/e2_pair_test/bm25_stem__addressed_chunked/rankings.npz
+      hash: md5
+      md5: 8970e64fd3d01b25e5f605722c75f092
+      size: 1553833
+  pairs_run@bm25_nostem__chunked:
+    cmd: ir pairs-run bm25_nostem__chunked
+    deps:
+    - path: data/nas_specs/corpus.jsonl
+      hash: md5
+      md5: e749c6607f7570af0c78173c27b4612a
+      size: 33730456
+    - path: results/e2_pair_test/pairs.json
+      hash: md5
+      md5: fa8d0fd943f02f7532ba392b2e59c0df
+      size: 5491
+    - path: results/e2_pair_test/queries.jsonl
+      hash: md5
+      md5: 49590cba3f83b35d66aff8849f99f705
+      size: 9962605
+    - path: results/e2_pair_test/spans.jsonl
+      hash: md5
+      md5: d918e7e8128f68668704a715883a9a6e
+      size: 1255088
+    - path: src/info_retrieval/census.py
+      hash: md5
+      md5: 650043c10a5fd489ff90cffc3164d3eb
+      size: 30252
+    - path: src/info_retrieval/layout.py
+      hash: md5
+      md5: e99def5d93c453b7431b12b8e79fb941
+      size: 1404
+    - path: src/info_retrieval/pairtest.py
+      hash: md5
+      md5: 1d3fc464add8180e3b265f9de4dbea15
+      size: 50367
+    - path: src/info_retrieval/specdoc.py
+      hash: md5
+      md5: e6931f0cd3df30c8097e4ff2fa69c2ba
+      size: 21868
+    - path: src/info_retrieval/tables.py
+      hash: md5
+      md5: 9b5e0d6ecfdce1a6474d778cd8c1bb5c
+      size: 29382
+    params:
+      params.yaml:
+        pairs.bootstrap:
+          samples: 1000
+          seed: 20261211
+        pairs.chunk:
+          size: 512
+          overlap: 64
+        pairs.failures: 30
+        pairs.retrievers.bge_small:
+          kind: dense
+          model: BAAI/bge-small-en-v1.5
+          revision: 5c38ec7c405ec4b44b94cc5a9bb96e735b38267a
+          query_prompt: 'Represent this sentence for searching relevant passages: '
+          document_prompt: ''
+          max_tokens: 512
+          batch: 128
+        pairs.retrievers.bm25_nostem:
+          kind: bm25
+          k1: 0.9
+          b: 0.75
+          method: lucene
+          stopwords: en
+          stemmer:
+        pairs.top: 100
+    outs:
+    - path: results/e2_pair_test/bm25_nostem__chunked/failures_sample.jsonl
+      hash: md5
+      md5: 2a8b9b784591171323f258f508c503f7
+      size: 10942
+    - path: results/e2_pair_test/bm25_nostem__chunked/metrics.json
+      hash: md5
+      md5: b17d2aa66fff282e6b8162e89514176b
+      size: 420657
+    - path: results/e2_pair_test/bm25_nostem__chunked/rankings.npz
+      hash: md5
+      md5: f90c371150b513c8b12ed631104fbddd
+      size: 1214575
+  pairs_run@bm25_nostem__addressed_chunked:
+    cmd: ir pairs-run bm25_nostem__addressed_chunked
+    deps:
+    - path: data/nas_specs/corpus.jsonl
+      hash: md5
+      md5: e749c6607f7570af0c78173c27b4612a
+      size: 33730456
+    - path: results/e2_pair_test/pairs.json
+      hash: md5
+      md5: fa8d0fd943f02f7532ba392b2e59c0df
+      size: 5491
+    - path: results/e2_pair_test/queries.jsonl
+      hash: md5
+      md5: 49590cba3f83b35d66aff8849f99f705
+      size: 9962605
+    - path: results/e2_pair_test/spans.jsonl
+      hash: md5
+      md5: d918e7e8128f68668704a715883a9a6e
+      size: 1255088
+    - path: src/info_retrieval/census.py
+      hash: md5
+      md5: 650043c10a5fd489ff90cffc3164d3eb
+      size: 30252
+    - path: src/info_retrieval/layout.py
+      hash: md5
+      md5: e99def5d93c453b7431b12b8e79fb941
+      size: 1404
+    - path: src/info_retrieval/pairtest.py
+      hash: md5
+      md5: 1d3fc464add8180e3b265f9de4dbea15
+      size: 50367
+    - path: src/info_retrieval/specdoc.py
+      hash: md5
+      md5: e6931f0cd3df30c8097e4ff2fa69c2ba
+      size: 21868
+    - path: src/info_retrieval/tables.py
+      hash: md5
+      md5: 9b5e0d6ecfdce1a6474d778cd8c1bb5c
+      size: 29382
+    params:
+      params.yaml:
+        pairs.bootstrap:
+          samples: 1000
+          seed: 20261211
+        pairs.chunk:
+          size: 512
+          overlap: 64
+        pairs.failures: 30
+        pairs.retrievers.bge_small:
+          kind: dense
+          model: BAAI/bge-small-en-v1.5
+          revision: 5c38ec7c405ec4b44b94cc5a9bb96e735b38267a
+          query_prompt: 'Represent this sentence for searching relevant passages: '
+          document_prompt: ''
+          max_tokens: 512
+          batch: 128
+        pairs.retrievers.bm25_nostem:
+          kind: bm25
+          k1: 0.9
+          b: 0.75
+          method: lucene
+          stopwords: en
+          stemmer:
+        pairs.top: 100
+    outs:
+    - path: 
+        results/e2_pair_test/bm25_nostem__addressed_chunked/failures_sample.jsonl
+      hash: md5
+      md5: 8b230a32106490288067d541f39e6412
+      size: 11008
+    - path: results/e2_pair_test/bm25_nostem__addressed_chunked/metrics.json
+      hash: md5
+      md5: 8eb2544d77c1321ebc34824312c14418
+      size: 420225
+    - path: results/e2_pair_test/bm25_nostem__addressed_chunked/rankings.npz
+      hash: md5
+      md5: eb088fe210dd52efc85b569a17f4d23a
+      size: 1525321
+  pairs_followup@bge_small__plain:
+    cmd: ir pairs-followup bge_small__plain
+    deps:
+    - path: results/e2_pair_test/bge_small__plain/rankings.npz
+      hash: md5
+      md5: e3f08aa52d942045e6843e20a6d27768
+      size: 1591788
+    - path: results/e2_pair_test/queries.jsonl
+      hash: md5
+      md5: 49590cba3f83b35d66aff8849f99f705
+      size: 9962605
+    - path: results/e2_pair_test/spans.jsonl
+      hash: md5
+      md5: d918e7e8128f68668704a715883a9a6e
+      size: 1255088
+    - path: src/info_retrieval/census.py
+      hash: md5
+      md5: 650043c10a5fd489ff90cffc3164d3eb
+      size: 30252
+    - path: src/info_retrieval/layout.py
+      hash: md5
+      md5: e99def5d93c453b7431b12b8e79fb941
+      size: 1404
+    - path: src/info_retrieval/pairtest.py
+      hash: md5
+      md5: 1d3fc464add8180e3b265f9de4dbea15
+      size: 50367
+    - path: src/info_retrieval/specdoc.py
+      hash: md5
+      md5: e6931f0cd3df30c8097e4ff2fa69c2ba
+      size: 21868
+    - path: src/info_retrieval/tables.py
+      hash: md5
+      md5: 9b5e0d6ecfdce1a6474d778cd8c1bb5c
+      size: 29382
+    params:
+      params.yaml:
+        pairs.bootstrap:
+          samples: 1000
+          seed: 20261211
+        pairs.retrievers:
+          bm25_stem:
+            kind: bm25
+            k1: 0.9
+            b: 0.75
+            method: lucene
+            stopwords: en
+            stemmer: english
+          bm25_nostem:
+            kind: bm25
+            k1: 0.9
+            b: 0.75
+            method: lucene
+            stopwords: en
+            stemmer:
+          bm25_nostem_nostop:
+            kind: bm25
+            k1: 0.9
+            b: 0.75
+            method: lucene
+            stopwords:
+            stemmer:
+          bge_small:
+            kind: dense
+            model: BAAI/bge-small-en-v1.5
+            revision: 5c38ec7c405ec4b44b94cc5a9bb96e735b38267a
+            query_prompt: 'Represent this sentence for searching relevant passages: '
+            document_prompt: ''
+            max_tokens: 512
+            batch: 128
+          qwen3_06b:
+            kind: dense
+            model: Qwen/Qwen3-Embedding-0.6B
+            revision: 97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3
+            query_prompt: "Instruct: Given a web search query, retrieve relevant passages
+              that answer the query\nQuery:"
+            document_prompt: ''
+            max_tokens: 512
+            batch: 32
+          otel_600m:
+            kind: dense
+            model: att/OTel-Embedding-600M
+            revision: 6c00d6ff1d3ea04195fca9b338ea439661a8165e
+            query_prompt: "Instruct: Given a telecom domain query, retrieve relevant
+              passages that answer the query\nQuery:"
+            document_prompt: ''
+            max_tokens: 512
+            batch: 32
+          rrf_bge_small:
+            kind: hybrid
+            of:
+            - bm25_stem
+            - bge_small
+          rrf_qwen3_06b:
+            kind: hybrid
+            of:
+            - bm25_stem
+            - qwen3_06b
+          rrf_otel_600m:
+            kind: hybrid
+            of:
+            - bm25_stem
+            - otel_600m
+          qwen3_06b_2k:
+            kind: dense
+            model: Qwen/Qwen3-Embedding-0.6B
+            revision: 97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3
+            query_prompt: "Instruct: Given a web search query, retrieve relevant passages
+              that answer the query\nQuery:"
+            document_prompt: ''
+            max_tokens: 2048
+            batch: 8
+          rrf_qwen3_06b_2k:
+            kind: hybrid
+            of:
+            - bm25_stem
+            - qwen3_06b_2k
+          qwen3_06b_8k:
+            kind: dense
+            model: Qwen/Qwen3-Embedding-0.6B
+            revision: 97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3
+            query_prompt: "Instruct: Given a web search query, retrieve relevant passages
+              that answer the query\nQuery:"
+            document_prompt: ''
+            max_tokens: 8192
+            batch: 2
+          rrf_qwen3_06b_8k:
+            kind: hybrid
+            of:
+            - bm25_stem
+            - qwen3_06b_8k
+          otel_600m_2k:
+            kind: dense
+            model: att/OTel-Embedding-600M
+            revision: 6c00d6ff1d3ea04195fca9b338ea439661a8165e
+            query_prompt: "Instruct: Given a telecom domain query, retrieve relevant
+              passages that answer the query\nQuery:"
+            document_prompt: ''
+            max_tokens: 2048
+            batch: 8
+          rrf_otel_600m_2k:
+            kind: hybrid
+            of:
+            - bm25_stem
+            - otel_600m_2k
+          otel_600m_8k:
+            kind: dense
+            model: att/OTel-Embedding-600M
+            revision: 6c00d6ff1d3ea04195fca9b338ea439661a8165e
+            query_prompt: "Instruct: Given a telecom domain query, retrieve relevant
+              passages that answer the query\nQuery:"
+            document_prompt: ''
+            max_tokens: 8192
+            batch: 2
+          rrf_otel_600m_8k:
+            kind: hybrid
+            of:
+            - bm25_stem
+            - otel_600m_8k
+        pairs.top: 100
+    outs:
+    - path: results/e2_pair_test/bge_small__plain/followup.json
+      hash: md5
+      md5: c77cb7e0dd2c5dda4df0772d961728c6
+      size: 160076
+  pairs_followup@bge_small__addressed:
+    cmd: ir pairs-followup bge_small__addressed
+    deps:
+    - path: results/e2_pair_test/bge_small__addressed/rankings.npz
+      hash: md5
+      md5: 1c687efada9819ea12c724bedf6df9a5
+      size: 2191637
+    - path: results/e2_pair_test/queries.jsonl
+      hash: md5
+      md5: 49590cba3f83b35d66aff8849f99f705
+      size: 9962605
+    - path: results/e2_pair_test/spans.jsonl
+      hash: md5
+      md5: d918e7e8128f68668704a715883a9a6e
+      size: 1255088
+    - path: src/info_retrieval/census.py
+      hash: md5
+      md5: 650043c10a5fd489ff90cffc3164d3eb
+      size: 30252
+    - path: src/info_retrieval/layout.py
+      hash: md5
+      md5: e99def5d93c453b7431b12b8e79fb941
+      size: 1404
+    - path: src/info_retrieval/pairtest.py
+      hash: md5
+      md5: 1d3fc464add8180e3b265f9de4dbea15
+      size: 50367
+    - path: src/info_retrieval/specdoc.py
+      hash: md5
+      md5: e6931f0cd3df30c8097e4ff2fa69c2ba
+      size: 21868
+    - path: src/info_retrieval/tables.py
+      hash: md5
+      md5: 9b5e0d6ecfdce1a6474d778cd8c1bb5c
+      size: 29382
+    params:
+      params.yaml:
+        pairs.bootstrap:
+          samples: 1000
+          seed: 20261211
+        pairs.retrievers:
+          bm25_stem:
+            kind: bm25
+            k1: 0.9
+            b: 0.75
+            method: lucene
+            stopwords: en
+            stemmer: english
+          bm25_nostem:
+            kind: bm25
+            k1: 0.9
+            b: 0.75
+            method: lucene
+            stopwords: en
+            stemmer:
+          bm25_nostem_nostop:
+            kind: bm25
+            k1: 0.9
+            b: 0.75
+            method: lucene
+            stopwords:
+            stemmer:
+          bge_small:
+            kind: dense
+            model: BAAI/bge-small-en-v1.5
+            revision: 5c38ec7c405ec4b44b94cc5a9bb96e735b38267a
+            query_prompt: 'Represent this sentence for searching relevant passages: '
+            document_prompt: ''
+            max_tokens: 512
+            batch: 128
+          qwen3_06b:
+            kind: dense
+            model: Qwen/Qwen3-Embedding-0.6B
+            revision: 97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3
+            query_prompt: "Instruct: Given a web search query, retrieve relevant passages
+              that answer the query\nQuery:"
+            document_prompt: ''
+            max_tokens: 512
+            batch: 32
+          otel_600m:
+            kind: dense
+            model: att/OTel-Embedding-600M
+            revision: 6c00d6ff1d3ea04195fca9b338ea439661a8165e
+            query_prompt: "Instruct: Given a telecom domain query, retrieve relevant
+              passages that answer the query\nQuery:"
+            document_prompt: ''
+            max_tokens: 512
+            batch: 32
+          rrf_bge_small:
+            kind: hybrid
+            of:
+            - bm25_stem
+            - bge_small
+          rrf_qwen3_06b:
+            kind: hybrid
+            of:
+            - bm25_stem
+            - qwen3_06b
+          rrf_otel_600m:
+            kind: hybrid
+            of:
+            - bm25_stem
+            - otel_600m
+          qwen3_06b_2k:
+            kind: dense
+            model: Qwen/Qwen3-Embedding-0.6B
+            revision: 97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3
+            query_prompt: "Instruct: Given a web search query, retrieve relevant passages
+              that answer the query\nQuery:"
+            document_prompt: ''
+            max_tokens: 2048
+            batch: 8
+          rrf_qwen3_06b_2k:
+            kind: hybrid
+            of:
+            - bm25_stem
+            - qwen3_06b_2k
+          qwen3_06b_8k:
+            kind: dense
+            model: Qwen/Qwen3-Embedding-0.6B
+            revision: 97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3
+            query_prompt: "Instruct: Given a web search query, retrieve relevant passages
+              that answer the query\nQuery:"
+            document_prompt: ''
+            max_tokens: 8192
+            batch: 2
+          rrf_qwen3_06b_8k:
+            kind: hybrid
+            of:
+            - bm25_stem
+            - qwen3_06b_8k
+          otel_600m_2k:
+            kind: dense
+            model: att/OTel-Embedding-600M
+            revision: 6c00d6ff1d3ea04195fca9b338ea439661a8165e
+            query_prompt: "Instruct: Given a telecom domain query, retrieve relevant
+              passages that answer the query\nQuery:"
+            document_prompt: ''
+            max_tokens: 2048
+            batch: 8
+          rrf_otel_600m_2k:
+            kind: hybrid
+            of:
+            - bm25_stem
+            - otel_600m_2k
+          otel_600m_8k:
+            kind: dense
+            model: att/OTel-Embedding-600M
+            revision: 6c00d6ff1d3ea04195fca9b338ea439661a8165e
+            query_prompt: "Instruct: Given a telecom domain query, retrieve relevant
+              passages that answer the query\nQuery:"
+            document_prompt: ''
+            max_tokens: 8192
+            batch: 2
+          rrf_otel_600m_8k:
+            kind: hybrid
+            of:
+            - bm25_stem
+            - otel_600m_8k
+        pairs.top: 100
+    outs:
+    - path: results/e2_pair_test/bge_small__addressed/followup.json
+      hash: md5
+      md5: 6516919222a7f56368b288ef54fed99d
+      size: 159862
+  pairs_followup@qwen3_06b__plain:
+    cmd: ir pairs-followup qwen3_06b__plain
+    deps:
+    - path: results/e2_pair_test/queries.jsonl
+      hash: md5
+      md5: 49590cba3f83b35d66aff8849f99f705
+      size: 9962605
+    - path: results/e2_pair_test/qwen3_06b__plain/rankings.npz
+      hash: md5
+      md5: 594bd2c0b4e7433d9748dab2fb5e6cc8
+      size: 1401560
+    - path: results/e2_pair_test/spans.jsonl
+      hash: md5
+      md5: d918e7e8128f68668704a715883a9a6e
+      size: 1255088
+    - path: src/info_retrieval/census.py
+      hash: md5
+      md5: 650043c10a5fd489ff90cffc3164d3eb
+      size: 30252
+    - path: src/info_retrieval/layout.py
+      hash: md5
+      md5: e99def5d93c453b7431b12b8e79fb941
+      size: 1404
+    - path: src/info_retrieval/pairtest.py
+      hash: md5
+      md5: 1d3fc464add8180e3b265f9de4dbea15
+      size: 50367
+    - path: src/info_retrieval/specdoc.py
+      hash: md5
+      md5: e6931f0cd3df30c8097e4ff2fa69c2ba
+      size: 21868
+    - path: src/info_retrieval/tables.py
+      hash: md5
+      md5: 9b5e0d6ecfdce1a6474d778cd8c1bb5c
+      size: 29382
+    params:
+      params.yaml:
+        pairs.bootstrap:
+          samples: 1000
+          seed: 20261211
+        pairs.retrievers:
+          bm25_stem:
+            kind: bm25
+            k1: 0.9
+            b: 0.75
+            method: lucene
+            stopwords: en
+            stemmer: english
+          bm25_nostem:
+            kind: bm25
+            k1: 0.9
+            b: 0.75
+            method: lucene
+            stopwords: en
+            stemmer:
+          bm25_nostem_nostop:
+            kind: bm25
+            k1: 0.9
+            b: 0.75
+            method: lucene
+            stopwords:
+            stemmer:
+          bge_small:
+            kind: dense
+            model: BAAI/bge-small-en-v1.5
+            revision: 5c38ec7c405ec4b44b94cc5a9bb96e735b38267a
+            query_prompt: 'Represent this sentence for searching relevant passages: '
+            document_prompt: ''
+            max_tokens: 512
+            batch: 128
+          qwen3_06b:
+            kind: dense
+            model: Qwen/Qwen3-Embedding-0.6B
+            revision: 97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3
+            query_prompt: "Instruct: Given a web search query, retrieve relevant passages
+              that answer the query\nQuery:"
+            document_prompt: ''
+            max_tokens: 512
+            batch: 32
+          otel_600m:
+            kind: dense
+            model: att/OTel-Embedding-600M
+            revision: 6c00d6ff1d3ea04195fca9b338ea439661a8165e
+            query_prompt: "Instruct: Given a telecom domain query, retrieve relevant
+              passages that answer the query\nQuery:"
+            document_prompt: ''
+            max_tokens: 512
+            batch: 32
+          rrf_bge_small:
+            kind: hybrid
+            of:
+            - bm25_stem
+            - bge_small
+          rrf_qwen3_06b:
+            kind: hybrid
+            of:
+            - bm25_stem
+            - qwen3_06b
+          rrf_otel_600m:
+            kind: hybrid
+            of:
+            - bm25_stem
+            - otel_600m
+          qwen3_06b_2k:
+            kind: dense
+            model: Qwen/Qwen3-Embedding-0.6B
+            revision: 97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3
+            query_prompt: "Instruct: Given a web search query, retrieve relevant passages
+              that answer the query\nQuery:"
+            document_prompt: ''
+            max_tokens: 2048
+            batch: 8
+          rrf_qwen3_06b_2k:
+            kind: hybrid
+            of:
+            - bm25_stem
+            - qwen3_06b_2k
+          qwen3_06b_8k:
+            kind: dense
+            model: Qwen/Qwen3-Embedding-0.6B
+            revision: 97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3
+            query_prompt: "Instruct: Given a web search query, retrieve relevant passages
+              that answer the query\nQuery:"
+            document_prompt: ''
+            max_tokens: 8192
+            batch: 2
+          rrf_qwen3_06b_8k:
+            kind: hybrid
+            of:
+            - bm25_stem
+            - qwen3_06b_8k
+          otel_600m_2k:
+            kind: dense
+            model: att/OTel-Embedding-600M
+            revision: 6c00d6ff1d3ea04195fca9b338ea439661a8165e
+            query_prompt: "Instruct: Given a telecom domain query, retrieve relevant
+              passages that answer the query\nQuery:"
+            document_prompt: ''
+            max_tokens: 2048
+            batch: 8
+          rrf_otel_600m_2k:
+            kind: hybrid
+            of:
+            - bm25_stem
+            - otel_600m_2k
+          otel_600m_8k:
+            kind: dense
+            model: att/OTel-Embedding-600M
+            revision: 6c00d6ff1d3ea04195fca9b338ea439661a8165e
+            query_prompt: "Instruct: Given a telecom domain query, retrieve relevant
+              passages that answer the query\nQuery:"
+            document_prompt: ''
+            max_tokens: 8192
+            batch: 2
+          rrf_otel_600m_8k:
+            kind: hybrid
+            of:
+            - bm25_stem
+            - otel_600m_8k
+        pairs.top: 100
+    outs:
+    - path: results/e2_pair_test/qwen3_06b__plain/followup.json
+      hash: md5
+      md5: abcd7bfc3e5095548f9bbade62477489
+      size: 160041
+  pairs_followup@qwen3_06b__addressed:
+    cmd: ir pairs-followup qwen3_06b__addressed
+    deps:
+    - path: results/e2_pair_test/queries.jsonl
+      hash: md5
+      md5: 49590cba3f83b35d66aff8849f99f705
+      size: 9962605
+    - path: results/e2_pair_test/qwen3_06b__addressed/rankings.npz
+      hash: md5
+      md5: cc458656c3d3866e1bdd2dd30bf2f12d
+      size: 2265438
+    - path: results/e2_pair_test/spans.jsonl
+      hash: md5
+      md5: d918e7e8128f68668704a715883a9a6e
+      size: 1255088
+    - path: src/info_retrieval/census.py
+      hash: md5
+      md5: 650043c10a5fd489ff90cffc3164d3eb
+      size: 30252
+    - path: src/info_retrieval/layout.py
+      hash: md5
+      md5: e99def5d93c453b7431b12b8e79fb941
+      size: 1404
+    - path: src/info_retrieval/pairtest.py
+      hash: md5
+      md5: 1d3fc464add8180e3b265f9de4dbea15
+      size: 50367
+    - path: src/info_retrieval/specdoc.py
+      hash: md5
+      md5: e6931f0cd3df30c8097e4ff2fa69c2ba
+      size: 21868
+    - path: src/info_retrieval/tables.py
+      hash: md5
+      md5: 9b5e0d6ecfdce1a6474d778cd8c1bb5c
+      size: 29382
+    params:
+      params.yaml:
+        pairs.bootstrap:
+          samples: 1000
+          seed: 20261211
+        pairs.retrievers:
+          bm25_stem:
+            kind: bm25
+            k1: 0.9
+            b: 0.75
+            method: lucene
+            stopwords: en
+            stemmer: english
+          bm25_nostem:
+            kind: bm25
+            k1: 0.9
+            b: 0.75
+            method: lucene
+            stopwords: en
+            stemmer:
+          bm25_nostem_nostop:
+            kind: bm25
+            k1: 0.9
+            b: 0.75
+            method: lucene
+            stopwords:
+            stemmer:
+          bge_small:
+            kind: dense
+            model: BAAI/bge-small-en-v1.5
+            revision: 5c38ec7c405ec4b44b94cc5a9bb96e735b38267a
+            query_prompt: 'Represent this sentence for searching relevant passages: '
+            document_prompt: ''
+            max_tokens: 512
+            batch: 128
+          qwen3_06b:
+            kind: dense
+            model: Qwen/Qwen3-Embedding-0.6B
+            revision: 97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3
+            query_prompt: "Instruct: Given a web search query, retrieve relevant passages
+              that answer the query\nQuery:"
+            document_prompt: ''
+            max_tokens: 512
+            batch: 32
+          otel_600m:
+            kind: dense
+            model: att/OTel-Embedding-600M
+            revision: 6c00d6ff1d3ea04195fca9b338ea439661a8165e
+            query_prompt: "Instruct: Given a telecom domain query, retrieve relevant
+              passages that answer the query\nQuery:"
+            document_prompt: ''
+            max_tokens: 512
+            batch: 32
+          rrf_bge_small:
+            kind: hybrid
+            of:
+            - bm25_stem
+            - bge_small
+          rrf_qwen3_06b:
+            kind: hybrid
+            of:
+            - bm25_stem
+            - qwen3_06b
+          rrf_otel_600m:
+            kind: hybrid
+            of:
+            - bm25_stem
+            - otel_600m
+          qwen3_06b_2k:
+            kind: dense
+            model: Qwen/Qwen3-Embedding-0.6B
+            revision: 97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3
+            query_prompt: "Instruct: Given a web search query, retrieve relevant passages
+              that answer the query\nQuery:"
+            document_prompt: ''
+            max_tokens: 2048
+            batch: 8
+          rrf_qwen3_06b_2k:
+            kind: hybrid
+            of:
+            - bm25_stem
+            - qwen3_06b_2k
+          qwen3_06b_8k:
+            kind: dense
+            model: Qwen/Qwen3-Embedding-0.6B
+            revision: 97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3
+            query_prompt: "Instruct: Given a web search query, retrieve relevant passages
+              that answer the query\nQuery:"
+            document_prompt: ''
+            max_tokens: 8192
+            batch: 2
+          rrf_qwen3_06b_8k:
+            kind: hybrid
+            of:
+            - bm25_stem
+            - qwen3_06b_8k
+          otel_600m_2k:
+            kind: dense
+            model: att/OTel-Embedding-600M
+            revision: 6c00d6ff1d3ea04195fca9b338ea439661a8165e
+            query_prompt: "Instruct: Given a telecom domain query, retrieve relevant
+              passages that answer the query\nQuery:"
+            document_prompt: ''
+            max_tokens: 2048
+            batch: 8
+          rrf_otel_600m_2k:
+            kind: hybrid
+            of:
+            - bm25_stem
+            - otel_600m_2k
+          otel_600m_8k:
+            kind: dense
+            model: att/OTel-Embedding-600M
+            revision: 6c00d6ff1d3ea04195fca9b338ea439661a8165e
+            query_prompt: "Instruct: Given a telecom domain query, retrieve relevant
+              passages that answer the query\nQuery:"
+            document_prompt: ''
+            max_tokens: 8192
+            batch: 2
+          rrf_otel_600m_8k:
+            kind: hybrid
+            of:
+            - bm25_stem
+            - otel_600m_8k
+        pairs.top: 100
+    outs:
+    - path: results/e2_pair_test/qwen3_06b__addressed/followup.json
+      hash: md5
+      md5: 8b68c2e5da60900c8419033135e1777d
+      size: 159787
+  pairs_followup@otel_600m__plain:
+    cmd: ir pairs-followup otel_600m__plain
+    deps:
+    - path: results/e2_pair_test/otel_600m__plain/rankings.npz
+      hash: md5
+      md5: c887eee49fb7c2571762ccc4303e0465
+      size: 1458335
+    - path: results/e2_pair_test/queries.jsonl
+      hash: md5
+      md5: 49590cba3f83b35d66aff8849f99f705
+      size: 9962605
+    - path: results/e2_pair_test/spans.jsonl
+      hash: md5
+      md5: d918e7e8128f68668704a715883a9a6e
+      size: 1255088
+    - path: src/info_retrieval/census.py
+      hash: md5
+      md5: 650043c10a5fd489ff90cffc3164d3eb
+      size: 30252
+    - path: src/info_retrieval/layout.py
+      hash: md5
+      md5: e99def5d93c453b7431b12b8e79fb941
+      size: 1404
+    - path: src/info_retrieval/pairtest.py
+      hash: md5
+      md5: 1d3fc464add8180e3b265f9de4dbea15
+      size: 50367
+    - path: src/info_retrieval/specdoc.py
+      hash: md5
+      md5: e6931f0cd3df30c8097e4ff2fa69c2ba
+      size: 21868
+    - path: src/info_retrieval/tables.py
+      hash: md5
+      md5: 9b5e0d6ecfdce1a6474d778cd8c1bb5c
+      size: 29382
+    params:
+      params.yaml:
+        pairs.bootstrap:
+          samples: 1000
+          seed: 20261211
+        pairs.retrievers:
+          bm25_stem:
+            kind: bm25
+            k1: 0.9
+            b: 0.75
+            method: lucene
+            stopwords: en
+            stemmer: english
+          bm25_nostem:
+            kind: bm25
+            k1: 0.9
+            b: 0.75
+            method: lucene
+            stopwords: en
+            stemmer:
+          bm25_nostem_nostop:
+            kind: bm25
+            k1: 0.9
+            b: 0.75
+            method: lucene
+            stopwords:
+            stemmer:
+          bge_small:
+            kind: dense
+            model: BAAI/bge-small-en-v1.5
+            revision: 5c38ec7c405ec4b44b94cc5a9bb96e735b38267a
+            query_prompt: 'Represent this sentence for searching relevant passages: '
+            document_prompt: ''
+            max_tokens: 512
+            batch: 128
+          qwen3_06b:
+            kind: dense
+            model: Qwen/Qwen3-Embedding-0.6B
+            revision: 97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3
+            query_prompt: "Instruct: Given a web search query, retrieve relevant passages
+              that answer the query\nQuery:"
+            document_prompt: ''
+            max_tokens: 512
+            batch: 32
+          otel_600m:
+            kind: dense
+            model: att/OTel-Embedding-600M
+            revision: 6c00d6ff1d3ea04195fca9b338ea439661a8165e
+            query_prompt: "Instruct: Given a telecom domain query, retrieve relevant
+              passages that answer the query\nQuery:"
+            document_prompt: ''
+            max_tokens: 512
+            batch: 32
+          rrf_bge_small:
+            kind: hybrid
+            of:
+            - bm25_stem
+            - bge_small
+          rrf_qwen3_06b:
+            kind: hybrid
+            of:
+            - bm25_stem
+            - qwen3_06b
+          rrf_otel_600m:
+            kind: hybrid
+            of:
+            - bm25_stem
+            - otel_600m
+          qwen3_06b_2k:
+            kind: dense
+            model: Qwen/Qwen3-Embedding-0.6B
+            revision: 97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3
+            query_prompt: "Instruct: Given a web search query, retrieve relevant passages
+              that answer the query\nQuery:"
+            document_prompt: ''
+            max_tokens: 2048
+            batch: 8
+          rrf_qwen3_06b_2k:
+            kind: hybrid
+            of:
+            - bm25_stem
+            - qwen3_06b_2k
+          qwen3_06b_8k:
+            kind: dense
+            model: Qwen/Qwen3-Embedding-0.6B
+            revision: 97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3
+            query_prompt: "Instruct: Given a web search query, retrieve relevant passages
+              that answer the query\nQuery:"
+            document_prompt: ''
+            max_tokens: 8192
+            batch: 2
+          rrf_qwen3_06b_8k:
+            kind: hybrid
+            of:
+            - bm25_stem
+            - qwen3_06b_8k
+          otel_600m_2k:
+            kind: dense
+            model: att/OTel-Embedding-600M
+            revision: 6c00d6ff1d3ea04195fca9b338ea439661a8165e
+            query_prompt: "Instruct: Given a telecom domain query, retrieve relevant
+              passages that answer the query\nQuery:"
+            document_prompt: ''
+            max_tokens: 2048
+            batch: 8
+          rrf_otel_600m_2k:
+            kind: hybrid
+            of:
+            - bm25_stem
+            - otel_600m_2k
+          otel_600m_8k:
+            kind: dense
+            model: att/OTel-Embedding-600M
+            revision: 6c00d6ff1d3ea04195fca9b338ea439661a8165e
+            query_prompt: "Instruct: Given a telecom domain query, retrieve relevant
+              passages that answer the query\nQuery:"
+            document_prompt: ''
+            max_tokens: 8192
+            batch: 2
+          rrf_otel_600m_8k:
+            kind: hybrid
+            of:
+            - bm25_stem
+            - otel_600m_8k
+        pairs.top: 100
+    outs:
+    - path: results/e2_pair_test/otel_600m__plain/followup.json
+      hash: md5
+      md5: be6acca8be800e5a57282061d8adb726
+      size: 160109
+  pairs_followup@otel_600m__addressed:
+    cmd: ir pairs-followup otel_600m__addressed
+    deps:
+    - path: results/e2_pair_test/otel_600m__addressed/rankings.npz
+      hash: md5
+      md5: 716fdcdce9b72e2eef3d3f75189d315e
+      size: 2424188
+    - path: results/e2_pair_test/queries.jsonl
+      hash: md5
+      md5: 49590cba3f83b35d66aff8849f99f705
+      size: 9962605
+    - path: results/e2_pair_test/spans.jsonl
+      hash: md5
+      md5: d918e7e8128f68668704a715883a9a6e
+      size: 1255088
+    - path: src/info_retrieval/census.py
+      hash: md5
+      md5: 650043c10a5fd489ff90cffc3164d3eb
+      size: 30252
+    - path: src/info_retrieval/layout.py
+      hash: md5
+      md5: e99def5d93c453b7431b12b8e79fb941
+      size: 1404
+    - path: src/info_retrieval/pairtest.py
+      hash: md5
+      md5: 1d3fc464add8180e3b265f9de4dbea15
+      size: 50367
+    - path: src/info_retrieval/specdoc.py
+      hash: md5
+      md5: e6931f0cd3df30c8097e4ff2fa69c2ba
+      size: 21868
+    - path: src/info_retrieval/tables.py
+      hash: md5
+      md5: 9b5e0d6ecfdce1a6474d778cd8c1bb5c
+      size: 29382
+    params:
+      params.yaml:
+        pairs.bootstrap:
+          samples: 1000
+          seed: 20261211
+        pairs.retrievers:
+          bm25_stem:
+            kind: bm25
+            k1: 0.9
+            b: 0.75
+            method: lucene
+            stopwords: en
+            stemmer: english
+          bm25_nostem:
+            kind: bm25
+            k1: 0.9
+            b: 0.75
+            method: lucene
+            stopwords: en
+            stemmer:
+          bm25_nostem_nostop:
+            kind: bm25
+            k1: 0.9
+            b: 0.75
+            method: lucene
+            stopwords:
+            stemmer:
+          bge_small:
+            kind: dense
+            model: BAAI/bge-small-en-v1.5
+            revision: 5c38ec7c405ec4b44b94cc5a9bb96e735b38267a
+            query_prompt: 'Represent this sentence for searching relevant passages: '
+            document_prompt: ''
+            max_tokens: 512
+            batch: 128
+          qwen3_06b:
+            kind: dense
+            model: Qwen/Qwen3-Embedding-0.6B
+            revision: 97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3
+            query_prompt: "Instruct: Given a web search query, retrieve relevant passages
+              that answer the query\nQuery:"
+            document_prompt: ''
+            max_tokens: 512
+            batch: 32
+          otel_600m:
+            kind: dense
+            model: att/OTel-Embedding-600M
+            revision: 6c00d6ff1d3ea04195fca9b338ea439661a8165e
+            query_prompt: "Instruct: Given a telecom domain query, retrieve relevant
+              passages that answer the query\nQuery:"
+            document_prompt: ''
+            max_tokens: 512
+            batch: 32
+          rrf_bge_small:
+            kind: hybrid
+            of:
+            - bm25_stem
+            - bge_small
+          rrf_qwen3_06b:
+            kind: hybrid
+            of:
+            - bm25_stem
+            - qwen3_06b
+          rrf_otel_600m:
+            kind: hybrid
+            of:
+            - bm25_stem
+            - otel_600m
+          qwen3_06b_2k:
+            kind: dense
+            model: Qwen/Qwen3-Embedding-0.6B
+            revision: 97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3
+            query_prompt: "Instruct: Given a web search query, retrieve relevant passages
+              that answer the query\nQuery:"
+            document_prompt: ''
+            max_tokens: 2048
+            batch: 8
+          rrf_qwen3_06b_2k:
+            kind: hybrid
+            of:
+            - bm25_stem
+            - qwen3_06b_2k
+          qwen3_06b_8k:
+            kind: dense
+            model: Qwen/Qwen3-Embedding-0.6B
+            revision: 97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3
+            query_prompt: "Instruct: Given a web search query, retrieve relevant passages
+              that answer the query\nQuery:"
+            document_prompt: ''
+            max_tokens: 8192
+            batch: 2
+          rrf_qwen3_06b_8k:
+            kind: hybrid
+            of:
+            - bm25_stem
+            - qwen3_06b_8k
+          otel_600m_2k:
+            kind: dense
+            model: att/OTel-Embedding-600M
+            revision: 6c00d6ff1d3ea04195fca9b338ea439661a8165e
+            query_prompt: "Instruct: Given a telecom domain query, retrieve relevant
+              passages that answer the query\nQuery:"
+            document_prompt: ''
+            max_tokens: 2048
+            batch: 8
+          rrf_otel_600m_2k:
+            kind: hybrid
+            of:
+            - bm25_stem
+            - otel_600m_2k
+          otel_600m_8k:
+            kind: dense
+            model: att/OTel-Embedding-600M
+            revision: 6c00d6ff1d3ea04195fca9b338ea439661a8165e
+            query_prompt: "Instruct: Given a telecom domain query, retrieve relevant
+              passages that answer the query\nQuery:"
+            document_prompt: ''
+            max_tokens: 8192
+            batch: 2
+          rrf_otel_600m_8k:
+            kind: hybrid
+            of:
+            - bm25_stem
+            - otel_600m_8k
+        pairs.top: 100
+    outs:
+    - path: results/e2_pair_test/otel_600m__addressed/followup.json
+      hash: md5
+      md5: ba64387e82545f7707df8ef655b06137
+      size: 159726
+  pairs_followup@rrf_bge_small__plain:
+    cmd: ir pairs-followup rrf_bge_small__plain
+    deps:
+    - path: results/e2_pair_test/queries.jsonl
+      hash: md5
+      md5: 49590cba3f83b35d66aff8849f99f705
+      size: 9962605
+    - path: results/e2_pair_test/rrf_bge_small__plain/rankings.npz
+      hash: md5
+      md5: 25e062161794f21d4fb42fd953e15836
+      size: 1986587
+    - path: results/e2_pair_test/spans.jsonl
+      hash: md5
+      md5: d918e7e8128f68668704a715883a9a6e
+      size: 1255088
+    - path: src/info_retrieval/census.py
+      hash: md5
+      md5: 650043c10a5fd489ff90cffc3164d3eb
+      size: 30252
+    - path: src/info_retrieval/layout.py
+      hash: md5
+      md5: e99def5d93c453b7431b12b8e79fb941
+      size: 1404
+    - path: src/info_retrieval/pairtest.py
+      hash: md5
+      md5: 1d3fc464add8180e3b265f9de4dbea15
+      size: 50367
+    - path: src/info_retrieval/specdoc.py
+      hash: md5
+      md5: e6931f0cd3df30c8097e4ff2fa69c2ba
+      size: 21868
+    - path: src/info_retrieval/tables.py
+      hash: md5
+      md5: 9b5e0d6ecfdce1a6474d778cd8c1bb5c
+      size: 29382
+    params:
+      params.yaml:
+        pairs.bootstrap:
+          samples: 1000
+          seed: 20261211
+        pairs.retrievers:
+          bm25_stem:
+            kind: bm25
+            k1: 0.9
+            b: 0.75
+            method: lucene
+            stopwords: en
+            stemmer: english
+          bm25_nostem:
+            kind: bm25
+            k1: 0.9
+            b: 0.75
+            method: lucene
+            stopwords: en
+            stemmer:
+          bm25_nostem_nostop:
+            kind: bm25
+            k1: 0.9
+            b: 0.75
+            method: lucene
+            stopwords:
+            stemmer:
+          bge_small:
+            kind: dense
+            model: BAAI/bge-small-en-v1.5
+            revision: 5c38ec7c405ec4b44b94cc5a9bb96e735b38267a
+            query_prompt: 'Represent this sentence for searching relevant passages: '
+            document_prompt: ''
+            max_tokens: 512
+            batch: 128
+          qwen3_06b:
+            kind: dense
+            model: Qwen/Qwen3-Embedding-0.6B
+            revision: 97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3
+            query_prompt: "Instruct: Given a web search query, retrieve relevant passages
+              that answer the query\nQuery:"
+            document_prompt: ''
+            max_tokens: 512
+            batch: 32
+          otel_600m:
+            kind: dense
+            model: att/OTel-Embedding-600M
+            revision: 6c00d6ff1d3ea04195fca9b338ea439661a8165e
+            query_prompt: "Instruct: Given a telecom domain query, retrieve relevant
+              passages that answer the query\nQuery:"
+            document_prompt: ''
+            max_tokens: 512
+            batch: 32
+          rrf_bge_small:
+            kind: hybrid
+            of:
+            - bm25_stem
+            - bge_small
+          rrf_qwen3_06b:
+            kind: hybrid
+            of:
+            - bm25_stem
+            - qwen3_06b
+          rrf_otel_600m:
+            kind: hybrid
+            of:
+            - bm25_stem
+            - otel_600m
+          qwen3_06b_2k:
+            kind: dense
+            model: Qwen/Qwen3-Embedding-0.6B
+            revision: 97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3
+            query_prompt: "Instruct: Given a web search query, retrieve relevant passages
+              that answer the query\nQuery:"
+            document_prompt: ''
+            max_tokens: 2048
+            batch: 8
+          rrf_qwen3_06b_2k:
+            kind: hybrid
+            of:
+            - bm25_stem
+            - qwen3_06b_2k
+          qwen3_06b_8k:
+            kind: dense
+            model: Qwen/Qwen3-Embedding-0.6B
+            revision: 97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3
+            query_prompt: "Instruct: Given a web search query, retrieve relevant passages
+              that answer the query\nQuery:"
+            document_prompt: ''
+            max_tokens: 8192
+            batch: 2
+          rrf_qwen3_06b_8k:
+            kind: hybrid
+            of:
+            - bm25_stem
+            - qwen3_06b_8k
+          otel_600m_2k:
+            kind: dense
+            model: att/OTel-Embedding-600M
+            revision: 6c00d6ff1d3ea04195fca9b338ea439661a8165e
+            query_prompt: "Instruct: Given a telecom domain query, retrieve relevant
+              passages that answer the query\nQuery:"
+            document_prompt: ''
+            max_tokens: 2048
+            batch: 8
+          rrf_otel_600m_2k:
+            kind: hybrid
+            of:
+            - bm25_stem
+            - otel_600m_2k
+          otel_600m_8k:
+            kind: dense
+            model: att/OTel-Embedding-600M
+            revision: 6c00d6ff1d3ea04195fca9b338ea439661a8165e
+            query_prompt: "Instruct: Given a telecom domain query, retrieve relevant
+              passages that answer the query\nQuery:"
+            document_prompt: ''
+            max_tokens: 8192
+            batch: 2
+          rrf_otel_600m_8k:
+            kind: hybrid
+            of:
+            - bm25_stem
+            - otel_600m_8k
+        pairs.top: 100
+    outs:
+    - path: results/e2_pair_test/rrf_bge_small__plain/followup.json
+      hash: md5
+      md5: 9f3c0dcc9db89185c0f59ae9a154c95f
+      size: 160204
+  pairs_followup@rrf_bge_small__addressed:
+    cmd: ir pairs-followup rrf_bge_small__addressed
+    deps:
+    - path: results/e2_pair_test/queries.jsonl
+      hash: md5
+      md5: 49590cba3f83b35d66aff8849f99f705
+      size: 9962605
+    - path: results/e2_pair_test/rrf_bge_small__addressed/rankings.npz
+      hash: md5
+      md5: fb982c8e2a193e1008448bb1742ca353
+      size: 2067649
+    - path: results/e2_pair_test/spans.jsonl
+      hash: md5
+      md5: d918e7e8128f68668704a715883a9a6e
+      size: 1255088
+    - path: src/info_retrieval/census.py
+      hash: md5
+      md5: 650043c10a5fd489ff90cffc3164d3eb
+      size: 30252
+    - path: src/info_retrieval/layout.py
+      hash: md5
+      md5: e99def5d93c453b7431b12b8e79fb941
+      size: 1404
+    - path: src/info_retrieval/pairtest.py
+      hash: md5
+      md5: 1d3fc464add8180e3b265f9de4dbea15
+      size: 50367
+    - path: src/info_retrieval/specdoc.py
+      hash: md5
+      md5: e6931f0cd3df30c8097e4ff2fa69c2ba
+      size: 21868
+    - path: src/info_retrieval/tables.py
+      hash: md5
+      md5: 9b5e0d6ecfdce1a6474d778cd8c1bb5c
+      size: 29382
+    params:
+      params.yaml:
+        pairs.bootstrap:
+          samples: 1000
+          seed: 20261211
+        pairs.retrievers:
+          bm25_stem:
+            kind: bm25
+            k1: 0.9
+            b: 0.75
+            method: lucene
+            stopwords: en
+            stemmer: english
+          bm25_nostem:
+            kind: bm25
+            k1: 0.9
+            b: 0.75
+            method: lucene
+            stopwords: en
+            stemmer:
+          bm25_nostem_nostop:
+            kind: bm25
+            k1: 0.9
+            b: 0.75
+            method: lucene
+            stopwords:
+            stemmer:
+          bge_small:
+            kind: dense
+            model: BAAI/bge-small-en-v1.5
+            revision: 5c38ec7c405ec4b44b94cc5a9bb96e735b38267a
+            query_prompt: 'Represent this sentence for searching relevant passages: '
+            document_prompt: ''
+            max_tokens: 512
+            batch: 128
+          qwen3_06b:
+            kind: dense
+            model: Qwen/Qwen3-Embedding-0.6B
+            revision: 97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3
+            query_prompt: "Instruct: Given a web search query, retrieve relevant passages
+              that answer the query\nQuery:"
+            document_prompt: ''
+            max_tokens: 512
+            batch: 32
+          otel_600m:
+            kind: dense
+            model: att/OTel-Embedding-600M
+            revision: 6c00d6ff1d3ea04195fca9b338ea439661a8165e
+            query_prompt: "Instruct: Given a telecom domain query, retrieve relevant
+              passages that answer the query\nQuery:"
+            document_prompt: ''
+            max_tokens: 512
+            batch: 32
+          rrf_bge_small:
+            kind: hybrid
+            of:
+            - bm25_stem
+            - bge_small
+          rrf_qwen3_06b:
+            kind: hybrid
+            of:
+            - bm25_stem
+            - qwen3_06b
+          rrf_otel_600m:
+            kind: hybrid
+            of:
+            - bm25_stem
+            - otel_600m
+          qwen3_06b_2k:
+            kind: dense
+            model: Qwen/Qwen3-Embedding-0.6B
+            revision: 97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3
+            query_prompt: "Instruct: Given a web search query, retrieve relevant passages
+              that answer the query\nQuery:"
+            document_prompt: ''
+            max_tokens: 2048
+            batch: 8
+          rrf_qwen3_06b_2k:
+            kind: hybrid
+            of:
+            - bm25_stem
+            - qwen3_06b_2k
+          qwen3_06b_8k:
+            kind: dense
+            model: Qwen/Qwen3-Embedding-0.6B
+            revision: 97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3
+            query_prompt: "Instruct: Given a web search query, retrieve relevant passages
+              that answer the query\nQuery:"
+            document_prompt: ''
+            max_tokens: 8192
+            batch: 2
+          rrf_qwen3_06b_8k:
+            kind: hybrid
+            of:
+            - bm25_stem
+            - qwen3_06b_8k
+          otel_600m_2k:
+            kind: dense
+            model: att/OTel-Embedding-600M
+            revision: 6c00d6ff1d3ea04195fca9b338ea439661a8165e
+            query_prompt: "Instruct: Given a telecom domain query, retrieve relevant
+              passages that answer the query\nQuery:"
+            document_prompt: ''
+            max_tokens: 2048
+            batch: 8
+          rrf_otel_600m_2k:
+            kind: hybrid
+            of:
+            - bm25_stem
+            - otel_600m_2k
+          otel_600m_8k:
+            kind: dense
+            model: att/OTel-Embedding-600M
+            revision: 6c00d6ff1d3ea04195fca9b338ea439661a8165e
+            query_prompt: "Instruct: Given a telecom domain query, retrieve relevant
+              passages that answer the query\nQuery:"
+            document_prompt: ''
+            max_tokens: 8192
+            batch: 2
+          rrf_otel_600m_8k:
+            kind: hybrid
+            of:
+            - bm25_stem
+            - otel_600m_8k
+        pairs.top: 100
+    outs:
+    - path: results/e2_pair_test/rrf_bge_small__addressed/followup.json
+      hash: md5
+      md5: 0de85da8c7b561b5577a68eb9528d063
+      size: 160071
+  pairs_followup@rrf_qwen3_06b__plain:
+    cmd: ir pairs-followup rrf_qwen3_06b__plain
+    deps:
+    - path: results/e2_pair_test/queries.jsonl
+      hash: md5
+      md5: 49590cba3f83b35d66aff8849f99f705
+      size: 9962605
+    - path: results/e2_pair_test/rrf_qwen3_06b__plain/rankings.npz
+      hash: md5
+      md5: acd29918cc67d8ee304ece1f93af8ceb
+      size: 1975262
+    - path: results/e2_pair_test/spans.jsonl
+      hash: md5
+      md5: d918e7e8128f68668704a715883a9a6e
+      size: 1255088
+    - path: src/info_retrieval/census.py
+      hash: md5
+      md5: 650043c10a5fd489ff90cffc3164d3eb
+      size: 30252
+    - path: src/info_retrieval/layout.py
+      hash: md5
+      md5: e99def5d93c453b7431b12b8e79fb941
+      size: 1404
+    - path: src/info_retrieval/pairtest.py
+      hash: md5
+      md5: 1d3fc464add8180e3b265f9de4dbea15
+      size: 50367
+    - path: src/info_retrieval/specdoc.py
+      hash: md5
+      md5: e6931f0cd3df30c8097e4ff2fa69c2ba
+      size: 21868
+    - path: src/info_retrieval/tables.py
+      hash: md5
+      md5: 9b5e0d6ecfdce1a6474d778cd8c1bb5c
+      size: 29382
+    params:
+      params.yaml:
+        pairs.bootstrap:
+          samples: 1000
+          seed: 20261211
+        pairs.retrievers:
+          bm25_stem:
+            kind: bm25
+            k1: 0.9
+            b: 0.75
+            method: lucene
+            stopwords: en
+            stemmer: english
+          bm25_nostem:
+            kind: bm25
+            k1: 0.9
+            b: 0.75
+            method: lucene
+            stopwords: en
+            stemmer:
+          bm25_nostem_nostop:
+            kind: bm25
+            k1: 0.9
+            b: 0.75
+            method: lucene
+            stopwords:
+            stemmer:
+          bge_small:
+            kind: dense
+            model: BAAI/bge-small-en-v1.5
+            revision: 5c38ec7c405ec4b44b94cc5a9bb96e735b38267a
+            query_prompt: 'Represent this sentence for searching relevant passages: '
+            document_prompt: ''
+            max_tokens: 512
+            batch: 128
+          qwen3_06b:
+            kind: dense
+            model: Qwen/Qwen3-Embedding-0.6B
+            revision: 97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3
+            query_prompt: "Instruct: Given a web search query, retrieve relevant passages
+              that answer the query\nQuery:"
+            document_prompt: ''
+            max_tokens: 512
+            batch: 32
+          otel_600m:
+            kind: dense
+            model: att/OTel-Embedding-600M
+            revision: 6c00d6ff1d3ea04195fca9b338ea439661a8165e
+            query_prompt: "Instruct: Given a telecom domain query, retrieve relevant
+              passages that answer the query\nQuery:"
+            document_prompt: ''
+            max_tokens: 512
+            batch: 32
+          rrf_bge_small:
+            kind: hybrid
+            of:
+            - bm25_stem
+            - bge_small
+          rrf_qwen3_06b:
+            kind: hybrid
+            of:
+            - bm25_stem
+            - qwen3_06b
+          rrf_otel_600m:
+            kind: hybrid
+            of:
+            - bm25_stem
+            - otel_600m
+          qwen3_06b_2k:
+            kind: dense
+            model: Qwen/Qwen3-Embedding-0.6B
+            revision: 97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3
+            query_prompt: "Instruct: Given a web search query, retrieve relevant passages
+              that answer the query\nQuery:"
+            document_prompt: ''
+            max_tokens: 2048
+            batch: 8
+          rrf_qwen3_06b_2k:
+            kind: hybrid
+            of:
+            - bm25_stem
+            - qwen3_06b_2k
+          qwen3_06b_8k:
+            kind: dense
+            model: Qwen/Qwen3-Embedding-0.6B
+            revision: 97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3
+            query_prompt: "Instruct: Given a web search query, retrieve relevant passages
+              that answer the query\nQuery:"
+            document_prompt: ''
+            max_tokens: 8192
+            batch: 2
+          rrf_qwen3_06b_8k:
+            kind: hybrid
+            of:
+            - bm25_stem
+            - qwen3_06b_8k
+          otel_600m_2k:
+            kind: dense
+            model: att/OTel-Embedding-600M
+            revision: 6c00d6ff1d3ea04195fca9b338ea439661a8165e
+            query_prompt: "Instruct: Given a telecom domain query, retrieve relevant
+              passages that answer the query\nQuery:"
+            document_prompt: ''
+            max_tokens: 2048
+            batch: 8
+          rrf_otel_600m_2k:
+            kind: hybrid
+            of:
+            - bm25_stem
+            - otel_600m_2k
+          otel_600m_8k:
+            kind: dense
+            model: att/OTel-Embedding-600M
+            revision: 6c00d6ff1d3ea04195fca9b338ea439661a8165e
+            query_prompt: "Instruct: Given a telecom domain query, retrieve relevant
+              passages that answer the query\nQuery:"
+            document_prompt: ''
+            max_tokens: 8192
+            batch: 2
+          rrf_otel_600m_8k:
+            kind: hybrid
+            of:
+            - bm25_stem
+            - otel_600m_8k
+        pairs.top: 100
+    outs:
+    - path: results/e2_pair_test/rrf_qwen3_06b__plain/followup.json
+      hash: md5
+      md5: 0467ea6a8e4b99d8a32b04b034af7244
+      size: 160102
+  pairs_followup@rrf_qwen3_06b__addressed:
+    cmd: ir pairs-followup rrf_qwen3_06b__addressed
+    deps:
+    - path: results/e2_pair_test/queries.jsonl
+      hash: md5
+      md5: 49590cba3f83b35d66aff8849f99f705
+      size: 9962605
+    - path: results/e2_pair_test/rrf_qwen3_06b__addressed/rankings.npz
+      hash: md5
+      md5: c8fff56134ee78710e839e7a07dc243e
+      size: 2081094
+    - path: results/e2_pair_test/spans.jsonl
+      hash: md5
+      md5: d918e7e8128f68668704a715883a9a6e
+      size: 1255088
+    - path: src/info_retrieval/census.py
+      hash: md5
+      md5: 650043c10a5fd489ff90cffc3164d3eb
+      size: 30252
+    - path: src/info_retrieval/layout.py
+      hash: md5
+      md5: e99def5d93c453b7431b12b8e79fb941
+      size: 1404
+    - path: src/info_retrieval/pairtest.py
+      hash: md5
+      md5: 1d3fc464add8180e3b265f9de4dbea15
+      size: 50367
+    - path: src/info_retrieval/specdoc.py
+      hash: md5
+      md5: e6931f0cd3df30c8097e4ff2fa69c2ba
+      size: 21868
+    - path: src/info_retrieval/tables.py
+      hash: md5
+      md5: 9b5e0d6ecfdce1a6474d778cd8c1bb5c
+      size: 29382
+    params:
+      params.yaml:
+        pairs.bootstrap:
+          samples: 1000
+          seed: 20261211
+        pairs.retrievers:
+          bm25_stem:
+            kind: bm25
+            k1: 0.9
+            b: 0.75
+            method: lucene
+            stopwords: en
+            stemmer: english
+          bm25_nostem:
+            kind: bm25
+            k1: 0.9
+            b: 0.75
+            method: lucene
+            stopwords: en
+            stemmer:
+          bm25_nostem_nostop:
+            kind: bm25
+            k1: 0.9
+            b: 0.75
+            method: lucene
+            stopwords:
+            stemmer:
+          bge_small:
+            kind: dense
+            model: BAAI/bge-small-en-v1.5
+            revision: 5c38ec7c405ec4b44b94cc5a9bb96e735b38267a
+            query_prompt: 'Represent this sentence for searching relevant passages: '
+            document_prompt: ''
+            max_tokens: 512
+            batch: 128
+          qwen3_06b:
+            kind: dense
+            model: Qwen/Qwen3-Embedding-0.6B
+            revision: 97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3
+            query_prompt: "Instruct: Given a web search query, retrieve relevant passages
+              that answer the query\nQuery:"
+            document_prompt: ''
+            max_tokens: 512
+            batch: 32
+          otel_600m:
+            kind: dense
+            model: att/OTel-Embedding-600M
+            revision: 6c00d6ff1d3ea04195fca9b338ea439661a8165e
+            query_prompt: "Instruct: Given a telecom domain query, retrieve relevant
+              passages that answer the query\nQuery:"
+            document_prompt: ''
+            max_tokens: 512
+            batch: 32
+          rrf_bge_small:
+            kind: hybrid
+            of:
+            - bm25_stem
+            - bge_small
+          rrf_qwen3_06b:
+            kind: hybrid
+            of:
+            - bm25_stem
+            - qwen3_06b
+          rrf_otel_600m:
+            kind: hybrid
+            of:
+            - bm25_stem
+            - otel_600m
+          qwen3_06b_2k:
+            kind: dense
+            model: Qwen/Qwen3-Embedding-0.6B
+            revision: 97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3
+            query_prompt: "Instruct: Given a web search query, retrieve relevant passages
+              that answer the query\nQuery:"
+            document_prompt: ''
+            max_tokens: 2048
+            batch: 8
+          rrf_qwen3_06b_2k:
+            kind: hybrid
+            of:
+            - bm25_stem
+            - qwen3_06b_2k
+          qwen3_06b_8k:
+            kind: dense
+            model: Qwen/Qwen3-Embedding-0.6B
+            revision: 97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3
+            query_prompt: "Instruct: Given a web search query, retrieve relevant passages
+              that answer the query\nQuery:"
+            document_prompt: ''
+            max_tokens: 8192
+            batch: 2
+          rrf_qwen3_06b_8k:
+            kind: hybrid
+            of:
+            - bm25_stem
+            - qwen3_06b_8k
+          otel_600m_2k:
+            kind: dense
+            model: att/OTel-Embedding-600M
+            revision: 6c00d6ff1d3ea04195fca9b338ea439661a8165e
+            query_prompt: "Instruct: Given a telecom domain query, retrieve relevant
+              passages that answer the query\nQuery:"
+            document_prompt: ''
+            max_tokens: 2048
+            batch: 8
+          rrf_otel_600m_2k:
+            kind: hybrid
+            of:
+            - bm25_stem
+            - otel_600m_2k
+          otel_600m_8k:
+            kind: dense
+            model: att/OTel-Embedding-600M
+            revision: 6c00d6ff1d3ea04195fca9b338ea439661a8165e
+            query_prompt: "Instruct: Given a telecom domain query, retrieve relevant
+              passages that answer the query\nQuery:"
+            document_prompt: ''
+            max_tokens: 8192
+            batch: 2
+          rrf_otel_600m_8k:
+            kind: hybrid
+            of:
+            - bm25_stem
+            - otel_600m_8k
+        pairs.top: 100
+    outs:
+    - path: results/e2_pair_test/rrf_qwen3_06b__addressed/followup.json
+      hash: md5
+      md5: f9e5e551850fe761ec8112408fe17bd8
+      size: 160133
+  pairs_followup@rrf_otel_600m__plain:
+    cmd: ir pairs-followup rrf_otel_600m__plain
+    deps:
+    - path: results/e2_pair_test/queries.jsonl
+      hash: md5
+      md5: 49590cba3f83b35d66aff8849f99f705
+      size: 9962605
+    - path: results/e2_pair_test/rrf_otel_600m__plain/rankings.npz
+      hash: md5
+      md5: 563f4d5cf5087391a1e0813807f4de3a
+      size: 2003798
+    - path: results/e2_pair_test/spans.jsonl
+      hash: md5
+      md5: d918e7e8128f68668704a715883a9a6e
+      size: 1255088
+    - path: src/info_retrieval/census.py
+      hash: md5
+      md5: 650043c10a5fd489ff90cffc3164d3eb
+      size: 30252
+    - path: src/info_retrieval/layout.py
+      hash: md5
+      md5: e99def5d93c453b7431b12b8e79fb941
+      size: 1404
+    - path: src/info_retrieval/pairtest.py
+      hash: md5
+      md5: 1d3fc464add8180e3b265f9de4dbea15
+      size: 50367
+    - path: src/info_retrieval/specdoc.py
+      hash: md5
+      md5: e6931f0cd3df30c8097e4ff2fa69c2ba
+      size: 21868
+    - path: src/info_retrieval/tables.py
+      hash: md5
+      md5: 9b5e0d6ecfdce1a6474d778cd8c1bb5c
+      size: 29382
+    params:
+      params.yaml:
+        pairs.bootstrap:
+          samples: 1000
+          seed: 20261211
+        pairs.retrievers:
+          bm25_stem:
+            kind: bm25
+            k1: 0.9
+            b: 0.75
+            method: lucene
+            stopwords: en
+            stemmer: english
+          bm25_nostem:
+            kind: bm25
+            k1: 0.9
+            b: 0.75
+            method: lucene
+            stopwords: en
+            stemmer:
+          bm25_nostem_nostop:
+            kind: bm25
+            k1: 0.9
+            b: 0.75
+            method: lucene
+            stopwords:
+            stemmer:
+          bge_small:
+            kind: dense
+            model: BAAI/bge-small-en-v1.5
+            revision: 5c38ec7c405ec4b44b94cc5a9bb96e735b38267a
+            query_prompt: 'Represent this sentence for searching relevant passages: '
+            document_prompt: ''
+            max_tokens: 512
+            batch: 128
+          qwen3_06b:
+            kind: dense
+            model: Qwen/Qwen3-Embedding-0.6B
+            revision: 97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3
+            query_prompt: "Instruct: Given a web search query, retrieve relevant passages
+              that answer the query\nQuery:"
+            document_prompt: ''
+            max_tokens: 512
+            batch: 32
+          otel_600m:
+            kind: dense
+            model: att/OTel-Embedding-600M
+            revision: 6c00d6ff1d3ea04195fca9b338ea439661a8165e
+            query_prompt: "Instruct: Given a telecom domain query, retrieve relevant
+              passages that answer the query\nQuery:"
+            document_prompt: ''
+            max_tokens: 512
+            batch: 32
+          rrf_bge_small:
+            kind: hybrid
+            of:
+            - bm25_stem
+            - bge_small
+          rrf_qwen3_06b:
+            kind: hybrid
+            of:
+            - bm25_stem
+            - qwen3_06b
+          rrf_otel_600m:
+            kind: hybrid
+            of:
+            - bm25_stem
+            - otel_600m
+          qwen3_06b_2k:
+            kind: dense
+            model: Qwen/Qwen3-Embedding-0.6B
+            revision: 97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3
+            query_prompt: "Instruct: Given a web search query, retrieve relevant passages
+              that answer the query\nQuery:"
+            document_prompt: ''
+            max_tokens: 2048
+            batch: 8
+          rrf_qwen3_06b_2k:
+            kind: hybrid
+            of:
+            - bm25_stem
+            - qwen3_06b_2k
+          qwen3_06b_8k:
+            kind: dense
+            model: Qwen/Qwen3-Embedding-0.6B
+            revision: 97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3
+            query_prompt: "Instruct: Given a web search query, retrieve relevant passages
+              that answer the query\nQuery:"
+            document_prompt: ''
+            max_tokens: 8192
+            batch: 2
+          rrf_qwen3_06b_8k:
+            kind: hybrid
+            of:
+            - bm25_stem
+            - qwen3_06b_8k
+          otel_600m_2k:
+            kind: dense
+            model: att/OTel-Embedding-600M
+            revision: 6c00d6ff1d3ea04195fca9b338ea439661a8165e
+            query_prompt: "Instruct: Given a telecom domain query, retrieve relevant
+              passages that answer the query\nQuery:"
+            document_prompt: ''
+            max_tokens: 2048
+            batch: 8
+          rrf_otel_600m_2k:
+            kind: hybrid
+            of:
+            - bm25_stem
+            - otel_600m_2k
+          otel_600m_8k:
+            kind: dense
+            model: att/OTel-Embedding-600M
+            revision: 6c00d6ff1d3ea04195fca9b338ea439661a8165e
+            query_prompt: "Instruct: Given a telecom domain query, retrieve relevant
+              passages that answer the query\nQuery:"
+            document_prompt: ''
+            max_tokens: 8192
+            batch: 2
+          rrf_otel_600m_8k:
+            kind: hybrid
+            of:
+            - bm25_stem
+            - otel_600m_8k
+        pairs.top: 100
+    outs:
+    - path: results/e2_pair_test/rrf_otel_600m__plain/followup.json
+      hash: md5
+      md5: 018398212475b6f395d631e75a37dd4b
+      size: 160074
+  pairs_followup@rrf_otel_600m__addressed:
+    cmd: ir pairs-followup rrf_otel_600m__addressed
+    deps:
+    - path: results/e2_pair_test/queries.jsonl
+      hash: md5
+      md5: 49590cba3f83b35d66aff8849f99f705
+      size: 9962605
+    - path: results/e2_pair_test/rrf_otel_600m__addressed/rankings.npz
+      hash: md5
+      md5: 1f8a76c7a9cd74d8ccac59ed7944d60e
+      size: 2161138
+    - path: results/e2_pair_test/spans.jsonl
+      hash: md5
+      md5: d918e7e8128f68668704a715883a9a6e
+      size: 1255088
+    - path: src/info_retrieval/census.py
+      hash: md5
+      md5: 650043c10a5fd489ff90cffc3164d3eb
+      size: 30252
+    - path: src/info_retrieval/layout.py
+      hash: md5
+      md5: e99def5d93c453b7431b12b8e79fb941
+      size: 1404
+    - path: src/info_retrieval/pairtest.py
+      hash: md5
+      md5: 1d3fc464add8180e3b265f9de4dbea15
+      size: 50367
+    - path: src/info_retrieval/specdoc.py
+      hash: md5
+      md5: e6931f0cd3df30c8097e4ff2fa69c2ba
+      size: 21868
+    - path: src/info_retrieval/tables.py
+      hash: md5
+      md5: 9b5e0d6ecfdce1a6474d778cd8c1bb5c
+      size: 29382
+    params:
+      params.yaml:
+        pairs.bootstrap:
+          samples: 1000
+          seed: 20261211
+        pairs.retrievers:
+          bm25_stem:
+            kind: bm25
+            k1: 0.9
+            b: 0.75
+            method: lucene
+            stopwords: en
+            stemmer: english
+          bm25_nostem:
+            kind: bm25
+            k1: 0.9
+            b: 0.75
+            method: lucene
+            stopwords: en
+            stemmer:
+          bm25_nostem_nostop:
+            kind: bm25
+            k1: 0.9
+            b: 0.75
+            method: lucene
+            stopwords:
+            stemmer:
+          bge_small:
+            kind: dense
+            model: BAAI/bge-small-en-v1.5
+            revision: 5c38ec7c405ec4b44b94cc5a9bb96e735b38267a
+            query_prompt: 'Represent this sentence for searching relevant passages: '
+            document_prompt: ''
+            max_tokens: 512
+            batch: 128
+          qwen3_06b:
+            kind: dense
+            model: Qwen/Qwen3-Embedding-0.6B
+            revision: 97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3
+            query_prompt: "Instruct: Given a web search query, retrieve relevant passages
+              that answer the query\nQuery:"
+            document_prompt: ''
+            max_tokens: 512
+            batch: 32
+          otel_600m:
+            kind: dense
+            model: att/OTel-Embedding-600M
+            revision: 6c00d6ff1d3ea04195fca9b338ea439661a8165e
+            query_prompt: "Instruct: Given a telecom domain query, retrieve relevant
+              passages that answer the query\nQuery:"
+            document_prompt: ''
+            max_tokens: 512
+            batch: 32
+          rrf_bge_small:
+            kind: hybrid
+            of:
+            - bm25_stem
+            - bge_small
+          rrf_qwen3_06b:
+            kind: hybrid
+            of:
+            - bm25_stem
+            - qwen3_06b
+          rrf_otel_600m:
+            kind: hybrid
+            of:
+            - bm25_stem
+            - otel_600m
+          qwen3_06b_2k:
+            kind: dense
+            model: Qwen/Qwen3-Embedding-0.6B
+            revision: 97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3
+            query_prompt: "Instruct: Given a web search query, retrieve relevant passages
+              that answer the query\nQuery:"
+            document_prompt: ''
+            max_tokens: 2048
+            batch: 8
+          rrf_qwen3_06b_2k:
+            kind: hybrid
+            of:
+            - bm25_stem
+            - qwen3_06b_2k
+          qwen3_06b_8k:
+            kind: dense
+            model: Qwen/Qwen3-Embedding-0.6B
+            revision: 97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3
+            query_prompt: "Instruct: Given a web search query, retrieve relevant passages
+              that answer the query\nQuery:"
+            document_prompt: ''
+            max_tokens: 8192
+            batch: 2
+          rrf_qwen3_06b_8k:
+            kind: hybrid
+            of:
+            - bm25_stem
+            - qwen3_06b_8k
+          otel_600m_2k:
+            kind: dense
+            model: att/OTel-Embedding-600M
+            revision: 6c00d6ff1d3ea04195fca9b338ea439661a8165e
+            query_prompt: "Instruct: Given a telecom domain query, retrieve relevant
+              passages that answer the query\nQuery:"
+            document_prompt: ''
+            max_tokens: 2048
+            batch: 8
+          rrf_otel_600m_2k:
+            kind: hybrid
+            of:
+            - bm25_stem
+            - otel_600m_2k
+          otel_600m_8k:
+            kind: dense
+            model: att/OTel-Embedding-600M
+            revision: 6c00d6ff1d3ea04195fca9b338ea439661a8165e
+            query_prompt: "Instruct: Given a telecom domain query, retrieve relevant
+              passages that answer the query\nQuery:"
+            document_prompt: ''
+            max_tokens: 8192
+            batch: 2
+          rrf_otel_600m_8k:
+            kind: hybrid
+            of:
+            - bm25_stem
+            - otel_600m_8k
+        pairs.top: 100
+    outs:
+    - path: results/e2_pair_test/rrf_otel_600m__addressed/followup.json
+      hash: md5
+      md5: 14014884522335f2939bbe91d6b820aa
+      size: 160086

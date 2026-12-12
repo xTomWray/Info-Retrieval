@@ -1,0 +1,128 @@
+{
+  "BAAI/bge-small-en-v1.5": {
+    "addressed": {
+      "length_tokens": {
+        "max": 45251,
+        "p50": 261,
+        "p90": 1826,
+        "p99": 11528
+      },
+      "primary_pairs": 533,
+      "primary_pairs_beyond": {
+        "2048": 75,
+        "512": 258,
+        "8192": 0
+      },
+      "units": 6987,
+      "units_truncated": {
+        "2048": 624,
+        "512": 2110,
+        "8192": 118
+      }
+    },
+    "plain": {
+      "length_tokens": {
+        "max": 45225,
+        "p50": 234,
+        "p90": 1795,
+        "p99": 11497
+      },
+      "primary_pairs": 533,
+      "primary_pairs_beyond": {
+        "2048": 74,
+        "512": 248,
+        "8192": 0
+      },
+      "units": 6987,
+      "units_truncated": {
+        "2048": 618,
+        "512": 2010,
+        "8192": 117
+      }
+    }
+  },
+  "Qwen/Qwen3-Embedding-0.6B": {
+    "addressed": {
+      "length_tokens": {
+        "max": 50896,
+        "p50": 282,
+        "p90": 1921,
+        "p99": 11560
+      },
+      "primary_pairs": 533,
+      "primary_pairs_beyond": {
+        "2048": 77,
+        "512": 272,
+        "8192": 3
+      },
+      "units": 6987,
+      "units_truncated": {
+        "2048": 653,
+        "512": 2270,
+        "8192": 131
+      }
+    },
+    "plain": {
+      "length_tokens": {
+        "max": 50857,
+        "p50": 245,
+        "p90": 1880,
+        "p99": 11518
+      },
+      "primary_pairs": 533,
+      "primary_pairs_beyond": {
+        "2048": 77,
+        "512": 252,
+        "8192": 3
+      },
+      "units": 6987,
+      "units_truncated": {
+        "2048": 645,
+        "512": 2145,
+        "8192": 131
+      }
+    }
+  },
+  "att/OTel-Embedding-600M": {
+    "addressed": {
+      "length_tokens": {
+        "max": 1024,
+        "p50": 1024,
+        "p90": 1024,
+        "p99": 1024
+      },
+      "primary_pairs": 533,
+      "primary_pairs_beyond": {
+        "2048": 0,
+        "512": 533,
+        "8192": 0
+      },
+      "units": 6987,
+      "units_truncated": {
+        "2048": 0,
+        "512": 6987,
+        "8192": 0
+      }
+    },
+    "plain": {
+      "length_tokens": {
+        "max": 1024,
+        "p50": 1024,
+        "p90": 1024,
+        "p99": 1024
+      },
+      "primary_pairs": 533,
+      "primary_pairs_beyond": {
+        "2048": 0,
+        "512": 533,
+        "8192": 0
+      },
+      "units": 6987,
+      "units_truncated": {
+        "2048": 0,
+        "512": 6987,
+        "8192": 0
+      }
+    }
+  }
+}
