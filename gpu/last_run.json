@@ -86,7 +86,8 @@
       "status": "skipped-done"
     },
     {
-      "finished": "2026-12-12T09:38:42+00:00",
+      "commit": "dad6f99",
+      "finished": "2026-12-12T09:38:44+00:00",
       "gpu": {
         "gpus": [
           {
@@ -103,6 +104,26 @@
       "id": "bge_small__plain",
       "stage": "gpu_pairs@bge_small__plain",
       "started": "2026-12-12T09:37:57+00:00",
+      "status": "ran"
+    },
+    {
+      "finished": "2026-12-12T09:39:28+00:00",
+      "gpu": {
+        "gpus": [
+          {
+            "free_mb": 21825.0,
+            "used_mb": 2502.0,
+            "util": 3.0
+          }
+        ],
+        "limits": {
+          "max_util": 50,
+          "min_free_mb": 8000
+        }
+      },
+      "id": "bge_small__addressed",
+      "stage": "gpu_pairs@bge_small__addressed",
+      "started": "2026-12-12T09:38:44+00:00",
       "status": "ran"
     }
   ],

@@ -4237,9 +4237,9 @@ stages:
       size: 33730456
     - path: results/e2_pair_test/embeddings/bge_small
       hash: md5
-      md5: 22cb6dd1c6a3a20e3e9a7f646f25aba4.dir
-      size: 55588224
-      nfiles: 3
+      md5: af17107b8e838f622e4ee163f75c8235.dir
+      size: 110896360
+      nfiles: 7
     - path: results/e2_pair_test/pairs.json
       hash: md5
       md5: fa8d0fd943f02f7532ba392b2e59c0df
@@ -4248,18 +4248,22 @@ stages:
       hash: md5
       md5: 49590cba3f83b35d66aff8849f99f705
       size: 9962605
+    - path: results/e2_pair_test/spans.jsonl
+      hash: md5
+      md5: e9b48374b22f5fa9e2a257f8f1ef4d80
+      size: 1247971
     - path: src/info_retrieval/census.py
       hash: md5
-      md5: b58419397122f8b6bcde607ce3543fad
-      size: 22271
-    - path: src/info_retrieval/cli.py
+      md5: 650043c10a5fd489ff90cffc3164d3eb
+      size: 30252
+    - path: src/info_retrieval/layout.py
       hash: md5
-      md5: d4d6b962252e686f284ecc0994ac5236
-      size: 48354
+      md5: e99def5d93c453b7431b12b8e79fb941
+      size: 1404
     - path: src/info_retrieval/pairtest.py
       hash: md5
-      md5: f901207f955c2e2822c2ce7d6350b216
-      size: 27442
+      md5: 7753fd9e939339d1a2fa5230368f206a
+      size: 50609
     - path: src/info_retrieval/specdoc.py
       hash: md5
       md5: e6931f0cd3df30c8097e4ff2fa69c2ba
@@ -4282,8 +4286,8 @@ stages:
       size: 10975
     - path: results/e2_pair_test/bge_small__addressed/metrics.json
       hash: md5
-      md5: 96d44b2ad88d0264827f852a207e94bf
-      size: 246027
+      md5: 2409f186ecf3e83b1568d47f8b831742
+      size: 466813
     - path: results/e2_pair_test/bge_small__addressed/rankings.npz
       hash: md5
       md5: 1c687efada9819ea12c724bedf6df9a5
