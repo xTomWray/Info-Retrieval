@@ -3,7 +3,8 @@ name: Experiments
 # Runs the DVC pipeline on a fresh runner, commits dvc.lock and results/ back to the
 # branch, and keeps the full outputs (run files included) as an artifact. The DVC cache
 # is restored from earlier runs, so stages whose inputs match dvc.lock are not rerun.
-# Runs on every pull request that touches the pipeline, and on demand from the Actions tab.
+# On demand only (Actions tab), on a GitHub-hosted machine. Pipeline runs normally happen on
+# the owner's PC through a GPU-runner queue (gpu/queue/pipeline.yaml, docs/GPU_RUNNER.md).
 # Stages named gpu_* are left out: they run on the owner's GPU runner (.github/workflows/gpu.yml).
 on:
   workflow_dispatch:
@@ -12,8 +13,6 @@ on:
         description: "DVC target, e.g. evaluate@e0_telco_dpr_bm25 (empty = everything)"
         required: false
         default: ""
-  pull_request:
-    paths: ["params.yaml", "dvc.yaml", "src/**", "experiments/**", "uv.lock", ".github/workflows/experiments.yml"]
 
 permissions:
   contents: write

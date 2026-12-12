@@ -44,7 +44,7 @@ jobs:
           echo "gpu/ENABLED on gpu-control: $(gh api "repos/$REPO/contents/gpu/ENABLED?ref=gpu-control" \
             -H 'Accept: application/vnd.github.raw')" | tee -a "$GITHUB_STEP_SUMMARY"
       # Switched on: start the GPU queue again on every gpu-run/<queue>/<id> branch whose
-      # queue is not finished (its gpu/last_run.json) and that has no run waiting or running.
+      # queue is not finished (its record gpu/runs/<queue>/<id>.json) and that has no run waiting or running.
       # A dispatch made with the workflow's token does start a run (GitHub's documented
       # exception to the rule that its events start none).
       - uses: actions/checkout@v6
