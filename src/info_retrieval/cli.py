@@ -163,7 +163,9 @@ def cmd_queue(name: str | None, dry_run: bool | None, hosted: bool, branch: str 
     meta["started"] = fx.now().isoformat(timespec="seconds")
     meta["clock_offset_s"] = round(fx.offset.total_seconds()) if fx.offset is not None else 0
     checks: list[dict[str, Any]] = []
-    if settings.get("diagnose") and not dry:
+    if settings.get("diagnose") and not dry and not fx.flag():
+        print("::warning title=GPU diagnostics::the GPU switch is off: no diagnostics run")
+    elif settings.get("diagnose") and not dry:
         from info_retrieval import dense
 
         model = settings["diagnose"]
