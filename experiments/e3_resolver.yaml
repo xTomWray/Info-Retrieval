@@ -152,3 +152,17 @@ dev_amendment:
     A second dev run with this change (owner's PC). If it shows no defect in the code, the
     held-out split is added (params resolver.splits: [dev, held_out]) in the run after it,
     once, with no further change; any further change is appended here first.
+# Appended 2026-12-12 after the second dev run and BEFORE the held-out run. Nothing changes.
+run_dev_2: >-
+  Second dev run (bigram diff rule), again made by the hosted Experiments workflow (run
+  48958067337, results at 4623979) because the pull request still runs main's workflow; the
+  owner's queue then found the stage up to date. Dev, k = 20, gold in the top k: Q_address
+  primary chosen 0.676 [0.620, 0.730] (top-1 0.604), and 0.875 with wrong 0.000 where the
+  top-1's family holds the gold (77% of queries); Q_content chosen 0.253 [0.210, 0.299]
+  (top-1 0.312), side_correct 0.393; Q_ambiguous flagged with both 0.399 [0.337, 0.456], 0.536
+  where the family holds both; control false ambiguity 0.247 [0.209, 0.288], harm 0.000, and
+  0.000 / 0.000 among control queries whose top-1 is the gold. No defect found in the code:
+  the remaining failures are the top-1's family not holding the gold, identical copies of the
+  gold, and cues that do not pin one member (a clause cue across versions). Held-out is now
+  added (params resolver.splits: [dev, held_out]) and run once, on the owner's PC, through a
+  separate branch gpu-run/e3_resolver/heldout-<commit> so that no hosted run is started.

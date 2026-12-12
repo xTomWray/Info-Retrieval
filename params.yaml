@@ -418,4 +418,4 @@ resolver:
   window: 24           # E2's primary W
   control: 600
   failures: 30
-  splits: [dev]        # held_out is added once, by an appended entry in the record
+  splits: [dev, held_out]   # held_out added once (record: run_dev_2)
