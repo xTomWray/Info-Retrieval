@@ -3609,8 +3609,8 @@ stages:
       size: 1404
     - path: src/info_retrieval/pairtest.py
       hash: md5
-      md5: 1d3fc464add8180e3b265f9de4dbea15
-      size: 50367
+      md5: 7753fd9e939339d1a2fa5230368f206a
+      size: 50609
     - path: src/info_retrieval/specdoc.py
       hash: md5
       md5: e6931f0cd3df30c8097e4ff2fa69c2ba
@@ -3656,8 +3656,8 @@ stages:
       size: 9962605
     - path: results/e2_pair_test/spans.jsonl
       hash: md5
-      md5: d918e7e8128f68668704a715883a9a6e
-      size: 1255088
+      md5: e9b48374b22f5fa9e2a257f8f1ef4d80
+      size: 1247971
     - path: src/info_retrieval/census.py
       hash: md5
       md5: 650043c10a5fd489ff90cffc3164d3eb
@@ -3668,8 +3668,8 @@ stages:
       size: 1404
     - path: src/info_retrieval/pairtest.py
       hash: md5
-      md5: 1d3fc464add8180e3b265f9de4dbea15
-      size: 50367
+      md5: 7753fd9e939339d1a2fa5230368f206a
+      size: 50609
     - path: src/info_retrieval/specdoc.py
       hash: md5
       md5: e6931f0cd3df30c8097e4ff2fa69c2ba
@@ -3710,8 +3710,8 @@ stages:
       size: 10711
     - path: results/e2_pair_test/bm25_stem__plain/metrics.json
       hash: md5
-      md5: b275f327b84ffb2485b1e4d77ede047b
-      size: 421076
+      md5: 4ec81496f02ae34613e4eeb5fe235818
+      size: 466877
     - path: results/e2_pair_test/bm25_stem__plain/rankings.npz
       hash: md5
       md5: cc1df9ee6a36c3071138c7da44364968
@@ -3733,8 +3733,8 @@ stages:
       size: 9962605
     - path: results/e2_pair_test/spans.jsonl
       hash: md5
-      md5: d918e7e8128f68668704a715883a9a6e
-      size: 1255088
+      md5: e9b48374b22f5fa9e2a257f8f1ef4d80
+      size: 1247971
     - path: src/info_retrieval/census.py
       hash: md5
       md5: 650043c10a5fd489ff90cffc3164d3eb
@@ -3745,8 +3745,8 @@ stages:
       size: 1404
     - path: src/info_retrieval/pairtest.py
       hash: md5
-      md5: 1d3fc464add8180e3b265f9de4dbea15
-      size: 50367
+      md5: 7753fd9e939339d1a2fa5230368f206a
+      size: 50609
     - path: src/info_retrieval/specdoc.py
       hash: md5
       md5: e6931f0cd3df30c8097e4ff2fa69c2ba
@@ -3787,8 +3787,8 @@ stages:
       size: 10837
     - path: results/e2_pair_test/bm25_stem__addressed/metrics.json
       hash: md5
-      md5: 49a75a8734a308a10562117c14114863
-      size: 420574
+      md5: 237b8b0605e4c05f255f035463677f10
+      size: 466278
     - path: results/e2_pair_test/bm25_stem__addressed/rankings.npz
       hash: md5
       md5: 5dcbcf26042a59b766a4031b459fd843
@@ -3810,8 +3810,8 @@ stages:
       size: 9962605
     - path: results/e2_pair_test/spans.jsonl
       hash: md5
-      md5: d918e7e8128f68668704a715883a9a6e
-      size: 1255088
+      md5: e9b48374b22f5fa9e2a257f8f1ef4d80
+      size: 1247971
     - path: src/info_retrieval/census.py
       hash: md5
       md5: 650043c10a5fd489ff90cffc3164d3eb
@@ -3822,8 +3822,8 @@ stages:
       size: 1404
     - path: src/info_retrieval/pairtest.py
       hash: md5
-      md5: 1d3fc464add8180e3b265f9de4dbea15
-      size: 50367
+      md5: 7753fd9e939339d1a2fa5230368f206a
+      size: 50609
     - path: src/info_retrieval/specdoc.py
       hash: md5
       md5: e6931f0cd3df30c8097e4ff2fa69c2ba
@@ -3864,8 +3864,8 @@ stages:
       size: 10694
     - path: results/e2_pair_test/bm25_nostem__plain/metrics.json
       hash: md5
-      md5: 9f39defc82bf35368f0d7c0c4cf1acd6
-      size: 421069
+      md5: db140a1ee12de3168da5c311af1d8d38
+      size: 466891
     - path: results/e2_pair_test/bm25_nostem__plain/rankings.npz
       hash: md5
       md5: bb528257fc946e0e3f71cf0bad868b28
@@ -3887,8 +3887,8 @@ stages:
       size: 9962605
     - path: results/e2_pair_test/spans.jsonl
       hash: md5
-      md5: d918e7e8128f68668704a715883a9a6e
-      size: 1255088
+      md5: e9b48374b22f5fa9e2a257f8f1ef4d80
+      size: 1247971
     - path: src/info_retrieval/census.py
       hash: md5
       md5: 650043c10a5fd489ff90cffc3164d3eb
@@ -3899,8 +3899,8 @@ stages:
       size: 1404
     - path: src/info_retrieval/pairtest.py
       hash: md5
-      md5: 1d3fc464add8180e3b265f9de4dbea15
-      size: 50367
+      md5: 7753fd9e939339d1a2fa5230368f206a
+      size: 50609
     - path: src/info_retrieval/specdoc.py
       hash: md5
       md5: e6931f0cd3df30c8097e4ff2fa69c2ba
@@ -3941,8 +3941,8 @@ stages:
       size: 10808
     - path: results/e2_pair_test/bm25_nostem__addressed/metrics.json
       hash: md5
-      md5: 9ec483e9e4e63c68bd88aa938080b9c4
-      size: 420575
+      md5: e45f1ddd3afefbadc6fefb2d72083ac6
+      size: 466316
     - path: results/e2_pair_test/bm25_nostem__addressed/rankings.npz
       hash: md5
       md5: f917b17692a3c3a94064b864a34f5980
@@ -3964,8 +3964,8 @@ stages:
       size: 9962605
     - path: results/e2_pair_test/spans.jsonl
       hash: md5
-      md5: d918e7e8128f68668704a715883a9a6e
-      size: 1255088
+      md5: e9b48374b22f5fa9e2a257f8f1ef4d80
+      size: 1247971
     - path: src/info_retrieval/census.py
       hash: md5
       md5: 650043c10a5fd489ff90cffc3164d3eb
@@ -3976,8 +3976,8 @@ stages:
       size: 1404
     - path: src/info_retrieval/pairtest.py
       hash: md5
-      md5: 1d3fc464add8180e3b265f9de4dbea15
-      size: 50367
+      md5: 7753fd9e939339d1a2fa5230368f206a
+      size: 50609
     - path: src/info_retrieval/specdoc.py
       hash: md5
       md5: e6931f0cd3df30c8097e4ff2fa69c2ba
@@ -4018,8 +4018,8 @@ stages:
       size: 10692
     - path: results/e2_pair_test/bm25_nostem_nostop__plain/metrics.json
       hash: md5
-      md5: c845f5ec4a7207c15b1552fb3ad0b173
-      size: 421024
+      md5: c652b63db221a2353f0ae4135fb31964
+      size: 466824
     - path: results/e2_pair_test/bm25_nostem_nostop__plain/rankings.npz
       hash: md5
       md5: 44191375de4079d6ea546a465f3b4be0
@@ -4041,8 +4041,8 @@ stages:
       size: 9962605
     - path: results/e2_pair_test/spans.jsonl
       hash: md5
-      md5: d918e7e8128f68668704a715883a9a6e
-      size: 1255088
+      md5: e9b48374b22f5fa9e2a257f8f1ef4d80
+      size: 1247971
     - path: src/info_retrieval/census.py
       hash: md5
       md5: 650043c10a5fd489ff90cffc3164d3eb
@@ -4053,8 +4053,8 @@ stages:
       size: 1404
     - path: src/info_retrieval/pairtest.py
       hash: md5
-      md5: 1d3fc464add8180e3b265f9de4dbea15
-      size: 50367
+      md5: 7753fd9e939339d1a2fa5230368f206a
+      size: 50609
     - path: src/info_retrieval/specdoc.py
       hash: md5
       md5: e6931f0cd3df30c8097e4ff2fa69c2ba
@@ -4096,8 +4096,8 @@ stages:
       size: 10809
     - path: results/e2_pair_test/bm25_nostem_nostop__addressed/metrics.json
       hash: md5
-      md5: 596523a6abf2ad9bf2669cc82a577c12
-      size: 420371
+      md5: 10d14c86ec5c63b5faa6f572e40d4f58
+      size: 466022
     - path: results/e2_pair_test/bm25_nostem_nostop__addressed/rankings.npz
       hash: md5
       md5: 99de55b177ccc5a7f848ca5f29b8ad18
@@ -5064,8 +5064,8 @@ stages:
       size: 1404
     - path: src/info_retrieval/pairtest.py
       hash: md5
-      md5: 1d3fc464add8180e3b265f9de4dbea15
-      size: 50367
+      md5: 7753fd9e939339d1a2fa5230368f206a
+      size: 50609
     - path: src/info_retrieval/specdoc.py
       hash: md5
       md5: e6931f0cd3df30c8097e4ff2fa69c2ba
@@ -5198,12 +5198,12 @@ stages:
     outs:
     - path: results/e2_pair_test/spans.json
       hash: md5
-      md5: 47aeafbbdaa76e29e881ec87a796279c
-      size: 2419
+      md5: e0ba5d308dbc53afce37f76a908dd536
+      size: 2431
     - path: results/e2_pair_test/spans.jsonl
       hash: md5
-      md5: d918e7e8128f68668704a715883a9a6e
-      size: 1255088
+      md5: e9b48374b22f5fa9e2a257f8f1ef4d80
+      size: 1247971
   pairs_run@bm25_stem__chunked:
     cmd: ir pairs-run bm25_stem__chunked
     deps:
@@ -5221,8 +5221,8 @@ stages:
       size: 9962605
     - path: results/e2_pair_test/spans.jsonl
       hash: md5
-      md5: d918e7e8128f68668704a715883a9a6e
-      size: 1255088
+      md5: e9b48374b22f5fa9e2a257f8f1ef4d80
+      size: 1247971
     - path: src/info_retrieval/census.py
       hash: md5
       md5: 650043c10a5fd489ff90cffc3164d3eb
@@ -5233,8 +5233,8 @@ stages:
       size: 1404
     - path: src/info_retrieval/pairtest.py
       hash: md5
-      md5: 1d3fc464add8180e3b265f9de4dbea15
-      size: 50367
+      md5: 7753fd9e939339d1a2fa5230368f206a
+      size: 50609
     - path: src/info_retrieval/specdoc.py
       hash: md5
       md5: e6931f0cd3df30c8097e4ff2fa69c2ba
@@ -5275,8 +5275,8 @@ stages:
       size: 10912
     - path: results/e2_pair_test/bm25_stem__chunked/metrics.json
       hash: md5
-      md5: f76f3c2f5bfb06c3ec33c315009af561
-      size: 420750
+      md5: 2ffd49129728281b6ef5cee1e560dc85
+      size: 466497
     - path: results/e2_pair_test/bm25_stem__chunked/rankings.npz
       hash: md5
       md5: c4083fa596401a7afc875397ab6f0581
@@ -5298,8 +5298,8 @@ stages:
       size: 9962605
     - path: results/e2_pair_test/spans.jsonl
       hash: md5
-      md5: d918e7e8128f68668704a715883a9a6e
-      size: 1255088
+      md5: e9b48374b22f5fa9e2a257f8f1ef4d80
+      size: 1247971
     - path: src/info_retrieval/census.py
       hash: md5
       md5: 650043c10a5fd489ff90cffc3164d3eb
@@ -5310,8 +5310,8 @@ stages:
       size: 1404
     - path: src/info_retrieval/pairtest.py
       hash: md5
-      md5: 1d3fc464add8180e3b265f9de4dbea15
-      size: 50367
+      md5: 7753fd9e939339d1a2fa5230368f206a
+      size: 50609
     - path: src/info_retrieval/specdoc.py
       hash: md5
       md5: e6931f0cd3df30c8097e4ff2fa69c2ba
@@ -5353,8 +5353,8 @@ stages:
       size: 11101
     - path: results/e2_pair_test/bm25_stem__addressed_chunked/metrics.json
       hash: md5
-      md5: 20d7324c68e55a328023b59f984076e1
-      size: 420333
+      md5: 0b504f084ab97bfcb8f7d534634b353a
+      size: 466034
     - path: results/e2_pair_test/bm25_stem__addressed_chunked/rankings.npz
       hash: md5
       md5: 8970e64fd3d01b25e5f605722c75f092
@@ -5376,8 +5376,8 @@ stages:
       size: 9962605
     - path: results/e2_pair_test/spans.jsonl
       hash: md5
-      md5: d918e7e8128f68668704a715883a9a6e
-      size: 1255088
+      md5: e9b48374b22f5fa9e2a257f8f1ef4d80
+      size: 1247971
     - path: src/info_retrieval/census.py
       hash: md5
       md5: 650043c10a5fd489ff90cffc3164d3eb
@@ -5388,8 +5388,8 @@ stages:
       size: 1404
     - path: src/info_retrieval/pairtest.py
       hash: md5
-      md5: 1d3fc464add8180e3b265f9de4dbea15
-      size: 50367
+      md5: 7753fd9e939339d1a2fa5230368f206a
+      size: 50609
     - path: src/info_retrieval/specdoc.py
       hash: md5
       md5: e6931f0cd3df30c8097e4ff2fa69c2ba
@@ -5430,8 +5430,8 @@ stages:
       size: 10942
     - path: results/e2_pair_test/bm25_nostem__chunked/metrics.json
       hash: md5
-      md5: b17d2aa66fff282e6b8162e89514176b
-      size: 420657
+      md5: 0110572b71439f2ea444cec0c4419d48
+      size: 466417
     - path: results/e2_pair_test/bm25_nostem__chunked/rankings.npz
       hash: md5
       md5: f90c371150b513c8b12ed631104fbddd
@@ -5453,8 +5453,8 @@ stages:
       size: 9962605
     - path: results/e2_pair_test/spans.jsonl
       hash: md5
-      md5: d918e7e8128f68668704a715883a9a6e
-      size: 1255088
+      md5: e9b48374b22f5fa9e2a257f8f1ef4d80
+      size: 1247971
     - path: src/info_retrieval/census.py
       hash: md5
       md5: 650043c10a5fd489ff90cffc3164d3eb
@@ -5465,8 +5465,8 @@ stages:
       size: 1404
     - path: src/info_retrieval/pairtest.py
       hash: md5
-      md5: 1d3fc464add8180e3b265f9de4dbea15
-      size: 50367
+      md5: 7753fd9e939339d1a2fa5230368f206a
+      size: 50609
     - path: src/info_retrieval/specdoc.py
       hash: md5
       md5: e6931f0cd3df30c8097e4ff2fa69c2ba
@@ -5508,8 +5508,8 @@ stages:
       size: 11008
     - path: results/e2_pair_test/bm25_nostem__addressed_chunked/metrics.json
       hash: md5
-      md5: 8eb2544d77c1321ebc34824312c14418
-      size: 420225
+      md5: 57c049cb0ac097ebb9edc340f0d9fd68
+      size: 465810
     - path: results/e2_pair_test/bm25_nostem__addressed_chunked/rankings.npz
       hash: md5
       md5: eb088fe210dd52efc85b569a17f4d23a
@@ -5527,8 +5527,8 @@ stages:
       size: 9962605
     - path: results/e2_pair_test/spans.jsonl
       hash: md5
-      md5: d918e7e8128f68668704a715883a9a6e
-      size: 1255088
+      md5: e9b48374b22f5fa9e2a257f8f1ef4d80
+      size: 1247971
     - path: src/info_retrieval/census.py
       hash: md5
       md5: 650043c10a5fd489ff90cffc3164d3eb
@@ -5539,8 +5539,8 @@ stages:
       size: 1404
     - path: src/info_retrieval/pairtest.py
       hash: md5
-      md5: 1d3fc464add8180e3b265f9de4dbea15
-      size: 50367
+      md5: 7753fd9e939339d1a2fa5230368f206a
+      size: 50609
     - path: src/info_retrieval/specdoc.py
       hash: md5
       md5: e6931f0cd3df30c8097e4ff2fa69c2ba
@@ -5677,8 +5677,8 @@ stages:
     outs:
     - path: results/e2_pair_test/bge_small__plain/followup.json
       hash: md5
-      md5: c77cb7e0dd2c5dda4df0772d961728c6
-      size: 160076
+      md5: 9eebde02a048a2177cec618a135a17ae
+      size: 201207
   pairs_followup@bge_small__addressed:
     cmd: ir pairs-followup bge_small__addressed
     deps:
@@ -5692,8 +5692,8 @@ stages:
       size: 9962605
     - path: results/e2_pair_test/spans.jsonl
       hash: md5
-      md5: d918e7e8128f68668704a715883a9a6e
-      size: 1255088
+      md5: e9b48374b22f5fa9e2a257f8f1ef4d80
+      size: 1247971
     - path: src/info_retrieval/census.py
       hash: md5
       md5: 650043c10a5fd489ff90cffc3164d3eb
@@ -5704,8 +5704,8 @@ stages:
       size: 1404
     - path: src/info_retrieval/pairtest.py
       hash: md5
-      md5: 1d3fc464add8180e3b265f9de4dbea15
-      size: 50367
+      md5: 7753fd9e939339d1a2fa5230368f206a
+      size: 50609
     - path: src/info_retrieval/specdoc.py
       hash: md5
       md5: e6931f0cd3df30c8097e4ff2fa69c2ba
@@ -5842,8 +5842,8 @@ stages:
     outs:
     - path: results/e2_pair_test/bge_small__addressed/followup.json
       hash: md5
-      md5: 6516919222a7f56368b288ef54fed99d
-      size: 159862
+      md5: ebb849722697db47bb76703885aa4587
+      size: 200961
   pairs_followup@qwen3_06b__plain:
     cmd: ir pairs-followup qwen3_06b__plain
     deps:
@@ -5857,8 +5857,8 @@ stages:
       size: 1401560
     - path: results/e2_pair_test/spans.jsonl
       hash: md5
-      md5: d918e7e8128f68668704a715883a9a6e
-      size: 1255088
+      md5: e9b48374b22f5fa9e2a257f8f1ef4d80
+      size: 1247971
     - path: src/info_retrieval/census.py
       hash: md5
       md5: 650043c10a5fd489ff90cffc3164d3eb
@@ -5869,8 +5869,8 @@ stages:
       size: 1404
     - path: src/info_retrieval/pairtest.py
       hash: md5
-      md5: 1d3fc464add8180e3b265f9de4dbea15
-      size: 50367
+      md5: 7753fd9e939339d1a2fa5230368f206a
+      size: 50609
     - path: src/info_retrieval/specdoc.py
       hash: md5
       md5: e6931f0cd3df30c8097e4ff2fa69c2ba
@@ -6007,8 +6007,8 @@ stages:
     outs:
     - path: results/e2_pair_test/qwen3_06b__plain/followup.json
       hash: md5
-      md5: abcd7bfc3e5095548f9bbade62477489
-      size: 160041
+      md5: 68d9fb39aca8d51b14147aa05fa836b8
+      size: 201170
   pairs_followup@qwen3_06b__addressed:
     cmd: ir pairs-followup qwen3_06b__addressed
     deps:
@@ -6022,8 +6022,8 @@ stages:
       size: 2265438
     - path: results/e2_pair_test/spans.jsonl
       hash: md5
-      md5: d918e7e8128f68668704a715883a9a6e
-      size: 1255088
+      md5: e9b48374b22f5fa9e2a257f8f1ef4d80
+      size: 1247971
     - path: src/info_retrieval/census.py
       hash: md5
       md5: 650043c10a5fd489ff90cffc3164d3eb
@@ -6034,8 +6034,8 @@ stages:
       size: 1404
     - path: src/info_retrieval/pairtest.py
       hash: md5
-      md5: 1d3fc464add8180e3b265f9de4dbea15
-      size: 50367
+      md5: 7753fd9e939339d1a2fa5230368f206a
+      size: 50609
     - path: src/info_retrieval/specdoc.py
       hash: md5
       md5: e6931f0cd3df30c8097e4ff2fa69c2ba
@@ -6172,8 +6172,8 @@ stages:
     outs:
     - path: results/e2_pair_test/qwen3_06b__addressed/followup.json
       hash: md5
-      md5: 8b68c2e5da60900c8419033135e1777d
-      size: 159787
+      md5: d43d9760a4a8c29b8c8af1109e4900fe
+      size: 200881
   pairs_followup@otel_600m__plain:
     cmd: ir pairs-followup otel_600m__plain
     deps:
@@ -6187,8 +6187,8 @@ stages:
       size: 9962605
     - path: results/e2_pair_test/spans.jsonl
       hash: md5
-      md5: d918e7e8128f68668704a715883a9a6e
-      size: 1255088
+      md5: e9b48374b22f5fa9e2a257f8f1ef4d80
+      size: 1247971
     - path: src/info_retrieval/census.py
       hash: md5
       md5: 650043c10a5fd489ff90cffc3164d3eb
@@ -6199,8 +6199,8 @@ stages:
       size: 1404
     - path: src/info_retrieval/pairtest.py
       hash: md5
-      md5: 1d3fc464add8180e3b265f9de4dbea15
-      size: 50367
+      md5: 7753fd9e939339d1a2fa5230368f206a
+      size: 50609
     - path: src/info_retrieval/specdoc.py
       hash: md5
       md5: e6931f0cd3df30c8097e4ff2fa69c2ba
@@ -6337,8 +6337,8 @@ stages:
     outs:
     - path: results/e2_pair_test/otel_600m__plain/followup.json
       hash: md5
-      md5: be6acca8be800e5a57282061d8adb726
-      size: 160109
+      md5: 7ca6cfd13f002b918fd0a8403d6b766d
+      size: 201252
   pairs_followup@otel_600m__addressed:
     cmd: ir pairs-followup otel_600m__addressed
     deps:
@@ -6352,8 +6352,8 @@ stages:
       size: 9962605
     - path: results/e2_pair_test/spans.jsonl
       hash: md5
-      md5: d918e7e8128f68668704a715883a9a6e
-      size: 1255088
+      md5: e9b48374b22f5fa9e2a257f8f1ef4d80
+      size: 1247971
     - path: src/info_retrieval/census.py
       hash: md5
       md5: 650043c10a5fd489ff90cffc3164d3eb
@@ -6364,8 +6364,8 @@ stages:
       size: 1404
     - path: src/info_retrieval/pairtest.py
       hash: md5
-      md5: 1d3fc464add8180e3b265f9de4dbea15
-      size: 50367
+      md5: 7753fd9e939339d1a2fa5230368f206a
+      size: 50609
     - path: src/info_retrieval/specdoc.py
       hash: md5
       md5: e6931f0cd3df30c8097e4ff2fa69c2ba
@@ -6502,8 +6502,8 @@ stages:
     outs:
     - path: results/e2_pair_test/otel_600m__addressed/followup.json
       hash: md5
-      md5: ba64387e82545f7707df8ef655b06137
-      size: 159726
+      md5: 563f085b981ddbeda34d83f6695f5768
+      size: 200848
   pairs_followup@rrf_bge_small__plain:
     cmd: ir pairs-followup rrf_bge_small__plain
     deps:
@@ -6517,8 +6517,8 @@ stages:
       size: 1986587
     - path: results/e2_pair_test/spans.jsonl
       hash: md5
-      md5: d918e7e8128f68668704a715883a9a6e
-      size: 1255088
+      md5: e9b48374b22f5fa9e2a257f8f1ef4d80
+      size: 1247971
     - path: src/info_retrieval/census.py
       hash: md5
       md5: 650043c10a5fd489ff90cffc3164d3eb
@@ -6529,8 +6529,8 @@ stages:
       size: 1404
     - path: src/info_retrieval/pairtest.py
       hash: md5
-      md5: 1d3fc464add8180e3b265f9de4dbea15
-      size: 50367
+      md5: 7753fd9e939339d1a2fa5230368f206a
+      size: 50609
     - path: src/info_retrieval/specdoc.py
       hash: md5
       md5: e6931f0cd3df30c8097e4ff2fa69c2ba
@@ -6667,8 +6667,8 @@ stages:
     outs:
     - path: results/e2_pair_test/rrf_bge_small__plain/followup.json
       hash: md5
-      md5: 9f3c0dcc9db89185c0f59ae9a154c95f
-      size: 160204
+      md5: a583c0e1e37edb78f5a91c81f104c42f
+      size: 201431
   pairs_followup@rrf_bge_small__addressed:
     cmd: ir pairs-followup rrf_bge_small__addressed
     deps:
@@ -6682,8 +6682,8 @@ stages:
       size: 2067649
     - path: results/e2_pair_test/spans.jsonl
       hash: md5
-      md5: d918e7e8128f68668704a715883a9a6e
-      size: 1255088
+      md5: e9b48374b22f5fa9e2a257f8f1ef4d80
+      size: 1247971
     - path: src/info_retrieval/census.py
       hash: md5
       md5: 650043c10a5fd489ff90cffc3164d3eb
@@ -6694,8 +6694,8 @@ stages:
       size: 1404
     - path: src/info_retrieval/pairtest.py
       hash: md5
-      md5: 1d3fc464add8180e3b265f9de4dbea15
-      size: 50367
+      md5: 7753fd9e939339d1a2fa5230368f206a
+      size: 50609
     - path: src/info_retrieval/specdoc.py
       hash: md5
       md5: e6931f0cd3df30c8097e4ff2fa69c2ba
@@ -6832,8 +6832,8 @@ stages:
     outs:
     - path: results/e2_pair_test/rrf_bge_small__addressed/followup.json
       hash: md5
-      md5: 0de85da8c7b561b5577a68eb9528d063
-      size: 160071
+      md5: aa65d84a7d0c9fd4dee3573e3169bdb5
+      size: 201166
   pairs_followup@rrf_qwen3_06b__plain:
     cmd: ir pairs-followup rrf_qwen3_06b__plain
     deps:
@@ -6847,8 +6847,8 @@ stages:
       size: 1975262
     - path: results/e2_pair_test/spans.jsonl
       hash: md5
-      md5: d918e7e8128f68668704a715883a9a6e
-      size: 1255088
+      md5: e9b48374b22f5fa9e2a257f8f1ef4d80
+      size: 1247971
     - path: src/info_retrieval/census.py
       hash: md5
       md5: 650043c10a5fd489ff90cffc3164d3eb
@@ -6859,8 +6859,8 @@ stages:
       size: 1404
     - path: src/info_retrieval/pairtest.py
       hash: md5
-      md5: 1d3fc464add8180e3b265f9de4dbea15
-      size: 50367
+      md5: 7753fd9e939339d1a2fa5230368f206a
+      size: 50609
     - path: src/info_retrieval/specdoc.py
       hash: md5
       md5: e6931f0cd3df30c8097e4ff2fa69c2ba
@@ -6997,8 +6997,8 @@ stages:
     outs:
     - path: results/e2_pair_test/rrf_qwen3_06b__plain/followup.json
       hash: md5
-      md5: 0467ea6a8e4b99d8a32b04b034af7244
-      size: 160102
+      md5: 878d42f825f454f00d1dede50d10e1a1
+      size: 201258
   pairs_followup@rrf_qwen3_06b__addressed:
     cmd: ir pairs-followup rrf_qwen3_06b__addressed
     deps:
@@ -7012,8 +7012,8 @@ stages:
       size: 2081094
     - path: results/e2_pair_test/spans.jsonl
       hash: md5
-      md5: d918e7e8128f68668704a715883a9a6e
-      size: 1255088
+      md5: e9b48374b22f5fa9e2a257f8f1ef4d80
+      size: 1247971
     - path: src/info_retrieval/census.py
       hash: md5
       md5: 650043c10a5fd489ff90cffc3164d3eb
@@ -7024,8 +7024,8 @@ stages:
       size: 1404
     - path: src/info_retrieval/pairtest.py
       hash: md5
-      md5: 1d3fc464add8180e3b265f9de4dbea15
-      size: 50367
+      md5: 7753fd9e939339d1a2fa5230368f206a
+      size: 50609
     - path: src/info_retrieval/specdoc.py
       hash: md5
       md5: e6931f0cd3df30c8097e4ff2fa69c2ba
@@ -7162,8 +7162,8 @@ stages:
     outs:
     - path: results/e2_pair_test/rrf_qwen3_06b__addressed/followup.json
       hash: md5
-      md5: f9e5e551850fe761ec8112408fe17bd8
-      size: 160133
+      md5: d6ad5cf0adbf9dcf673ceebb8a396b4f
+      size: 201239
   pairs_followup@rrf_otel_600m__plain:
     cmd: ir pairs-followup rrf_otel_600m__plain
     deps:
@@ -7177,8 +7177,8 @@ stages:
       size: 2003798
     - path: results/e2_pair_test/spans.jsonl
       hash: md5
-      md5: d918e7e8128f68668704a715883a9a6e
-      size: 1255088
+      md5: e9b48374b22f5fa9e2a257f8f1ef4d80
+      size: 1247971
     - path: src/info_retrieval/census.py
       hash: md5
       md5: 650043c10a5fd489ff90cffc3164d3eb
@@ -7189,8 +7189,8 @@ stages:
       size: 1404
     - path: src/info_retrieval/pairtest.py
       hash: md5
-      md5: 1d3fc464add8180e3b265f9de4dbea15
-      size: 50367
+      md5: 7753fd9e939339d1a2fa5230368f206a
+      size: 50609
     - path: src/info_retrieval/specdoc.py
       hash: md5
       md5: e6931f0cd3df30c8097e4ff2fa69c2ba
@@ -7327,8 +7327,8 @@ stages:
     outs:
     - path: results/e2_pair_test/rrf_otel_600m__plain/followup.json
       hash: md5
-      md5: 018398212475b6f395d631e75a37dd4b
-      size: 160074
+      md5: 236f57c30f87a40e79ad9aecdc983787
+      size: 201238
   pairs_followup@rrf_otel_600m__addressed:
     cmd: ir pairs-followup rrf_otel_600m__addressed
     deps:
@@ -7342,8 +7342,8 @@ stages:
       size: 2161138
     - path: results/e2_pair_test/spans.jsonl
       hash: md5
-      md5: d918e7e8128f68668704a715883a9a6e
-      size: 1255088
+      md5: e9b48374b22f5fa9e2a257f8f1ef4d80
+      size: 1247971
     - path: src/info_retrieval/census.py
       hash: md5
       md5: 650043c10a5fd489ff90cffc3164d3eb
@@ -7354,8 +7354,8 @@ stages:
       size: 1404
     - path: src/info_retrieval/pairtest.py
       hash: md5
-      md5: 1d3fc464add8180e3b265f9de4dbea15
-      size: 50367
+      md5: 7753fd9e939339d1a2fa5230368f206a
+      size: 50609
     - path: src/info_retrieval/specdoc.py
       hash: md5
       md5: e6931f0cd3df30c8097e4ff2fa69c2ba
@@ -7492,5 +7492,5 @@ stages:
     outs:
     - path: results/e2_pair_test/rrf_otel_600m__addressed/followup.json
       hash: md5
-      md5: 14014884522335f2939bbe91d6b820aa
-      size: 160086
+      md5: 2f07a81b733f0a385f78d5e2c9d77b19
+      size: 201188
