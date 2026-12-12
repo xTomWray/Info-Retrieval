@@ -80,3 +80,29 @@ design:
   limitations: >-
     As E3. Masked equality treats texts differing only in REFERENCE tokens (clause or spec
     numbers) as one class. Phrase constraints use verbatim bigrams, which E2's windows favour.
+# Appended 2026-12-12 after the first dev run (owner's PC, run 48961074525, results at b7d3bc9)
+# and BEFORE any held-out run. B1-B4, queries and scoring are unchanged. (E3's stage was run
+# again in the same queue: its metrics.json came out byte-identical.)
+dev_amendment:
+  seen: >-
+    Dev, k = 20: B1 address_correct 0.717 [0.665, 0.767] (top-1 0.604); B2 content_correct
+    0.469 [0.421, 0.521] (top-1 0.403); B3 contains_both 0.372 [0.314, 0.429]; B4 false
+    ambiguity 0.202 [0.170, 0.239], harm 0.055 [0.038, 0.073]. The harm is new and comes from
+    step (3): a control query's window held a phrase that tells two members of some other
+    family apart, so only that family was kept and a correct top-1 was dropped (failure
+    sample: control_harm, rule phrase). Two failures are not the resolver's: Q_address errors
+    are still mostly a different clause in the right version ranked first (no constraint
+    separates it), and E2's shared windows are the shared tokens nearest the difference, not
+    a contiguous span, so a window across a deleted "not" reads "shall start", which is the
+    twin-less side's own phrase (ambiguous_missing_class, rule phrase).
+  change: >-
+    Step (3) no longer keeps only the families with a supported class. Instead the query's
+    distinguishing phrases (its bigrams that are evidence between two classes of any family)
+    are a content constraint: of the candidates the address constraints left, those whose
+    text holds the most of these phrases are kept; then classes that lose to another class of
+    their family are removed (as before). The source of a verbatim query holds all of its
+    phrases, so it is never dropped by them.
+  added_measure: >-
+    twin_excluded (Q_content and Q_address): the answer's classes include the gold's class and
+    not the twin's - the query's difference was used even when other classes remain. Reported
+    beside the registered measures; not used by B1-B4.

@@ -79,6 +79,12 @@ class Pairs:
         self._sim: dict[tuple[str, str], float] = {}
         self._diff: dict[tuple[str, str], tuple[set[str], set[str], Counter[str]]] = {}
         self._class: dict[str, str] = {}
+        self._grams: dict[str, set[str]] = {}
+
+    def grams(self, unit: Unit) -> set[str]:
+        if unit["id"] not in self._grams:
+            self._grams[unit["id"]] = _bigrams(census.sequence(unit, False))
+        return self._grams[unit["id"]]
 
     def klass(self, unit: Unit) -> str:
         if unit["id"] not in self._class:
@@ -721,8 +727,8 @@ def resolve(
     allowed = set(left)
     asked = _bigrams([t[0] for t in census.tokenize(query)])
     losing: set[str] = set()  # content classes inconsistent with the query
-    supported: set[int] = set()  # families with a class the query supports
-    for n, group in enumerate(groups):
+    phrases: set[str] = set()  # the query's bigrams that tell members of some family apart
+    for group in groups:
         reps: dict[str, int] = {}
         for i in group:
             if i in allowed:
@@ -731,19 +737,18 @@ def resolve(
         for x in range(len(names)):
             for y in range(x + 1, len(names)):
                 mine, theirs, _ = pairs.diff(candidates[reps[names[x]]], candidates[reps[names[y]]])
-                one, two = bool(asked & mine), bool(asked & theirs)
+                one, two = asked & mine, asked & theirs
+                phrases |= one | two
                 if one and not two:
                     losing.add(names[y])
-                    supported.add(n)
                 elif two and not one:
                     losing.add(names[x])
-                    supported.add(n)
-    consistent = [i for i in left if pairs.klass(candidates[i]) not in losing]
-    if supported:
-        consistent = [i for i in consistent if family_of[i] in supported]
-    record["phrases"] = bool(supported)
-    if not consistent:  # every class lost to another: keep what the address left
-        consistent = left
+    if phrases:  # keep the candidates whose text holds the most of those phrases
+        cover = {i: len(phrases & pairs.grams(candidates[i])) for i in left}
+        most = max(cover.values())
+        left = [i for i in left if cover[i] == most]
+    consistent = [i for i in left if pairs.klass(candidates[i]) not in losing] or left
+    record["phrases"] = sorted(phrases)[:10]
     best = consistent[0]
     mine_family = [i for i in consistent if family_of[i] == family_of[best]]
     classes: dict[str, list[int]] = {}
@@ -753,7 +758,7 @@ def resolve(
         {"class": name[:12], "addresses": [candidates[i]["id"] for i in members]}
         for name, members in classes.items()
     ]
-    rule = "+".join(record["applied"] + (["phrase"] if supported else [])) or "rank"
+    rule = "+".join(record["applied"] + (["phrase"] if phrases else [])) or "rank"
     out: dict[str, Any] = {
         "classes": listed,
         "constraints": record,
@@ -816,6 +821,8 @@ def outcome_b(
         and all(str(chosen[f]) == str(gold[f]) for f in fields),
         "unresolved": not single,
         "contains_gold_class": d["decision"] == "ambiguous" and gc in answer_classes,
+        "twin_excluded": gc in answer_classes
+        and content_class(b if gold is a else a) not in answer_classes,
         "base_address_correct": first is not None and first["id"] == gold["id"],
         "base_content_correct": first is not None and content_class(first) == gc,
     }
@@ -829,6 +836,7 @@ def outcome_b(
 
 
 B_GOLD = [
+    "twin_excluded",
     "address_correct",
     "content_correct",
     "cue_correct",

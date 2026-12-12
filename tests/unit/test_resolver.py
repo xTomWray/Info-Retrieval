@@ -259,3 +259,11 @@ def test_b_stage_end_to_end(workdir: Path) -> None:  # noqa: F811 (fixture)
     ]
     assert all("text" not in row for row in sample)
     assert resolver.headline_b(metrics)
+
+
+def test_b_phrases_of_another_family_do_not_move_a_right_top1() -> None:
+    g = unit(
+        "24.301@15.8.0#4.4", "Before paging ends the UE shall not start any new bearer at all " * 3
+    )
+    d = resolver.resolve("paging ends the UE shall not start any new bearer", [g, B, A])
+    assert d["decision"] == "single" and d["chosen"] == [g["id"]]
