@@ -8,6 +8,8 @@
 # windows of the 512 run. Estimates on the RTX 3090, fp16: bge_small about 2 minutes,
 # Qwen3 and OTel about 10-15 minutes each for the first configuration, the second 2-4 minutes,
 # each RRF 2-3 minutes. The whole queue: roughly 45 minutes. Batch sizes as at 512.
+# Run 48917529970 stopped at otel_600m__chunked: CUDA reported out of memory on the very first
+# weight (310 MB, the token embeddings) with 22.7 GB free; run again from where it stopped.
 window: always
 gpu_idle: {max_util: 50, min_free_mb: 8000}
 on_failure: stop
