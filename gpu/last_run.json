@@ -9,7 +9,8 @@
       "status": "skipped-done"
     },
     {
-      "finished": "2026-12-12T10:50:31+00:00",
+      "commit": "25fe2bd",
+      "finished": "2026-12-12T10:50:35+00:00",
       "gpu": {
         "gpus": [
           {
@@ -30,6 +31,7 @@
     }
   ],
   "dry_run": false,
+  "finished": "2026-12-12T10:50:35+00:00",
   "queue": "e3b_resolver",
   "run_id": "48964569915",
   "runner": "gpu",
