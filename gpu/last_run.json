@@ -65,7 +65,8 @@
       "status": "ran"
     },
     {
-      "finished": "2026-12-12T02:30:30+00:00",
+      "commit": "4fa6254",
+      "finished": "2026-12-12T02:30:33+00:00",
       "gpu": {
         "gpus": [
           {
@@ -83,9 +84,65 @@
       "stage": "gpu_pairs@qwen3_06b__addressed_chunked",
       "started": "2026-12-12T02:29:37+00:00",
       "status": "ran"
+    },
+    {
+      "finished": "2026-12-12T02:31:55+00:00",
+      "gpu": {
+        "gpus": [
+          {
+            "free_mb": 21912.0,
+            "used_mb": 2415.0,
+            "util": 4.0
+          }
+        ],
+        "limits": {
+          "max_util": 50,
+          "min_free_mb": 8000
+        }
+      },
+      "id": "otel_600m__chunked",
+      "stage": "gpu_pairs@otel_600m__chunked",
+      "started": "2026-12-12T02:30:33+00:00",
+      "status": "failed"
+    },
+    {
+      "id": "otel_600m__addressed_chunked",
+      "stage": "gpu_pairs@otel_600m__addressed_chunked",
+      "status": "not-started"
+    },
+    {
+      "id": "rrf_bge_small__chunked",
+      "stage": "gpu_hybrid@rrf_bge_small__chunked",
+      "status": "not-started"
+    },
+    {
+      "id": "rrf_bge_small__addressed_chunked",
+      "stage": "gpu_hybrid@rrf_bge_small__addressed_chunked",
+      "status": "not-started"
+    },
+    {
+      "id": "rrf_qwen3_06b__chunked",
+      "stage": "gpu_hybrid@rrf_qwen3_06b__chunked",
+      "status": "not-started"
+    },
+    {
+      "id": "rrf_qwen3_06b__addressed_chunked",
+      "stage": "gpu_hybrid@rrf_qwen3_06b__addressed_chunked",
+      "status": "not-started"
+    },
+    {
+      "id": "rrf_otel_600m__chunked",
+      "stage": "gpu_hybrid@rrf_otel_600m__chunked",
+      "status": "not-started"
+    },
+    {
+      "id": "rrf_otel_600m__addressed_chunked",
+      "stage": "gpu_hybrid@rrf_otel_600m__addressed_chunked",
+      "status": "not-started"
     }
   ],
   "dry_run": false,
+  "finished": "2026-12-12T02:31:55+00:00",
   "queue": "e2_dense_chunked",
   "run_id": "48917529970",
   "runner": "gpu",
