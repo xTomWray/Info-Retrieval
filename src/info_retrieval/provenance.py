@@ -1,5 +1,6 @@
 """Run metadata, laid out after the ir_metadata (PRIMAD) schema for TREC runs."""
 
+import os
 import platform
 import subprocess
 from importlib import metadata
@@ -42,6 +43,20 @@ def _version(name: str) -> str:
         return "not installed"
 
 
+def _runner() -> dict[str, str]:
+    """Where the run happened: the GitHub Actions runner and run, or "local"."""
+    if not os.environ.get("GITHUB_ACTIONS"):
+        return {"name": "local"}
+    keys = {
+        "name": "RUNNER_NAME",
+        "os": "RUNNER_OS",
+        "workflow": "GITHUB_WORKFLOW",
+        "run": "GITHUB_RUN_ID",
+        "branch": "GITHUB_REF_NAME",
+    }
+    return {k: os.environ.get(v, "") for k, v in keys.items()}
+
+
 def collect(
     *, experiment: str, goal: str, method: dict[str, object], data: dict[str, object]
 ) -> dict[str, object]:
@@ -60,5 +75,6 @@ def collect(
         },
         "method": method,
         "actor": {"name": _git("config", "user.name")},
+        "runner": _runner(),
         "data": data,
     }

@@ -70,7 +70,7 @@ or gaming": 50 is a good value. Size `min_free_mb` to the experiment (what its m
 batches need) and rely mainly on that. The smoke queue needs no GPU and uses
 `max_util: 100, min_free_mb: 1000`.
 
-**Clock.** The time window and the times in `gpu/last_run.json` use GitHub's clock (the
+**Clock.** The time window and the times in a run's record (`gpu/runs/<queue>/<id>.json`) use GitHub's clock (the
 `Date` header of one API call; `clock_offset_s` records how far the PC was off), because the
 WSL clock drifts, especially after the PC sleeps: in run 48680238993 it was about 2 minutes
 behind. To correct WSL itself: `sudo hwclock -s` in Ubuntu, or `wsl --shutdown` in PowerShell
@@ -128,7 +128,7 @@ Only if the runner should pick up jobs without an open window. Steps 2-4 above f
 - **The flag is still read before every configuration.** Off: the configuration in progress
   finishes and is committed, the rest are `stopped-by-flag` and stay pending.
 - **Switching on resumes everything pending:** Actions > **GPU switch** > `on` writes the flag
-  and then starts the queue again on every `gpu-run/**` branch whose `gpu/last_run.json` shows
+  and then starts the queue again on every `gpu-run/**` branch whose record `gpu/runs/<queue>/<id>.json` (or, on a branch made before those records, `gpu/last_run.json`) shows
   configurations not `ran` or `skipped-done` (or no record of that queue yet), unless a run
   for that branch is already waiting or running. Configurations already committed are skipped.
   So the routine is: start `./run.sh`, switch on, and everything pending runs; switch off, and
@@ -142,8 +142,8 @@ Only if the runner should pick up jobs without an open window. Steps 2-4 above f
   for a pull request opened by hand. A pull request opened by the workflow's token starts its
   checks in an approval-required state: approve them on the pull request.
 - **No loops:** the job's own commits and branch pushes use the workflow's token, and GitHub
-  starts no workflow run for those (except dispatches, which only the GPU switch makes). CI,
-  Experiments and Model do not run on `gpu-run/**` pushes; they run on the pull request.
+  starts no workflow run for those (except dispatches, which only the GPU switch makes). CI
+  and Model do not run on `gpu-run/**` pushes; CI runs on the pull request.
 
 **Queue a grid.** Register the experiment as usual (`experiments/<id>.yaml`). Write
 `gpu/queue/<name>.yaml`:
@@ -193,7 +193,7 @@ warning annotation. The colour follows one rule:
   soft stops you asked for. Also for pull request runs and dry runs.
 - **Green** otherwise, including when everything was already done (`skipped-done`).
 
-**What each status in `gpu/last_run.json` and the job summary means.**
+**What each status in a run's record (`gpu/runs/<queue>/<id>.json`) and the job summary means.**
 
 | Status | Meaning |
 |---|---|
@@ -211,6 +211,55 @@ to 100 more wait). Each configuration is committed on its own, so a stop loses a
 in progress. A job may run at most 23 hours (`timeout-minutes`: the workflow's token lasts 24
 hours, and the last push needs it); split longer queues.
 
+## Pipeline runs and CPU queues
+
+`dvc repro` runs on the owner's PC through a queue; results arrive by pull request. Hosted
+GitHub runners only lint and test pull requests (`ci.yml`); `experiments.yml` runs only when
+started by hand.
+
+- **The whole pipeline:** `git push origin HEAD:gpu-run/pipeline/<id>` runs
+  `gpu/queue/pipeline.yaml`: one configuration, stage `*`, which is `dvc repro` of every stage
+  not named `gpu_*` (and not `pairs_followup@*`, which read GPU outputs).
+- **A CPU queue** sets `cpu: true` (no GPU idle check; `gpu_idle` is not read) and `threads`
+  (default 6 of the 9900KS's 8 cores): every `dvc repro` gets `OMP_NUM_THREADS`,
+  `MKL_NUM_THREADS`, `OPENBLAS_NUM_THREADS`, `NUMEXPR_NUM_THREADS`, `NUMBA_NUM_THREADS`,
+  `RAYON_NUM_THREADS` set to it and `TOKENIZERS_PARALLELISM=false`. Configurations run one at
+  a time, so the machine is never oversubscribed; WSL has about 15 GB of memory. A
+  configuration's `stage` may name several targets separated by spaces; `single_item: true`
+  runs just those stages without their upstream ones.
+- **The flag and the switch apply as for GPU queues.**
+
+## Result branches and dvc.lock
+
+Each run writes its record to its own file, `gpu/runs/<queue>/<id>.json` (`<id>` is the part
+of the branch name after the queue; a resumed run on the same branch updates that file), so
+result branches do not conflict on it. `dvc.lock` is shared by design: two result branches
+that change stages next to each other conflict there once the first is merged. The routine,
+one command and one push:
+
+1. On the branch: `uv run ir relock`. It merges `origin/main` into the branch with an ordinary
+   merge commit, takes main's `dvc.lock` where it conflicts (and drops the old shared
+   `gpu/last_run.json`), and stops if any other path still conflicts.
+2. `git push origin HEAD:<the same gpu-run branch>`. The queue runs again: every stage of the
+   branch whose entry main's lock lacks is re-run and re-recorded; the rest are skipped. The
+   committed `metrics.json` files should come out unchanged; compare them before merging.
+
+Never edit `dvc.lock` by hand.
+
+## Audit trail
+
+Every result on main can be traced to the run that made it:
+
+- the `gpu-run/<queue>/<id>` branch keeps one commit per configuration, made by
+  `github-actions[bot]` and naming the queue and configuration, with `dvc.lock` and `results/`;
+- `gpu/runs/<queue>/<id>.json` on that branch (its own file, so two result branches never
+  conflict on it) records the workflow run id, every configuration's outcome
+  and the GPU reading;
+- `dvc.lock` records the hash of every stage's code, parameters and outputs;
+- each run's `provenance.json` records `runner` (the runner's name, OS, workflow, run id and
+  branch; `local` outside Actions), next to the commit and package versions;
+- the pull request from the branch shows all of it, and is merged by the owner.
+
 ## When a GPU job crashes
 
 Every GPU queue job runs with `PYTHONFAULTHANDLER=1`, so a crash in native code (exit -11,
@@ -226,7 +275,7 @@ tensor op, fp16, cudnn, transformers, sentence-transformers and the model on CPU
 the same CUDA checks again in the candidate environments listed in `gpu/queue/diagnose.yaml`
 (another torch build or cuda-bindings, an environment switch), each in a fresh virtual
 environment, so the project's lock is unchanged. The job summary has one row per check (the
-first failure of each environment in bold) and `gpu/last_run.json` holds the full output under
+first failure of each environment in bold) and the run's record `gpu/runs/diagnose/<id>.json` holds the full output under
 `diagnostics`. The run is red when a system check or a check in the project's own environment fails; the
 other candidates are reported only. A candidate that passes everything is the one to move the
 lock to, in a pull request.
@@ -297,7 +346,7 @@ queue pulls with `--allow-missing`).
   open Ubuntu once; the service starts with systemd.
 - **Job stuck "In progress" after a hard stop:** cancel it in Actions (the run's page >
   Cancel workflow). The configuration that was running is not committed and runs next time.
-- **A run reports `gpu-busy` every time:** read its `gpu` reading in `gpu/last_run.json`;
+- **A run reports `gpu-busy` every time:** read its `gpu` reading in the run's record `gpu/runs/<queue>/<id>.json`;
   lower the GPU load, or adjust `gpu_idle` in the
   queue file.
 - **A push was rejected** (someone pushed to the branch meanwhile): the loop rebases before
