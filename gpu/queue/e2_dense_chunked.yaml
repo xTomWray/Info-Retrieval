@@ -1,0 +1,28 @@
+# E2 follow-up (experiments/e2_pair_test.yaml, followup_dense: chunked): the three dense models
+# on the chunked unit types (windows of at most 512 of the model's tokens, 64 overlapping, the
+# address line in every window of addressed_chunked; a clause scores its best window), each
+# with RRF against bm25_stem on the same unit type. Started by pushing
+# gpu-run/e2_dense_chunked/<id>.
+# The first configuration of each model re-embeds that model's plain and addressed units and
+# the queries as well (its embedding stage changed), then its windows: about 3 times the
+# windows of the 512 run. Estimates on the RTX 3090, fp16: bge_small about 2 minutes,
+# Qwen3 and OTel about 10-15 minutes each for the first configuration, the second 2-4 minutes,
+# each RRF 2-3 minutes. The whole queue: roughly 45 minutes. Batch sizes as at 512.
+window: always
+gpu_idle: {max_util: 50, min_free_mb: 8000}
+on_failure: stop
+dry_run: true           # for runs started by a pull request
+pause: 0
+configurations:
+  - {id: bge_small__chunked, stage: gpu_pairs@bge_small__chunked}
+  - {id: bge_small__addressed_chunked, stage: gpu_pairs@bge_small__addressed_chunked}
+  - {id: qwen3_06b__chunked, stage: gpu_pairs@qwen3_06b__chunked}
+  - {id: qwen3_06b__addressed_chunked, stage: gpu_pairs@qwen3_06b__addressed_chunked}
+  - {id: otel_600m__chunked, stage: gpu_pairs@otel_600m__chunked}
+  - {id: otel_600m__addressed_chunked, stage: gpu_pairs@otel_600m__addressed_chunked}
+  - {id: rrf_bge_small__chunked, stage: gpu_hybrid@rrf_bge_small__chunked}
+  - {id: rrf_bge_small__addressed_chunked, stage: gpu_hybrid@rrf_bge_small__addressed_chunked}
+  - {id: rrf_qwen3_06b__chunked, stage: gpu_hybrid@rrf_qwen3_06b__chunked}
+  - {id: rrf_qwen3_06b__addressed_chunked, stage: gpu_hybrid@rrf_qwen3_06b__addressed_chunked}
+  - {id: rrf_otel_600m__chunked, stage: gpu_hybrid@rrf_otel_600m__chunked}
+  - {id: rrf_otel_600m__addressed_chunked, stage: gpu_hybrid@rrf_otel_600m__addressed_chunked}

@@ -1,0 +1,33 @@
+# E2 follow-up (experiments/e2_pair_test.yaml, followup_dense: long_context): Qwen3-Embedding-0.6B
+# and OTel-Embedding-600M with 2048 and 8192 tokens per unit instead of 512, plain and
+# addressed, each with RRF against bm25_stem. Started by pushing gpu-run/e2_dense_long/<id>.
+# Size (spans.json, Qwen3 tokens): median unit 245, 90th percentile 1,880, 99th 11,518;
+# beyond 2048: 645 units, 77 of 533 primary pairs; beyond 8192: 131 units, 3 pairs.
+# Estimates on the RTX 3090, fp16: about 4-5 M tokens per unit variant at 2048 (batch 8), 6 M
+# at 8192 (batch 2); the first configuration of each retriever also embeds (2048: about 8-12
+# minutes, 8192: about 15-25 minutes, queries about 1 minute), the second only ranks (2-4
+# minutes), each RRF 2-3 minutes. The whole queue: roughly 1-1.5 hours.
+# Memory: weights 1.2 GB; at 8192 x 2 even attention materialised in full (16 heads x 8192^2 x
+# 2 bytes x 2 = 4.3 GB per layer, transient) fits; 12 GB free asked for.
+window: always
+gpu_idle: {max_util: 50, min_free_mb: 12000}
+on_failure: stop
+dry_run: true           # for runs started by a pull request
+pause: 0
+configurations:
+  - {id: qwen3_06b_2k__plain, stage: gpu_pairs@qwen3_06b_2k__plain}
+  - {id: qwen3_06b_2k__addressed, stage: gpu_pairs@qwen3_06b_2k__addressed}
+  - {id: otel_600m_2k__plain, stage: gpu_pairs@otel_600m_2k__plain}
+  - {id: otel_600m_2k__addressed, stage: gpu_pairs@otel_600m_2k__addressed}
+  - {id: rrf_qwen3_06b_2k__plain, stage: gpu_hybrid@rrf_qwen3_06b_2k__plain}
+  - {id: rrf_qwen3_06b_2k__addressed, stage: gpu_hybrid@rrf_qwen3_06b_2k__addressed}
+  - {id: rrf_otel_600m_2k__plain, stage: gpu_hybrid@rrf_otel_600m_2k__plain}
+  - {id: rrf_otel_600m_2k__addressed, stage: gpu_hybrid@rrf_otel_600m_2k__addressed}
+  - {id: qwen3_06b_8k__plain, stage: gpu_pairs@qwen3_06b_8k__plain}
+  - {id: qwen3_06b_8k__addressed, stage: gpu_pairs@qwen3_06b_8k__addressed}
+  - {id: otel_600m_8k__plain, stage: gpu_pairs@otel_600m_8k__plain}
+  - {id: otel_600m_8k__addressed, stage: gpu_pairs@otel_600m_8k__addressed}
+  - {id: rrf_qwen3_06b_8k__plain, stage: gpu_hybrid@rrf_qwen3_06b_8k__plain}
+  - {id: rrf_qwen3_06b_8k__addressed, stage: gpu_hybrid@rrf_qwen3_06b_8k__addressed}
+  - {id: rrf_otel_600m_8k__plain, stage: gpu_hybrid@rrf_otel_600m_8k__plain}
+  - {id: rrf_otel_600m_8k__addressed, stage: gpu_hybrid@rrf_otel_600m_8k__addressed}
