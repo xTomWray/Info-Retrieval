@@ -122,7 +122,9 @@ Only if the runner should pick up jobs without an open window. Steps 2-4 above f
   owner merges it. The run waits for the runner if `./run.sh` is not running (up to 24 hours).
 - **The pushed tip must not say `[skip ci]`:** GitHub starts no push workflow for such a commit,
   and the queue's own commits say it. To run a stopped `gpu-run` branch again by push, add a
-  commit (for example a note in the queue file) and push that; or switch the GPU switch on.
+  commit (for example a note in the queue file) and push that, under the same or a new
+  `gpu-run/<queue>/<id>` name; or switch the GPU switch on. A branch whose work was continued on
+  another branch of the same queue (the other contains it) is not restarted by the switch.
 - **The flag is still read before every configuration.** Off: the configuration in progress
   finishes and is committed, the rest are `stopped-by-flag` and stay pending.
 - **Switching on resumes everything pending:** Actions > **GPU switch** > `on` writes the flag
