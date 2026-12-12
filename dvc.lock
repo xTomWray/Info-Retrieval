@@ -4115,20 +4115,20 @@ stages:
       size: 9962605
     - path: src/info_retrieval/census.py
       hash: md5
-      md5: b58419397122f8b6bcde607ce3543fad
-      size: 22271
-    - path: src/info_retrieval/cli.py
-      hash: md5
-      md5: d4d6b962252e686f284ecc0994ac5236
-      size: 48354
+      md5: 650043c10a5fd489ff90cffc3164d3eb
+      size: 30252
     - path: src/info_retrieval/dense.py
       hash: md5
-      md5: 4d4f804445c4ae7499ec672c04929dcd
-      size: 13425
+      md5: 5b9e2c56e6ab0eb502e6ec534e442766
+      size: 13812
+    - path: src/info_retrieval/layout.py
+      hash: md5
+      md5: e99def5d93c453b7431b12b8e79fb941
+      size: 1404
     - path: src/info_retrieval/pairtest.py
       hash: md5
-      md5: f901207f955c2e2822c2ce7d6350b216
-      size: 27442
+      md5: 7753fd9e939339d1a2fa5230368f206a
+      size: 50609
     - path: src/info_retrieval/specdoc.py
       hash: md5
       md5: e6931f0cd3df30c8097e4ff2fa69c2ba
@@ -4139,6 +4139,13 @@ stages:
       size: 29382
     params:
       params.yaml:
+        pairs.chunk:
+          size: 512
+          overlap: 64
+        pairs.embed.bge_small:
+          chunks:
+          - chunked
+          - addressed_chunked
         pairs.retrievers.bge_small:
           kind: dense
           model: BAAI/bge-small-en-v1.5
@@ -4150,13 +4157,13 @@ stages:
     outs:
     - path: results/e2_pair_test/embeddings/bge_small
       hash: md5
-      md5: 22cb6dd1c6a3a20e3e9a7f646f25aba4.dir
-      size: 55588224
-      nfiles: 3
+      md5: af17107b8e838f622e4ee163f75c8235.dir
+      size: 110896360
+      nfiles: 7
     - path: results/e2_pair_test/embeddings/bge_small.json
       hash: md5
-      md5: 2b638dfe949b312b4c7f70c5f7c4c622
-      size: 2065
+      md5: 5cd21f6cb5368dfe5ed87a28d21e5eb6
+      size: 2250
   gpu_pairs@bge_small__plain:
     cmd: ir pairs-run bge_small__plain
     deps:
@@ -7494,3 +7501,67 @@ stages:
       hash: md5
       md5: 2f07a81b733f0a385f78d5e2c9d77b19
       size: 201188
+  gpu_pairs@bge_small__chunked:
+    cmd: ir pairs-run bge_small__chunked
+    deps:
+    - path: data/nas_specs/corpus.jsonl
+      hash: md5
+      md5: e749c6607f7570af0c78173c27b4612a
+      size: 33730456
+    - path: results/e2_pair_test/embeddings/bge_small
+      hash: md5
+      md5: af17107b8e838f622e4ee163f75c8235.dir
+      size: 110896360
+      nfiles: 7
+    - path: results/e2_pair_test/pairs.json
+      hash: md5
+      md5: fa8d0fd943f02f7532ba392b2e59c0df
+      size: 5491
+    - path: results/e2_pair_test/queries.jsonl
+      hash: md5
+      md5: 49590cba3f83b35d66aff8849f99f705
+      size: 9962605
+    - path: results/e2_pair_test/spans.jsonl
+      hash: md5
+      md5: e9b48374b22f5fa9e2a257f8f1ef4d80
+      size: 1247971
+    - path: src/info_retrieval/census.py
+      hash: md5
+      md5: 650043c10a5fd489ff90cffc3164d3eb
+      size: 30252
+    - path: src/info_retrieval/layout.py
+      hash: md5
+      md5: e99def5d93c453b7431b12b8e79fb941
+      size: 1404
+    - path: src/info_retrieval/pairtest.py
+      hash: md5
+      md5: 7753fd9e939339d1a2fa5230368f206a
+      size: 50609
+    - path: src/info_retrieval/specdoc.py
+      hash: md5
+      md5: e6931f0cd3df30c8097e4ff2fa69c2ba
+      size: 21868
+    - path: src/info_retrieval/tables.py
+      hash: md5
+      md5: 9b5e0d6ecfdce1a6474d778cd8c1bb5c
+      size: 29382
+    params:
+      params.yaml:
+        pairs.bootstrap:
+          samples: 1000
+          seed: 20261211
+        pairs.failures: 30
+        pairs.top: 100
+    outs:
+    - path: results/e2_pair_test/bge_small__chunked/failures_sample.jsonl
+      hash: md5
+      md5: 7531cad3da4028b24557b5a2b4bdb928
+      size: 10805
+    - path: results/e2_pair_test/bge_small__chunked/metrics.json
+      hash: md5
+      md5: 2a56ed0792bc975878015b5044ff2a9a
+      size: 467137
+    - path: results/e2_pair_test/bge_small__chunked/rankings.npz
+      hash: md5
+      md5: d49ef5334cf49170b39032a76f22f48b
+      size: 1773869
