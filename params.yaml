@@ -439,7 +439,7 @@ rerank:
   near: 0.90
   window: 24
   control: 600
-  splits: [dev, held_out]
+  splits: [held_out]   # rerank_amendment: held-out and control only
   models:
-    bge_reranker_v2_m3: {model: BAAI/bge-reranker-v2-m3, revision: null, max_tokens: 640, batch: 64}
-    qwen3_reranker_06b: {model: Qwen/Qwen3-Reranker-0.6B, revision: null, max_tokens: 640, batch: 32}
+    bge_reranker_v2_m3: {model: BAAI/bge-reranker-v2-m3, revision: 953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e, max_tokens: 640, budget: 32768}
+    qwen3_reranker_06b: {model: Qwen/Qwen3-Reranker-0.6B, revision: null, max_tokens: 640, budget: 16384}

@@ -5,7 +5,9 @@ the first run).
 torch and sentence-transformers are imported only inside ``load``, as in dense.py.
 """
 
+import hashlib
 import json
+import os
 from collections import Counter
 from pathlib import Path
 from typing import Any
@@ -64,28 +66,100 @@ def load(spec: dict[str, Any], device: str | None = None) -> tuple[Any, dict[str
     return model, record
 
 
-def score(model: Any, pairs: list[tuple[str, str]], batch: int, step: int = 8192) -> np.ndarray:
-    """Scores of (query, window) pairs. Pairs are scored in order of length (less padding) in
-    chunks of ``step``, with a progress line per chunk; returned in the given order."""
+def scratch(name: str, key: str) -> Path:
+    """Where a reranker's scores are kept between runs on the runner (outside the checkout,
+    which each job cleans): ``$IR_SCRATCH`` or ``~/.cache/info-retrieval/scratch``."""
+    root = Path(os.environ.get("IR_SCRATCH", Path.home() / ".cache/info-retrieval/scratch"))
+    return root / "rerank" / name / key
+
+
+def _lengths(model: Any, pairs: list[tuple[str, str]], limit: int) -> list[int]:
+    """Each pair's length in the model's tokens (cut at ``limit``); characters / 4 if the model
+    has no tokenizer."""
+    tok = getattr(model, "tokenizer", None)
+    if tok is None:
+        return [min((len(q) + len(w)) // 4 + 1, limit) for q, w in pairs]
+    found: list[int] = []
+    for lo in range(0, len(pairs), 10000):
+        part = pairs[lo : lo + 10000]
+        ids = tok([q for q, _ in part], [w for _, w in part], truncation=True, max_length=limit)
+        found += [len(x) for x in ids["input_ids"]]
+    return found
+
+
+def _batches(order: list[int], lengths: list[int], budget: int) -> list[list[int]]:
+    """Consecutive pairs (in ascending length) grouped so that rows x longest <= budget."""
+    out: list[list[int]] = []
+    batch: list[int] = []
+    for i in order:
+        if batch and (len(batch) + 1) * lengths[i] > budget:
+            out.append(batch)
+            batch = []
+        batch.append(i)
+    return out + ([batch] if batch else [])
+
+
+def score(
+    model: Any,
+    pairs: list[tuple[str, str]],
+    budget: int,
+    limit: int = 640,
+    folder: Path | None = None,
+    shard: int = 8192,
+    probe: int = 2000,
+) -> np.ndarray:
+    """Scores of (query, window) pairs, returned in the given order. Pairs are sorted by length
+    and batched by a token budget (rows x longest row <= ``budget``). A probe of ``probe``
+    pairs spread over the lengths is timed first and the projected time printed. Scores are
+    written in shards of ``shard`` pairs to ``folder``; a shard already there is read, not
+    computed again, so a stopped run resumes."""
     import time
 
-    order = sorted(range(len(pairs)), key=lambda i: len(pairs[i][0]) + len(pairs[i][1]))
-    found = np.zeros(len(pairs), dtype=np.float32)
-    started = time.monotonic()
-    for lo in range(0, len(order), step):
-        part = order[lo : lo + step]
+    def predict(batch: list[int]) -> np.ndarray:
         values = model.predict(
-            [pairs[i] for i in part],
-            batch_size=batch,
+            [pairs[i] for i in batch],
+            batch_size=len(batch),
             show_progress_bar=False,
             convert_to_numpy=True,
         )
-        found[part] = np.asarray(values, dtype=np.float32).reshape(len(part))
-        done = min(lo + step, len(order))
-        rate = done / max(time.monotonic() - started, 1e-9)
+        return np.asarray(values, dtype=np.float32).reshape(len(batch))
+
+    lengths = _lengths(model, pairs, limit)
+    order = sorted(range(len(pairs)), key=lambda i: (lengths[i], i))
+    if probe and len(order) > probe:
+        sample = order[:: max(len(order) // probe, 1)][:probe]
+        started = time.monotonic()
+        for batch in _batches(sample, lengths, budget):
+            predict(batch)
+        rate = len(sample) / max(time.monotonic() - started, 1e-9)
         print(
-            f"rerank: {done} of {len(order)} pairs, {rate:.0f}/s,"
-            f" about {(len(order) - done) / max(rate, 1e-9) / 60:.0f} min left",
+            f"rerank: probe {len(sample)} pairs at {rate:.0f} pairs/s; {len(order)} pairs"
+            f" projected {len(order) / rate / 60:.0f} min",
+            flush=True,
+        )
+    found = np.zeros(len(pairs), dtype=np.float32)
+    if folder is not None:
+        folder.mkdir(parents=True, exist_ok=True)
+    started, computed = time.monotonic(), 0
+    for n, lo in enumerate(range(0, len(order), shard)):
+        part = order[lo : lo + shard]
+        path = folder / f"{n:05d}.npy" if folder is not None else None
+        if path is not None and path.exists() and len(saved := np.load(path)) == len(part):
+            found[part] = saved
+            continue
+        values = np.zeros(len(part), dtype=np.float32)
+        where = {i: k for k, i in enumerate(part)}
+        for batch in _batches(part, lengths, budget):
+            values[[where[i] for i in batch]] = predict(batch)
+        found[part] = values
+        if path is not None:
+            np.save(path, values)
+        computed += len(part)
+        rate = computed / max(time.monotonic() - started, 1e-9)
+        left = len(order) - lo - len(part)
+        print(
+            f"rerank: {lo + len(part)} of {len(order)} pairs, {rate:.0f}/s,"
+            f" about {left / max(rate, 1e-9) / 60:.0f} min left",
             flush=True,
         )
     return found
@@ -161,7 +235,17 @@ def rerank_stage(name: str) -> None:
     model, record = load(spec)
     texts = [q["text"] for q in queries]
     top = bm25["top"][:, : rc["depth"]]
-    order, scores = reorder(top, owners, windows, texts, lambda p: score(model, p, spec["batch"]))
+
+    def scorer(found: list[tuple[str, str]]) -> np.ndarray:
+        digest = hashlib.sha256(record["revision"].encode())
+        digest.update(str(spec["max_tokens"]).encode())
+        for q, w in found:
+            digest.update(f"{q}\x1f{w}\x1e".encode())
+        folder = scratch(name, digest.hexdigest()[:16])
+        print(f"rerank: {len(found)} distinct pairs; shards in {folder}", flush=True)
+        return score(model, found, spec["budget"], spec["max_tokens"], folder)
+
+    order, scores = reorder(top, owners, windows, texts, scorer)
     a = np.array([q["a"] for q in queries])
     b = np.array([q["b"] for q in queries])
     reranked = ranked_from(order, scores, a, b)

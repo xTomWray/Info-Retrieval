@@ -35,15 +35,18 @@ def test_rerank_stage_end_to_end(workdir: Path, monkeypatch: pytest.MonkeyPatch)
         "resolver_k": 3,
         "splits": ["dev", "held_out"],
         "models": {
-            "toy": {"model": "toy/reranker", "revision": None, "max_tokens": 64, "batch": 4}
+            "toy": {"model": "toy/reranker", "revision": None, "max_tokens": 64, "budget": 64}
         },
     }
     (workdir / "params.yaml").write_text(yaml.safe_dump(params))
 
-    def overlap(_model: Any, pairs: list[tuple[str, str]], _batch: int) -> np.ndarray:
+    def overlap(_model: Any, pairs: list[tuple[str, str]], *_: Any) -> np.ndarray:
         return np.array([len(set(q.split()) & set(w.split())) for q, w in pairs], dtype=float)
 
-    monkeypatch.setattr(rerank, "load", lambda spec: (None, {"model": spec["model"]}))
+    monkeypatch.setattr(
+        rerank, "load", lambda spec: (None, {"model": spec["model"], "revision": "r"})
+    )
+    monkeypatch.setenv("IR_SCRATCH", str(workdir / "scratch"))
     monkeypatch.setattr(rerank, "score", overlap)
     cli.main(["pairs-rerank", "toy"])
     metrics = json.loads((workdir / "results/e2_rerank/toy/metrics.json").read_text())
@@ -53,10 +56,21 @@ def test_rerank_stage_end_to_end(workdir: Path, monkeypatch: pytest.MonkeyPatch)
     assert rerank.status_rows("x")[0][0] == "e2_rerank/toy"
 
 
-def test_score_returns_scores_in_the_given_order() -> None:
+def test_score_shards_resume_and_keep_order(tmp_path: Path) -> None:
+    calls: list[int] = []
+
     class Model:
         def predict(self, pairs: list[tuple[str, str]], **_: Any) -> list[float]:
+            calls.append(len(pairs))
             return [float(len(q) + len(w)) for q, w in pairs]
 
-    pairs = [("aaaa", "b"), ("a", "b"), ("aa", "bbbbbb")]
-    assert rerank.score(Model(), pairs, 2, step=2).tolist() == [5.0, 2.0, 8.0]
+    pairs = [("aaaa", "b"), ("a", "b"), ("aa", "bbbbbb")] * 3
+    want = [5.0, 2.0, 8.0] * 3
+    found = rerank.score(Model(), pairs, budget=4, folder=tmp_path, shard=4, probe=3)
+    assert found.tolist() == want and len(list(tmp_path.glob("*.npy"))) == 3
+    assert max(calls) <= 4  # rows x longest (1-2 "tokens" each) within the budget
+    calls.clear()
+    assert (
+        rerank.score(Model(), pairs, budget=4, folder=tmp_path, shard=4, probe=0).tolist() == want
+    )
+    assert calls == []  # every shard read back, nothing scored again
