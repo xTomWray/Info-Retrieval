@@ -9901,3 +9901,104 @@ stages:
       hash: md5
       md5: 57ebefc6462efd6f4366660f88be5c05
       size: 340180
+  gpu_rerank@bge_reranker_v2_m3:
+    cmd: ir pairs-rerank bge_reranker_v2_m3
+    deps:
+    - path: data/nas_specs/corpus.jsonl
+      hash: md5
+      md5: e749c6607f7570af0c78173c27b4612a
+      size: 33730456
+    - path: results/e2_pair_test/pairs.json
+      hash: md5
+      md5: fa8d0fd943f02f7532ba392b2e59c0df
+      size: 5491
+    - path: results/e2_pair_test/queries.jsonl
+      hash: md5
+      md5: 49590cba3f83b35d66aff8849f99f705
+      size: 9962605
+    - path: src/info_retrieval/census.py
+      hash: md5
+      md5: 650043c10a5fd489ff90cffc3164d3eb
+      size: 30252
+    - path: src/info_retrieval/dense.py
+      hash: md5
+      md5: 5b9e2c56e6ab0eb502e6ec534e442766
+      size: 13812
+    - path: src/info_retrieval/layout.py
+      hash: md5
+      md5: e99def5d93c453b7431b12b8e79fb941
+      size: 1404
+    - path: src/info_retrieval/pairtest.py
+      hash: md5
+      md5: 7753fd9e939339d1a2fa5230368f206a
+      size: 50609
+    - path: src/info_retrieval/rerank.py
+      hash: md5
+      md5: 16e8a6efa54ca0ff343dc0cdb73dc21f
+      size: 14652
+    - path: src/info_retrieval/resolver.py
+      hash: md5
+      md5: 16921541aba62230c2499c5e2d38b1f9
+      size: 45191
+    - path: src/info_retrieval/specdoc.py
+      hash: md5
+      md5: e6931f0cd3df30c8097e4ff2fa69c2ba
+      size: 21868
+    - path: src/info_retrieval/tables.py
+      hash: md5
+      md5: 9b5e0d6ecfdce1a6474d778cd8c1bb5c
+      size: 29382
+    params:
+      params.yaml:
+        census.bands: 32
+        census.perms: 128
+        census.seed: 20261209
+        pairs.bootstrap:
+          samples: 1000
+          seed: 20261211
+        pairs.chunk:
+          size: 512
+          overlap: 64
+        pairs.min_tokens: 20
+        pairs.primary_window: 24
+        pairs.retrievers.bge_small:
+          kind: dense
+          model: BAAI/bge-small-en-v1.5
+          revision: 5c38ec7c405ec4b44b94cc5a9bb96e735b38267a
+          query_prompt: 'Represent this sentence for searching relevant passages: '
+          document_prompt: ''
+          max_tokens: 512
+          batch: 128
+        pairs.retrievers.bm25_nostem:
+          kind: bm25
+          k1: 0.9
+          b: 0.75
+          method: lucene
+          stopwords: en
+          stemmer:
+        pairs.runs.bm25_nostem__addressed_chunked:
+          retriever: bm25_nostem
+          units: addressed_chunked
+          chunker: bge_small
+        rerank.control: 600
+        rerank.depth: 20
+        rerank.models.bge_reranker_v2_m3:
+          model: BAAI/bge-reranker-v2-m3
+          revision: 953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e
+          max_tokens: 640
+          budget: 32768
+        rerank.near: 0.9
+        rerank.resolver_k: 20
+        rerank.retrieval: bm25_nostem__addressed_chunked
+        rerank.splits:
+        - held_out
+        rerank.window: 24
+    outs:
+    - path: results/e2_rerank/bge_reranker_v2_m3/metrics.json
+      hash: md5
+      md5: 9ca62370ad081ea826a10afc52927621
+      size: 184304
+    - path: results/e2_rerank/bge_reranker_v2_m3/rankings.npz
+      hash: md5
+      md5: e433c947eaaa249599e689f830e52be8
+      size: 145517

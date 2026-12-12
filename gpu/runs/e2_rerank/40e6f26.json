@@ -1,0 +1,31 @@
+{
+  "branch": "gpu-run/e2_rerank/40e6f26",
+  "clock_offset_s": 117,
+  "configurations": [
+    {
+      "finished": "2026-12-12T17:03:49+00:00",
+      "gpu": {
+        "gpus": [
+          {
+            "free_mb": 21822.0,
+            "used_mb": 2505.0,
+            "util": 3.0
+          }
+        ],
+        "limits": {
+          "max_util": 50,
+          "min_free_mb": 8000
+        }
+      },
+      "id": "bge_reranker_v2_m3",
+      "stage": "gpu_rerank@bge_reranker_v2_m3",
+      "started": "2026-12-12T16:09:58+00:00",
+      "status": "ran"
+    }
+  ],
+  "dry_run": false,
+  "queue": "e2_rerank",
+  "run_id": "48995803608",
+  "runner": "gpu",
+  "started": "2026-12-12T16:09:58+00:00"
+}
