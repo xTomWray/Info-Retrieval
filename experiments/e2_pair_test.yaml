@@ -132,3 +132,57 @@ dense_environment: >-
   docs/GPU_RUNNER.md), while this environment passed every check there, the model on CUDA in
   fp16 included. Models, revisions, prompts, truncation and fp16 are as registered; weights
   are loaded with transformers' `dtype` argument and the loaded dtype is checked.
+# Appended 2026-12-12, after the dense runs (run 48808734680) and BEFORE any of the analyses
+# below is run. The registered design, outcome_bm25 and H1-H3 stay as they are.
+followup_dense:
+  why: >-
+    In the dense runs most of the gap to BM25 is queries where neither member is in the top
+    100 (both_absent 0.30-0.38 for the dense models against 0.015 for BM25). Every unit is
+    truncated at 512 tokens, so a difference beyond that point cannot be seen by a dense
+    model at all. These analyses separate truncation from insensitivity to the differing token.
+  spans: >-
+    Stage pairs_spans. For each dense model's own tokenizer (pinned revision, special tokens
+    added, document prompt empty), each pair of every tier and both unit variants: the number
+    of tokens of each member's indexed text up to and including the first token of the
+    substantive difference (for a member whose side of it is empty, up to the gap). A pair is
+    `in` for a model at length L when both members' counts are <= L, else `beyond`. Recorded per
+    model and variant: unit lengths in tokens (median, 90th, 99th percentile, maximum), units
+    and pairs truncated at L = 512, 2048 and 8192.
+  measures: >-
+    Added to every configuration, primary tier, every W, dev and held_out, for the directional
+    query types (content, address_*): (a) conditional pairwise accuracy among queries with at
+    least one member in the top 100, and among queries with both; (b) every registered cell
+    split into in / beyond for each dense model at L = that configuration's max_tokens for its
+    own model and 512 otherwise (BM25: each model at 512), with counts; (c) for Q_content, the
+    gold's rank by split: median, share at rank 1, in the top 10, in the top 100; (d) ties as
+    already counted. CIs as registered (bootstrap over pairs, seed 20261211) for the held-out
+    W 24 cells. Existing BM25 configurations get these in metrics.json (stage pairs_run); the
+    twelve dense and hybrid configurations already run get them in followup.json beside their
+    metrics.json (stage pairs_followup), from the committed rankings, without new embeddings.
+  h3_reading: >-
+    H3 stays as registered. Two further readings are recorded beside it and named as such:
+    H3_in_span - the same paired-accuracy difference (bm25_stem - dense, Q_content, plain,
+    held-out, W 24) on the pairs that are `in` at 512 for that dense model, threshold 0.10,
+    same supported / refuted / inconclusive rule; and the conditional pairwise accuracies of
+    (a) side by side, descriptive only. If H3 holds overall but not in span, the deficit is
+    attributed to truncation, not to blurring of the differing token.
+  long_context: >-
+    qwen3_06b and otel_600m again with max_tokens 2048 and 8192 (retrievers qwen3_06b_2k,
+    qwen3_06b_8k, otel_600m_2k, otel_600m_8k; same revisions, prompts and fp16; batch 8 and
+    2), plain and addressed, each with RRF (k 60) against bm25_stem. bge_small stays at its 512
+    maximum. Queue gpu/queue/e2_dense_long.yaml. OTel's card states training at a maximum of
+    1500 tokens, so its 2048 and 8192 runs are beyond its fine-tuning length.
+  chunked: >-
+    A new unit type, as such corpora are usually indexed: each clause's indexed text split
+    into windows of at most 512 tokens with 64 tokens of overlap (stride 448), by each dense
+    model's own tokenizer (bm25 configurations: bge_small's tokenizer); in `addressed_chunked`
+    every window carries the address line (the window budget shrinks by its length). A
+    clause's score is its best window's (max-sim); gold and twin stay clauses. Run for
+    bm25_stem and bm25_nostem (hosted) and the three dense models (queue
+    gpu/queue/e2_dense_chunked.yaml), each with RRF against bm25_stem on the same unit type.
+  sanity: >-
+    (1) The first tokens actually fed to qwen3_06b and otel_600m for one query and one document
+    are printed by the CI dense job (prompts applied to queries only). (2) Embeddings are
+    L2-normalised (norms printed) and scores are their dot products, i.e. cosine. (3) fp16
+    against fp32 on 300 units and 100 queries on the GPU (diagnose queue): top-10 overlap and
+    agreement of the pairwise outcome; reported, not a gate.
