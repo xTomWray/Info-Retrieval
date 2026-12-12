@@ -40,7 +40,9 @@ def require_cuda() -> str:
     return name
 
 
-def load(spec: dict[str, Any], device: str | None = None) -> tuple[Any, dict[str, Any]]:
+def load(
+    spec: dict[str, Any], device: str | None = None, dtype: str | None = None
+) -> tuple[Any, dict[str, Any]]:
     """The model at its pinned revision, and a record of what was loaded. ``device`` None
     means the GPU, required; pass "cpu" explicitly for a CPU check."""
     import torch
@@ -53,23 +55,23 @@ def load(spec: dict[str, Any], device: str | None = None) -> tuple[Any, dict[str
     if device is None:
         require_cuda()
         device = "cuda"
-    dtype = torch.float16 if device == "cuda" else torch.float32
+    wanted = getattr(torch, dtype or ("float16" if device == "cuda" else "float32"))
     _step(f"downloading {spec['model']}@{revision[:7]}")
     folder = Path(snapshot_download(spec["model"], revision=revision))
-    _step(f"loading on {device}, {dtype}")
+    _step(f"loading on {device}, {wanted}")
     model = SentenceTransformer(
-        str(folder), device=device, model_kwargs={"dtype": dtype}, trust_remote_code=False
+        str(folder), device=device, model_kwargs={"dtype": wanted}, trust_remote_code=False
     )
     model.max_seq_length = spec["max_tokens"]
     loaded = next(model.parameters()).dtype
-    if loaded != dtype:
-        raise SystemExit(f"dense: asked for {dtype}, the weights loaded as {loaded}")
+    if loaded != wanted:
+        raise SystemExit(f"dense: asked for {wanted}, the weights loaded as {loaded}")
     record = {
         "model": spec["model"],
         "revision": revision,
         "device": device,
         "gpu": torch.cuda.get_device_name(0) if device == "cuda" else None,
-        "dtype": str(dtype).replace("torch.", ""),
+        "dtype": str(wanted).replace("torch.", ""),
         "dimension": (
             getattr(model, "get_embedding_dimension", None)
             or model.get_sentence_embedding_dimension
@@ -232,6 +234,13 @@ CUDA_CHECKS = {
 PROJECT_CHECKS = {
     "model on cpu": _LOAD + "model = SentenceTransformer(folder, device='cpu')\n" + _ENCODE,
     "model on cuda, fp32": _LOAD + "model = SentenceTransformer(folder, device='cuda')\n" + _ENCODE,
+    "fp16 vs fp32 rankings (300 units; qwen3_06b, otel_600m)": (
+        "import subprocess\n"
+        "subprocess.run(['dvc', 'pull', '-q', 'fetch@nas_specs'], check=True)\n"
+        "from info_retrieval import pairtest\n"
+        "for model in ('qwen3_06b', 'otel_600m'):\n"
+        "    pairtest.precision_check(model)"
+    ),
     "dense.load + dense.encode (as ir pairs-embed)": (
         "import json, os\nfrom info_retrieval import dense\n"
         "spec = json.loads(os.environ['IR_DENSE_SPEC'])\n"

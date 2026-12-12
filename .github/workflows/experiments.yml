@@ -44,6 +44,7 @@ jobs:
           uv run dvc remote modify --local hf password "Bearer $HF_TOKEN"
           uv run dvc pull || true
       # Stages named gpu_* need the GPU runner (gpu/queue/*.yaml, docs/GPU_RUNNER.md): left out.
+      # pairs_followup@* read the rankings of GPU stages, so they run alone (--single-item).
       - name: Run pipeline
         env:
           TARGET: ${{ inputs.target }}
@@ -51,7 +52,12 @@ jobs:
           if [ -n "$TARGET" ]; then
             uv run dvc repro "$TARGET"
           else
-            uv run dvc repro $(uv run dvc stage list --name-only | grep -v '^gpu_')
+            uv run dvc repro $(uv run dvc stage list --name-only | grep -vE '^(gpu_|pairs_followup@)')
+            # Measures of configurations already run on the GPU, from their committed rankings:
+            # only these stages, never the GPU stages upstream of them.
+            for stage in $(uv run dvc stage list --name-only | grep '^pairs_followup@'); do
+              uv run dvc repro --single-item "$stage"
+            done
           fi
       - name: Status
         run: |
