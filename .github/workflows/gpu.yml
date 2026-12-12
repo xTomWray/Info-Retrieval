@@ -44,8 +44,10 @@ jobs:
     runs-on: ${{ (github.event_name == 'push' || inputs.runner == 'gpu') && fromJSON('["self-hosted", "linux", "gpu"]') || 'ubuntu-latest' }}
     # One GPU job at a time; a newer run waits instead of cancelling the running one, and up
     # to 100 runs can wait (queue: max) instead of each new one replacing the waiting one.
+    # Hosted runs (pull request dry runs, runner: hosted) get their own group per branch, so
+    # they never wait behind a GPU run.
     concurrency:
-      group: gpu
+      group: ${{ (github.event_name == 'push' || inputs.runner == 'gpu') && 'gpu' || format('gpu-hosted-{0}', github.head_ref || github.ref_name) }}
       cancel-in-progress: false
       queue: max
     # GITHUB_TOKEN lasts 24 hours, so a job longer than that could not push its last commit.
