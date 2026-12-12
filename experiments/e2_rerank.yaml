@@ -1,0 +1,52 @@
+id: e2_rerank
+title: Rerank - does a cross-encoder over BM25's top candidates rank the right member of a near-identical pair first, and does it help the resolver?
+status: registered; no run yet
+hypothesis: >-
+  A cross-encoder reads query and passage together, so it should weigh the one token that
+  tells two near-identical passages apart (a "not", a number, a timer) better than BM25 or a
+  bi-encoder, and lift E2's pairwise accuracy on Q_content; with the address line in every
+  window it should also order Q_address correctly. Better candidate lists should then lift
+  E3b's resolver.
+decision_rule: >-
+  No single verdict. Three registered expectations per reranker, each read on the held-out
+  split, primary tier, W = 24, as supported (the 95% bootstrap CI lies entirely on the stated
+  side of the threshold), refuted (entirely on the other side) or inconclusive.
+  R1 - Q_content pairwise accuracy, reranked minus BM25 on the same queries, >= +0.10 (paired
+  bootstrap over pairs: the same resample indices for both).
+  R2 - Q_address (primary cue) pairwise accuracy of the reranked list >= 0.95.
+  R3 - E3b's resolver on the reranked top 20: Q_address (primary cue) address_correct, gold in
+  the top 20, >= 0.90 (E3b's B1 on BM25's list reported beside it).
+# Registered before the first run of any rerank stage. Nothing here is changed after results
+# are seen; corrections are appended entries. No language model writes any label, query or
+# judgement: the queries are E2's and E3's mechanical windows. The rerankers are the systems
+# under test (cross-encoders that score query-passage pairs).
+design:
+  candidates: >-
+    E2's primary tier at W = 24 (all query types) and E3's control set, both splits, with BM25
+    exactly as E3 / E3b (bm25_nostem__addressed_chunked, retrieval re-run in the stage via
+    resolver.retrieve). The reranker sees BM25's top 30 units.
+  rerankers: >-
+    BAAI/bge-reranker-v2-m3 (XLM-RoBERTa cross-encoder) and Qwen/Qwen3-Reranker-0.6B (its
+    sentence-transformers CrossEncoder form, with the default query prompt its configuration
+    declares), loaded with sentence-transformers' CrossEncoder in fp16 on the owner's RTX 3090,
+    at most 1,024 tokens per (query, window) pair. Revisions: the Hub's current commit at the
+    first run (this session cannot read commit hashes from the Hub); the commit and the
+    sha256 of every file are recorded in metrics.json and appended here after the run.
+  scoring: >-
+    A unit's score is the best score of its addressed_chunked windows (E2's windows: at most
+    512 bge-small tokens, 64 overlapping, the address line first in each) against the query.
+    The 30 units are reordered by that score (ties keep BM25's order). A member outside the
+    30 ranks below every reranked unit.
+  measures: >-
+    E2's registered measures (pairtest.measure: pairwise and paired accuracy, ties, both
+    absent with top = 30 for the reranked list, Success@1, MRR@10, twin at 1, Q_ambiguous both
+    in the top 5 / 10, per stratum and class, bootstrap CIs) for the reranked list and for
+    BM25 (top 100, as E2) on the same queries; E3b's resolver and scoring (resolver.resolve,
+    outcome_b, measure_b) on the top 20 of the reranked list and of BM25's list.
+  outputs: >-
+    results/e2_rerank/<reranker>/metrics.json; rankings.npz (the reordered top 30 and scores)
+    in the DVC cache only.
+  limitations: >-
+    Only BM25's top 30 is reordered: a gold that BM25 ranks lower cannot be recovered. The
+    queries are verbatim windows (Q_content) or bags of shared tokens with a cue (Q_address),
+    not questions; cross-encoders are trained on questions. Two rerankers, one GPU, fp16.
