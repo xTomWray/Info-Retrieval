@@ -1,0 +1,2812 @@
+{
+  "control": {
+    "eligible_size": 600,
+    "partnered_units": 6521
+  },
+  "expectations": {
+    "A1": {
+      "dev": {
+        "ci": [
+          0.65,
+          0.7537
+        ],
+        "n": 540,
+        "reading": "refuted",
+        "value": 0.7019
+      }
+    },
+    "A2": {
+      "dev": {
+        "ci": [
+          0.0369,
+          0.0804
+        ],
+        "n": 407,
+        "reading": "refuted",
+        "value": 0.059
+      }
+    },
+    "A3": {
+      "dev": {
+        "ci": [
+          0.1111,
+          0.2031
+        ],
+        "n": 261,
+        "reading": "refuted",
+        "value": 0.1533
+      }
+    },
+    "A4_false_ambiguity": {
+      "dev": {
+        "ci": [
+          0.1687,
+          0.2455
+        ],
+        "n": 729,
+        "reading": "refuted",
+        "value": 0.2058
+      }
+    },
+    "A4_harm": {
+      "dev": {
+        "ci": [
+          0.0,
+          0.0
+        ],
+        "n": 729,
+        "reading": "supported",
+        "value": 0.0
+      }
+    }
+  },
+  "experiment": "e3_resolver",
+  "ks": [
+    10,
+    20,
+    50
+  ],
+  "near": 0.9,
+  "primary_k": 20,
+  "queries": {
+    "control/dev/address_version": 243,
+    "control/dev/ambiguous": 243,
+    "control/dev/content": 243,
+    "e2/dev/address_clause": 76,
+    "e2/dev/address_primary": 544,
+    "e2/dev/address_release": 498,
+    "e2/dev/address_version": 526,
+    "e2/dev/ambiguous": 272,
+    "e2/dev/content": 424
+  },
+  "results": {
+    "k10": {
+      "control": {
+        "dev": {
+          "address_version": {
+            "base_chosen": 0.6337,
+            "chosen": 0.6337,
+            "ci": {
+              "base_chosen": [
+                0.572,
+                0.6955
+              ],
+              "chosen": [
+                0.572,
+                0.6955
+              ],
+              "false_ambiguity": [
+                0.07,
+                0.144
+              ],
+              "harm": [
+                0.0,
+                0.0
+              ]
+            },
+            "false_ambiguity": 0.1029,
+            "harm": 0.0,
+            "lost": 0.0,
+            "n": 243,
+            "pairs": 243,
+            "rules": {
+              "address": 12,
+              "ambiguous": 25,
+              "diff": 8,
+              "unique": 198
+            },
+            "unresolved": 0.1029,
+            "wrong": 0.2634
+          },
+          "ambiguous": {
+            "base_chosen": 0.4239,
+            "chosen": 0.4239,
+            "ci": {
+              "base_chosen": [
+                0.3621,
+                0.4856
+              ],
+              "chosen": [
+                0.3621,
+                0.4856
+              ],
+              "false_ambiguity": [
+                0.2016,
+                0.3086
+              ],
+              "harm": [
+                0.0,
+                0.0
+              ]
+            },
+            "false_ambiguity": 0.2551,
+            "harm": 0.0,
+            "lost": 0.0,
+            "n": 243,
+            "pairs": 243,
+            "rules": {
+              "ambiguous": 62,
+              "diff": 18,
+              "unique": 163
+            },
+            "unresolved": 0.2551,
+            "wrong": 0.321
+          },
+          "content": {
+            "base_chosen": 0.4074,
+            "chosen": 0.4074,
+            "ci": {
+              "base_chosen": [
+                0.3497,
+                0.4691
+              ],
+              "chosen": [
+                0.3497,
+                0.4691
+              ],
+              "false_ambiguity": [
+                0.1974,
+                0.3004
+              ],
+              "harm": [
+                0.0,
+                0.0
+              ]
+            },
+            "false_ambiguity": 0.2469,
+            "harm": 0.0,
+            "lost": 0.0,
+            "n": 243,
+            "pairs": 243,
+            "rules": {
+              "ambiguous": 60,
+              "diff": 14,
+              "unique": 169
+            },
+            "unresolved": 0.2469,
+            "wrong": 0.3457
+          },
+          "pooled": {
+            "base_chosen": 0.4883,
+            "chosen": 0.4883,
+            "ci": {
+              "base_chosen": [
+                0.4376,
+                0.5364
+              ],
+              "chosen": [
+                0.4376,
+                0.5364
+              ],
+              "false_ambiguity": [
+                0.166,
+                0.2401
+              ],
+              "harm": [
+                0.0,
+                0.0
+              ]
+            },
+            "false_ambiguity": 0.2016,
+            "harm": 0.0,
+            "lost": 0.0,
+            "n": 729,
+            "pairs": 243,
+            "rules": {
+              "address": 12,
+              "ambiguous": 147,
+              "diff": 40,
+              "unique": 530
+            },
+            "unresolved": 0.2016,
+            "wrong": 0.31
+          }
+        }
+      },
+      "e2": {
+        "dev": {
+          "address_clause": {
+            "by_class": {
+              "identifier": {
+                "base_chosen": 0.25,
+                "chosen": 0.0,
+                "gold_among": 0.9375,
+                "n": 16,
+                "pairs": 8,
+                "rules": {
+                  "ambiguous": 16
+                },
+                "unresolved": 1.0,
+                "wrong": 0.0
+              },
+              "modal": {
+                "base_chosen": 0.1935,
+                "chosen": 0.2903,
+                "gold_among": 0.5161,
+                "n": 31,
+                "pairs": 16,
+                "rules": {
+                  "address": 3,
+                  "ambiguous": 19,
+                  "diff": 9
+                },
+                "unresolved": 0.6129,
+                "wrong": 0.0968
+              },
+              "number": {
+                "base_chosen": 0.1739,
+                "chosen": 0.1304,
+                "gold_among": 0.3043,
+                "n": 23,
+                "pairs": 14,
+                "rules": {
+                  "ambiguous": 7,
+                  "diff": 10,
+                  "unique": 6
+                },
+                "unresolved": 0.3043,
+                "wrong": 0.5652
+              }
+            },
+            "by_stratum": {
+              "RELEASE_moved_sibling": {
+                "base_chosen": 0.1765,
+                "chosen": 0.1765,
+                "gold_among": 0.3529,
+                "n": 34,
+                "pairs": 17,
+                "rules": {
+                  "address": 2,
+                  "ambiguous": 16,
+                  "diff": 12,
+                  "unique": 4
+                },
+                "unresolved": 0.4706,
+                "wrong": 0.3529
+              },
+              "SCOPE": {
+                "base_chosen": 0.2941,
+                "chosen": 0.3529,
+                "gold_among": 0.4118,
+                "n": 17,
+                "pairs": 9,
+                "rules": {
+                  "address": 1,
+                  "ambiguous": 7,
+                  "diff": 7,
+                  "unique": 2
+                },
+                "unresolved": 0.4118,
+                "wrong": 0.2353
+              },
+              "SPEC": {
+                "base_chosen": 0.1579,
+                "chosen": 0.0,
+                "gold_among": 1.0,
+                "n": 19,
+                "pairs": 12,
+                "rules": {
+                  "ambiguous": 19
+                },
+                "unresolved": 1.0,
+                "wrong": 0.0
+              }
+            },
+            "gold_in_top": {
+              "base_chosen": 0.2,
+              "chosen": 0.1714,
+              "ci": {
+                "base_chosen": [
+                  0.1127,
+                  0.3088
+                ],
+                "chosen": [
+                  0.0857,
+                  0.2754
+                ]
+              },
+              "gold_among": 0.5429,
+              "n": 70,
+              "pairs": 38,
+              "rules": {
+                "address": 3,
+                "ambiguous": 42,
+                "diff": 19,
+                "unique": 6
+              },
+              "unresolved": 0.6,
+              "wrong": 0.2286
+            },
+            "overall": {
+              "base_chosen": 0.1842,
+              "chosen": 0.1579,
+              "ci": {
+                "base_chosen": [
+                  0.1053,
+                  0.2766
+                ],
+                "chosen": [
+                  0.0789,
+                  0.25
+                ]
+              },
+              "gold_among": 0.5,
+              "n": 76,
+              "pairs": 38,
+              "rules": {
+                "address": 3,
+                "ambiguous": 47,
+                "diff": 20,
+                "unique": 6
+              },
+              "unresolved": 0.6184,
+              "wrong": 0.2237
+            }
+          },
+          "address_primary": {
+            "by_class": {
+              "identifier": {
+                "base_chosen": 0.875,
+                "chosen": 0.8438,
+                "gold_among": 0.0625,
+                "n": 32,
+                "pairs": 16,
+                "rules": {
+                  "address": 25,
+                  "ambiguous": 2,
+                  "diff": 4,
+                  "unique": 1
+                },
+                "unresolved": 0.0625,
+                "wrong": 0.0938
+              },
+              "modal": {
+                "base_chosen": 0.6482,
+                "chosen": 0.7789,
+                "gold_among": 0.0427,
+                "n": 398,
+                "pairs": 203,
+                "rules": {
+                  "address": 334,
+                  "ambiguous": 22,
+                  "diff": 13,
+                  "unique": 29
+                },
+                "unresolved": 0.0553,
+                "wrong": 0.1658
+              },
+              "number": {
+                "base_chosen": 0.4651,
+                "chosen": 0.5,
+                "gold_among": 0.0814,
+                "n": 86,
+                "pairs": 44,
+                "rules": {
+                  "address": 57,
+                  "ambiguous": 8,
+                  "diff": 13,
+                  "unique": 8
+                },
+                "unresolved": 0.093,
+                "wrong": 0.407
+              }
+            },
+            "by_stratum": {
+              "RELEASE_aligned": {
+                "base_chosen": 0.6503,
+                "chosen": 0.784,
+                "gold_among": 0.0,
+                "n": 449,
+                "pairs": 229,
+                "rules": {
+                  "address": 399,
+                  "ambiguous": 4,
+                  "diff": 10,
+                  "unique": 36
+                },
+                "unresolved": 0.0089,
+                "wrong": 0.2071
+              },
+              "RELEASE_moved_sibling": {
+                "base_chosen": 0.4412,
+                "chosen": 0.2647,
+                "gold_among": 0.5294,
+                "n": 34,
+                "pairs": 17,
+                "rules": {
+                  "address": 2,
+                  "ambiguous": 19,
+                  "diff": 13
+                },
+                "unresolved": 0.5588,
+                "wrong": 0.1765
+              },
+              "SCOPE": {
+                "base_chosen": 0.2941,
+                "chosen": 0.3529,
+                "gold_among": 0.4118,
+                "n": 17,
+                "pairs": 9,
+                "rules": {
+                  "address": 1,
+                  "ambiguous": 7,
+                  "diff": 7,
+                  "unique": 2
+                },
+                "unresolved": 0.4118,
+                "wrong": 0.2353
+              },
+              "SPEC": {
+                "base_chosen": 0.875,
+                "chosen": 0.8125,
+                "gold_among": 0.0625,
+                "n": 16,
+                "pairs": 8,
+                "rules": {
+                  "address": 14,
+                  "ambiguous": 2
+                },
+                "unresolved": 0.125,
+                "wrong": 0.0625
+              }
+            },
+            "gold_in_top": {
+              "base_chosen": 0.6318,
+              "chosen": 0.7364,
+              "ci": {
+                "base_chosen": [
+                  0.5871,
+                  0.6763
+                ],
+                "chosen": [
+                  0.6913,
+                  0.7819
+                ]
+              },
+              "gold_among": 0.0504,
+              "n": 516,
+              "pairs": 263,
+              "rules": {
+                "address": 416,
+                "ambiguous": 32,
+                "diff": 30,
+                "unique": 38
+              },
+              "unresolved": 0.062,
+              "wrong": 0.2016
+            },
+            "overall": {
+              "base_chosen": 0.5993,
+              "chosen": 0.6985,
+              "ci": {
+                "base_chosen": [
+                  0.5533,
+                  0.6489
+                ],
+                "chosen": [
+                  0.6471,
+                  0.7482
+                ]
+              },
+              "gold_among": 0.0478,
+              "n": 544,
+              "pairs": 272,
+              "rules": {
+                "address": 436,
+                "ambiguous": 35,
+                "diff": 31,
+                "unique": 42
+              },
+              "unresolved": 0.0643,
+              "wrong": 0.2371
+            }
+          },
+          "address_release": {
+            "by_class": {
+              "identifier": {
+                "base_chosen": 0.85,
+                "chosen": 0.8,
+                "gold_among": 0.1,
+                "n": 20,
+                "pairs": 10,
+                "rules": {
+                  "address": 14,
+                  "ambiguous": 2,
+                  "diff": 4
+                },
+                "unresolved": 0.1,
+                "wrong": 0.1
+              },
+              "modal": {
+                "base_chosen": 0.5252,
+                "chosen": 0.6154,
+                "gold_among": 0.2016,
+                "n": 377,
+                "pairs": 194,
+                "rules": {
+                  "address": 242,
+                  "ambiguous": 83,
+                  "diff": 18,
+                  "unique": 34
+                },
+                "unresolved": 0.2202,
+                "wrong": 0.1645
+              },
+              "number": {
+                "base_chosen": 0.3194,
+                "chosen": 0.3333,
+                "gold_among": 0.1667,
+                "n": 72,
+                "pairs": 38,
+                "rules": {
+                  "address": 39,
+                  "ambiguous": 16,
+                  "diff": 8,
+                  "unique": 9
+                },
+                "unresolved": 0.2222,
+                "wrong": 0.4444
+              }
+            },
+            "by_stratum": {
+              "RELEASE_aligned": {
+                "base_chosen": 0.5195,
+                "chosen": 0.6133,
+                "gold_among": 0.1762,
+                "n": 437,
+                "pairs": 226,
+                "rules": {
+                  "address": 290,
+                  "ambiguous": 87,
+                  "diff": 21,
+                  "unique": 39
+                },
+                "unresolved": 0.1991,
+                "wrong": 0.1876
+              },
+              "RELEASE_moved_sibling": {
+                "base_chosen": 0.3438,
+                "chosen": 0.125,
+                "gold_among": 0.4062,
+                "n": 32,
+                "pairs": 16,
+                "rules": {
+                  "address": 5,
+                  "ambiguous": 14,
+                  "diff": 9,
+                  "unique": 4
+                },
+                "unresolved": 0.4375,
+                "wrong": 0.4375
+              }
+            },
+            "gold_in_top": {
+              "base_chosen": 0.5075,
+              "chosen": 0.58,
+              "ci": {
+                "base_chosen": [
+                  0.464,
+                  0.5506
+                ],
+                "chosen": [
+                  0.5333,
+                  0.6319
+                ]
+              },
+              "gold_among": 0.1919,
+              "n": 469,
+              "pairs": 242,
+              "rules": {
+                "address": 295,
+                "ambiguous": 101,
+                "diff": 30,
+                "unique": 43
+              },
+              "unresolved": 0.2154,
+              "wrong": 0.2047
+            },
+            "overall": {
+              "base_chosen": 0.4779,
+              "chosen": 0.5462,
+              "ci": {
+                "base_chosen": [
+                  0.4317,
+                  0.5181
+                ],
+                "chosen": [
+                  0.496,
+                  0.5944
+                ]
+              },
+              "gold_among": 0.1807,
+              "n": 498,
+              "pairs": 249,
+              "rules": {
+                "address": 301,
+                "ambiguous": 117,
+                "diff": 30,
+                "unique": 50
+              },
+              "unresolved": 0.2349,
+              "wrong": 0.2189
+            }
+          },
+          "address_version": {
+            "by_class": {
+              "identifier": {
+                "base_chosen": 0.9,
+                "chosen": 0.9,
+                "gold_among": 0.0,
+                "n": 30,
+                "pairs": 15,
+                "rules": {
+                  "address": 25,
+                  "diff": 4,
+                  "unique": 1
+                },
+                "unresolved": 0.0,
+                "wrong": 0.1
+              },
+              "modal": {
+                "base_chosen": 0.6589,
+                "chosen": 0.7907,
+                "gold_among": 0.031,
+                "n": 387,
+                "pairs": 197,
+                "rules": {
+                  "address": 333,
+                  "ambiguous": 17,
+                  "diff": 8,
+                  "unique": 29
+                },
+                "unresolved": 0.0439,
+                "wrong": 0.1654
+              },
+              "number": {
+                "base_chosen": 0.4756,
+                "chosen": 0.5,
+                "gold_among": 0.0854,
+                "n": 82,
+                "pairs": 42,
+                "rules": {
+                  "address": 57,
+                  "ambiguous": 8,
+                  "diff": 11,
+                  "unique": 6
+                },
+                "unresolved": 0.0976,
+                "wrong": 0.4024
+              }
+            },
+            "by_stratum": {
+              "RELEASE_aligned": {
+                "base_chosen": 0.6503,
+                "chosen": 0.784,
+                "gold_among": 0.0,
+                "n": 449,
+                "pairs": 229,
+                "rules": {
+                  "address": 399,
+                  "ambiguous": 4,
+                  "diff": 10,
+                  "unique": 36
+                },
+                "unresolved": 0.0089,
+                "wrong": 0.2071
+              },
+              "RELEASE_moved_sibling": {
+                "base_chosen": 0.4412,
+                "chosen": 0.2647,
+                "gold_among": 0.5294,
+                "n": 34,
+                "pairs": 17,
+                "rules": {
+                  "address": 2,
+                  "ambiguous": 19,
+                  "diff": 13
+                },
+                "unresolved": 0.5588,
+                "wrong": 0.1765
+              },
+              "SPEC": {
+                "base_chosen": 0.875,
+                "chosen": 0.8125,
+                "gold_among": 0.0625,
+                "n": 16,
+                "pairs": 8,
+                "rules": {
+                  "address": 14,
+                  "ambiguous": 2
+                },
+                "unresolved": 0.125,
+                "wrong": 0.0625
+              }
+            },
+            "gold_in_top": {
+              "base_chosen": 0.6433,
+              "chosen": 0.7495,
+              "ci": {
+                "base_chosen": [
+                  0.5964,
+                  0.6871
+                ],
+                "chosen": [
+                  0.6968,
+                  0.7948
+                ]
+              },
+              "gold_among": 0.0381,
+              "n": 499,
+              "pairs": 254,
+              "rules": {
+                "address": 415,
+                "ambiguous": 25,
+                "diff": 23,
+                "unique": 36
+              },
+              "unresolved": 0.0501,
+              "wrong": 0.2004
+            },
+            "overall": {
+              "base_chosen": 0.6103,
+              "chosen": 0.711,
+              "ci": {
+                "base_chosen": [
+                  0.5646,
+                  0.654
+                ],
+                "chosen": [
+                  0.6596,
+                  0.7662
+                ]
+              },
+              "gold_among": 0.0361,
+              "n": 526,
+              "pairs": 263,
+              "rules": {
+                "address": 435,
+                "ambiguous": 27,
+                "diff": 24,
+                "unique": 40
+              },
+              "unresolved": 0.0513,
+              "wrong": 0.2376
+            }
+          },
+          "ambiguous": {
+            "both_in_top": {
+              "ci": {
+                "flagged_both": [
+                  0.1181,
+                  0.2152
+                ]
+              },
+              "flagged_both": 0.1646,
+              "flagged_partial": 0.4979,
+              "n": 237,
+              "none": 0.0,
+              "pairs": 237,
+              "rules": {
+                "ambiguous": 157,
+                "diff": 55,
+                "unique": 25
+              },
+              "single_member": 0.1055,
+              "single_other": 0.2321
+            },
+            "overall": {
+              "ci": {
+                "flagged_both": [
+                  0.1028,
+                  0.1838
+                ]
+              },
+              "flagged_both": 0.1434,
+              "flagged_partial": 0.5294,
+              "n": 272,
+              "none": 0.0,
+              "pairs": 272,
+              "rules": {
+                "ambiguous": 183,
+                "diff": 61,
+                "unique": 28
+              },
+              "single_member": 0.1029,
+              "single_other": 0.2243
+            }
+          },
+          "content": {
+            "by_class": {
+              "identifier": {
+                "base_chosen": 0.3438,
+                "chosen": 0.0312,
+                "gold_among": 0.5625,
+                "n": 32,
+                "pairs": 16,
+                "rules": {
+                  "ambiguous": 21,
+                  "diff": 11
+                },
+                "unresolved": 0.6562,
+                "wrong": 0.3125
+              },
+              "modal": {
+                "base_chosen": 0.3456,
+                "chosen": 0.0625,
+                "gold_among": 0.3419,
+                "n": 272,
+                "pairs": 178,
+                "rules": {
+                  "ambiguous": 181,
+                  "diff": 58,
+                  "unique": 33
+                },
+                "unresolved": 0.6654,
+                "wrong": 0.2721
+              },
+              "number": {
+                "base_chosen": 0.275,
+                "chosen": 0.125,
+                "gold_among": 0.3375,
+                "n": 80,
+                "pairs": 42,
+                "rules": {
+                  "ambiguous": 47,
+                  "diff": 27,
+                  "unique": 6
+                },
+                "unresolved": 0.5875,
+                "wrong": 0.2875
+              }
+            },
+            "by_stratum": {
+              "RELEASE_aligned": {
+                "base_chosen": 0.3625,
+                "chosen": 0.0813,
+                "gold_among": 0.3281,
+                "n": 320,
+                "pairs": 201,
+                "rules": {
+                  "ambiguous": 200,
+                  "diff": 84,
+                  "unique": 36
+                },
+                "unresolved": 0.625,
+                "wrong": 0.2938
+              },
+              "RELEASE_moved_sibling": {
+                "base_chosen": 0.125,
+                "chosen": 0.0312,
+                "gold_among": 0.2812,
+                "n": 32,
+                "pairs": 16,
+                "rules": {
+                  "ambiguous": 22,
+                  "diff": 8,
+                  "unique": 2
+                },
+                "unresolved": 0.6875,
+                "wrong": 0.2812
+              },
+              "SCOPE": {
+                "base_chosen": 0.2308,
+                "chosen": 0.0769,
+                "gold_among": 0.3846,
+                "n": 13,
+                "pairs": 7,
+                "rules": {
+                  "ambiguous": 8,
+                  "diff": 4,
+                  "unique": 1
+                },
+                "unresolved": 0.6154,
+                "wrong": 0.3077
+              },
+              "SPEC": {
+                "base_chosen": 0.2105,
+                "chosen": 0.0,
+                "gold_among": 1.0,
+                "n": 19,
+                "pairs": 12,
+                "rules": {
+                  "ambiguous": 19
+                },
+                "unresolved": 1.0,
+                "wrong": 0.0
+              }
+            },
+            "gold_in_top": {
+              "base_chosen": 0.3307,
+              "chosen": 0.0729,
+              "ci": {
+                "base_chosen": [
+                  0.2827,
+                  0.3773
+                ],
+                "chosen": [
+                  0.0485,
+                  0.0982
+                ]
+              },
+              "gold_among": 0.3594,
+              "n": 384,
+              "pairs": 236,
+              "rules": {
+                "ambiguous": 249,
+                "diff": 96,
+                "unique": 39
+              },
+              "unresolved": 0.6484,
+              "wrong": 0.2786
+            },
+            "overall": {
+              "base_chosen": 0.2995,
+              "chosen": 0.066,
+              "ci": {
+                "base_chosen": [
+                  0.2543,
+                  0.3491
+                ],
+                "chosen": [
+                  0.0437,
+                  0.0887
+                ]
+              },
+              "gold_among": 0.3255,
+              "n": 424,
+              "pairs": 251,
+              "rules": {
+                "ambiguous": 283,
+                "diff": 97,
+                "unique": 44
+              },
+              "unresolved": 0.6675,
+              "wrong": 0.2665
+            }
+          }
+        }
+      }
+    },
+    "k20": {
+      "control": {
+        "dev": {
+          "address_version": {
+            "base_chosen": 0.6337,
+            "chosen": 0.6337,
+            "ci": {
+              "base_chosen": [
+                0.572,
+                0.6955
+              ],
+              "chosen": [
+                0.572,
+                0.6955
+              ],
+              "false_ambiguity": [
+                0.07,
+                0.144
+              ],
+              "harm": [
+                0.0,
+                0.0
+              ]
+            },
+            "false_ambiguity": 0.1029,
+            "harm": 0.0,
+            "lost": 0.0,
+            "n": 243,
+            "pairs": 243,
+            "rules": {
+              "address": 12,
+              "ambiguous": 25,
+              "diff": 8,
+              "unique": 198
+            },
+            "unresolved": 0.1029,
+            "wrong": 0.2634
+          },
+          "ambiguous": {
+            "base_chosen": 0.4239,
+            "chosen": 0.4239,
+            "ci": {
+              "base_chosen": [
+                0.3621,
+                0.4856
+              ],
+              "chosen": [
+                0.3621,
+                0.4856
+              ],
+              "false_ambiguity": [
+                0.2016,
+                0.3086
+              ],
+              "harm": [
+                0.0,
+                0.0
+              ]
+            },
+            "false_ambiguity": 0.2551,
+            "harm": 0.0,
+            "lost": 0.0,
+            "n": 243,
+            "pairs": 243,
+            "rules": {
+              "ambiguous": 62,
+              "diff": 18,
+              "unique": 163
+            },
+            "unresolved": 0.2551,
+            "wrong": 0.321
+          },
+          "content": {
+            "base_chosen": 0.4074,
+            "chosen": 0.4074,
+            "ci": {
+              "base_chosen": [
+                0.3497,
+                0.4691
+              ],
+              "chosen": [
+                0.3497,
+                0.4691
+              ],
+              "false_ambiguity": [
+                0.2058,
+                0.3169
+              ],
+              "harm": [
+                0.0,
+                0.0
+              ]
+            },
+            "false_ambiguity": 0.2593,
+            "harm": 0.0,
+            "lost": 0.0,
+            "n": 243,
+            "pairs": 243,
+            "rules": {
+              "ambiguous": 63,
+              "diff": 14,
+              "unique": 166
+            },
+            "unresolved": 0.2593,
+            "wrong": 0.3333
+          },
+          "pooled": {
+            "base_chosen": 0.4883,
+            "chosen": 0.4883,
+            "ci": {
+              "base_chosen": [
+                0.4376,
+                0.5364
+              ],
+              "chosen": [
+                0.4376,
+                0.5364
+              ],
+              "false_ambiguity": [
+                0.1687,
+                0.2455
+              ],
+              "harm": [
+                0.0,
+                0.0
+              ]
+            },
+            "false_ambiguity": 0.2058,
+            "harm": 0.0,
+            "lost": 0.0,
+            "n": 729,
+            "pairs": 243,
+            "rules": {
+              "address": 12,
+              "ambiguous": 150,
+              "diff": 40,
+              "unique": 527
+            },
+            "unresolved": 0.2058,
+            "wrong": 0.3059
+          }
+        }
+      },
+      "e2": {
+        "dev": {
+          "address_clause": {
+            "by_class": {
+              "identifier": {
+                "base_chosen": 0.25,
+                "chosen": 0.0,
+                "gold_among": 0.9375,
+                "n": 16,
+                "pairs": 8,
+                "rules": {
+                  "ambiguous": 16
+                },
+                "unresolved": 1.0,
+                "wrong": 0.0
+              },
+              "modal": {
+                "base_chosen": 0.1875,
+                "chosen": 0.1875,
+                "gold_among": 0.625,
+                "n": 32,
+                "pairs": 16,
+                "rules": {
+                  "address": 3,
+                  "ambiguous": 23,
+                  "diff": 6
+                },
+                "unresolved": 0.7188,
+                "wrong": 0.0938
+              },
+              "number": {
+                "base_chosen": 0.16,
+                "chosen": 0.12,
+                "gold_among": 0.28,
+                "n": 25,
+                "pairs": 14,
+                "rules": {
+                  "ambiguous": 10,
+                  "diff": 9,
+                  "unique": 6
+                },
+                "unresolved": 0.4,
+                "wrong": 0.48
+              }
+            },
+            "by_stratum": {
+              "RELEASE_moved_sibling": {
+                "base_chosen": 0.1765,
+                "chosen": 0.1176,
+                "gold_among": 0.4118,
+                "n": 34,
+                "pairs": 17,
+                "rules": {
+                  "address": 2,
+                  "ambiguous": 20,
+                  "diff": 8,
+                  "unique": 4
+                },
+                "unresolved": 0.5882,
+                "wrong": 0.2941
+              },
+              "SCOPE": {
+                "base_chosen": 0.2778,
+                "chosen": 0.2778,
+                "gold_among": 0.5,
+                "n": 18,
+                "pairs": 9,
+                "rules": {
+                  "address": 1,
+                  "ambiguous": 9,
+                  "diff": 6,
+                  "unique": 2
+                },
+                "unresolved": 0.5,
+                "wrong": 0.2222
+              },
+              "SPEC": {
+                "base_chosen": 0.1429,
+                "chosen": 0.0,
+                "gold_among": 0.9048,
+                "n": 21,
+                "pairs": 12,
+                "rules": {
+                  "ambiguous": 20,
+                  "diff": 1
+                },
+                "unresolved": 0.9524,
+                "wrong": 0.0476
+              }
+            },
+            "gold_in_top": {
+              "base_chosen": 0.1918,
+              "chosen": 0.1233,
+              "ci": {
+                "base_chosen": [
+                  0.1067,
+                  0.2958
+                ],
+                "chosen": [
+                  0.0422,
+                  0.2143
+                ]
+              },
+              "gold_among": 0.5753,
+              "n": 73,
+              "pairs": 38,
+              "rules": {
+                "address": 3,
+                "ambiguous": 49,
+                "diff": 15,
+                "unique": 6
+              },
+              "unresolved": 0.6712,
+              "wrong": 0.2055
+            },
+            "overall": {
+              "base_chosen": 0.1842,
+              "chosen": 0.1184,
+              "ci": {
+                "base_chosen": [
+                  0.1053,
+                  0.2766
+                ],
+                "chosen": [
+                  0.0395,
+                  0.2105
+                ]
+              },
+              "gold_among": 0.5526,
+              "n": 76,
+              "pairs": 38,
+              "rules": {
+                "address": 3,
+                "ambiguous": 52,
+                "diff": 15,
+                "unique": 6
+              },
+              "unresolved": 0.6842,
+              "wrong": 0.1974
+            }
+          },
+          "address_primary": {
+            "by_class": {
+              "identifier": {
+                "base_chosen": 0.875,
+                "chosen": 0.8438,
+                "gold_among": 0.0625,
+                "n": 32,
+                "pairs": 16,
+                "rules": {
+                  "address": 25,
+                  "ambiguous": 2,
+                  "diff": 4,
+                  "unique": 1
+                },
+                "unresolved": 0.0625,
+                "wrong": 0.0938
+              },
+              "modal": {
+                "base_chosen": 0.6262,
+                "chosen": 0.7524,
+                "gold_among": 0.0461,
+                "n": 412,
+                "pairs": 206,
+                "rules": {
+                  "address": 350,
+                  "ambiguous": 24,
+                  "diff": 12,
+                  "unique": 26
+                },
+                "unresolved": 0.0583,
+                "wrong": 0.1893
+              },
+              "number": {
+                "base_chosen": 0.4167,
+                "chosen": 0.4375,
+                "gold_among": 0.0729,
+                "n": 96,
+                "pairs": 48,
+                "rules": {
+                  "address": 66,
+                  "ambiguous": 8,
+                  "diff": 14,
+                  "unique": 8
+                },
+                "unresolved": 0.0833,
+                "wrong": 0.4792
+              }
+            },
+            "by_stratum": {
+              "RELEASE_aligned": {
+                "base_chosen": 0.6293,
+                "chosen": 0.7608,
+                "gold_among": 0.0,
+                "n": 464,
+                "pairs": 232,
+                "rules": {
+                  "address": 417,
+                  "ambiguous": 4,
+                  "diff": 10,
+                  "unique": 33
+                },
+                "unresolved": 0.0086,
+                "wrong": 0.2306
+              },
+              "RELEASE_moved_sibling": {
+                "base_chosen": 0.4412,
+                "chosen": 0.2353,
+                "gold_among": 0.5294,
+                "n": 34,
+                "pairs": 17,
+                "rules": {
+                  "address": 1,
+                  "ambiguous": 19,
+                  "diff": 14
+                },
+                "unresolved": 0.5588,
+                "wrong": 0.2059
+              },
+              "SCOPE": {
+                "base_chosen": 0.2778,
+                "chosen": 0.2778,
+                "gold_among": 0.5,
+                "n": 18,
+                "pairs": 9,
+                "rules": {
+                  "address": 1,
+                  "ambiguous": 9,
+                  "diff": 6,
+                  "unique": 2
+                },
+                "unresolved": 0.5,
+                "wrong": 0.2222
+              },
+              "SPEC": {
+                "base_chosen": 0.5833,
+                "chosen": 0.5417,
+                "gold_among": 0.0417,
+                "n": 24,
+                "pairs": 12,
+                "rules": {
+                  "address": 22,
+                  "ambiguous": 2
+                },
+                "unresolved": 0.0833,
+                "wrong": 0.375
+              }
+            },
+            "gold_in_top": {
+              "base_chosen": 0.6037,
+              "chosen": 0.7019,
+              "ci": {
+                "base_chosen": [
+                  0.5556,
+                  0.65
+                ],
+                "chosen": [
+                  0.65,
+                  0.7537
+                ]
+              },
+              "gold_among": 0.0519,
+              "n": 540,
+              "pairs": 270,
+              "rules": {
+                "address": 441,
+                "ambiguous": 34,
+                "diff": 30,
+                "unique": 35
+              },
+              "unresolved": 0.063,
+              "wrong": 0.2352
+            },
+            "overall": {
+              "base_chosen": 0.5993,
+              "chosen": 0.6967,
+              "ci": {
+                "base_chosen": [
+                  0.5533,
+                  0.6489
+                ],
+                "chosen": [
+                  0.6452,
+                  0.7482
+                ]
+              },
+              "gold_among": 0.0515,
+              "n": 544,
+              "pairs": 272,
+              "rules": {
+                "address": 443,
+                "ambiguous": 34,
+                "diff": 30,
+                "unique": 37
+              },
+              "unresolved": 0.0625,
+              "wrong": 0.2408
+            }
+          },
+          "address_release": {
+            "by_class": {
+              "identifier": {
+                "base_chosen": 0.85,
+                "chosen": 0.8,
+                "gold_among": 0.1,
+                "n": 20,
+                "pairs": 10,
+                "rules": {
+                  "address": 14,
+                  "ambiguous": 2,
+                  "diff": 4
+                },
+                "unresolved": 0.1,
+                "wrong": 0.1
+              },
+              "modal": {
+                "base_chosen": 0.5064,
+                "chosen": 0.5934,
+                "gold_among": 0.1944,
+                "n": 391,
+                "pairs": 197,
+                "rules": {
+                  "address": 251,
+                  "ambiguous": 89,
+                  "diff": 18,
+                  "unique": 33
+                },
+                "unresolved": 0.2276,
+                "wrong": 0.179
+              },
+              "number": {
+                "base_chosen": 0.2875,
+                "chosen": 0.3,
+                "gold_among": 0.15,
+                "n": 80,
+                "pairs": 40,
+                "rules": {
+                  "address": 39,
+                  "ambiguous": 23,
+                  "diff": 8,
+                  "unique": 10
+                },
+                "unresolved": 0.2875,
+                "wrong": 0.4125
+              }
+            },
+            "by_stratum": {
+              "RELEASE_aligned": {
+                "base_chosen": 0.4946,
+                "chosen": 0.5839,
+                "gold_among": 0.1678,
+                "n": 459,
+                "pairs": 231,
+                "rules": {
+                  "address": 299,
+                  "ambiguous": 100,
+                  "diff": 21,
+                  "unique": 39
+                },
+                "unresolved": 0.2179,
+                "wrong": 0.1983
+              },
+              "RELEASE_moved_sibling": {
+                "base_chosen": 0.3438,
+                "chosen": 0.125,
+                "gold_among": 0.4062,
+                "n": 32,
+                "pairs": 16,
+                "rules": {
+                  "address": 5,
+                  "ambiguous": 14,
+                  "diff": 9,
+                  "unique": 4
+                },
+                "unresolved": 0.4375,
+                "wrong": 0.4375
+              }
+            },
+            "gold_in_top": {
+              "base_chosen": 0.4847,
+              "chosen": 0.554,
+              "ci": {
+                "base_chosen": [
+                  0.439,
+                  0.5297
+                ],
+                "chosen": [
+                  0.506,
+                  0.6008
+                ]
+              },
+              "gold_among": 0.1833,
+              "n": 491,
+              "pairs": 247,
+              "rules": {
+                "address": 304,
+                "ambiguous": 114,
+                "diff": 30,
+                "unique": 43
+              },
+              "unresolved": 0.2322,
+              "wrong": 0.2138
+            },
+            "overall": {
+              "base_chosen": 0.4779,
+              "chosen": 0.5462,
+              "ci": {
+                "base_chosen": [
+                  0.4317,
+                  0.5181
+                ],
+                "chosen": [
+                  0.496,
+                  0.5944
+                ]
+              },
+              "gold_among": 0.1807,
+              "n": 498,
+              "pairs": 249,
+              "rules": {
+                "address": 304,
+                "ambiguous": 119,
+                "diff": 30,
+                "unique": 45
+              },
+              "unresolved": 0.239,
+              "wrong": 0.2149
+            }
+          },
+          "address_version": {
+            "by_class": {
+              "identifier": {
+                "base_chosen": 0.9,
+                "chosen": 0.9,
+                "gold_among": 0.0,
+                "n": 30,
+                "pairs": 15,
+                "rules": {
+                  "address": 25,
+                  "diff": 4,
+                  "unique": 1
+                },
+                "unresolved": 0.0,
+                "wrong": 0.1
+              },
+              "modal": {
+                "base_chosen": 0.6375,
+                "chosen": 0.7675,
+                "gold_among": 0.03,
+                "n": 400,
+                "pairs": 200,
+                "rules": {
+                  "address": 349,
+                  "ambiguous": 17,
+                  "diff": 8,
+                  "unique": 26
+                },
+                "unresolved": 0.0425,
+                "wrong": 0.19
+              },
+              "number": {
+                "base_chosen": 0.4239,
+                "chosen": 0.4348,
+                "gold_among": 0.0761,
+                "n": 92,
+                "pairs": 46,
+                "rules": {
+                  "address": 66,
+                  "ambiguous": 8,
+                  "diff": 12,
+                  "unique": 6
+                },
+                "unresolved": 0.087,
+                "wrong": 0.4783
+              }
+            },
+            "by_stratum": {
+              "RELEASE_aligned": {
+                "base_chosen": 0.6293,
+                "chosen": 0.7608,
+                "gold_among": 0.0,
+                "n": 464,
+                "pairs": 232,
+                "rules": {
+                  "address": 417,
+                  "ambiguous": 4,
+                  "diff": 10,
+                  "unique": 33
+                },
+                "unresolved": 0.0086,
+                "wrong": 0.2306
+              },
+              "RELEASE_moved_sibling": {
+                "base_chosen": 0.4412,
+                "chosen": 0.2353,
+                "gold_among": 0.5294,
+                "n": 34,
+                "pairs": 17,
+                "rules": {
+                  "address": 1,
+                  "ambiguous": 19,
+                  "diff": 14
+                },
+                "unresolved": 0.5588,
+                "wrong": 0.2059
+              },
+              "SPEC": {
+                "base_chosen": 0.5833,
+                "chosen": 0.5417,
+                "gold_among": 0.0417,
+                "n": 24,
+                "pairs": 12,
+                "rules": {
+                  "address": 22,
+                  "ambiguous": 2
+                },
+                "unresolved": 0.0833,
+                "wrong": 0.375
+              }
+            },
+            "gold_in_top": {
+              "base_chosen": 0.6149,
+              "chosen": 0.7165,
+              "ci": {
+                "base_chosen": [
+                  0.5632,
+                  0.6648
+                ],
+                "chosen": [
+                  0.6647,
+                  0.7682
+                ]
+              },
+              "gold_among": 0.0364,
+              "n": 522,
+              "pairs": 261,
+              "rules": {
+                "address": 440,
+                "ambiguous": 25,
+                "diff": 24,
+                "unique": 33
+              },
+              "unresolved": 0.0479,
+              "wrong": 0.2356
+            },
+            "overall": {
+              "base_chosen": 0.6103,
+              "chosen": 0.711,
+              "ci": {
+                "base_chosen": [
+                  0.5646,
+                  0.654
+                ],
+                "chosen": [
+                  0.6597,
+                  0.7643
+                ]
+              },
+              "gold_among": 0.0361,
+              "n": 526,
+              "pairs": 263,
+              "rules": {
+                "address": 442,
+                "ambiguous": 25,
+                "diff": 24,
+                "unique": 35
+              },
+              "unresolved": 0.0475,
+              "wrong": 0.2414
+            }
+          },
+          "ambiguous": {
+            "both_in_top": {
+              "ci": {
+                "flagged_both": [
+                  0.1111,
+                  0.2031
+                ]
+              },
+              "flagged_both": 0.1533,
+              "flagged_partial": 0.5249,
+              "n": 261,
+              "none": 0.0,
+              "pairs": 261,
+              "rules": {
+                "ambiguous": 177,
+                "diff": 57,
+                "unique": 27
+              },
+              "single_member": 0.0958,
+              "single_other": 0.2261
+            },
+            "overall": {
+              "ci": {
+                "flagged_both": [
+                  0.1029,
+                  0.1875
+                ]
+              },
+              "flagged_both": 0.1471,
+              "flagged_partial": 0.5441,
+              "n": 272,
+              "none": 0.0,
+              "pairs": 272,
+              "rules": {
+                "ambiguous": 188,
+                "diff": 57,
+                "unique": 27
+              },
+              "single_member": 0.0919,
+              "single_other": 0.2169
+            }
+          },
+          "content": {
+            "by_class": {
+              "identifier": {
+                "base_chosen": 0.3438,
+                "chosen": 0.0312,
+                "gold_among": 0.5625,
+                "n": 32,
+                "pairs": 16,
+                "rules": {
+                  "ambiguous": 21,
+                  "diff": 11
+                },
+                "unresolved": 0.6562,
+                "wrong": 0.3125
+              },
+              "modal": {
+                "base_chosen": 0.3298,
+                "chosen": 0.0456,
+                "gold_among": 0.3263,
+                "n": 285,
+                "pairs": 183,
+                "rules": {
+                  "ambiguous": 195,
+                  "diff": 57,
+                  "unique": 33
+                },
+                "unresolved": 0.6842,
+                "wrong": 0.2702
+              },
+              "number": {
+                "base_chosen": 0.2444,
+                "chosen": 0.1111,
+                "gold_among": 0.3,
+                "n": 90,
+                "pairs": 45,
+                "rules": {
+                  "ambiguous": 57,
+                  "diff": 27,
+                  "unique": 6
+                },
+                "unresolved": 0.6333,
+                "wrong": 0.2556
+              }
+            },
+            "by_stratum": {
+              "RELEASE_aligned": {
+                "base_chosen": 0.3432,
+                "chosen": 0.0651,
+                "gold_among": 0.3107,
+                "n": 338,
+                "pairs": 209,
+                "rules": {
+                  "ambiguous": 219,
+                  "diff": 83,
+                  "unique": 36
+                },
+                "unresolved": 0.6479,
+                "wrong": 0.287
+              },
+              "RELEASE_moved_sibling": {
+                "base_chosen": 0.125,
+                "chosen": 0.0312,
+                "gold_among": 0.2812,
+                "n": 32,
+                "pairs": 16,
+                "rules": {
+                  "ambiguous": 22,
+                  "diff": 8,
+                  "unique": 2
+                },
+                "unresolved": 0.6875,
+                "wrong": 0.2812
+              },
+              "SCOPE": {
+                "base_chosen": 0.2143,
+                "chosen": 0.0714,
+                "gold_among": 0.3571,
+                "n": 14,
+                "pairs": 7,
+                "rules": {
+                  "ambiguous": 9,
+                  "diff": 4,
+                  "unique": 1
+                },
+                "unresolved": 0.6429,
+                "wrong": 0.2857
+              },
+              "SPEC": {
+                "base_chosen": 0.1739,
+                "chosen": 0.0,
+                "gold_among": 0.8261,
+                "n": 23,
+                "pairs": 12,
+                "rules": {
+                  "ambiguous": 23
+                },
+                "unresolved": 1.0,
+                "wrong": 0.0
+              }
+            },
+            "gold_in_top": {
+              "base_chosen": 0.312,
+              "chosen": 0.059,
+              "ci": {
+                "base_chosen": [
+                  0.268,
+                  0.3588
+                ],
+                "chosen": [
+                  0.0369,
+                  0.0804
+                ]
+              },
+              "gold_among": 0.3391,
+              "n": 407,
+              "pairs": 244,
+              "rules": {
+                "ambiguous": 273,
+                "diff": 95,
+                "unique": 39
+              },
+              "unresolved": 0.6708,
+              "wrong": 0.2703
+            },
+            "overall": {
+              "base_chosen": 0.2995,
+              "chosen": 0.0566,
+              "ci": {
+                "base_chosen": [
+                  0.2543,
+                  0.3491
+                ],
+                "chosen": [
+                  0.0368,
+                  0.0789
+                ]
+              },
+              "gold_among": 0.3255,
+              "n": 424,
+              "pairs": 251,
+              "rules": {
+                "ambiguous": 288,
+                "diff": 95,
+                "unique": 41
+              },
+              "unresolved": 0.6792,
+              "wrong": 0.2642
+            }
+          }
+        }
+      }
+    },
+    "k50": {
+      "control": {
+        "dev": {
+          "address_version": {
+            "base_chosen": 0.6337,
+            "chosen": 0.6337,
+            "ci": {
+              "base_chosen": [
+                0.572,
+                0.6955
+              ],
+              "chosen": [
+                0.572,
+                0.6955
+              ],
+              "false_ambiguity": [
+                0.07,
+                0.144
+              ],
+              "harm": [
+                0.0,
+                0.0
+              ]
+            },
+            "false_ambiguity": 0.1029,
+            "harm": 0.0,
+            "lost": 0.0,
+            "n": 243,
+            "pairs": 243,
+            "rules": {
+              "address": 11,
+              "ambiguous": 25,
+              "diff": 9,
+              "unique": 198
+            },
+            "unresolved": 0.1029,
+            "wrong": 0.2634
+          },
+          "ambiguous": {
+            "base_chosen": 0.4239,
+            "chosen": 0.4239,
+            "ci": {
+              "base_chosen": [
+                0.3621,
+                0.4856
+              ],
+              "chosen": [
+                0.3621,
+                0.4856
+              ],
+              "false_ambiguity": [
+                0.2016,
+                0.3086
+              ],
+              "harm": [
+                0.0,
+                0.0
+              ]
+            },
+            "false_ambiguity": 0.2551,
+            "harm": 0.0,
+            "lost": 0.0,
+            "n": 243,
+            "pairs": 243,
+            "rules": {
+              "ambiguous": 62,
+              "diff": 18,
+              "unique": 163
+            },
+            "unresolved": 0.2551,
+            "wrong": 0.321
+          },
+          "content": {
+            "base_chosen": 0.4074,
+            "chosen": 0.4074,
+            "ci": {
+              "base_chosen": [
+                0.3497,
+                0.4691
+              ],
+              "chosen": [
+                0.3497,
+                0.4691
+              ],
+              "false_ambiguity": [
+                0.2058,
+                0.3169
+              ],
+              "harm": [
+                0.0,
+                0.0
+              ]
+            },
+            "false_ambiguity": 0.2593,
+            "harm": 0.0,
+            "lost": 0.0,
+            "n": 243,
+            "pairs": 243,
+            "rules": {
+              "ambiguous": 63,
+              "diff": 14,
+              "unique": 166
+            },
+            "unresolved": 0.2593,
+            "wrong": 0.3333
+          },
+          "pooled": {
+            "base_chosen": 0.4883,
+            "chosen": 0.4883,
+            "ci": {
+              "base_chosen": [
+                0.4376,
+                0.5364
+              ],
+              "chosen": [
+                0.4376,
+                0.5364
+              ],
+              "false_ambiguity": [
+                0.1687,
+                0.2455
+              ],
+              "harm": [
+                0.0,
+                0.0
+              ]
+            },
+            "false_ambiguity": 0.2058,
+            "harm": 0.0,
+            "lost": 0.0,
+            "n": 729,
+            "pairs": 243,
+            "rules": {
+              "address": 11,
+              "ambiguous": 150,
+              "diff": 41,
+              "unique": 527
+            },
+            "unresolved": 0.2058,
+            "wrong": 0.3059
+          }
+        }
+      },
+      "e2": {
+        "dev": {
+          "address_clause": {
+            "by_class": {
+              "identifier": {
+                "base_chosen": 0.25,
+                "chosen": 0.0,
+                "gold_among": 0.9375,
+                "n": 16,
+                "pairs": 8,
+                "rules": {
+                  "ambiguous": 16
+                },
+                "unresolved": 1.0,
+                "wrong": 0.0
+              },
+              "modal": {
+                "base_chosen": 0.1875,
+                "chosen": 0.1875,
+                "gold_among": 0.625,
+                "n": 32,
+                "pairs": 16,
+                "rules": {
+                  "address": 3,
+                  "ambiguous": 23,
+                  "diff": 6
+                },
+                "unresolved": 0.7188,
+                "wrong": 0.0938
+              },
+              "number": {
+                "base_chosen": 0.1429,
+                "chosen": 0.1071,
+                "gold_among": 0.25,
+                "n": 28,
+                "pairs": 14,
+                "rules": {
+                  "ambiguous": 13,
+                  "diff": 9,
+                  "unique": 6
+                },
+                "unresolved": 0.4643,
+                "wrong": 0.4286
+              }
+            },
+            "by_stratum": {
+              "RELEASE_moved_sibling": {
+                "base_chosen": 0.1765,
+                "chosen": 0.1176,
+                "gold_among": 0.4118,
+                "n": 34,
+                "pairs": 17,
+                "rules": {
+                  "address": 2,
+                  "ambiguous": 20,
+                  "diff": 8,
+                  "unique": 4
+                },
+                "unresolved": 0.5882,
+                "wrong": 0.2941
+              },
+              "SCOPE": {
+                "base_chosen": 0.2778,
+                "chosen": 0.2778,
+                "gold_among": 0.5,
+                "n": 18,
+                "pairs": 9,
+                "rules": {
+                  "address": 1,
+                  "ambiguous": 9,
+                  "diff": 6,
+                  "unique": 2
+                },
+                "unresolved": 0.5,
+                "wrong": 0.2222
+              },
+              "SPEC": {
+                "base_chosen": 0.125,
+                "chosen": 0.0,
+                "gold_among": 0.7917,
+                "n": 24,
+                "pairs": 12,
+                "rules": {
+                  "ambiguous": 23,
+                  "diff": 1
+                },
+                "unresolved": 0.9583,
+                "wrong": 0.0417
+              }
+            },
+            "gold_in_top": {
+              "base_chosen": 0.1842,
+              "chosen": 0.1184,
+              "ci": {
+                "base_chosen": [
+                  0.1053,
+                  0.2766
+                ],
+                "chosen": [
+                  0.0395,
+                  0.2105
+                ]
+              },
+              "gold_among": 0.5526,
+              "n": 76,
+              "pairs": 38,
+              "rules": {
+                "address": 3,
+                "ambiguous": 52,
+                "diff": 15,
+                "unique": 6
+              },
+              "unresolved": 0.6842,
+              "wrong": 0.1974
+            },
+            "overall": {
+              "base_chosen": 0.1842,
+              "chosen": 0.1184,
+              "ci": {
+                "base_chosen": [
+                  0.1053,
+                  0.2766
+                ],
+                "chosen": [
+                  0.0395,
+                  0.2105
+                ]
+              },
+              "gold_among": 0.5526,
+              "n": 76,
+              "pairs": 38,
+              "rules": {
+                "address": 3,
+                "ambiguous": 52,
+                "diff": 15,
+                "unique": 6
+              },
+              "unresolved": 0.6842,
+              "wrong": 0.1974
+            }
+          },
+          "address_primary": {
+            "by_class": {
+              "identifier": {
+                "base_chosen": 0.875,
+                "chosen": 0.8438,
+                "gold_among": 0.0625,
+                "n": 32,
+                "pairs": 16,
+                "rules": {
+                  "address": 25,
+                  "ambiguous": 2,
+                  "diff": 4,
+                  "unique": 1
+                },
+                "unresolved": 0.0625,
+                "wrong": 0.0938
+              },
+              "modal": {
+                "base_chosen": 0.6232,
+                "chosen": 0.7488,
+                "gold_among": 0.0459,
+                "n": 414,
+                "pairs": 208,
+                "rules": {
+                  "address": 350,
+                  "ambiguous": 24,
+                  "diff": 12,
+                  "unique": 28
+                },
+                "unresolved": 0.058,
+                "wrong": 0.1932
+              },
+              "number": {
+                "base_chosen": 0.4167,
+                "chosen": 0.4375,
+                "gold_among": 0.0729,
+                "n": 96,
+                "pairs": 48,
+                "rules": {
+                  "address": 67,
+                  "ambiguous": 8,
+                  "diff": 14,
+                  "unique": 7
+                },
+                "unresolved": 0.0833,
+                "wrong": 0.4792
+              }
+            },
+            "by_stratum": {
+              "RELEASE_aligned": {
+                "base_chosen": 0.6266,
+                "chosen": 0.7575,
+                "gold_among": 0.0,
+                "n": 466,
+                "pairs": 234,
+                "rules": {
+                  "address": 418,
+                  "ambiguous": 4,
+                  "diff": 10,
+                  "unique": 34
+                },
+                "unresolved": 0.0086,
+                "wrong": 0.2339
+              },
+              "RELEASE_moved_sibling": {
+                "base_chosen": 0.4412,
+                "chosen": 0.2353,
+                "gold_among": 0.5294,
+                "n": 34,
+                "pairs": 17,
+                "rules": {
+                  "address": 1,
+                  "ambiguous": 19,
+                  "diff": 14
+                },
+                "unresolved": 0.5588,
+                "wrong": 0.2059
+              },
+              "SCOPE": {
+                "base_chosen": 0.2778,
+                "chosen": 0.2778,
+                "gold_among": 0.5,
+                "n": 18,
+                "pairs": 9,
+                "rules": {
+                  "address": 1,
+                  "ambiguous": 9,
+                  "diff": 6,
+                  "unique": 2
+                },
+                "unresolved": 0.5,
+                "wrong": 0.2222
+              },
+              "SPEC": {
+                "base_chosen": 0.5833,
+                "chosen": 0.5417,
+                "gold_among": 0.0417,
+                "n": 24,
+                "pairs": 12,
+                "rules": {
+                  "address": 22,
+                  "ambiguous": 2
+                },
+                "unresolved": 0.0833,
+                "wrong": 0.375
+              }
+            },
+            "gold_in_top": {
+              "base_chosen": 0.6015,
+              "chosen": 0.6993,
+              "ci": {
+                "base_chosen": [
+                  0.5553,
+                  0.6513
+                ],
+                "chosen": [
+                  0.6464,
+                  0.7495
+                ]
+              },
+              "gold_among": 0.0517,
+              "n": 542,
+              "pairs": 272,
+              "rules": {
+                "address": 442,
+                "ambiguous": 34,
+                "diff": 30,
+                "unique": 36
+              },
+              "unresolved": 0.0627,
+              "wrong": 0.238
+            },
+            "overall": {
+              "base_chosen": 0.5993,
+              "chosen": 0.6967,
+              "ci": {
+                "base_chosen": [
+                  0.5533,
+                  0.6489
+                ],
+                "chosen": [
+                  0.6452,
+                  0.7482
+                ]
+              },
+              "gold_among": 0.0515,
+              "n": 544,
+              "pairs": 272,
+              "rules": {
+                "address": 444,
+                "ambiguous": 34,
+                "diff": 30,
+                "unique": 36
+              },
+              "unresolved": 0.0625,
+              "wrong": 0.2408
+            }
+          },
+          "address_release": {
+            "by_class": {
+              "identifier": {
+                "base_chosen": 0.85,
+                "chosen": 0.8,
+                "gold_among": 0.1,
+                "n": 20,
+                "pairs": 10,
+                "rules": {
+                  "address": 14,
+                  "ambiguous": 2,
+                  "diff": 4
+                },
+                "unresolved": 0.1,
+                "wrong": 0.1
+              },
+              "modal": {
+                "base_chosen": 0.5,
+                "chosen": 0.5859,
+                "gold_among": 0.1919,
+                "n": 396,
+                "pairs": 199,
+                "rules": {
+                  "address": 251,
+                  "ambiguous": 92,
+                  "diff": 18,
+                  "unique": 35
+                },
+                "unresolved": 0.2323,
+                "wrong": 0.1818
+              },
+              "number": {
+                "base_chosen": 0.2875,
+                "chosen": 0.3,
+                "gold_among": 0.15,
+                "n": 80,
+                "pairs": 40,
+                "rules": {
+                  "address": 39,
+                  "ambiguous": 23,
+                  "diff": 8,
+                  "unique": 10
+                },
+                "unresolved": 0.2875,
+                "wrong": 0.4125
+              }
+            },
+            "by_stratum": {
+              "RELEASE_aligned": {
+                "base_chosen": 0.4892,
+                "chosen": 0.5776,
+                "gold_among": 0.1659,
+                "n": 464,
+                "pairs": 233,
+                "rules": {
+                  "address": 299,
+                  "ambiguous": 103,
+                  "diff": 21,
+                  "unique": 41
+                },
+                "unresolved": 0.222,
+                "wrong": 0.2004
+              },
+              "RELEASE_moved_sibling": {
+                "base_chosen": 0.3438,
+                "chosen": 0.125,
+                "gold_among": 0.4062,
+                "n": 32,
+                "pairs": 16,
+                "rules": {
+                  "address": 5,
+                  "ambiguous": 14,
+                  "diff": 9,
+                  "unique": 4
+                },
+                "unresolved": 0.4375,
+                "wrong": 0.4375
+              }
+            },
+            "gold_in_top": {
+              "base_chosen": 0.4798,
+              "chosen": 0.5484,
+              "ci": {
+                "base_chosen": [
+                  0.4346,
+                  0.5202
+                ],
+                "chosen": [
+                  0.498,
+                  0.596
+                ]
+              },
+              "gold_among": 0.1815,
+              "n": 496,
+              "pairs": 249,
+              "rules": {
+                "address": 304,
+                "ambiguous": 117,
+                "diff": 30,
+                "unique": 45
+              },
+              "unresolved": 0.2359,
+              "wrong": 0.2157
+            },
+            "overall": {
+              "base_chosen": 0.4779,
+              "chosen": 0.5462,
+              "ci": {
+                "base_chosen": [
+                  0.4317,
+                  0.5181
+                ],
+                "chosen": [
+                  0.496,
+                  0.5944
+                ]
+              },
+              "gold_among": 0.1807,
+              "n": 498,
+              "pairs": 249,
+              "rules": {
+                "address": 304,
+                "ambiguous": 119,
+                "diff": 30,
+                "unique": 45
+              },
+              "unresolved": 0.239,
+              "wrong": 0.2149
+            }
+          },
+          "address_version": {
+            "by_class": {
+              "identifier": {
+                "base_chosen": 0.9,
+                "chosen": 0.9,
+                "gold_among": 0.0,
+                "n": 30,
+                "pairs": 15,
+                "rules": {
+                  "address": 25,
+                  "diff": 4,
+                  "unique": 1
+                },
+                "unresolved": 0.0,
+                "wrong": 0.1
+              },
+              "modal": {
+                "base_chosen": 0.6343,
+                "chosen": 0.7637,
+                "gold_among": 0.0299,
+                "n": 402,
+                "pairs": 202,
+                "rules": {
+                  "address": 349,
+                  "ambiguous": 17,
+                  "diff": 8,
+                  "unique": 28
+                },
+                "unresolved": 0.0423,
+                "wrong": 0.194
+              },
+              "number": {
+                "base_chosen": 0.4239,
+                "chosen": 0.4348,
+                "gold_among": 0.0761,
+                "n": 92,
+                "pairs": 46,
+                "rules": {
+                  "address": 67,
+                  "ambiguous": 8,
+                  "diff": 12,
+                  "unique": 5
+                },
+                "unresolved": 0.087,
+                "wrong": 0.4783
+              }
+            },
+            "by_stratum": {
+              "RELEASE_aligned": {
+                "base_chosen": 0.6266,
+                "chosen": 0.7575,
+                "gold_among": 0.0,
+                "n": 466,
+                "pairs": 234,
+                "rules": {
+                  "address": 418,
+                  "ambiguous": 4,
+                  "diff": 10,
+                  "unique": 34
+                },
+                "unresolved": 0.0086,
+                "wrong": 0.2339
+              },
+              "RELEASE_moved_sibling": {
+                "base_chosen": 0.4412,
+                "chosen": 0.2353,
+                "gold_among": 0.5294,
+                "n": 34,
+                "pairs": 17,
+                "rules": {
+                  "address": 1,
+                  "ambiguous": 19,
+                  "diff": 14
+                },
+                "unresolved": 0.5588,
+                "wrong": 0.2059
+              },
+              "SPEC": {
+                "base_chosen": 0.5833,
+                "chosen": 0.5417,
+                "gold_among": 0.0417,
+                "n": 24,
+                "pairs": 12,
+                "rules": {
+                  "address": 22,
+                  "ambiguous": 2
+                },
+                "unresolved": 0.0833,
+                "wrong": 0.375
+              }
+            },
+            "gold_in_top": {
+              "base_chosen": 0.6126,
+              "chosen": 0.7137,
+              "ci": {
+                "base_chosen": [
+                  0.5679,
+                  0.6584
+                ],
+                "chosen": [
+                  0.6616,
+                  0.7672
+                ]
+              },
+              "gold_among": 0.0363,
+              "n": 524,
+              "pairs": 263,
+              "rules": {
+                "address": 441,
+                "ambiguous": 25,
+                "diff": 24,
+                "unique": 34
+              },
+              "unresolved": 0.0477,
+              "wrong": 0.2385
+            },
+            "overall": {
+              "base_chosen": 0.6103,
+              "chosen": 0.711,
+              "ci": {
+                "base_chosen": [
+                  0.5646,
+                  0.654
+                ],
+                "chosen": [
+                  0.6597,
+                  0.7643
+                ]
+              },
+              "gold_among": 0.0361,
+              "n": 526,
+              "pairs": 263,
+              "rules": {
+                "address": 443,
+                "ambiguous": 25,
+                "diff": 24,
+                "unique": 34
+              },
+              "unresolved": 0.0475,
+              "wrong": 0.2414
+            }
+          },
+          "ambiguous": {
+            "both_in_top": {
+              "ci": {
+                "flagged_both": [
+                  0.1074,
+                  0.1926
+                ]
+              },
+              "flagged_both": 0.1481,
+              "flagged_partial": 0.5407,
+              "n": 270,
+              "none": 0.0,
+              "pairs": 270,
+              "rules": {
+                "ambiguous": 186,
+                "diff": 57,
+                "unique": 27
+              },
+              "single_member": 0.0926,
+              "single_other": 0.2185
+            },
+            "overall": {
+              "ci": {
+                "flagged_both": [
+                  0.1029,
+                  0.1875
+                ]
+              },
+              "flagged_both": 0.1471,
+              "flagged_partial": 0.5441,
+              "n": 272,
+              "none": 0.0,
+              "pairs": 272,
+              "rules": {
+                "ambiguous": 188,
+                "diff": 57,
+                "unique": 27
+              },
+              "single_member": 0.0919,
+              "single_other": 0.2169
+            }
+          },
+          "content": {
+            "by_class": {
+              "identifier": {
+                "base_chosen": 0.3438,
+                "chosen": 0.0312,
+                "gold_among": 0.5625,
+                "n": 32,
+                "pairs": 16,
+                "rules": {
+                  "ambiguous": 21,
+                  "diff": 11
+                },
+                "unresolved": 0.6562,
+                "wrong": 0.3125
+              },
+              "modal": {
+                "base_chosen": 0.3208,
+                "chosen": 0.041,
+                "gold_among": 0.3208,
+                "n": 293,
+                "pairs": 187,
+                "rules": {
+                  "ambiguous": 202,
+                  "diff": 57,
+                  "unique": 34
+                },
+                "unresolved": 0.6894,
+                "wrong": 0.2696
+              },
+              "number": {
+                "base_chosen": 0.2444,
+                "chosen": 0.1111,
+                "gold_among": 0.3,
+                "n": 90,
+                "pairs": 45,
+                "rules": {
+                  "ambiguous": 57,
+                  "diff": 27,
+                  "unique": 6
+                },
+                "unresolved": 0.6333,
+                "wrong": 0.2556
+              }
+            },
+            "by_stratum": {
+              "RELEASE_aligned": {
+                "base_chosen": 0.3353,
+                "chosen": 0.0607,
+                "gold_among": 0.3064,
+                "n": 346,
+                "pairs": 213,
+                "rules": {
+                  "ambiguous": 226,
+                  "diff": 83,
+                  "unique": 37
+                },
+                "unresolved": 0.6532,
+                "wrong": 0.2861
+              },
+              "RELEASE_moved_sibling": {
+                "base_chosen": 0.125,
+                "chosen": 0.0312,
+                "gold_among": 0.2812,
+                "n": 32,
+                "pairs": 16,
+                "rules": {
+                  "ambiguous": 22,
+                  "diff": 8,
+                  "unique": 2
+                },
+                "unresolved": 0.6875,
+                "wrong": 0.2812
+              },
+              "SCOPE": {
+                "base_chosen": 0.2143,
+                "chosen": 0.0714,
+                "gold_among": 0.3571,
+                "n": 14,
+                "pairs": 7,
+                "rules": {
+                  "ambiguous": 9,
+                  "diff": 4,
+                  "unique": 1
+                },
+                "unresolved": 0.6429,
+                "wrong": 0.2857
+              },
+              "SPEC": {
+                "base_chosen": 0.1739,
+                "chosen": 0.0,
+                "gold_among": 0.8261,
+                "n": 23,
+                "pairs": 12,
+                "rules": {
+                  "ambiguous": 23
+                },
+                "unresolved": 1.0,
+                "wrong": 0.0
+              }
+            },
+            "gold_in_top": {
+              "base_chosen": 0.306,
+              "chosen": 0.0554,
+              "ci": {
+                "base_chosen": [
+                  0.2653,
+                  0.3529
+                ],
+                "chosen": [
+                  0.036,
+                  0.079
+                ]
+              },
+              "gold_among": 0.3349,
+              "n": 415,
+              "pairs": 248,
+              "rules": {
+                "ambiguous": 280,
+                "diff": 95,
+                "unique": 40
+              },
+              "unresolved": 0.6747,
+              "wrong": 0.2699
+            },
+            "overall": {
+              "base_chosen": 0.2995,
+              "chosen": 0.0542,
+              "ci": {
+                "base_chosen": [
+                  0.2543,
+                  0.3491
+                ],
+                "chosen": [
+                  0.035,
+                  0.0758
+                ]
+              },
+              "gold_among": 0.3278,
+              "n": 424,
+              "pairs": 251,
+              "rules": {
+                "ambiguous": 289,
+                "diff": 95,
+                "unique": 40
+              },
+              "unresolved": 0.6816,
+              "wrong": 0.2642
+            }
+          }
+        }
+      }
+    }
+  },
+  "retrieval": "bm25_nostem__addressed_chunked",
+  "splits": [
+    "dev"
+  ],
+  "units": 6987
+}
