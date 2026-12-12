@@ -78,6 +78,12 @@ class Pairs:
         self._sets: dict[str, set[tuple[str, int]]] = {}
         self._sim: dict[tuple[str, str], float] = {}
         self._diff: dict[tuple[str, str], tuple[set[str], set[str], Counter[str]]] = {}
+        self._class: dict[str, str] = {}
+
+    def klass(self, unit: Unit) -> str:
+        if unit["id"] not in self._class:
+            self._class[unit["id"]] = content_class(unit)
+        return self._class[unit["id"]]
 
     def sim(self, a: Unit, b: Unit) -> float:
         key = (a["id"], b["id"]) if a["id"] < b["id"] else (b["id"], a["id"])
@@ -207,12 +213,12 @@ def classify(members: list[Unit], pairs: Pairs) -> dict[str, Any]:
     }
 
 
-def resolve(
+def resolve_e3(
     query: str, candidates: list[Unit], near: float = 0.90, pairs: Pairs | None = None
 ) -> Decision:
-    """The resolver (experiments/e3_resolver.yaml, design: resolve). ``candidates`` are the
-    retrieved units in rank order; each needs id, spec, version, release, clause, text and
-    tokens (census.tokenize)."""
+    """E3's resolver (experiments/e3_resolver.yaml, design: resolve; kept for its stage).
+    ``candidates`` are the retrieved units in rank order; each needs id, spec, version,
+    release, clause, text and tokens (census.tokenize)."""
     if not candidates:
         return {"decision": "none", "addresses": [], "rule": "none", "family": 0}
     pairs = pairs or Pairs(near)
@@ -551,7 +557,8 @@ def failures(
 
 def config() -> dict[str, Any]:
     params = yaml.safe_load(layout.PARAMS.read_text(encoding="utf-8"))
-    return {"resolver": params["resolver"], "census": params["census"], "pairs": params["pairs"]}
+    found = {"resolver": params["resolver"], "census": params["census"], "pairs": params["pairs"]}
+    return found | ({"resolver_b": params["resolver_b"]} if "resolver_b" in params else {})
 
 
 def _e2_queries(path: Path, width: int, splits: Iterable[str]) -> list[dict[str, Any]]:
@@ -563,10 +570,12 @@ def _e2_queries(path: Path, width: int, splits: Iterable[str]) -> list[dict[str,
     ]
 
 
-def resolve_stage(run_id: str) -> None:
-    """experiments/e3_resolver.yaml: retrieve, resolve, measure."""
-    cfg = config()
-    rc, pc = cfg["resolver"], cfg["pairs"]
+def retrieve(
+    run_id: str, rc: dict[str, Any], cfg: dict[str, Any]
+) -> tuple[list[Unit], list[dict[str, Any]], dict[str, np.ndarray], set[int]]:
+    """E2's units, the E2 and control queries of the configured splits, and their BM25 top
+    max(k) (design: retrieval, control)."""
+    pc = cfg["pairs"]
     units = pairtest.pair_units(pc)
     summary = json.loads((layout.RESULTS / pairtest.PAIRS_ID / "pairs.json").read_text("utf-8"))
     if _sha("\n".join(u["id"] for u in units)) != summary["units_sha256"]:
@@ -586,14 +595,22 @@ def resolve_stage(run_id: str) -> None:
     scores = pairtest.best_window(
         pairtest.bm25_scores(windows, [q["text"] for q in queries], spec), owners, len(units)
     )
-    ks = sorted(rc["ks"])
     ranked = pairtest.rank(
         scores,
         len(queries),
         np.array([q["a"] for q in queries]),
         np.array([q["b"] for q in queries]),
-        ks[-1],
+        max(rc["ks"]),
     )
+    return units, queries, ranked, taken
+
+
+def resolve_stage(run_id: str) -> None:
+    """experiments/e3_resolver.yaml: retrieve, resolve, measure."""
+    cfg = config()
+    rc, pc = cfg["resolver"], cfg["pairs"]
+    units, queries, ranked, taken = retrieve(run_id, rc, cfg)
+    ks = sorted(rc["ks"])
     pairs = Pairs(rc["near"])
     where = {u["id"]: u for u in units}
     out = layout.RESULTS / run_id
@@ -604,7 +621,7 @@ def resolve_stage(run_id: str) -> None:
             decisions, rows = [], []
             for i, q in enumerate(queries):
                 top = [int(x) for x in ranked["top"][i, :k]]
-                d = resolve(q["text"], [units[t] for t in top], rc["near"], pairs)
+                d = resolve_e3(q["text"], [units[t] for t in top], rc["near"], pairs)
                 decisions.append(d)
                 rows.append(outcome(q, d, top, units, where))
                 handle.write(json.dumps({"k": k, **d, **rows[-1]}, sort_keys=True) + "\n")
@@ -630,3 +647,404 @@ def resolve_stage(run_id: str) -> None:
     with (out / "failures_sample.jsonl").open("w", encoding="utf-8") as handle:
         handle.writelines(json.dumps(f, sort_keys=True) + "\n" for f in sample)
     print(f"{run_id}: {headline(metrics)}")
+
+
+# ── E3b: families over all of the top k, content classes (experiments/e3b_resolver.yaml) ───
+
+RESOLVER_B_ID = "e3b_resolver"
+
+
+def content_class(unit: Unit) -> str:
+    """The unit's content class: its masked token sequence (E1's normalisation), hashed."""
+    return _sha("\x1f".join(census.sequence(unit, True)))
+
+
+def _quoted(asked: list[tuple[str, str, int, int]], start: int, end: int, texts: list[str]) -> bool:
+    """A mention is quoted content if it, with up to two query tokens on each side (at least
+    one), occurs as a contiguous token sequence in some candidate's text."""
+    inside = [i for i, t in enumerate(asked) if t[2] < end and t[3] > start]
+    if not inside:
+        return False
+    lo, hi = max(inside[0] - 2, 0), min(inside[-1] + 3, len(asked))
+    if lo == inside[0] and hi == inside[-1] + 1:
+        return False
+    needle = " " + " ".join(t[0] for t in asked[lo:hi]) + " "
+    return any(needle in text for text in texts)
+
+
+def constraints(query: str, candidates: list[Unit]) -> tuple[list[int], dict[str, Any]]:
+    """Step (2): the candidates (positions) the query's address mentions leave, and a record
+    of what was parsed, applied, unmatched and quoted."""
+    asked = census.tokenize(query)
+    texts = [" " + " ".join(census.sequence(c, False)) + " " for c in candidates]
+    kept: dict[str, set[str]] = defaultdict(set)
+    record: dict[str, Any] = {"parsed": [], "applied": [], "unmatched": [], "quoted": []}
+    for field, pattern in PATTERNS:
+        for match in pattern.finditer(query):
+            value = next(g for g in match.groups() if g is not None)
+            record["parsed"].append([field, value])
+            if _quoted(asked, match.start(), match.end(), texts):
+                record["quoted"].append([field, value])
+            else:
+                kept[field].add(value)
+    left = list(range(len(candidates)))
+    for field in FIELDS:
+        if not kept[field]:
+            continue
+        found = [i for i in left if any(matches(candidates[i], field, v) for v in kept[field])]
+        if found:
+            left = found
+            record["applied"].append(field)
+        else:
+            record["unmatched"].append(field)
+    return left, record
+
+
+def resolve(
+    query: str, candidates: list[Unit], near: float = 0.90, pairs: Pairs | None = None
+) -> Decision:
+    """The resolver (experiments/e3b_resolver.yaml, design: resolve). ``candidates``: the
+    retrieved units in rank order (id, spec, version, release, clause, text, tokens). Pure:
+    the same query and candidates give the same decision."""
+    if not candidates:
+        return {
+            "decision": "none",
+            "chosen": [],
+            "classes": [],
+            "rule": "none",
+            "constraints": {"parsed": [], "applied": [], "unmatched": [], "quoted": []},
+        }
+    pairs = pairs or Pairs(near)
+    groups = families(candidates, near, pairs)
+    family_of = {i: n for n, group in enumerate(groups) for i in group}
+    left, record = constraints(query, candidates)
+    allowed = set(left)
+    asked = _bigrams([t[0] for t in census.tokenize(query)])
+    losing: set[str] = set()  # content classes inconsistent with the query
+    supported: set[int] = set()  # families with a class the query supports
+    for n, group in enumerate(groups):
+        reps: dict[str, int] = {}
+        for i in group:
+            if i in allowed:
+                reps.setdefault(pairs.klass(candidates[i]), i)
+        names = list(reps)
+        for x in range(len(names)):
+            for y in range(x + 1, len(names)):
+                mine, theirs, _ = pairs.diff(candidates[reps[names[x]]], candidates[reps[names[y]]])
+                one, two = bool(asked & mine), bool(asked & theirs)
+                if one and not two:
+                    losing.add(names[y])
+                    supported.add(n)
+                elif two and not one:
+                    losing.add(names[x])
+                    supported.add(n)
+    consistent = [i for i in left if pairs.klass(candidates[i]) not in losing]
+    if supported:
+        consistent = [i for i in consistent if family_of[i] in supported]
+    record["phrases"] = bool(supported)
+    if not consistent:  # every class lost to another: keep what the address left
+        consistent = left
+    best = consistent[0]
+    mine_family = [i for i in consistent if family_of[i] == family_of[best]]
+    classes: dict[str, list[int]] = {}
+    for i in mine_family:
+        classes.setdefault(pairs.klass(candidates[i]), []).append(i)
+    listed = [
+        {"class": name[:12], "addresses": [candidates[i]["id"] for i in members]}
+        for name, members in classes.items()
+    ]
+    rule = "+".join(record["applied"] + (["phrase"] if supported else [])) or "rank"
+    out: dict[str, Any] = {
+        "classes": listed,
+        "constraints": record,
+        "rule": rule,
+        "family": len(groups[family_of[best]]),
+    }
+    if len(classes) == 1:
+        return {**out, "decision": "single", "chosen": [candidates[best]["id"]]}
+    reps_list = [candidates[members[0]] for members in classes.values()]
+    return {
+        **out,
+        "decision": "ambiguous",
+        "chosen": [u["id"] for u in reps_list],
+        "diff": classify(reps_list, pairs),
+    }
+
+
+CUE_FIELDS = {"release": ["release"], "version": ["spec", "version"], "clause": ["spec", "clause"]}
+
+
+def outcome_b(
+    q: dict[str, Any], d: Decision, top: list[int], units: list[Unit], where: dict[str, Unit]
+) -> dict[str, Any]:
+    """One query's record under E3b's scoring (design: scoring)."""
+    a, b = units[q["a"]], units[q["b"]]
+    top_units = [units[t] for t in top]
+    in_top = {content_class(u) for u in top_units}
+    answer_classes = {content_class(where[entry["addresses"][0]]) for entry in d.get("classes", [])}
+    single = d["decision"] == "single"
+    chosen: Unit = where[d["chosen"][0]] if single else {}
+    first = top_units[0] if top_units else None
+    row: dict[str, Any] = {
+        "qid": q["qid"],
+        "pair": q["pair"],
+        "decision": d["decision"],
+        "rule": d["rule"],
+        "n_classes": len(d.get("classes", [])),
+    }
+    if q["set"] == "e2" and q["type"] == "ambiguous":
+        ca, cb = content_class(a), content_class(b)
+        row |= {
+            "both_classes_in_top": ca in in_top and cb in in_top,
+            "contains_both": d["decision"] == "ambiguous" and {ca, cb} <= answer_classes,
+            "single_member_class": single and content_class(chosen) in (ca, cb),
+            "single_other": single and content_class(chosen) not in (ca, cb),
+            "none": d["decision"] == "none",
+        }
+        return row
+    gold = a if q["gold"] == "a" else b
+    gc = content_class(gold)
+    cue = q.get("cue") or q["type"].removeprefix("address_")
+    fields = CUE_FIELDS.get(cue, [])
+    row |= {
+        "gold_in_top": gold["id"] in [u["id"] for u in top_units],
+        "class_in_top": gc in in_top,
+        "address_correct": single and chosen["id"] == gold["id"],
+        "content_correct": single and content_class(chosen) == gc,
+        "cue_correct": single
+        and content_class(chosen) == gc
+        and all(str(chosen[f]) == str(gold[f]) for f in fields),
+        "unresolved": not single,
+        "contains_gold_class": d["decision"] == "ambiguous" and gc in answer_classes,
+        "base_address_correct": first is not None and first["id"] == gold["id"],
+        "base_content_correct": first is not None and content_class(first) == gc,
+    }
+    if q["set"] == "control":
+        row |= {
+            "false_ambiguity": d["decision"] == "ambiguous",
+            "harm": row["base_address_correct"] and single and content_class(chosen) != gc,
+            "lost": row["base_address_correct"] and not row["content_correct"],
+        }
+    return row
+
+
+B_GOLD = [
+    "address_correct",
+    "content_correct",
+    "cue_correct",
+    "unresolved",
+    "contains_gold_class",
+    "base_address_correct",
+    "base_content_correct",
+    "gold_in_top",
+    "class_in_top",
+]
+B_AMBIG = ["contains_both", "single_member_class", "single_other", "none", "both_classes_in_top"]
+B_CONTROL = ["false_ambiguity", "harm", "lost", *B_GOLD]
+B_HEADS = {
+    "address_correct",
+    "content_correct",
+    "cue_correct",
+    "base_address_correct",
+    "base_content_correct",
+    "contains_both",
+    "false_ambiguity",
+    "harm",
+}
+
+
+def _block_b(
+    rows: list[dict[str, Any]], keys: list[str], boot: dict[str, Any] | None
+) -> dict[str, Any]:
+    out: dict[str, Any] = {"n": len(rows), "pairs": len({r["pair"] for r in rows})}
+    for key in keys:
+        out[key] = _share(sum(bool(r[key]) for r in rows), len(rows))
+    if boot is not None and rows:
+        out["ci"] = {key: _ci(rows, key, boot) for key in sorted(B_HEADS & set(keys))}
+    out["rules"] = dict(sorted(Counter(r["rule"] for r in rows).items()))
+    out["classes"] = dict(sorted(Counter(str(r["n_classes"]) for r in rows).items()))
+    return out
+
+
+def measure_b(
+    queries: list[dict[str, Any]], rows: list[dict[str, Any]], boot: dict[str, Any]
+) -> dict[str, Any]:
+    cells: dict[tuple[str, str, str], list[int]] = defaultdict(list)
+    for i, q in enumerate(queries):
+        cells[(q["set"], q["split"], q["type"])].append(i)
+    out: dict[str, Any] = {}
+    for (kind, part, qtype), members in sorted(cells.items()):
+        picked = [rows[i] for i in members]
+
+        def where(key: str, picked: list[dict[str, Any]] = picked) -> list[dict[str, Any]]:
+            return [r for r in picked if r[key]]
+
+        if kind == "control":
+            entry = _block_b(picked, B_CONTROL, boot)
+            entry["top1_gold"] = _block_b(where("base_address_correct"), B_CONTROL, None)
+        elif qtype == "ambiguous":
+            entry = {
+                "overall": _block_b(picked, B_AMBIG, boot),
+                "both_classes_in_top": _block_b(where("both_classes_in_top"), B_AMBIG, boot),
+            }
+        else:
+            entry = {
+                "overall": _block_b(picked, B_GOLD, boot),
+                "gold_in_top": _block_b(where("gold_in_top"), B_GOLD, boot),
+                "class_in_top": _block_b(where("class_in_top"), B_GOLD, boot),
+            }
+            for key in ("stratum", "class"):
+                groups: dict[str, list[dict[str, Any]]] = defaultdict(list)
+                for i in members:
+                    if rows[i]["gold_in_top"]:
+                        groups[str(queries[i][key])].append(rows[i])
+                entry[f"by_{key}"] = {
+                    name: _block_b(found, B_GOLD, None) for name, found in sorted(groups.items())
+                }
+        out.setdefault(kind, {}).setdefault(part, {})[qtype] = entry
+    for part, by_type in out.get("control", {}).items():
+        pooled = [
+            rows[i] for (k, p, _), m in cells.items() if k == "control" and p == part for i in m
+        ]
+        by_type["pooled"] = _block_b(pooled, B_CONTROL, boot)
+        by_type["pooled"]["top1_gold"] = _block_b(
+            [r for r in pooled if r["base_address_correct"]], B_CONTROL, None
+        )
+    return out
+
+
+EXPECTATIONS_B = {
+    "B1": ("e2", "address_primary", "gold_in_top", "address_correct", 0.90, True),
+    "B2": ("e2", "content", "class_in_top", "content_correct", 0.85, True),
+    "B3": ("e2", "ambiguous", "both_classes_in_top", "contains_both", 0.80, True),
+    "B4_false_ambiguity": ("control", "pooled", None, "false_ambiguity", 0.05, False),
+    "B4_harm": ("control", "pooled", None, "harm", 0.01, False),
+}
+
+
+def headline_b(metrics: dict[str, Any]) -> str:
+    k = metrics["primary_k"]
+    at = metrics["results"][f"k{k}"]
+    parts = []
+    for part in metrics["splits"]:
+        e2 = at.get("e2", {}).get(part, {})
+
+        def get(qtype: str, cond: str, key: str, e2: dict[str, Any] = e2) -> Any:
+            return e2.get(qtype, {}).get(cond, {}).get(key)
+
+        ctl = at.get("control", {}).get(part, {}).get("pooled", {})
+        parts.append(
+            f"{part} k={k}: address={get('address_primary', 'gold_in_top', 'address_correct')}"
+            f" content={get('content', 'class_in_top', 'content_correct')}"
+            f" (top-1 {get('content', 'class_in_top', 'base_content_correct')})"
+            f" ambiguous both={get('ambiguous', 'both_classes_in_top', 'contains_both')}"
+            f" control false-amb={ctl.get('false_ambiguity')} harm={ctl.get('harm')}"
+        )
+    return "  ".join(parts)
+
+
+def failures_b(
+    queries: list[dict[str, Any]],
+    rows: list[dict[str, Any]],
+    decisions: list[Decision],
+    units: list[Unit],
+    size: int,
+) -> list[dict[str, Any]]:
+    """Up to ``size`` of each failure kind, by address and class only (no text)."""
+    kinds: dict[str, list[int]] = defaultdict(list)
+    for i, (q, r) in enumerate(zip(queries, rows, strict=True)):
+        if q["set"] == "e2" and q["type"] == "ambiguous":
+            if r["both_classes_in_top"] and not r["contains_both"]:
+                kinds["ambiguous_missing_class"].append(i)
+        elif q["set"] == "control":
+            if r["false_ambiguity"] or r["harm"]:
+                kinds["control_" + ("harm" if r["harm"] else "false_ambiguity")].append(i)
+        elif q["type"] == "content" and r["class_in_top"] and not r["content_correct"]:
+            kinds["content_" + ("unresolved" if r["unresolved"] else "wrong")].append(i)
+        elif q["type"].startswith("address") and r["gold_in_top"] and not r["address_correct"]:
+            kinds[f"{q['type']}_" + ("unresolved" if r["unresolved"] else "wrong")].append(i)
+    out = []
+    for kind, found in sorted(kinds.items()):
+        for i in sorted(found, key=lambda i: _sha(str(queries[i]["qid"])))[:size]:
+            q, d = queries[i], decisions[i]
+            gold = units[q["a"] if q["gold"] in ("a", None) else q["b"]]
+            twin = units[q["b"] if q["gold"] in ("a", None) else q["a"]]
+            out.append(
+                {
+                    "kind": kind,
+                    "qid": q["qid"],
+                    "type": q["type"],
+                    "stratum": q["stratum"],
+                    "class": q["class"],
+                    "gold": gold["id"],
+                    "twin": twin["id"],
+                    "decision": d["decision"],
+                    "rule": d["rule"],
+                    "chosen": d["chosen"],
+                    "classes": [c["addresses"] for c in d.get("classes", [])],
+                    "family": d.get("family"),
+                    "constraints": d.get("constraints"),
+                    "diff_class": d.get("diff", {}).get("class"),
+                }
+            )
+    return out
+
+
+def resolve_b_stage(run_id: str) -> None:
+    """experiments/e3b_resolver.yaml: retrieve, resolve, measure (both scorings)."""
+    cfg = config()
+    rc, pc = cfg["resolver_b"], cfg["pairs"]
+    units, queries, ranked, taken = retrieve(run_id, rc, cfg)
+    ks = sorted(rc["ks"])
+    pairs = Pairs(rc["near"])
+    where = {u["id"]: u for u in units}
+    out = layout.RESULTS / run_id
+    out.mkdir(parents=True, exist_ok=True)
+    results: dict[str, Any] = {}
+    sample: list[dict[str, Any]] = []
+    with (out / "decisions.jsonl").open("w", encoding="utf-8") as handle:
+        for k in ks:
+            decisions, rows = [], []
+            for i, q in enumerate(queries):
+                top = [int(x) for x in ranked["top"][i, :k]]
+                d = resolve(q["text"], [units[t] for t in top], rc["near"], pairs)
+                decisions.append(d)
+                rows.append(outcome_b(q, d, top, units, where))
+                handle.write(json.dumps({"k": k, **d, **rows[-1]}, sort_keys=True) + "\n")
+            results[f"k{k}"] = measure_b(queries, rows, pc["bootstrap"])
+            if k == rc["primary_k"]:
+                sample = failures_b(queries, rows, decisions, units, rc["failures"])
+    metrics: dict[str, Any] = {
+        "experiment": run_id,
+        "retrieval": rc["retrieval"],
+        "near": rc["near"],
+        "ks": ks,
+        "primary_k": rc["primary_k"],
+        "splits": rc["splits"],
+        "units": len(units),
+        "queries": dict(
+            sorted(Counter(f"{q['set']}/{q['split']}/{q['type']}" for q in queries).items())
+        ),
+        "control": {"partnered_units": len(taken), "eligible_size": rc["control"]},
+        "results": results,
+    }
+    found: dict[str, Any] = {}
+    at = results.get(f"k{rc['primary_k']}", {})
+    for name, (kind, qtype, cond, key, threshold, above) in EXPECTATIONS_B.items():
+        for part, by_type in at.get(kind, {}).items():
+            cell = by_type.get(qtype)
+            if cell is None:
+                continue
+            cell = cell[cond] if cond else cell
+            ci = cell.get("ci", {}).get(key)
+            found.setdefault(name, {})[part] = {
+                "value": cell.get(key),
+                "ci": ci,
+                "n": cell["n"],
+                "reading": _reading(ci, threshold, above),
+            }
+    metrics["expectations"] = found
+    layout.write_json(out / "metrics.json", metrics)
+    with (out / "failures_sample.jsonl").open("w", encoding="utf-8") as handle:
+        handle.writelines(json.dumps(f, sort_keys=True) + "\n" for f in sample)
+    print(f"{run_id}: {headline_b(metrics)}")

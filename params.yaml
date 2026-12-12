@@ -419,3 +419,14 @@ resolver:
   control: 600
   failures: 30
   splits: [dev, held_out]   # held_out added once (record: run_dev_2)
+
+# E3b resolver (experiments/e3b_resolver.yaml, registered before its first run).
+resolver_b:
+  retrieval: bm25_nostem__addressed_chunked
+  ks: [10, 20, 50]
+  primary_k: 20
+  near: 0.90
+  window: 24
+  control: 600
+  failures: 30
+  splits: [dev]        # held_out is added once, by an appended entry in the record

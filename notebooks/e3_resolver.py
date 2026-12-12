@@ -61,5 +61,22 @@ def _(metrics, mo):
     )
 
 
+@app.cell
+def _(mo):
+    import json as _json
+    from pathlib import Path as _Path
+
+    b = _Path(__file__).parents[1] / "results" / "e3b_resolver" / "metrics.json"
+    found = _json.loads(b.read_text()) if b.exists() else {}
+    mo.ui.table(
+        [
+            {"expectation": name, "split": part} | v
+            for name, by in found.get("expectations", {}).items()
+            for part, v in by.items()
+        ],
+        label="E3b: B1-B4 at the primary k (results/e3b_resolver/metrics.json)",
+    )
+
+
 if __name__ == "__main__":
     app.run()
