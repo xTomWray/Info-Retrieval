@@ -874,7 +874,7 @@ def test_table_check_and_fidelity_end_to_end(
 def test_every_advertised_subcommand_has_a_handler() -> None:
     actions = [a for a in cli.parser()._actions if a.dest == "command"]
     advertised = set(actions[0].choices or {})
-    assert advertised == set(cli.COMMANDS) | {"status", "queue"}
+    assert advertised == set(cli.COMMANDS) | {"status", "queue", "gpu-resume"}
 
 
 def test_get_retries_transient_failures_only(monkeypatch: pytest.MonkeyPatch) -> None:

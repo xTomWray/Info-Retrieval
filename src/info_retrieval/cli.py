@@ -126,8 +126,14 @@ def cmd_status() -> None:
         )
 
 
-def cmd_queue(name: str, dry_run: bool | None, hosted: bool) -> None:
-    """Run ``gpu/queue/<name>.yaml``; ``dry_run`` None takes the file's ``dry_run``."""
+def cmd_queue(name: str | None, dry_run: bool | None, hosted: bool, branch: str | None) -> None:
+    """Run ``gpu/queue/<name>.yaml``; ``dry_run`` None takes the file's ``dry_run``. With
+    ``branch`` (gpu-run/<queue>/<id>) the queue is the branch's, and a live run that did
+    something opens a pull request from the branch."""
+    if branch:
+        name = runqueue.branch_queue(branch)
+    if not name:
+        raise SystemExit("ir queue: give a queue name or --branch gpu-run/<queue>/<id>")
     settings, configs = runqueue.load(runqueue.QUEUES / f"{name}.yaml")
     dry = bool(settings["dry_run"]) if dry_run is None else dry_run
     meta: dict[str, Any] = {
@@ -178,6 +184,9 @@ def cmd_queue(name: str, dry_run: bool | None, hosted: bool) -> None:
                 out.write(runqueue.diagnostics_markdown(checks))
     for record in records:
         print(f"{record['id']}: {record['status']}")
+    did = any(r["status"] == "ran" for r in records) or bool(checks)
+    if branch and not dry and did and os.environ.get("GITHUB_TOKEN"):
+        print(runqueue.pull_request(dict(os.environ), branch, name, headline_of(records, dry)))
     manual = os.environ.get("GITHUB_EVENT_NAME") == "workflow_dispatch"
     headline, warning, fail = runqueue.outcome(records, dry, manual)
     print(headline)
@@ -197,6 +206,16 @@ def cmd_queue(name: str, dry_run: bool | None, hosted: bool) -> None:
         print(f"::error title=GPU diagnostics::failed or crashed: {', '.join(broken)}")
     if fail or broken or any(r["status"] == "failed" for r in records):
         raise SystemExit(1)
+
+
+def headline_of(records: list[dict[str, Any]], dry: bool) -> str:
+    return runqueue.outcome(records, dry, manual=False)[0]
+
+
+def cmd_gpu_resume() -> None:
+    """Start the GPU queue again on every pending gpu-run branch (run by the GPU switch)."""
+    for record in runqueue.resume(dict(os.environ)):
+        print(f"{record['branch']}: {record.get('queue', '?')}: {record['action']}")
 
 
 COMMANDS = {
@@ -223,8 +242,10 @@ def parser() -> argparse.ArgumentParser:
     for name in COMMANDS:
         sub.add_parser(name).add_argument("run_id")
     sub.add_parser("status")
+    sub.add_parser("gpu-resume", help="start every pending gpu-run branch (GPU switch on)")
     queue = sub.add_parser("queue", help="run gpu/queue/<name>.yaml (docs/GPU_RUNNER.md)")
-    queue.add_argument("name")
+    queue.add_argument("name", nargs="?")
+    queue.add_argument("--branch", help="gpu-run/<queue>/<id>: the queue comes from the branch")
     queue.add_argument("--dry-run", action=argparse.BooleanOptionalAction, default=None)
     queue.add_argument("--hosted", action="store_true", help="no GPU check (GitHub-hosted)")
     return found
@@ -235,6 +256,8 @@ def main(argv: list[str] | None = None) -> None:
     if args.command == "status":
         cmd_status()
     elif args.command == "queue":
-        cmd_queue(args.name, args.dry_run, args.hosted)
+        cmd_queue(args.name, args.dry_run, args.hosted, args.branch)
+    elif args.command == "gpu-resume":
+        cmd_gpu_resume()
     else:
         COMMANDS[args.command](args.run_id)

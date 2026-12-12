@@ -111,6 +111,35 @@ Only if the runner should pick up jobs without an open window. Steps 2-4 above f
 
 ## Daily use
 
+**The owner's controls are two:** an Ubuntu window running `./run.sh`, and the GPU switch
+(flag on / off). Queues are started by pushing a branch; nobody needs to click "Run workflow".
+
+- **Starting a queue (agents, or anyone with push access):** push a branch named
+  `gpu-run/<queue>/<id>` whose tip holds `gpu/queue/<queue>.yaml` and the code to run, e.g.
+  `git push origin HEAD:gpu-run/e2_dense_long/1a2b3c`. The push starts the GPU queue on the GPU
+  runner, live. Each configuration's results are committed to that branch, never to main, and
+  at the end the job opens a pull request from the branch to main (or finds the open one); the
+  owner merges it. The run waits for the runner if `./run.sh` is not running (up to 24 hours).
+- **The flag is still read before every configuration.** Off: the configuration in progress
+  finishes and is committed, the rest are `stopped-by-flag` and stay pending.
+- **Switching on resumes everything pending:** Actions > **GPU switch** > `on` writes the flag
+  and then starts the queue again on every `gpu-run/**` branch whose `gpu/last_run.json` shows
+  configurations not `ran` or `skipped-done` (or no record of that queue yet), unless a run
+  for that branch is already waiting or running. Configurations already committed are skipped.
+  So the routine is: start `./run.sh`, switch on, and everything pending runs; switch off, and
+  the current configuration finishes and the rest wait.
+- **A manual run** (Actions > GPU queue > Run workflow) still works: on any branch that is not
+  `gpu-run/**` it first creates `gpu-run/<queue>/run-<run id>` and works there, then opens the
+  pull request, as above.
+- **Pull requests the job opens** need the repository setting Settings > Actions > General >
+  Workflow permissions > **Allow GitHub Actions to create and approve pull requests** (off by
+  default for a personal repository). Without it the job prints a notice and the branch waits
+  for a pull request opened by hand. A pull request opened by the workflow's token starts its
+  checks in an approval-required state: approve them on the pull request.
+- **No loops:** the job's own commits and branch pushes use the workflow's token, and GitHub
+  starts no workflow run for those (except dispatches, which only the GPU switch makes). CI,
+  Experiments and Model do not run on `gpu-run/**` pushes; they run on the pull request.
+
 **Queue a grid.** Register the experiment as usual (`experiments/<id>.yaml`). Write
 `gpu/queue/<name>.yaml`:
 
@@ -127,11 +156,9 @@ configurations:
 
 `window: always` lets a configuration start at any time. `set` holds dotted `params.yaml`
 keys; a value can be a whole mapping (a new run). The queue writes them into `params.yaml`
-before `dvc repro <stage>`, so each result is committed with the parameters that made it. Commit
-the queue file on a branch, then Actions > **GPU queue** > **Run workflow** > that branch,
-the queue's name, runner `gpu`. Results are committed to that branch; merge them by pull
-request. Running the same queue again skips what is already committed, so after a stop, run
-it again.
+before `dvc repro <stage>`, so each result is committed with the parameters that made it.
+Commit the queue file, then push the commit as `gpu-run/<queue>/<id>` (above). Running the same
+queue again skips what is already committed, so after a stop, switching on is enough.
 
 **Pull requests.** GitHub filters pull request paths on the pull request's whole diff, so
 once a pull request changes anything under `gpu/`, every later push to it starts a GPU queue
@@ -143,7 +170,7 @@ run on `ubuntu-latest` (a dry run unless the queue file says `dry_run: false`).
 - GitHub Mobile: the repository > Actions > **GPU switch** > Run workflow. Its default is
   `off`, so a run without choosing stops the queue. To switch on from the phone, choose `on`
   if the app offers the choice; otherwise use the web page in the phone's browser.
-- A flag set to `on` does not start anything by itself: run **GPU queue** again.
+- Set to `on`, the switch also starts every pending `gpu-run/**` branch (above).
 
 **Hard stop.** Close the Ubuntu window running `./run.sh` (with the optional service: the
 desktop shortcut `GPU runner off`). While the runner is off, a GPU queue run waits in GitHub; after 24 hours waiting GitHub
@@ -246,8 +273,12 @@ queue pulls with `--allow-missing`).
 - Store no secrets on the runner (no tokens in `~/.bashrc`, no `gh auth login`, no Hugging
   Face login). A job receives what it needs from GitHub (`GITHUB_TOKEN`, the `HF_TOKEN`
   repository secret) and those disappear when it ends.
-- Only `workflow_dispatch` (people with write access) reaches the GPU runner; pull requests run
-  on GitHub's machines.
+- **Anyone with push access to this repository can run code on the PC** while `./run.sh` is
+  running and the flag is on: the owner, and the agents acting for him. A pushed `gpu-run/**`
+  branch runs the workflow file of the pushed commit, so the workflow itself cannot restrict
+  what such a push runs, and nothing here pretends to. Switching off stops new configurations;
+  closing the `./run.sh` window stops everything. Pull requests (including from forks) never
+  reach the GPU runner, and forks cannot push branches to this repository.
 
 ## Recovery
 
