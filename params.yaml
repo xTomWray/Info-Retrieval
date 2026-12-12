@@ -99,7 +99,7 @@ census:
 runs:
   smoke:
     data: tests/fixtures/toy
-    k: 10
+    k: 5
     fields: [title, text]
     bm25: {k1: 1.5, b: 0.75, method: lucene, stopwords: en, stemmer: null}
     measures: [nDCG@10, RR@10, Success@1, Success@10, R@10]
