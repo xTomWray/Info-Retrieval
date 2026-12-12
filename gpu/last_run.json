@@ -30,7 +30,8 @@
       "status": "skipped-done"
     },
     {
-      "finished": "2026-12-12T04:44:22+00:00",
+      "commit": "6ad5463",
+      "finished": "2026-12-12T04:44:28+00:00",
       "gpu": {
         "gpus": [
           {
@@ -47,6 +48,26 @@
       "id": "otel_600m__chunked",
       "stage": "gpu_pairs@otel_600m__chunked",
       "started": "2026-12-12T04:30:53+00:00",
+      "status": "ran"
+    },
+    {
+      "finished": "2026-12-12T04:45:16+00:00",
+      "gpu": {
+        "gpus": [
+          {
+            "free_mb": 21705.0,
+            "used_mb": 2622.0,
+            "util": 3.0
+          }
+        ],
+        "limits": {
+          "max_util": 50,
+          "min_free_mb": 8000
+        }
+      },
+      "id": "otel_600m__addressed_chunked",
+      "stage": "gpu_pairs@otel_600m__addressed_chunked",
+      "started": "2026-12-12T04:44:28+00:00",
       "status": "ran"
     }
   ],
