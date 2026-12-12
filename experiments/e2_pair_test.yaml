@@ -186,3 +186,60 @@ followup_dense:
     L2-normalised (norms printed) and scores are their dot products, i.e. cosine. (3) fp16
     against fp32 on 300 units and 100 queries on the GPU (diagnose queue): top-10 overlap and
     agreement of the pairwise outcome; reported, not a gate.
+# Appended 2026-12-12 from committed results: dense runs of GPU queue run 48808734680 (main at
+# 559f7cc), follow-up measures at 66a4c7b (pipeline run 48916365188). Rule unchanged.
+outcome_dense:
+  held_out_W24_primary: >-
+    pairwise accuracy (95% CI), plain units. Q_content: bge_small 0.386 [0.334, 0.433],
+    qwen3_06b 0.373 [0.322, 0.429], otel_600m 0.378 [0.327, 0.429]; paired 0.159, 0.235,
+    0.207; both members outside the top 100: 0.31, 0.38, 0.30 (bm25_stem 0.015). RRF with
+    bm25_stem: 0.676, 0.668, 0.671. Q_address (primary cue) on addressed units: 0.416, 0.452,
+    0.546; RRF 0.757, 0.849, 0.854 (bm25_stem 0.895). Q_ambiguous plain, both in the top 10:
+    0.33, 0.28, 0.33.
+  expectations: >-
+    H1 supported for every retriever (dense RELEASE_aligned Q_address plain: bge_small
+    [0.250, 0.312], qwen3_06b [0.203, 0.269], otel_600m [0.224, 0.289]). H2: otel_600m
+    supported [0.218, 0.308], qwen3_06b inconclusive [0.145, 0.239], bge_small refuted
+    [0.081, 0.152]; all three RRF supported. H3 supported for all three dense models
+    (bm25_stem - dense paired accuracy: bge_small [0.273, 0.431], qwen3_06b [0.187, 0.360],
+    otel_600m [0.204, 0.404]).
+  caveat: >-
+    Most of the dense deficit is truncation, not the differing token: see outcome_followup.
+    Every unit was cut at 512 tokens, and the first difference of 252 of the 533 primary pairs
+    (Qwen3 tokens; 248 for bge_small) lies beyond that point, where both members embed
+    identically up to the cut.
+outcome_followup:
+  spans: >-
+    Units in tokens (plain; median / 90th / 99th percentile / maximum): bge_small 234 / 1,795 /
+    11,497 / 45,225; Qwen3 and OTel (same tokenizer) 245 / 1,880 / 11,518 / 50,857. Units
+    beyond 512 / 2048 / 8192: bge_small 2,010 / 618 / 117; Qwen3 and OTel 2,145 / 645 / 131.
+    Primary pairs whose difference lies beyond 512 / 2048 / 8192: bge_small 248 / 74 / 0;
+    Qwen3 and OTel 252 / 77 / 3 (of 533). These counts match the truncation counts the GPU
+    embedding runs recorded (2,010 and 2,145 plain units).
+  conditional_held_out_W24: >-
+    Q_content pairwise, both members in the top 100 (95% CI, queries): bm25_stem 0.671
+    [0.622, 0.722] (356), bge_small 0.528 [0.474, 0.582] (248), qwen3_06b 0.598 [0.538, 0.657]
+    (229), otel_600m 0.532 [0.479, 0.588] (265). At least one member in the top 100: 0.695,
+    0.558, 0.602, 0.537.
+  in_beyond_held_out_W24: >-
+    Q_content plain, split at 512 tokens of each dense model; pairwise (CI), paired, both
+    outside the top 100. In span: bge_small 0.549 [0.489, 0.611], paired 0.281, absent 0.10
+    (bm25_stem on the same pairs 0.684, paired 0.524); qwen3_06b 0.569 [0.500, 0.638], paired
+    0.390, absent 0.18 (bm25_stem 0.687, 0.524); otel_600m 0.569 [0.507, 0.627], paired 0.341,
+    absent 0.09 (bm25_stem 0.687, 0.524). Beyond: bge_small 0.184, qwen3_06b 0.140, otel_600m
+    0.152, paired 0.00-0.03, absent 0.53-0.62; bm25_stem 0.68 either side. Gold's median rank
+    in span 6-9, beyond 154-169 (bm25_stem 3-4).
+  h3_reading: >-
+    H3_in_span (bm25_stem - dense paired accuracy on the pairs in span at 512): bge_small
+    supported [0.148, 0.351], qwen3_06b inconclusive [0.036, 0.240], otel_600m inconclusive
+    [0.048, 0.325]. So H3 as registered holds, but it is driven by truncation: where the
+    difference is inside the encoded span the dense models still trail BM25 (by 0.13-0.24 in
+    paired accuracy, point estimates), and only for bge_small is the 0.10 margin established.
+  bm25_chunked: >-
+    bm25_stem on chunked units (bge_small tokenizer windows): Q_content held-out pairwise 0.697
+    [0.651, 0.739], paired 0.490, nothing outside the top 100; addressed_chunked 0.722, paired
+    0.531; Q_ambiguous both in the top 10: 0.874 and 0.851 (unchunked 0.766, 0.763).
+  pending: >-
+    The long-context (e2_dense_long) and chunked dense (e2_dense_chunked) runs, started on the
+    GPU runner by the branches gpu-run/e2_dense_long/c8cddae and gpu-run/e2_dense_chunked/c8cddae;
+    recorded in a later entry.
