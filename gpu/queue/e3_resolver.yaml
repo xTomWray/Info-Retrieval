@@ -1,0 +1,14 @@
+# E3 collision-aware resolver (experiments/e3_resolver.yaml): CPU only. Re-runs E2's BM25
+# addressed_chunked retrieval for E2's primary W 24 queries and the control set, resolves each
+# at k = 10, 20, 50 and measures. Dev split only in this run (params resolver.splits).
+# Started by pushing gpu-run/e3_resolver/<id>. No GPU is used: the idle check is set so that
+# it always passes, and the queue is written to work with or without `cpu: true` support.
+window: always
+cpu: true
+threads: 6
+gpu_idle: {max_util: 100, min_free_mb: 0}
+on_failure: stop
+dry_run: true           # for runs started by a pull request
+pause: 0
+configurations:
+  - {id: e3_dev, stage: resolve}

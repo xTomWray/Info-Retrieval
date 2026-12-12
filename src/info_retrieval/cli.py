@@ -22,6 +22,7 @@ from info_retrieval import (
     hashing,
     layout,
     pairtest,
+    resolver,
     runqueue,
     sources,
 )
@@ -54,6 +55,9 @@ def status_rows() -> list[tuple[str, str, str, str]]:
     for run_id in ids:
         spec = layout.load_spec(run_id)
         metrics_path = layout.RESULTS / run_id / "metrics.json"
+        if run_id == resolver.RESOLVER_ID and metrics_path.exists():
+            rows.extend(_resolver_rows(str(spec.get("status", "unregistered"))))
+            continue
         if run_id == pairtest.PAIRS_ID and (layout.RESULTS / run_id / "pairs.json").exists():
             rows.extend(_pair_rows(str(spec.get("status", "unregistered")), stale))
             continue
@@ -92,6 +96,19 @@ def _pair_rows(status: str, stale: set[str] | None) -> list[tuple[str, str, str,
         rows.append(
             (f"{pairtest.PAIRS_ID} {h}", status, "derived", text or "needs runs not committed yet")
         )
+    return rows
+
+
+def _resolver_rows(status: str) -> list[tuple[str, str, str, str]]:
+    """E3: the headline at the primary k, then A1-A4 as far as they can be read."""
+    path = layout.RESULTS / resolver.RESOLVER_ID / "metrics.json"
+    metrics = json.loads(path.read_text(encoding="utf-8"))
+    rows = [(resolver.RESOLVER_ID, status, "run", resolver.headline(metrics))]
+    for name, by in metrics["expectations"].items():
+        text = "  ".join(
+            f"{part}: {v['reading']} {v['value']} {v['ci']}" for part, v in sorted(by.items())
+        )
+        rows.append((f"{resolver.RESOLVER_ID} {name}", status, "derived", text))
     return rows
 
 
@@ -237,6 +254,7 @@ COMMANDS = {
     "pairs-spans": pairtest.pairs_spans,
     "pairs-followup": pairtest.pairs_followup,
     "pairs-check": pairtest.pairs_check,
+    "resolve": resolver.resolve_stage,
     "manifest": hashing.manifest_stage,
     "retrieve": bm25.retrieve_stage,
     "evaluate": evaluate.evaluate_stage,
