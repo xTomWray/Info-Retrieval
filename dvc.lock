@@ -8613,3 +8613,77 @@ stages:
       hash: md5
       md5: f2e385f8390ab5457c1cdfeeb37457e7
       size: 1979329
+  gpu_hybrid@rrf_qwen3_06b_8k__addressed:
+    cmd: ir pairs-run rrf_qwen3_06b_8k__addressed
+    deps:
+    - path: data/nas_specs/corpus.jsonl
+      hash: md5
+      md5: e749c6607f7570af0c78173c27b4612a
+      size: 33730456
+    - path: results/e2_pair_test/bm25_stem__addressed/rankings.npz
+      hash: md5
+      md5: 5dcbcf26042a59b766a4031b459fd843
+      size: 1558427
+    - path: results/e2_pair_test/pairs.json
+      hash: md5
+      md5: fa8d0fd943f02f7532ba392b2e59c0df
+      size: 5491
+    - path: results/e2_pair_test/queries.jsonl
+      hash: md5
+      md5: 49590cba3f83b35d66aff8849f99f705
+      size: 9962605
+    - path: results/e2_pair_test/qwen3_06b_8k__addressed/rankings.npz
+      hash: md5
+      md5: ec3521742afc11939519da024143f074
+      size: 2319209
+    - path: results/e2_pair_test/spans.jsonl
+      hash: md5
+      md5: e9b48374b22f5fa9e2a257f8f1ef4d80
+      size: 1247971
+    - path: src/info_retrieval/census.py
+      hash: md5
+      md5: 650043c10a5fd489ff90cffc3164d3eb
+      size: 30252
+    - path: src/info_retrieval/layout.py
+      hash: md5
+      md5: e99def5d93c453b7431b12b8e79fb941
+      size: 1404
+    - path: src/info_retrieval/pairtest.py
+      hash: md5
+      md5: 7753fd9e939339d1a2fa5230368f206a
+      size: 50609
+    - path: src/info_retrieval/specdoc.py
+      hash: md5
+      md5: e6931f0cd3df30c8097e4ff2fa69c2ba
+      size: 21868
+    - path: src/info_retrieval/tables.py
+      hash: md5
+      md5: 9b5e0d6ecfdce1a6474d778cd8c1bb5c
+      size: 29382
+    params:
+      params.yaml:
+        pairs.bootstrap:
+          samples: 1000
+          seed: 20261211
+        pairs.failures: 30
+        pairs.retrievers.rrf_qwen3_06b_8k:
+          kind: hybrid
+          of:
+          - bm25_stem
+          - qwen3_06b_8k
+        pairs.rrf_k: 60
+        pairs.top: 100
+    outs:
+    - path: 
+        results/e2_pair_test/rrf_qwen3_06b_8k__addressed/failures_sample.jsonl
+      hash: md5
+      md5: ac11a8e767fe0ba0667a3416a024ab15
+      size: 10908
+    - path: results/e2_pair_test/rrf_qwen3_06b_8k__addressed/metrics.json
+      hash: md5
+      md5: b1709a4a3c9e9a9b3533c327f4216633
+      size: 463770
+    - path: results/e2_pair_test/rrf_qwen3_06b_8k__addressed/rankings.npz
+      hash: md5
+      md5: 257ff5fc4fa9df32908a9af474175980
+      size: 2096873
