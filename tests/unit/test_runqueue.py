@@ -396,3 +396,42 @@ def test_provenance_records_the_runner(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setenv("GITHUB_RUN_ID", "42")
     found = provenance._runner()
     assert found["name"] == "gpu" and found["run"] == "42"
+
+
+def test_each_branch_has_its_own_record() -> None:
+    assert runqueue.record_path("e2_rerank", "gpu-run/e2_rerank/40e6f26").as_posix() == (
+        "gpu/runs/e2_rerank/40e6f26.json"
+    )
+    assert runqueue.record_path("q", "gpu-run/q/a/b").as_posix() == "gpu/runs/q/a__b.json"
+    assert runqueue.record_path("q").as_posix() == "gpu/runs/q/local.json"
+
+
+def test_relock_takes_mains_lock_and_drops_the_shared_record(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    import subprocess
+
+    def git(*args: str) -> None:
+        subprocess.run(["git", *args], cwd=tmp_path, check=True, capture_output=True)
+
+    monkeypatch.chdir(tmp_path)
+    git("init", "-q", "-b", "main")
+    git("config", "user.email", "t@t")
+    git("config", "user.name", "t")
+    (tmp_path / "gpu").mkdir()
+    (tmp_path / "dvc.lock").write_text("stages:\n  a: 1\n")
+    (tmp_path / "gpu/last_run.json").write_text("{}\n")
+    git("add", "-A")
+    git("commit", "-q", "-m", "base")
+    git("checkout", "-q", "-b", "gpu-run/q/1")
+    (tmp_path / "dvc.lock").write_text("stages:\n  a: 2\n")
+    (tmp_path / "gpu/last_run.json").write_text('{"x": 1}\n')
+    git("commit", "-qam", "branch")
+    git("checkout", "-q", "main")
+    (tmp_path / "dvc.lock").write_text("stages:\n  a: 3\n")
+    git("rm", "-q", "gpu/last_run.json")
+    git("commit", "-qam", "main")
+    git("checkout", "-q", "gpu-run/q/1")
+    assert runqueue.relock("main") == []
+    assert (tmp_path / "dvc.lock").read_text() == "stages:\n  a: 3\n"
+    assert not (tmp_path / "gpu/last_run.json").exists()

@@ -132,5 +132,5 @@ jobs:
         if: always()
         with:
           name: gpu-last-run-${{ github.run_id }}
-          path: gpu/last_run.json
+          path: gpu/runs/
           if-no-files-found: ignore

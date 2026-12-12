@@ -147,8 +147,11 @@ def cmd_queue(name: str | None, dry_run: bool | None, hosted: bool, branch: str 
         "run_id": os.environ.get("GITHUB_RUN_ID", "local"),
     }
 
+    record = runqueue.record_path(name, branch or os.environ.get("GPU_BRANCH"))
+    meta["branch"] = branch or os.environ.get("GPU_BRANCH")
+
     def write(records: list[dict[str, Any]]) -> None:
-        layout.write_json(runqueue.LAST_RUN, {**meta, "configurations": records})
+        layout.write_json(record, {**meta, "configurations": records})
 
     # A CPU queue (cpu: true) skips the GPU idle check, as on a hosted runner.
     fx = runqueue.Effects(
@@ -157,6 +160,7 @@ def cmd_queue(name: str | None, dry_run: bool | None, hosted: bool, branch: str 
         settings["gpu_idle"],
         write,
         threads=settings["threads"],
+        record=record,
     )
     hooks = runqueue.Hooks(
         flag=fx.flag,
@@ -185,7 +189,7 @@ def cmd_queue(name: str | None, dry_run: bool | None, hosted: bool, branch: str 
     meta["finished"] = fx.now().isoformat(timespec="seconds")
     write(records)
     if not dry:
-        subprocess.run(["git", "add", str(runqueue.LAST_RUN)], check=False)
+        subprocess.run(["git", "add", str(record)], check=False)
         message = f"gpu queue {name}: summary of run {meta['run_id']} [skip ci]"
         if subprocess.run(["git", "diff", "--cached", "--quiet"], check=False).returncode:
             subprocess.run(["git", "commit", "-q", "-m", message], check=False)
@@ -257,6 +261,9 @@ def parser() -> argparse.ArgumentParser:
     for name in COMMANDS:
         sub.add_parser(name).add_argument("run_id")
     sub.add_parser("status")
+    sub.add_parser(
+        "relock", help="merge origin/main into this gpu-run branch, taking main's dvc.lock"
+    )
     sub.add_parser("gpu-resume", help="start every pending gpu-run branch (GPU switch on)")
     queue = sub.add_parser("queue", help="run gpu/queue/<name>.yaml (docs/GPU_RUNNER.md)")
     queue.add_argument("name", nargs="?")
@@ -272,6 +279,11 @@ def main(argv: list[str] | None = None) -> None:
         cmd_status()
     elif args.command == "queue":
         cmd_queue(args.name, args.dry_run, args.hosted, args.branch)
+    elif args.command == "relock":
+        left = runqueue.relock()
+        if left:
+            raise SystemExit(f"ir relock: resolve these by hand, then commit: {' '.join(left)}")
+        print("ir relock: merged; push the branch and its queue re-records the branch's stages")
     elif args.command == "gpu-resume":
         cmd_gpu_resume()
     else:
