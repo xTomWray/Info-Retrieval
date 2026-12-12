@@ -23,7 +23,8 @@
       "status": "ran"
     },
     {
-      "finished": "2026-12-12T10:16:56+00:00",
+      "commit": "b7d3bc9",
+      "finished": "2026-12-12T10:16:59+00:00",
       "gpu": {
         "gpus": [
           {
@@ -44,6 +45,7 @@
     }
   ],
   "dry_run": false,
+  "finished": "2026-12-12T10:16:59+00:00",
   "queue": "e3b_resolver",
   "run_id": "48961074525",
   "runner": "gpu",
