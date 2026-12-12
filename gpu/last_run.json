@@ -1,263 +1,333 @@
 {
-  "clock_offset_s": 117,
+  "clock_offset_s": 116,
   "configurations": [
     {
-      "commit": "f154094",
-      "finished": "2026-12-11T15:03:14+00:00",
+      "finished": "2026-12-12T05:07:21+00:00",
+      "id": "qwen3_06b_2k__plain",
+      "stage": "gpu_pairs@qwen3_06b_2k__plain",
+      "started": "2026-12-12T05:07:18+00:00",
+      "status": "skipped-done"
+    },
+    {
+      "commit": "c117b73",
+      "finished": "2026-12-12T05:08:07+00:00",
       "gpu": {
         "gpus": [
           {
-            "free_mb": 22057.0,
-            "used_mb": 2270.0,
+            "free_mb": 21908.0,
+            "used_mb": 2419.0,
+            "util": 4.0
+          }
+        ],
+        "limits": {
+          "max_util": 50,
+          "min_free_mb": 12000
+        }
+      },
+      "id": "qwen3_06b_2k__addressed",
+      "stage": "gpu_pairs@qwen3_06b_2k__addressed",
+      "started": "2026-12-12T05:07:21+00:00",
+      "status": "ran"
+    },
+    {
+      "commit": "68f1017",
+      "finished": "2026-12-12T05:17:40+00:00",
+      "gpu": {
+        "gpus": [
+          {
+            "free_mb": 21908.0,
+            "used_mb": 2419.0,
             "util": 3.0
           }
         ],
         "limits": {
           "max_util": 50,
-          "min_free_mb": 8000
+          "min_free_mb": 12000
         }
       },
-      "id": "bge_small__plain",
-      "stage": "gpu_pairs@bge_small__plain",
-      "started": "2026-12-11T15:01:25+00:00",
+      "id": "otel_600m_2k__plain",
+      "stage": "gpu_pairs@otel_600m_2k__plain",
+      "started": "2026-12-12T05:08:07+00:00",
       "status": "ran"
     },
     {
-      "commit": "93d7a53",
-      "finished": "2026-12-11T15:03:57+00:00",
+      "commit": "629a427",
+      "finished": "2026-12-12T05:18:28+00:00",
       "gpu": {
         "gpus": [
           {
-            "free_mb": 22160.0,
-            "used_mb": 2167.0,
-            "util": 38.0
+            "free_mb": 21737.0,
+            "used_mb": 2590.0,
+            "util": 34.0
           }
         ],
         "limits": {
           "max_util": 50,
-          "min_free_mb": 8000
+          "min_free_mb": 12000
         }
       },
-      "id": "bge_small__addressed",
-      "stage": "gpu_pairs@bge_small__addressed",
-      "started": "2026-12-11T15:03:14+00:00",
+      "id": "otel_600m_2k__addressed",
+      "stage": "gpu_pairs@otel_600m_2k__addressed",
+      "started": "2026-12-12T05:17:40+00:00",
       "status": "ran"
     },
     {
-      "commit": "8f77090",
-      "finished": "2026-12-11T15:09:12+00:00",
+      "commit": "cacf11b",
+      "finished": "2026-12-12T05:19:07+00:00",
       "gpu": {
         "gpus": [
           {
-            "free_mb": 22160.0,
-            "used_mb": 2167.0,
-            "util": 39.0
+            "free_mb": 21752.0,
+            "used_mb": 2575.0,
+            "util": 35.0
           }
         ],
         "limits": {
           "max_util": 50,
-          "min_free_mb": 8000
+          "min_free_mb": 12000
         }
       },
-      "id": "qwen3_06b__plain",
-      "stage": "gpu_pairs@qwen3_06b__plain",
-      "started": "2026-12-11T15:03:57+00:00",
+      "id": "rrf_qwen3_06b_2k__plain",
+      "stage": "gpu_hybrid@rrf_qwen3_06b_2k__plain",
+      "started": "2026-12-12T05:18:28+00:00",
       "status": "ran"
     },
     {
-      "commit": "e13fad8",
-      "finished": "2026-12-11T15:09:56+00:00",
+      "commit": "21d3249",
+      "finished": "2026-12-12T05:19:47+00:00",
       "gpu": {
         "gpus": [
           {
-            "free_mb": 22160.0,
-            "used_mb": 2167.0,
-            "util": 37.0
+            "free_mb": 21748.0,
+            "used_mb": 2579.0,
+            "util": 46.0
           }
         ],
         "limits": {
           "max_util": 50,
-          "min_free_mb": 8000
+          "min_free_mb": 12000
         }
       },
-      "id": "qwen3_06b__addressed",
-      "stage": "gpu_pairs@qwen3_06b__addressed",
-      "started": "2026-12-11T15:09:12+00:00",
+      "id": "rrf_qwen3_06b_2k__addressed",
+      "stage": "gpu_hybrid@rrf_qwen3_06b_2k__addressed",
+      "started": "2026-12-12T05:19:07+00:00",
       "status": "ran"
     },
     {
-      "commit": "54fa213",
-      "finished": "2026-12-11T15:15:22+00:00",
+      "commit": "6267cb7",
+      "finished": "2026-12-12T05:20:27+00:00",
       "gpu": {
         "gpus": [
           {
-            "free_mb": 22161.0,
-            "used_mb": 2166.0,
-            "util": 39.0
+            "free_mb": 21769.0,
+            "used_mb": 2558.0,
+            "util": 33.0
           }
         ],
         "limits": {
           "max_util": 50,
-          "min_free_mb": 8000
+          "min_free_mb": 12000
         }
       },
-      "id": "otel_600m__plain",
-      "stage": "gpu_pairs@otel_600m__plain",
-      "started": "2026-12-11T15:09:56+00:00",
+      "id": "rrf_otel_600m_2k__plain",
+      "stage": "gpu_hybrid@rrf_otel_600m_2k__plain",
+      "started": "2026-12-12T05:19:47+00:00",
       "status": "ran"
     },
     {
-      "commit": "4fd947a",
-      "finished": "2026-12-11T15:16:07+00:00",
+      "commit": "84babf4",
+      "finished": "2026-12-12T05:21:07+00:00",
       "gpu": {
         "gpus": [
           {
-            "free_mb": 22189.0,
-            "used_mb": 2138.0,
-            "util": 37.0
+            "free_mb": 21741.0,
+            "used_mb": 2586.0,
+            "util": 27.0
           }
         ],
         "limits": {
           "max_util": 50,
-          "min_free_mb": 8000
+          "min_free_mb": 12000
         }
       },
-      "id": "otel_600m__addressed",
-      "stage": "gpu_pairs@otel_600m__addressed",
-      "started": "2026-12-11T15:15:22+00:00",
+      "id": "rrf_otel_600m_2k__addressed",
+      "stage": "gpu_hybrid@rrf_otel_600m_2k__addressed",
+      "started": "2026-12-12T05:20:27+00:00",
       "status": "ran"
     },
     {
-      "commit": "0ff9014",
-      "finished": "2026-12-11T15:16:47+00:00",
+      "commit": "dcc305d",
+      "finished": "2026-12-12T05:46:14+00:00",
       "gpu": {
         "gpus": [
           {
-            "free_mb": 22189.0,
-            "used_mb": 2138.0,
-            "util": 38.0
+            "free_mb": 21767.0,
+            "used_mb": 2560.0,
+            "util": 2.0
           }
         ],
         "limits": {
           "max_util": 50,
-          "min_free_mb": 8000
+          "min_free_mb": 12000
         }
       },
-      "id": "rrf_bge_small__plain",
-      "stage": "gpu_hybrid@rrf_bge_small__plain",
-      "started": "2026-12-11T15:16:07+00:00",
+      "id": "qwen3_06b_8k__plain",
+      "stage": "gpu_pairs@qwen3_06b_8k__plain",
+      "started": "2026-12-12T05:21:07+00:00",
       "status": "ran"
     },
     {
-      "commit": "1cb80d2",
-      "finished": "2026-12-11T15:17:26+00:00",
+      "commit": "4e592e2",
+      "finished": "2026-12-12T05:47:03+00:00",
       "gpu": {
         "gpus": [
           {
-            "free_mb": 22189.0,
-            "used_mb": 2138.0,
-            "util": 38.0
+            "free_mb": 21760.0,
+            "used_mb": 2567.0,
+            "util": 27.0
           }
         ],
         "limits": {
           "max_util": 50,
-          "min_free_mb": 8000
+          "min_free_mb": 12000
         }
       },
-      "id": "rrf_bge_small__addressed",
-      "stage": "gpu_hybrid@rrf_bge_small__addressed",
-      "started": "2026-12-11T15:16:47+00:00",
+      "id": "qwen3_06b_8k__addressed",
+      "stage": "gpu_pairs@qwen3_06b_8k__addressed",
+      "started": "2026-12-12T05:46:14+00:00",
       "status": "ran"
     },
     {
-      "commit": "b507e0f",
-      "finished": "2026-12-11T15:18:02+00:00",
+      "commit": "baa7505",
+      "finished": "2026-12-12T06:13:42+00:00",
       "gpu": {
         "gpus": [
           {
-            "free_mb": 22189.0,
-            "used_mb": 2138.0,
-            "util": 38.0
+            "free_mb": 21739.0,
+            "used_mb": 2588.0,
+            "util": 35.0
           }
         ],
         "limits": {
           "max_util": 50,
-          "min_free_mb": 8000
+          "min_free_mb": 12000
         }
       },
-      "id": "rrf_qwen3_06b__plain",
-      "stage": "gpu_hybrid@rrf_qwen3_06b__plain",
-      "started": "2026-12-11T15:17:26+00:00",
+      "id": "otel_600m_8k__plain",
+      "stage": "gpu_pairs@otel_600m_8k__plain",
+      "started": "2026-12-12T05:47:03+00:00",
       "status": "ran"
     },
     {
-      "commit": "53ad69c",
-      "finished": "2026-12-11T15:18:37+00:00",
+      "commit": "8d1a210",
+      "finished": "2026-12-12T06:14:31+00:00",
       "gpu": {
         "gpus": [
           {
-            "free_mb": 22189.0,
-            "used_mb": 2138.0,
-            "util": 39.0
+            "free_mb": 21723.0,
+            "used_mb": 2604.0,
+            "util": 21.0
           }
         ],
         "limits": {
           "max_util": 50,
-          "min_free_mb": 8000
+          "min_free_mb": 12000
         }
       },
-      "id": "rrf_qwen3_06b__addressed",
-      "stage": "gpu_hybrid@rrf_qwen3_06b__addressed",
-      "started": "2026-12-11T15:18:02+00:00",
+      "id": "otel_600m_8k__addressed",
+      "stage": "gpu_pairs@otel_600m_8k__addressed",
+      "started": "2026-12-12T06:13:42+00:00",
       "status": "ran"
     },
     {
-      "commit": "464ffc8",
-      "finished": "2026-12-11T15:19:14+00:00",
+      "commit": "67d37da",
+      "finished": "2026-12-12T06:15:12+00:00",
       "gpu": {
         "gpus": [
           {
-            "free_mb": 22189.0,
-            "used_mb": 2138.0,
-            "util": 37.0
+            "free_mb": 21806.0,
+            "used_mb": 2521.0,
+            "util": 32.0
           }
         ],
         "limits": {
           "max_util": 50,
-          "min_free_mb": 8000
+          "min_free_mb": 12000
         }
       },
-      "id": "rrf_otel_600m__plain",
-      "stage": "gpu_hybrid@rrf_otel_600m__plain",
-      "started": "2026-12-11T15:18:37+00:00",
+      "id": "rrf_qwen3_06b_8k__plain",
+      "stage": "gpu_hybrid@rrf_qwen3_06b_8k__plain",
+      "started": "2026-12-12T06:14:31+00:00",
       "status": "ran"
     },
     {
-      "commit": "c452c25",
-      "finished": "2026-12-11T15:19:49+00:00",
+      "commit": "4203991",
+      "finished": "2026-12-12T06:15:53+00:00",
       "gpu": {
         "gpus": [
           {
-            "free_mb": 22189.0,
-            "used_mb": 2138.0,
-            "util": 38.0
+            "free_mb": 21738.0,
+            "used_mb": 2589.0,
+            "util": 27.0
           }
         ],
         "limits": {
           "max_util": 50,
-          "min_free_mb": 8000
+          "min_free_mb": 12000
         }
       },
-      "id": "rrf_otel_600m__addressed",
-      "stage": "gpu_hybrid@rrf_otel_600m__addressed",
-      "started": "2026-12-11T15:19:14+00:00",
+      "id": "rrf_qwen3_06b_8k__addressed",
+      "stage": "gpu_hybrid@rrf_qwen3_06b_8k__addressed",
+      "started": "2026-12-12T06:15:12+00:00",
+      "status": "ran"
+    },
+    {
+      "commit": "97ac955",
+      "finished": "2026-12-12T06:16:34+00:00",
+      "gpu": {
+        "gpus": [
+          {
+            "free_mb": 21804.0,
+            "used_mb": 2523.0,
+            "util": 26.0
+          }
+        ],
+        "limits": {
+          "max_util": 50,
+          "min_free_mb": 12000
+        }
+      },
+      "id": "rrf_otel_600m_8k__plain",
+      "stage": "gpu_hybrid@rrf_otel_600m_8k__plain",
+      "started": "2026-12-12T06:15:53+00:00",
+      "status": "ran"
+    },
+    {
+      "commit": "cff23d4",
+      "finished": "2026-12-12T06:17:16+00:00",
+      "gpu": {
+        "gpus": [
+          {
+            "free_mb": 21804.0,
+            "used_mb": 2523.0,
+            "util": 26.0
+          }
+        ],
+        "limits": {
+          "max_util": 50,
+          "min_free_mb": 12000
+        }
+      },
+      "id": "rrf_otel_600m_8k__addressed",
+      "stage": "gpu_hybrid@rrf_otel_600m_8k__addressed",
+      "started": "2026-12-12T06:16:34+00:00",
       "status": "ran"
     }
   ],
   "dry_run": false,
-  "finished": "2026-12-11T15:19:49+00:00",
-  "queue": "e2_dense",
-  "run_id": "48808734680",
+  "finished": "2026-12-12T06:17:16+00:00",
+  "queue": "e2_dense_long",
+  "run_id": "48931105214",
   "runner": "gpu",
-  "started": "2026-12-11T15:01:25+00:00"
+  "started": "2026-12-12T05:07:18+00:00"
 }
