@@ -7,6 +7,7 @@ those import at module level, transitively.
 
 import ast
 from pathlib import Path
+from typing import Any
 
 import yaml
 
@@ -37,37 +38,36 @@ def _closure(modules: set[str]) -> set[str]:
     return seen
 
 
-def _handler_modules(handler: str) -> set[str]:
-    """Modules a cli function uses, following calls to other cli functions."""
-    tree = ast.parse((SRC / "cli.py").read_text())
-    functions = {n.name: n for n in tree.body if isinstance(n, ast.FunctionDef)}
-    imported = {
-        alias.asname or alias.name: (node.module or "").split(".")[-1]
-        if node.module != "info_retrieval"
-        else alias.name
-        for node in tree.body
-        if isinstance(node, ast.ImportFrom) and (node.module or "").startswith("info_retrieval")
-        for alias in node.names
-    }
-    found, todo, seen = set(), [handler], set()
-    while todo:
-        name = todo.pop()
-        if name in seen:
-            continue
-        seen.add(name)
-        for node in ast.walk(functions[name]):
-            if isinstance(node, ast.Name) and node.id in imported:
-                found.add(imported[node.id])
-            elif isinstance(node, ast.Name) and node.id in functions:
-                todo.append(node.id)
-    return _closure(found) | {"cli"}  # cli's own imports are not followed: only what it calls
+def _handler_modules(command: str) -> set[str]:
+    """Modules a stage's command runs: the module holding its handler (cli.py only dispatches,
+    so it is not one of them) and everything that module imports, transitively."""
+    handler = cli.COMMANDS[command]
+    module = handler.__module__.removeprefix("info_retrieval.")
+    assert module != "cli", f"{command}: stage logic belongs in its module, not in cli.py"
+    return _closure({module})
+
+
+def _missing(stage: dict[str, Any]) -> set[str]:
+    body = stage.get("do", stage)
+    needed = _handler_modules(body["cmd"].split()[1])
+    listed = {Path(d).stem for d in body["deps"] if str(d).startswith("src/info_retrieval/")}
+    return needed - listed
 
 
 def test_every_stage_lists_the_modules_it_runs() -> None:
     stages = yaml.safe_load((SRC.parents[1] / "dvc.yaml").read_text())["stages"]
     for name, stage in stages.items():
-        body = stage.get("do", stage)
-        command = body["cmd"].split()[1]
-        needed = _handler_modules(cli.COMMANDS[command].__name__)
-        listed = {Path(d).stem for d in body["deps"] if str(d).startswith("src/info_retrieval/")}
-        assert needed <= listed, f"{name}: dvc.yaml misses {sorted(needed - listed)}"
+        assert not _missing(stage), f"{name}: dvc.yaml misses {sorted(_missing(stage))}"
+
+
+def test_an_omitted_module_is_caught() -> None:
+    stages = yaml.safe_load((SRC.parents[1] / "dvc.yaml").read_text())["stages"]
+    for name in ("census", "pairs", "check_tables"):
+        stage = dict(stages[name])
+        for dropped in ("census.py", "specdoc.py", "layout.py"):
+            deps = [d for d in stage["deps"] if not str(d).endswith(f"/{dropped}")]
+            if len(deps) < len(stage["deps"]):
+                assert _missing({**stage, "deps": deps}) == {dropped.removesuffix(".py")}
+    retrieve = dict(stages["retrieve"]["do"])
+    deps = [d for d in retrieve["deps"] if not str(d).endswith("/provenance.py")]
+    assert _missing({"do": {**retrieve, "deps": deps}}) == {"provenance"}

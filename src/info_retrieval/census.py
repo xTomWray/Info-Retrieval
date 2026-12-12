@@ -7,17 +7,22 @@ when the two texts are identical. Every rule here is registered in
 experiments/e1_collision_census.yaml before the first run.
 """
 
+import csv
 import difflib
 import hashlib
+import json
 import re
 import zlib
 from collections import Counter
 from collections.abc import Callable
 from itertools import combinations
+from pathlib import Path
 from typing import Any
 
 import numpy as np
+import yaml
 
+from info_retrieval import layout
 from info_retrieval.specdoc import NUMBERED
 
 Unit = dict[str, Any]
@@ -553,3 +558,199 @@ def robustness(
         "sibling": sum(1 for r in near if r["axis"] == "RELEASE_moved" and not renumbered(r)),
     }
     return out
+
+
+def census_stage(run_id: str) -> None:
+    """experiments/e1_collision_census.yaml: near-identical clauses and tables at different
+    addresses, harmful or confusable, by axis, under both normalisations."""
+    config = yaml.safe_load(layout.PARAMS.read_text(encoding="utf-8"))["census"]
+    data = Path("data") / config["source"]
+    found, excluded = units(
+        layout.read_jsonl(data / "corpus.jsonl"),
+        layout.read_jsonl(data / "tables.jsonl"),
+        min(config["sensitivity"]["min_tokens"]),
+    )
+    floor, near, low = config["min_tokens"], config["near"], config["similar"]
+    pairs = candidates(found, config["perms"], config["bands"], config["seed"])
+    rows = {m: scored(found, pairs, m == "masked", low) for m in ("masked", "unmasked")}
+    short = Counter(
+        u["kind"] for u in found if len(u["tokens"]) < floor
+    )  # between the sensitivity floor and the registered floor
+    metrics: dict[str, Any] = {
+        "census": True,
+        "rule": {"min_tokens": floor, "near": near, "similar": low},
+        "excluded": {
+            kind: dict(sorted((excluded[kind] + Counter({"short": short[kind]})).items()))
+            for kind in ("clause", "table")
+        },
+        "candidate_pairs": len(pairs),
+        "candidate_recall": recall(found, pairs, config["recall_sample"], low),
+    }
+    for mode, scored_rows in rows.items():
+        metrics[mode] = {
+            kind: {
+                **shares(found, scored_rows, kind, floor, near),
+                "diff_mix": mix(scored_rows, found, kind, near),
+                "group_sizes": groups(found, scored_rows, kind, near),
+            }
+            for kind in ("clause", "table")
+        }
+    masked = rows["masked"]
+    metrics["sensitivity"] = {
+        "min_tokens": {
+            str(n): shares(found, masked, "clause", n, near)["H"]["overall"]
+            for n in config["sensitivity"]["min_tokens"]
+        },
+        "threshold": {
+            str(t): shares(found, masked, "clause", floor, t)["H"]["overall"]
+            for t in config["sensitivity"]["threshold"]
+        },
+    }
+    metrics["robustness"] = {
+        mode: {
+            kind: robustness(found, scored_rows, kind, floor, near, config["release_corpora"])
+            for kind in ("clause", "table")
+        }
+        for mode, scored_rows in rows.items()
+    }
+    narrow = metrics["robustness"]["masked"]["clause"]["H"]["substitution_no_templates"]
+    best = max(narrow["overall"], narrow["RELEASE_aligned"])
+    metrics["robustness_reading"] = (
+        "robustly supported"
+        if best >= 0.15
+        else "supported in a narrower form"
+        if best >= 0.05
+        else "the registered H was mostly classifier breadth"
+    )
+    h = metrics["masked"]["clause"]["H"]["overall"]
+    metrics["verdict"] = "dropped" if h < 0.05 else "weak" if h < 0.15 else "supports"
+    out = layout.RESULTS / run_id
+    layout.write_json(out / "metrics.json", metrics)
+
+    def in_scope(row: dict[str, Any]) -> bool:
+        return all(len(found[row[k]]["tokens"]) >= floor for k in ("i", "j"))
+
+    near_harmful = [r for r in masked if r["sim"] >= near and harmful(r) and in_scope(r)]
+    minimal = sorted(
+        (
+            {
+                "a": found[r["i"]]["id"],
+                "b": found[r["j"]]["id"],
+                "kind": found[r["i"]]["kind"],
+                "axis": r["axis"],
+                "sim": r["sim"],
+                "classes": dict(sorted(r["classes"].items())),
+                "minimal": r["substitution"],
+            }
+            for r in near_harmful
+        ),
+        key=lambda p: (p["a"], p["b"]),
+    )
+    with (out / "minimal_pairs.jsonl").open("w", encoding="utf-8") as handle:
+        handle.writelines(json.dumps(p, sort_keys=True) + "\n" for p in minimal)
+    sample = []
+    confusable = [r for r in masked if r["exact"] and in_scope(r)]
+    for chosen, size in (
+        (near_harmful, config["sample"]["harmful"]),
+        (confusable, config["sample"]["confusable"]),
+    ):
+        clauses = [r for r in chosen if found[r["i"]]["kind"] == "clause"]
+        order = sorted(
+            clauses,
+            key=lambda r: hashlib.sha256(
+                f"{found[r['i']]['id']}|{found[r['j']]['id']}".encode()
+            ).hexdigest(),
+        )
+        by_axis: dict[str, list[dict[str, Any]]] = {}
+        for r in order:
+            by_axis.setdefault(r["axis"], []).append(r)
+        picked: list[dict[str, Any]] = []
+        while len(picked) < size and any(by_axis.values()):
+            for name in sorted(by_axis):
+                if by_axis[name] and len(picked) < size:
+                    picked.append(by_axis[name].pop(0))
+        for r in picked:
+            a, b = found[r["i"]], found[r["j"]]
+            first = r["first"] or (0, 0)
+            sample.append(
+                {
+                    "a": a["id"],
+                    "b": b["id"],
+                    "axis": r["axis"],
+                    "sim": r["sim"],
+                    "type": "confusable" if r["exact"] else "harmful",
+                    "diff_tokens": diff_tokens(a, b, True),
+                    "classes": r["classes"],
+                    "context_a": context(a, first[0]),
+                    "context_b": context(b, first[1]),
+                }
+            )
+    with (out / "pairs_sample.jsonl").open("w", encoding="utf-8") as handle:
+        handle.writelines(json.dumps(p, ensure_ascii=False, sort_keys=True) + "\n" for p in sample)
+    _review_sheet(
+        found, [r for r in near_harmful if found[r["i"]]["kind"] == "clause"], config["review"], out
+    )
+    clause = metrics["masked"]["clause"]["H"]
+    print(
+        f"{run_id}: H masked overall {clause['overall']} ({metrics['verdict']}),"
+        f" {len(minimal)} harmful pairs"
+    )
+
+
+def _review_sheet(found: list[Any], pairs: list[dict[str, Any]], size: int, out: Path) -> None:
+    """review_sample.csv: ``size`` harmful clause pairs for people to label, stratified by axis
+    and by tier, lowest sha256 of the pair id first; the label columns stay empty."""
+
+    def tier(r: dict[str, Any]) -> str:
+        return (
+            "substitution"
+            if r["substitution"]
+            else "strict only"
+            if r["strict"]
+            else "registered only"
+        )
+
+    def pair_id(r: dict[str, Any]) -> str:
+        return f"{found[r['i']]['id']}|{found[r['j']]['id']}"
+
+    strata: dict[tuple[str, str], list[dict[str, Any]]] = {}
+    for r in sorted(pairs, key=lambda r: hashlib.sha256(pair_id(r).encode()).hexdigest()):
+        strata.setdefault((r["axis"], tier(r)), []).append(r)
+    picked: list[dict[str, Any]] = []
+    while len(picked) < size and any(strata.values()):
+        for key in sorted(strata):
+            if strata[key] and len(picked) < size:
+                picked.append(strata[key].pop(0))
+    with (out / "review_sample.csv").open("w", encoding="utf-8", newline="") as handle:
+        writer = csv.writer(handle)
+        writer.writerow(
+            [
+                "a",
+                "b",
+                "axis",
+                "tier",
+                "sim",
+                "diff_tokens",
+                "context_a",
+                "context_b",
+                "substantive (y/n)",
+                "note",
+            ]
+        )
+        for r in sorted(picked, key=lambda r: (r["axis"], tier(r), pair_id(r))):
+            a, b = found[r["i"]], found[r["j"]]
+            first = r["first"] or (0, 0)
+            writer.writerow(
+                [
+                    a["id"],
+                    b["id"],
+                    r["axis"],
+                    tier(r),
+                    r["sim"],
+                    json.dumps(diff_tokens(a, b, True), ensure_ascii=False),
+                    context(a, first[0], 100),
+                    context(b, first[1], 100),
+                    "",
+                    "",
+                ]
+            )

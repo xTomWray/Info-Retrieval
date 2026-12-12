@@ -25,3 +25,49 @@ jobs:
       - run: uv run ruff format --check .
       - run: uv run mypy src/
       - run: uv run pytest tests/ --tb=short --cov=src --cov-report=term-missing --cov-fail-under=80 -q
+
+  # The dense code path of the E2 pair test on a hosted CPU runner (formerly dense-check.yml):
+  # the gpu dependency group, every pinned model loaded with its prompts, and 300 units of
+  # nas_specs through the real ranking and measures. Not a result: it writes nothing under
+  # results/. It runs its steps only when dense.py, pairtest.py, pyproject.toml, uv.lock or
+  # this file changed; otherwise the job passes at once, so CI as a whole still reports on
+  # every pull request.
+  dense:
+    name: Dense check (when the dense path changed)
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      HF_TOKEN: ${{ secrets.HF_TOKEN }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+      - id: scope
+        env:
+          EVENT: ${{ github.event_name }}
+          PR_BASE: ${{ github.event.pull_request.base.sha }}
+          PR_HEAD: ${{ github.event.pull_request.head.sha }}
+          BEFORE: ${{ github.event.before }}
+          AFTER: ${{ github.sha }}
+        run: |
+          paths='^(src/info_retrieval/(dense|pairtest)\.py|pyproject\.toml|uv\.lock|\.github/workflows/ci\.yml)$'
+          if [ "$EVENT" = pull_request ]; then range="$PR_BASE...$PR_HEAD"; else range="$BEFORE..$AFTER"; fi
+          if git diff --name-only "$range" | grep -qE "$paths"; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "run=false" >> "$GITHUB_OUTPUT"
+            echo "The dense path did not change; nothing to check."
+          fi
+      - uses: actions/setup-python@v6
+        if: steps.scope.outputs.run == 'true'
+        with:
+          python-version: "3.12"
+      - if: steps.scope.outputs.run == 'true'
+        run: pip install uv && uv sync --locked --group gpu
+      - name: Pull nas_specs from the bucket
+        if: steps.scope.outputs.run == 'true'
+        run: |
+          uv run dvc remote modify --local hf password "Bearer $HF_TOKEN"
+          uv run dvc pull fetch@nas_specs
+      - if: steps.scope.outputs.run == 'true'
+        run: uv run ir pairs-check bge_small

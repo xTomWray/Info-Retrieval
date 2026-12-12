@@ -4,6 +4,8 @@ import hashlib
 import json
 from pathlib import Path
 
+from info_retrieval import layout
+
 
 def sha256_file(path: Path) -> str:
     digest = hashlib.sha256()
@@ -38,3 +40,10 @@ def verify_manifest(root: Path, manifest: dict[str, dict[str, object]]) -> list[
         if name in current and current[name]["sha256"] != entry["sha256"]
     ]
     return sorted(problems)
+
+
+def manifest_stage(run_id: str) -> None:
+    data = Path(layout.load_run_params(run_id)["data"])
+    manifest = build_manifest(data)
+    layout.write_json(layout.RESULTS / run_id / "manifest.json", manifest)
+    print(f"{run_id}: manifest of {len(manifest)} files, {sha256_json(manifest)[:12]}")

@@ -24,8 +24,9 @@ from pathlib import Path
 from typing import Any
 
 import pyarrow.parquet as pq
+import yaml
 
-from info_retrieval import specdoc
+from info_retrieval import hashing, layout, specdoc
 
 Rows = list[dict[str, Any]]
 
@@ -344,3 +345,24 @@ def lock_hashes(name: str, data_root: Path) -> dict[str, str]:
     }
     LOCK.write_text(json.dumps({**_lock(), name: found}, indent=2, sort_keys=True) + "\n")
     return found
+
+
+def fetch_stage(name: str) -> None:
+    spec = yaml.safe_load(layout.PARAMS.read_text(encoding="utf-8"))["sources"][name]
+    record = fetch(name, spec, Path("data"))
+    record["manifest sha256"] = hashing.sha256_json(hashing.build_manifest(Path("data") / name))
+    layout.write_json(layout.RESULTS / "sources" / f"{name}.json", record)
+    print(f"{name}: {source_line(record)}")
+
+
+def source_line(record: dict[str, Any]) -> str:
+    if isinstance(record["documents"], list):
+        return f"{len(record['documents'])} documents, {record['clauses']} clauses"
+    commit = record["commit"][:12]
+    return f"{record['documents']} documents, {record['queries']} queries, commit {commit}"
+
+
+def lock_hashes_stage(name: str) -> None:
+    """Record the sha256 of the files already downloaded for a source in lock.json."""
+    found = lock_hashes(name, Path("data"))
+    print(f"{name}: {len(found)} files recorded in {LOCK}")
