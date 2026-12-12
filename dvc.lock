@@ -4115,20 +4115,20 @@ stages:
       size: 9962605
     - path: src/info_retrieval/census.py
       hash: md5
-      md5: b58419397122f8b6bcde607ce3543fad
-      size: 22271
-    - path: src/info_retrieval/cli.py
-      hash: md5
-      md5: d4d6b962252e686f284ecc0994ac5236
-      size: 48354
+      md5: 650043c10a5fd489ff90cffc3164d3eb
+      size: 30252
     - path: src/info_retrieval/dense.py
       hash: md5
-      md5: 4d4f804445c4ae7499ec672c04929dcd
-      size: 13425
+      md5: 5b9e2c56e6ab0eb502e6ec534e442766
+      size: 13812
+    - path: src/info_retrieval/layout.py
+      hash: md5
+      md5: e99def5d93c453b7431b12b8e79fb941
+      size: 1404
     - path: src/info_retrieval/pairtest.py
       hash: md5
-      md5: f901207f955c2e2822c2ce7d6350b216
-      size: 27442
+      md5: 7753fd9e939339d1a2fa5230368f206a
+      size: 50609
     - path: src/info_retrieval/specdoc.py
       hash: md5
       md5: e6931f0cd3df30c8097e4ff2fa69c2ba
@@ -4139,6 +4139,13 @@ stages:
       size: 29382
     params:
       params.yaml:
+        pairs.chunk:
+          size: 512
+          overlap: 64
+        pairs.embed.bge_small:
+          chunks:
+          - chunked
+          - addressed_chunked
         pairs.retrievers.bge_small:
           kind: dense
           model: BAAI/bge-small-en-v1.5
@@ -4150,13 +4157,13 @@ stages:
     outs:
     - path: results/e2_pair_test/embeddings/bge_small
       hash: md5
-      md5: 22cb6dd1c6a3a20e3e9a7f646f25aba4.dir
-      size: 55588224
-      nfiles: 3
+      md5: af17107b8e838f622e4ee163f75c8235.dir
+      size: 110896360
+      nfiles: 7
     - path: results/e2_pair_test/embeddings/bge_small.json
       hash: md5
-      md5: 2b638dfe949b312b4c7f70c5f7c4c622
-      size: 2065
+      md5: 856849983902b0c6a4147a59a2eaeb71
+      size: 2250
   gpu_pairs@bge_small__plain:
     cmd: ir pairs-run bge_small__plain
     deps:
@@ -4166,9 +4173,9 @@ stages:
       size: 33730456
     - path: results/e2_pair_test/embeddings/bge_small
       hash: md5
-      md5: 22cb6dd1c6a3a20e3e9a7f646f25aba4.dir
-      size: 55588224
-      nfiles: 3
+      md5: af17107b8e838f622e4ee163f75c8235.dir
+      size: 110896360
+      nfiles: 7
     - path: results/e2_pair_test/pairs.json
       hash: md5
       md5: fa8d0fd943f02f7532ba392b2e59c0df
@@ -4177,18 +4184,22 @@ stages:
       hash: md5
       md5: 49590cba3f83b35d66aff8849f99f705
       size: 9962605
+    - path: results/e2_pair_test/spans.jsonl
+      hash: md5
+      md5: e9b48374b22f5fa9e2a257f8f1ef4d80
+      size: 1247971
     - path: src/info_retrieval/census.py
       hash: md5
-      md5: b58419397122f8b6bcde607ce3543fad
-      size: 22271
-    - path: src/info_retrieval/cli.py
+      md5: 650043c10a5fd489ff90cffc3164d3eb
+      size: 30252
+    - path: src/info_retrieval/layout.py
       hash: md5
-      md5: d4d6b962252e686f284ecc0994ac5236
-      size: 48354
+      md5: e99def5d93c453b7431b12b8e79fb941
+      size: 1404
     - path: src/info_retrieval/pairtest.py
       hash: md5
-      md5: f901207f955c2e2822c2ce7d6350b216
-      size: 27442
+      md5: 7753fd9e939339d1a2fa5230368f206a
+      size: 50609
     - path: src/info_retrieval/specdoc.py
       hash: md5
       md5: e6931f0cd3df30c8097e4ff2fa69c2ba
@@ -4211,8 +4222,8 @@ stages:
       size: 10912
     - path: results/e2_pair_test/bge_small__plain/metrics.json
       hash: md5
-      md5: cedb10b0bed08b7297fb2151aa11e6d0
-      size: 244977
+      md5: 70133a0710a890ce0204e1dbae114157
+      size: 466009
     - path: results/e2_pair_test/bge_small__plain/rankings.npz
       hash: md5
       md5: e3f08aa52d942045e6843e20a6d27768
@@ -4226,9 +4237,9 @@ stages:
       size: 33730456
     - path: results/e2_pair_test/embeddings/bge_small
       hash: md5
-      md5: 22cb6dd1c6a3a20e3e9a7f646f25aba4.dir
-      size: 55588224
-      nfiles: 3
+      md5: af17107b8e838f622e4ee163f75c8235.dir
+      size: 110896360
+      nfiles: 7
     - path: results/e2_pair_test/pairs.json
       hash: md5
       md5: fa8d0fd943f02f7532ba392b2e59c0df
@@ -4237,18 +4248,22 @@ stages:
       hash: md5
       md5: 49590cba3f83b35d66aff8849f99f705
       size: 9962605
+    - path: results/e2_pair_test/spans.jsonl
+      hash: md5
+      md5: e9b48374b22f5fa9e2a257f8f1ef4d80
+      size: 1247971
     - path: src/info_retrieval/census.py
       hash: md5
-      md5: b58419397122f8b6bcde607ce3543fad
-      size: 22271
-    - path: src/info_retrieval/cli.py
+      md5: 650043c10a5fd489ff90cffc3164d3eb
+      size: 30252
+    - path: src/info_retrieval/layout.py
       hash: md5
-      md5: d4d6b962252e686f284ecc0994ac5236
-      size: 48354
+      md5: e99def5d93c453b7431b12b8e79fb941
+      size: 1404
     - path: src/info_retrieval/pairtest.py
       hash: md5
-      md5: f901207f955c2e2822c2ce7d6350b216
-      size: 27442
+      md5: 7753fd9e939339d1a2fa5230368f206a
+      size: 50609
     - path: src/info_retrieval/specdoc.py
       hash: md5
       md5: e6931f0cd3df30c8097e4ff2fa69c2ba
@@ -4271,8 +4286,8 @@ stages:
       size: 10975
     - path: results/e2_pair_test/bge_small__addressed/metrics.json
       hash: md5
-      md5: 96d44b2ad88d0264827f852a207e94bf
-      size: 246027
+      md5: 2409f186ecf3e83b1568d47f8b831742
+      size: 466813
     - path: results/e2_pair_test/bge_small__addressed/rankings.npz
       hash: md5
       md5: 1c687efada9819ea12c724bedf6df9a5
@@ -4290,20 +4305,20 @@ stages:
       size: 9962605
     - path: src/info_retrieval/census.py
       hash: md5
-      md5: b58419397122f8b6bcde607ce3543fad
-      size: 22271
-    - path: src/info_retrieval/cli.py
-      hash: md5
-      md5: d4d6b962252e686f284ecc0994ac5236
-      size: 48354
+      md5: 650043c10a5fd489ff90cffc3164d3eb
+      size: 30252
     - path: src/info_retrieval/dense.py
       hash: md5
-      md5: 4d4f804445c4ae7499ec672c04929dcd
-      size: 13425
+      md5: 5b9e2c56e6ab0eb502e6ec534e442766
+      size: 13812
+    - path: src/info_retrieval/layout.py
+      hash: md5
+      md5: e99def5d93c453b7431b12b8e79fb941
+      size: 1404
     - path: src/info_retrieval/pairtest.py
       hash: md5
-      md5: f901207f955c2e2822c2ce7d6350b216
-      size: 27442
+      md5: 7753fd9e939339d1a2fa5230368f206a
+      size: 50609
     - path: src/info_retrieval/specdoc.py
       hash: md5
       md5: e6931f0cd3df30c8097e4ff2fa69c2ba
@@ -4314,6 +4329,13 @@ stages:
       size: 29382
     params:
       params.yaml:
+        pairs.chunk:
+          size: 512
+          overlap: 64
+        pairs.embed.qwen3_06b:
+          chunks:
+          - chunked
+          - addressed_chunked
         pairs.retrievers.qwen3_06b:
           kind: dense
           model: Qwen/Qwen3-Embedding-0.6B
@@ -4326,13 +4348,13 @@ stages:
     outs:
     - path: results/e2_pair_test/embeddings/qwen3_06b
       hash: md5
-      md5: 79db7b6f80116c998e9d82beb209004a.dir
-      size: 148234624
-      nfiles: 3
+      md5: a0c61ee8f8bc91bd16734aadbb20674e.dir
+      size: 302270568
+      nfiles: 7
     - path: results/e2_pair_test/embeddings/qwen3_06b.json
       hash: md5
-      md5: 8738ad5b8c0ccd5c4e98857c2db82acc
-      size: 1908
+      md5: d37d5884f1357dfb543eafacfbb003ff
+      size: 2092
   gpu_pairs@qwen3_06b__plain:
     cmd: ir pairs-run qwen3_06b__plain
     deps:
@@ -4342,9 +4364,9 @@ stages:
       size: 33730456
     - path: results/e2_pair_test/embeddings/qwen3_06b
       hash: md5
-      md5: 79db7b6f80116c998e9d82beb209004a.dir
-      size: 148234624
-      nfiles: 3
+      md5: a0c61ee8f8bc91bd16734aadbb20674e.dir
+      size: 302270568
+      nfiles: 7
     - path: results/e2_pair_test/pairs.json
       hash: md5
       md5: fa8d0fd943f02f7532ba392b2e59c0df
@@ -4353,18 +4375,22 @@ stages:
       hash: md5
       md5: 49590cba3f83b35d66aff8849f99f705
       size: 9962605
+    - path: results/e2_pair_test/spans.jsonl
+      hash: md5
+      md5: e9b48374b22f5fa9e2a257f8f1ef4d80
+      size: 1247971
     - path: src/info_retrieval/census.py
       hash: md5
-      md5: b58419397122f8b6bcde607ce3543fad
-      size: 22271
-    - path: src/info_retrieval/cli.py
+      md5: 650043c10a5fd489ff90cffc3164d3eb
+      size: 30252
+    - path: src/info_retrieval/layout.py
       hash: md5
-      md5: d4d6b962252e686f284ecc0994ac5236
-      size: 48354
+      md5: e99def5d93c453b7431b12b8e79fb941
+      size: 1404
     - path: src/info_retrieval/pairtest.py
       hash: md5
-      md5: f901207f955c2e2822c2ce7d6350b216
-      size: 27442
+      md5: 7753fd9e939339d1a2fa5230368f206a
+      size: 50609
     - path: src/info_retrieval/specdoc.py
       hash: md5
       md5: e6931f0cd3df30c8097e4ff2fa69c2ba
@@ -4387,8 +4413,8 @@ stages:
       size: 11016
     - path: results/e2_pair_test/qwen3_06b__plain/metrics.json
       hash: md5
-      md5: 829d7d37712ba317b9270b3903822562
-      size: 245938
+      md5: 04122f240f0717a1ab01c88da11dceea
+      size: 466933
     - path: results/e2_pair_test/qwen3_06b__plain/rankings.npz
       hash: md5
       md5: 594bd2c0b4e7433d9748dab2fb5e6cc8
@@ -4402,9 +4428,9 @@ stages:
       size: 33730456
     - path: results/e2_pair_test/embeddings/qwen3_06b
       hash: md5
-      md5: 79db7b6f80116c998e9d82beb209004a.dir
-      size: 148234624
-      nfiles: 3
+      md5: a0c61ee8f8bc91bd16734aadbb20674e.dir
+      size: 302270568
+      nfiles: 7
     - path: results/e2_pair_test/pairs.json
       hash: md5
       md5: fa8d0fd943f02f7532ba392b2e59c0df
@@ -4413,18 +4439,22 @@ stages:
       hash: md5
       md5: 49590cba3f83b35d66aff8849f99f705
       size: 9962605
+    - path: results/e2_pair_test/spans.jsonl
+      hash: md5
+      md5: e9b48374b22f5fa9e2a257f8f1ef4d80
+      size: 1247971
     - path: src/info_retrieval/census.py
       hash: md5
-      md5: b58419397122f8b6bcde607ce3543fad
-      size: 22271
-    - path: src/info_retrieval/cli.py
+      md5: 650043c10a5fd489ff90cffc3164d3eb
+      size: 30252
+    - path: src/info_retrieval/layout.py
       hash: md5
-      md5: d4d6b962252e686f284ecc0994ac5236
-      size: 48354
+      md5: e99def5d93c453b7431b12b8e79fb941
+      size: 1404
     - path: src/info_retrieval/pairtest.py
       hash: md5
-      md5: f901207f955c2e2822c2ce7d6350b216
-      size: 27442
+      md5: 7753fd9e939339d1a2fa5230368f206a
+      size: 50609
     - path: src/info_retrieval/specdoc.py
       hash: md5
       md5: e6931f0cd3df30c8097e4ff2fa69c2ba
@@ -4447,8 +4477,8 @@ stages:
       size: 11003
     - path: results/e2_pair_test/qwen3_06b__addressed/metrics.json
       hash: md5
-      md5: edc24ae96686d3ab90076593e98b52f0
-      size: 246140
+      md5: 37c0b03e68ccf1e10dfbc6cf03fb9d94
+      size: 466846
     - path: results/e2_pair_test/qwen3_06b__addressed/rankings.npz
       hash: md5
       md5: cc458656c3d3866e1bdd2dd30bf2f12d
@@ -4466,20 +4496,20 @@ stages:
       size: 9962605
     - path: src/info_retrieval/census.py
       hash: md5
-      md5: b58419397122f8b6bcde607ce3543fad
-      size: 22271
-    - path: src/info_retrieval/cli.py
-      hash: md5
-      md5: d4d6b962252e686f284ecc0994ac5236
-      size: 48354
+      md5: 650043c10a5fd489ff90cffc3164d3eb
+      size: 30252
     - path: src/info_retrieval/dense.py
       hash: md5
-      md5: 4d4f804445c4ae7499ec672c04929dcd
-      size: 13425
+      md5: 5b9e2c56e6ab0eb502e6ec534e442766
+      size: 13812
+    - path: src/info_retrieval/layout.py
+      hash: md5
+      md5: e99def5d93c453b7431b12b8e79fb941
+      size: 1404
     - path: src/info_retrieval/pairtest.py
       hash: md5
-      md5: f901207f955c2e2822c2ce7d6350b216
-      size: 27442
+      md5: 7753fd9e939339d1a2fa5230368f206a
+      size: 50609
     - path: src/info_retrieval/specdoc.py
       hash: md5
       md5: e6931f0cd3df30c8097e4ff2fa69c2ba
@@ -4490,6 +4520,13 @@ stages:
       size: 29382
     params:
       params.yaml:
+        pairs.chunk:
+          size: 512
+          overlap: 64
+        pairs.embed.otel_600m:
+          chunks:
+          - chunked
+          - addressed_chunked
         pairs.retrievers.otel_600m:
           kind: dense
           model: att/OTel-Embedding-600M
@@ -4502,13 +4539,13 @@ stages:
     outs:
     - path: results/e2_pair_test/embeddings/otel_600m
       hash: md5
-      md5: 04c5c9d6112df0929ac056299e63809f.dir
-      size: 148234624
-      nfiles: 3
+      md5: ca57ad5bbf6ca384274bb3ced998bba5.dir
+      size: 302270568
+      nfiles: 7
     - path: results/e2_pair_test/embeddings/otel_600m.json
       hash: md5
-      md5: 3df525b0c024abe06afaec517cb33e9b
-      size: 1741
+      md5: d8f3371c4cfb7a5fd111c8f7949bfacd
+      size: 1925
   gpu_pairs@otel_600m__plain:
     cmd: ir pairs-run otel_600m__plain
     deps:
@@ -4518,9 +4555,9 @@ stages:
       size: 33730456
     - path: results/e2_pair_test/embeddings/otel_600m
       hash: md5
-      md5: 04c5c9d6112df0929ac056299e63809f.dir
-      size: 148234624
-      nfiles: 3
+      md5: ca57ad5bbf6ca384274bb3ced998bba5.dir
+      size: 302270568
+      nfiles: 7
     - path: results/e2_pair_test/pairs.json
       hash: md5
       md5: fa8d0fd943f02f7532ba392b2e59c0df
@@ -4529,18 +4566,22 @@ stages:
       hash: md5
       md5: 49590cba3f83b35d66aff8849f99f705
       size: 9962605
+    - path: results/e2_pair_test/spans.jsonl
+      hash: md5
+      md5: e9b48374b22f5fa9e2a257f8f1ef4d80
+      size: 1247971
     - path: src/info_retrieval/census.py
       hash: md5
-      md5: b58419397122f8b6bcde607ce3543fad
-      size: 22271
-    - path: src/info_retrieval/cli.py
+      md5: 650043c10a5fd489ff90cffc3164d3eb
+      size: 30252
+    - path: src/info_retrieval/layout.py
       hash: md5
-      md5: d4d6b962252e686f284ecc0994ac5236
-      size: 48354
+      md5: e99def5d93c453b7431b12b8e79fb941
+      size: 1404
     - path: src/info_retrieval/pairtest.py
       hash: md5
-      md5: f901207f955c2e2822c2ce7d6350b216
-      size: 27442
+      md5: 7753fd9e939339d1a2fa5230368f206a
+      size: 50609
     - path: src/info_retrieval/specdoc.py
       hash: md5
       md5: e6931f0cd3df30c8097e4ff2fa69c2ba
@@ -4563,8 +4604,8 @@ stages:
       size: 11045
     - path: results/e2_pair_test/otel_600m__plain/metrics.json
       hash: md5
-      md5: b21bd1869b4055d60a9ef3c7c6769934
-      size: 246145
+      md5: f26c7bcfdd3fee334a4842cd098578ff
+      size: 467222
     - path: results/e2_pair_test/otel_600m__plain/rankings.npz
       hash: md5
       md5: c887eee49fb7c2571762ccc4303e0465
@@ -4578,9 +4619,9 @@ stages:
       size: 33730456
     - path: results/e2_pair_test/embeddings/otel_600m
       hash: md5
-      md5: 04c5c9d6112df0929ac056299e63809f.dir
-      size: 148234624
-      nfiles: 3
+      md5: ca57ad5bbf6ca384274bb3ced998bba5.dir
+      size: 302270568
+      nfiles: 7
     - path: results/e2_pair_test/pairs.json
       hash: md5
       md5: fa8d0fd943f02f7532ba392b2e59c0df
@@ -4589,18 +4630,22 @@ stages:
       hash: md5
       md5: 49590cba3f83b35d66aff8849f99f705
       size: 9962605
+    - path: results/e2_pair_test/spans.jsonl
+      hash: md5
+      md5: e9b48374b22f5fa9e2a257f8f1ef4d80
+      size: 1247971
     - path: src/info_retrieval/census.py
       hash: md5
-      md5: b58419397122f8b6bcde607ce3543fad
-      size: 22271
-    - path: src/info_retrieval/cli.py
+      md5: 650043c10a5fd489ff90cffc3164d3eb
+      size: 30252
+    - path: src/info_retrieval/layout.py
       hash: md5
-      md5: d4d6b962252e686f284ecc0994ac5236
-      size: 48354
+      md5: e99def5d93c453b7431b12b8e79fb941
+      size: 1404
     - path: src/info_retrieval/pairtest.py
       hash: md5
-      md5: f901207f955c2e2822c2ce7d6350b216
-      size: 27442
+      md5: 7753fd9e939339d1a2fa5230368f206a
+      size: 50609
     - path: src/info_retrieval/specdoc.py
       hash: md5
       md5: e6931f0cd3df30c8097e4ff2fa69c2ba
@@ -4623,8 +4668,8 @@ stages:
       size: 11034
     - path: results/e2_pair_test/otel_600m__addressed/metrics.json
       hash: md5
-      md5: 060808c34e9485fbb554d41a1859687b
-      size: 246082
+      md5: 3e11ef5c3d8e6ad2b009b0ff518aee63
+      size: 466755
     - path: results/e2_pair_test/otel_600m__addressed/rankings.npz
       hash: md5
       md5: 716fdcdce9b72e2eef3d3f75189d315e
@@ -8834,3 +8879,831 @@ stages:
       hash: md5
       md5: 10c49af6e99fd190456d205a5661bc1f
       size: 2174963
+  gpu_pairs@bge_small__chunked:
+    cmd: ir pairs-run bge_small__chunked
+    deps:
+    - path: data/nas_specs/corpus.jsonl
+      hash: md5
+      md5: e749c6607f7570af0c78173c27b4612a
+      size: 33730456
+    - path: results/e2_pair_test/embeddings/bge_small
+      hash: md5
+      md5: af17107b8e838f622e4ee163f75c8235.dir
+      size: 110896360
+      nfiles: 7
+    - path: results/e2_pair_test/pairs.json
+      hash: md5
+      md5: fa8d0fd943f02f7532ba392b2e59c0df
+      size: 5491
+    - path: results/e2_pair_test/queries.jsonl
+      hash: md5
+      md5: 49590cba3f83b35d66aff8849f99f705
+      size: 9962605
+    - path: results/e2_pair_test/spans.jsonl
+      hash: md5
+      md5: e9b48374b22f5fa9e2a257f8f1ef4d80
+      size: 1247971
+    - path: src/info_retrieval/census.py
+      hash: md5
+      md5: 650043c10a5fd489ff90cffc3164d3eb
+      size: 30252
+    - path: src/info_retrieval/layout.py
+      hash: md5
+      md5: e99def5d93c453b7431b12b8e79fb941
+      size: 1404
+    - path: src/info_retrieval/pairtest.py
+      hash: md5
+      md5: 7753fd9e939339d1a2fa5230368f206a
+      size: 50609
+    - path: src/info_retrieval/specdoc.py
+      hash: md5
+      md5: e6931f0cd3df30c8097e4ff2fa69c2ba
+      size: 21868
+    - path: src/info_retrieval/tables.py
+      hash: md5
+      md5: 9b5e0d6ecfdce1a6474d778cd8c1bb5c
+      size: 29382
+    params:
+      params.yaml:
+        pairs.bootstrap:
+          samples: 1000
+          seed: 20261211
+        pairs.failures: 30
+        pairs.top: 100
+    outs:
+    - path: results/e2_pair_test/bge_small__chunked/failures_sample.jsonl
+      hash: md5
+      md5: 7531cad3da4028b24557b5a2b4bdb928
+      size: 10805
+    - path: results/e2_pair_test/bge_small__chunked/metrics.json
+      hash: md5
+      md5: 2a56ed0792bc975878015b5044ff2a9a
+      size: 467137
+    - path: results/e2_pair_test/bge_small__chunked/rankings.npz
+      hash: md5
+      md5: d49ef5334cf49170b39032a76f22f48b
+      size: 1773869
+  gpu_pairs@bge_small__addressed_chunked:
+    cmd: ir pairs-run bge_small__addressed_chunked
+    deps:
+    - path: data/nas_specs/corpus.jsonl
+      hash: md5
+      md5: e749c6607f7570af0c78173c27b4612a
+      size: 33730456
+    - path: results/e2_pair_test/embeddings/bge_small
+      hash: md5
+      md5: af17107b8e838f622e4ee163f75c8235.dir
+      size: 110896360
+      nfiles: 7
+    - path: results/e2_pair_test/pairs.json
+      hash: md5
+      md5: fa8d0fd943f02f7532ba392b2e59c0df
+      size: 5491
+    - path: results/e2_pair_test/queries.jsonl
+      hash: md5
+      md5: 49590cba3f83b35d66aff8849f99f705
+      size: 9962605
+    - path: results/e2_pair_test/spans.jsonl
+      hash: md5
+      md5: e9b48374b22f5fa9e2a257f8f1ef4d80
+      size: 1247971
+    - path: src/info_retrieval/census.py
+      hash: md5
+      md5: 650043c10a5fd489ff90cffc3164d3eb
+      size: 30252
+    - path: src/info_retrieval/layout.py
+      hash: md5
+      md5: e99def5d93c453b7431b12b8e79fb941
+      size: 1404
+    - path: src/info_retrieval/pairtest.py
+      hash: md5
+      md5: 7753fd9e939339d1a2fa5230368f206a
+      size: 50609
+    - path: src/info_retrieval/specdoc.py
+      hash: md5
+      md5: e6931f0cd3df30c8097e4ff2fa69c2ba
+      size: 21868
+    - path: src/info_retrieval/tables.py
+      hash: md5
+      md5: 9b5e0d6ecfdce1a6474d778cd8c1bb5c
+      size: 29382
+    params:
+      params.yaml:
+        pairs.bootstrap:
+          samples: 1000
+          seed: 20261211
+        pairs.failures: 30
+        pairs.top: 100
+    outs:
+    - path: 
+        results/e2_pair_test/bge_small__addressed_chunked/failures_sample.jsonl
+      hash: md5
+      md5: 19926284aa232196e6ca7a6b45d0a467
+      size: 10968
+    - path: results/e2_pair_test/bge_small__addressed_chunked/metrics.json
+      hash: md5
+      md5: e16397576f21831e843d00abe2d40883
+      size: 466873
+    - path: results/e2_pair_test/bge_small__addressed_chunked/rankings.npz
+      hash: md5
+      md5: 3e829fa337bff0c0e3eff257424ab7de
+      size: 2188560
+  gpu_pairs@qwen3_06b__chunked:
+    cmd: ir pairs-run qwen3_06b__chunked
+    deps:
+    - path: data/nas_specs/corpus.jsonl
+      hash: md5
+      md5: e749c6607f7570af0c78173c27b4612a
+      size: 33730456
+    - path: results/e2_pair_test/embeddings/qwen3_06b
+      hash: md5
+      md5: a0c61ee8f8bc91bd16734aadbb20674e.dir
+      size: 302270568
+      nfiles: 7
+    - path: results/e2_pair_test/pairs.json
+      hash: md5
+      md5: fa8d0fd943f02f7532ba392b2e59c0df
+      size: 5491
+    - path: results/e2_pair_test/queries.jsonl
+      hash: md5
+      md5: 49590cba3f83b35d66aff8849f99f705
+      size: 9962605
+    - path: results/e2_pair_test/spans.jsonl
+      hash: md5
+      md5: e9b48374b22f5fa9e2a257f8f1ef4d80
+      size: 1247971
+    - path: src/info_retrieval/census.py
+      hash: md5
+      md5: 650043c10a5fd489ff90cffc3164d3eb
+      size: 30252
+    - path: src/info_retrieval/layout.py
+      hash: md5
+      md5: e99def5d93c453b7431b12b8e79fb941
+      size: 1404
+    - path: src/info_retrieval/pairtest.py
+      hash: md5
+      md5: 7753fd9e939339d1a2fa5230368f206a
+      size: 50609
+    - path: src/info_retrieval/specdoc.py
+      hash: md5
+      md5: e6931f0cd3df30c8097e4ff2fa69c2ba
+      size: 21868
+    - path: src/info_retrieval/tables.py
+      hash: md5
+      md5: 9b5e0d6ecfdce1a6474d778cd8c1bb5c
+      size: 29382
+    params:
+      params.yaml:
+        pairs.bootstrap:
+          samples: 1000
+          seed: 20261211
+        pairs.failures: 30
+        pairs.top: 100
+    outs:
+    - path: results/e2_pair_test/qwen3_06b__chunked/failures_sample.jsonl
+      hash: md5
+      md5: 2fb33f5af80c45af96762380e69d62af
+      size: 10954
+    - path: results/e2_pair_test/qwen3_06b__chunked/metrics.json
+      hash: md5
+      md5: 403233ff992c7e39ed8e36df2d3d938f
+      size: 467177
+    - path: results/e2_pair_test/qwen3_06b__chunked/rankings.npz
+      hash: md5
+      md5: f4d1032571a03e76e20195fe8074ffb4
+      size: 1630447
+  gpu_pairs@qwen3_06b__addressed_chunked:
+    cmd: ir pairs-run qwen3_06b__addressed_chunked
+    deps:
+    - path: data/nas_specs/corpus.jsonl
+      hash: md5
+      md5: e749c6607f7570af0c78173c27b4612a
+      size: 33730456
+    - path: results/e2_pair_test/embeddings/qwen3_06b
+      hash: md5
+      md5: a0c61ee8f8bc91bd16734aadbb20674e.dir
+      size: 302270568
+      nfiles: 7
+    - path: results/e2_pair_test/pairs.json
+      hash: md5
+      md5: fa8d0fd943f02f7532ba392b2e59c0df
+      size: 5491
+    - path: results/e2_pair_test/queries.jsonl
+      hash: md5
+      md5: 49590cba3f83b35d66aff8849f99f705
+      size: 9962605
+    - path: results/e2_pair_test/spans.jsonl
+      hash: md5
+      md5: e9b48374b22f5fa9e2a257f8f1ef4d80
+      size: 1247971
+    - path: src/info_retrieval/census.py
+      hash: md5
+      md5: 650043c10a5fd489ff90cffc3164d3eb
+      size: 30252
+    - path: src/info_retrieval/layout.py
+      hash: md5
+      md5: e99def5d93c453b7431b12b8e79fb941
+      size: 1404
+    - path: src/info_retrieval/pairtest.py
+      hash: md5
+      md5: 7753fd9e939339d1a2fa5230368f206a
+      size: 50609
+    - path: src/info_retrieval/specdoc.py
+      hash: md5
+      md5: e6931f0cd3df30c8097e4ff2fa69c2ba
+      size: 21868
+    - path: src/info_retrieval/tables.py
+      hash: md5
+      md5: 9b5e0d6ecfdce1a6474d778cd8c1bb5c
+      size: 29382
+    params:
+      params.yaml:
+        pairs.bootstrap:
+          samples: 1000
+          seed: 20261211
+        pairs.failures: 30
+        pairs.top: 100
+    outs:
+    - path: 
+        results/e2_pair_test/qwen3_06b__addressed_chunked/failures_sample.jsonl
+      hash: md5
+      md5: 53cdf6d6bed0e4df1be4b0c87102879e
+      size: 11156
+    - path: results/e2_pair_test/qwen3_06b__addressed_chunked/metrics.json
+      hash: md5
+      md5: 3574b0a7e93ab7283c26837b682a6eac
+      size: 467121
+    - path: results/e2_pair_test/qwen3_06b__addressed_chunked/rankings.npz
+      hash: md5
+      md5: ca332a0d0d33053ea45322d02cf3c396
+      size: 2258317
+  gpu_pairs@otel_600m__chunked:
+    cmd: ir pairs-run otel_600m__chunked
+    deps:
+    - path: data/nas_specs/corpus.jsonl
+      hash: md5
+      md5: e749c6607f7570af0c78173c27b4612a
+      size: 33730456
+    - path: results/e2_pair_test/embeddings/otel_600m
+      hash: md5
+      md5: ca57ad5bbf6ca384274bb3ced998bba5.dir
+      size: 302270568
+      nfiles: 7
+    - path: results/e2_pair_test/pairs.json
+      hash: md5
+      md5: fa8d0fd943f02f7532ba392b2e59c0df
+      size: 5491
+    - path: results/e2_pair_test/queries.jsonl
+      hash: md5
+      md5: 49590cba3f83b35d66aff8849f99f705
+      size: 9962605
+    - path: results/e2_pair_test/spans.jsonl
+      hash: md5
+      md5: e9b48374b22f5fa9e2a257f8f1ef4d80
+      size: 1247971
+    - path: src/info_retrieval/census.py
+      hash: md5
+      md5: 650043c10a5fd489ff90cffc3164d3eb
+      size: 30252
+    - path: src/info_retrieval/layout.py
+      hash: md5
+      md5: e99def5d93c453b7431b12b8e79fb941
+      size: 1404
+    - path: src/info_retrieval/pairtest.py
+      hash: md5
+      md5: 7753fd9e939339d1a2fa5230368f206a
+      size: 50609
+    - path: src/info_retrieval/specdoc.py
+      hash: md5
+      md5: e6931f0cd3df30c8097e4ff2fa69c2ba
+      size: 21868
+    - path: src/info_retrieval/tables.py
+      hash: md5
+      md5: 9b5e0d6ecfdce1a6474d778cd8c1bb5c
+      size: 29382
+    params:
+      params.yaml:
+        pairs.bootstrap:
+          samples: 1000
+          seed: 20261211
+        pairs.failures: 30
+        pairs.top: 100
+    outs:
+    - path: results/e2_pair_test/otel_600m__chunked/failures_sample.jsonl
+      hash: md5
+      md5: 2552423663b4a0559ae93c2b0ee590d2
+      size: 10918
+    - path: results/e2_pair_test/otel_600m__chunked/metrics.json
+      hash: md5
+      md5: 0f7ac4f17e692b434745eeecfdc616f6
+      size: 466069
+    - path: results/e2_pair_test/otel_600m__chunked/rankings.npz
+      hash: md5
+      md5: 2e512c9c56cdeb3f12e1737787a9e8d7
+      size: 1699663
+  gpu_pairs@otel_600m__addressed_chunked:
+    cmd: ir pairs-run otel_600m__addressed_chunked
+    deps:
+    - path: data/nas_specs/corpus.jsonl
+      hash: md5
+      md5: e749c6607f7570af0c78173c27b4612a
+      size: 33730456
+    - path: results/e2_pair_test/embeddings/otel_600m
+      hash: md5
+      md5: ca57ad5bbf6ca384274bb3ced998bba5.dir
+      size: 302270568
+      nfiles: 7
+    - path: results/e2_pair_test/pairs.json
+      hash: md5
+      md5: fa8d0fd943f02f7532ba392b2e59c0df
+      size: 5491
+    - path: results/e2_pair_test/queries.jsonl
+      hash: md5
+      md5: 49590cba3f83b35d66aff8849f99f705
+      size: 9962605
+    - path: results/e2_pair_test/spans.jsonl
+      hash: md5
+      md5: e9b48374b22f5fa9e2a257f8f1ef4d80
+      size: 1247971
+    - path: src/info_retrieval/census.py
+      hash: md5
+      md5: 650043c10a5fd489ff90cffc3164d3eb
+      size: 30252
+    - path: src/info_retrieval/layout.py
+      hash: md5
+      md5: e99def5d93c453b7431b12b8e79fb941
+      size: 1404
+    - path: src/info_retrieval/pairtest.py
+      hash: md5
+      md5: 7753fd9e939339d1a2fa5230368f206a
+      size: 50609
+    - path: src/info_retrieval/specdoc.py
+      hash: md5
+      md5: e6931f0cd3df30c8097e4ff2fa69c2ba
+      size: 21868
+    - path: src/info_retrieval/tables.py
+      hash: md5
+      md5: 9b5e0d6ecfdce1a6474d778cd8c1bb5c
+      size: 29382
+    params:
+      params.yaml:
+        pairs.bootstrap:
+          samples: 1000
+          seed: 20261211
+        pairs.failures: 30
+        pairs.top: 100
+    outs:
+    - path: 
+        results/e2_pair_test/otel_600m__addressed_chunked/failures_sample.jsonl
+      hash: md5
+      md5: 2c3dd8654234275eef2e89191e93f5a0
+      size: 11015
+    - path: results/e2_pair_test/otel_600m__addressed_chunked/metrics.json
+      hash: md5
+      md5: 039015487dcffaeac18168330d3a6aa3
+      size: 467044
+    - path: results/e2_pair_test/otel_600m__addressed_chunked/rankings.npz
+      hash: md5
+      md5: aaa78bb801de805dae7ca8ce44984043
+      size: 2386411
+  gpu_hybrid@rrf_bge_small__chunked:
+    cmd: ir pairs-run rrf_bge_small__chunked
+    deps:
+    - path: data/nas_specs/corpus.jsonl
+      hash: md5
+      md5: e749c6607f7570af0c78173c27b4612a
+      size: 33730456
+    - path: results/e2_pair_test/bge_small__chunked/rankings.npz
+      hash: md5
+      md5: d49ef5334cf49170b39032a76f22f48b
+      size: 1773869
+    - path: results/e2_pair_test/bm25_stem__chunked/rankings.npz
+      hash: md5
+      md5: c4083fa596401a7afc875397ab6f0581
+      size: 1258130
+    - path: results/e2_pair_test/pairs.json
+      hash: md5
+      md5: fa8d0fd943f02f7532ba392b2e59c0df
+      size: 5491
+    - path: results/e2_pair_test/queries.jsonl
+      hash: md5
+      md5: 49590cba3f83b35d66aff8849f99f705
+      size: 9962605
+    - path: results/e2_pair_test/spans.jsonl
+      hash: md5
+      md5: e9b48374b22f5fa9e2a257f8f1ef4d80
+      size: 1247971
+    - path: src/info_retrieval/census.py
+      hash: md5
+      md5: 650043c10a5fd489ff90cffc3164d3eb
+      size: 30252
+    - path: src/info_retrieval/layout.py
+      hash: md5
+      md5: e99def5d93c453b7431b12b8e79fb941
+      size: 1404
+    - path: src/info_retrieval/pairtest.py
+      hash: md5
+      md5: 7753fd9e939339d1a2fa5230368f206a
+      size: 50609
+    - path: src/info_retrieval/specdoc.py
+      hash: md5
+      md5: e6931f0cd3df30c8097e4ff2fa69c2ba
+      size: 21868
+    - path: src/info_retrieval/tables.py
+      hash: md5
+      md5: 9b5e0d6ecfdce1a6474d778cd8c1bb5c
+      size: 29382
+    params:
+      params.yaml:
+        pairs.bootstrap:
+          samples: 1000
+          seed: 20261211
+        pairs.failures: 30
+        pairs.retrievers.rrf_bge_small:
+          kind: hybrid
+          of:
+          - bm25_stem
+          - bge_small
+        pairs.rrf_k: 60
+        pairs.top: 100
+    outs:
+    - path: results/e2_pair_test/rrf_bge_small__chunked/failures_sample.jsonl
+      hash: md5
+      md5: df5c97bca48d1cf4abb5a7541deed944
+      size: 10922
+    - path: results/e2_pair_test/rrf_bge_small__chunked/metrics.json
+      hash: md5
+      md5: 0388b006dff2dbd5694396007ff2a801
+      size: 466609
+    - path: results/e2_pair_test/rrf_bge_small__chunked/rankings.npz
+      hash: md5
+      md5: 9eab020577d11f8ce7966b8c1daaa4b1
+      size: 1947946
+  gpu_hybrid@rrf_bge_small__addressed_chunked:
+    cmd: ir pairs-run rrf_bge_small__addressed_chunked
+    deps:
+    - path: data/nas_specs/corpus.jsonl
+      hash: md5
+      md5: e749c6607f7570af0c78173c27b4612a
+      size: 33730456
+    - path: results/e2_pair_test/bge_small__addressed_chunked/rankings.npz
+      hash: md5
+      md5: 3e829fa337bff0c0e3eff257424ab7de
+      size: 2188560
+    - path: results/e2_pair_test/bm25_stem__addressed_chunked/rankings.npz
+      hash: md5
+      md5: 8970e64fd3d01b25e5f605722c75f092
+      size: 1553833
+    - path: results/e2_pair_test/pairs.json
+      hash: md5
+      md5: fa8d0fd943f02f7532ba392b2e59c0df
+      size: 5491
+    - path: results/e2_pair_test/queries.jsonl
+      hash: md5
+      md5: 49590cba3f83b35d66aff8849f99f705
+      size: 9962605
+    - path: results/e2_pair_test/spans.jsonl
+      hash: md5
+      md5: e9b48374b22f5fa9e2a257f8f1ef4d80
+      size: 1247971
+    - path: src/info_retrieval/census.py
+      hash: md5
+      md5: 650043c10a5fd489ff90cffc3164d3eb
+      size: 30252
+    - path: src/info_retrieval/layout.py
+      hash: md5
+      md5: e99def5d93c453b7431b12b8e79fb941
+      size: 1404
+    - path: src/info_retrieval/pairtest.py
+      hash: md5
+      md5: 7753fd9e939339d1a2fa5230368f206a
+      size: 50609
+    - path: src/info_retrieval/specdoc.py
+      hash: md5
+      md5: e6931f0cd3df30c8097e4ff2fa69c2ba
+      size: 21868
+    - path: src/info_retrieval/tables.py
+      hash: md5
+      md5: 9b5e0d6ecfdce1a6474d778cd8c1bb5c
+      size: 29382
+    params:
+      params.yaml:
+        pairs.bootstrap:
+          samples: 1000
+          seed: 20261211
+        pairs.failures: 30
+        pairs.retrievers.rrf_bge_small:
+          kind: hybrid
+          of:
+          - bm25_stem
+          - bge_small
+        pairs.rrf_k: 60
+        pairs.top: 100
+    outs:
+    - path: 
+        results/e2_pair_test/rrf_bge_small__addressed_chunked/failures_sample.jsonl
+      hash: md5
+      md5: 3e9ef4d5e625237d0fe45820d99622e1
+      size: 10925
+    - path: results/e2_pair_test/rrf_bge_small__addressed_chunked/metrics.json
+      hash: md5
+      md5: 6f6950627a738571a2323c51b1a5c9b6
+      size: 466965
+    - path: results/e2_pair_test/rrf_bge_small__addressed_chunked/rankings.npz
+      hash: md5
+      md5: 6e37dc537752304c7f413f1e10b28d93
+      size: 2063447
+  gpu_hybrid@rrf_qwen3_06b__chunked:
+    cmd: ir pairs-run rrf_qwen3_06b__chunked
+    deps:
+    - path: data/nas_specs/corpus.jsonl
+      hash: md5
+      md5: e749c6607f7570af0c78173c27b4612a
+      size: 33730456
+    - path: results/e2_pair_test/bm25_stem__chunked/rankings.npz
+      hash: md5
+      md5: c4083fa596401a7afc875397ab6f0581
+      size: 1258130
+    - path: results/e2_pair_test/pairs.json
+      hash: md5
+      md5: fa8d0fd943f02f7532ba392b2e59c0df
+      size: 5491
+    - path: results/e2_pair_test/queries.jsonl
+      hash: md5
+      md5: 49590cba3f83b35d66aff8849f99f705
+      size: 9962605
+    - path: results/e2_pair_test/qwen3_06b__chunked/rankings.npz
+      hash: md5
+      md5: f4d1032571a03e76e20195fe8074ffb4
+      size: 1630447
+    - path: results/e2_pair_test/spans.jsonl
+      hash: md5
+      md5: e9b48374b22f5fa9e2a257f8f1ef4d80
+      size: 1247971
+    - path: src/info_retrieval/census.py
+      hash: md5
+      md5: 650043c10a5fd489ff90cffc3164d3eb
+      size: 30252
+    - path: src/info_retrieval/layout.py
+      hash: md5
+      md5: e99def5d93c453b7431b12b8e79fb941
+      size: 1404
+    - path: src/info_retrieval/pairtest.py
+      hash: md5
+      md5: 7753fd9e939339d1a2fa5230368f206a
+      size: 50609
+    - path: src/info_retrieval/specdoc.py
+      hash: md5
+      md5: e6931f0cd3df30c8097e4ff2fa69c2ba
+      size: 21868
+    - path: src/info_retrieval/tables.py
+      hash: md5
+      md5: 9b5e0d6ecfdce1a6474d778cd8c1bb5c
+      size: 29382
+    params:
+      params.yaml:
+        pairs.bootstrap:
+          samples: 1000
+          seed: 20261211
+        pairs.failures: 30
+        pairs.retrievers.rrf_qwen3_06b:
+          kind: hybrid
+          of:
+          - bm25_stem
+          - qwen3_06b
+        pairs.rrf_k: 60
+        pairs.top: 100
+    outs:
+    - path: results/e2_pair_test/rrf_qwen3_06b__chunked/failures_sample.jsonl
+      hash: md5
+      md5: 5f8e620aa867577669c7f6f66e2f9ccd
+      size: 10875
+    - path: results/e2_pair_test/rrf_qwen3_06b__chunked/metrics.json
+      hash: md5
+      md5: da265212d1f96dd13870b0253e3a4a26
+      size: 466755
+    - path: results/e2_pair_test/rrf_qwen3_06b__chunked/rankings.npz
+      hash: md5
+      md5: 60738b5536a5f328fb761a300f730532
+      size: 1931304
+  gpu_hybrid@rrf_qwen3_06b__addressed_chunked:
+    cmd: ir pairs-run rrf_qwen3_06b__addressed_chunked
+    deps:
+    - path: data/nas_specs/corpus.jsonl
+      hash: md5
+      md5: e749c6607f7570af0c78173c27b4612a
+      size: 33730456
+    - path: results/e2_pair_test/bm25_stem__addressed_chunked/rankings.npz
+      hash: md5
+      md5: 8970e64fd3d01b25e5f605722c75f092
+      size: 1553833
+    - path: results/e2_pair_test/pairs.json
+      hash: md5
+      md5: fa8d0fd943f02f7532ba392b2e59c0df
+      size: 5491
+    - path: results/e2_pair_test/queries.jsonl
+      hash: md5
+      md5: 49590cba3f83b35d66aff8849f99f705
+      size: 9962605
+    - path: results/e2_pair_test/qwen3_06b__addressed_chunked/rankings.npz
+      hash: md5
+      md5: ca332a0d0d33053ea45322d02cf3c396
+      size: 2258317
+    - path: results/e2_pair_test/spans.jsonl
+      hash: md5
+      md5: e9b48374b22f5fa9e2a257f8f1ef4d80
+      size: 1247971
+    - path: src/info_retrieval/census.py
+      hash: md5
+      md5: 650043c10a5fd489ff90cffc3164d3eb
+      size: 30252
+    - path: src/info_retrieval/layout.py
+      hash: md5
+      md5: e99def5d93c453b7431b12b8e79fb941
+      size: 1404
+    - path: src/info_retrieval/pairtest.py
+      hash: md5
+      md5: 7753fd9e939339d1a2fa5230368f206a
+      size: 50609
+    - path: src/info_retrieval/specdoc.py
+      hash: md5
+      md5: e6931f0cd3df30c8097e4ff2fa69c2ba
+      size: 21868
+    - path: src/info_retrieval/tables.py
+      hash: md5
+      md5: 9b5e0d6ecfdce1a6474d778cd8c1bb5c
+      size: 29382
+    params:
+      params.yaml:
+        pairs.bootstrap:
+          samples: 1000
+          seed: 20261211
+        pairs.failures: 30
+        pairs.retrievers.rrf_qwen3_06b:
+          kind: hybrid
+          of:
+          - bm25_stem
+          - qwen3_06b
+        pairs.rrf_k: 60
+        pairs.top: 100
+    outs:
+    - path: 
+        results/e2_pair_test/rrf_qwen3_06b__addressed_chunked/failures_sample.jsonl
+      hash: md5
+      md5: 0d8d9840bab30edf4536cc5fde106eb8
+      size: 10991
+    - path: results/e2_pair_test/rrf_qwen3_06b__addressed_chunked/metrics.json
+      hash: md5
+      md5: 0736d82156064dabcfc99995fb95b079
+      size: 467020
+    - path: results/e2_pair_test/rrf_qwen3_06b__addressed_chunked/rankings.npz
+      hash: md5
+      md5: 7ae5dbcd325a567aaa54502df898757b
+      size: 2077715
+  gpu_hybrid@rrf_otel_600m__chunked:
+    cmd: ir pairs-run rrf_otel_600m__chunked
+    deps:
+    - path: data/nas_specs/corpus.jsonl
+      hash: md5
+      md5: e749c6607f7570af0c78173c27b4612a
+      size: 33730456
+    - path: results/e2_pair_test/bm25_stem__chunked/rankings.npz
+      hash: md5
+      md5: c4083fa596401a7afc875397ab6f0581
+      size: 1258130
+    - path: results/e2_pair_test/otel_600m__chunked/rankings.npz
+      hash: md5
+      md5: 2e512c9c56cdeb3f12e1737787a9e8d7
+      size: 1699663
+    - path: results/e2_pair_test/pairs.json
+      hash: md5
+      md5: fa8d0fd943f02f7532ba392b2e59c0df
+      size: 5491
+    - path: results/e2_pair_test/queries.jsonl
+      hash: md5
+      md5: 49590cba3f83b35d66aff8849f99f705
+      size: 9962605
+    - path: results/e2_pair_test/spans.jsonl
+      hash: md5
+      md5: e9b48374b22f5fa9e2a257f8f1ef4d80
+      size: 1247971
+    - path: src/info_retrieval/census.py
+      hash: md5
+      md5: 650043c10a5fd489ff90cffc3164d3eb
+      size: 30252
+    - path: src/info_retrieval/layout.py
+      hash: md5
+      md5: e99def5d93c453b7431b12b8e79fb941
+      size: 1404
+    - path: src/info_retrieval/pairtest.py
+      hash: md5
+      md5: 7753fd9e939339d1a2fa5230368f206a
+      size: 50609
+    - path: src/info_retrieval/specdoc.py
+      hash: md5
+      md5: e6931f0cd3df30c8097e4ff2fa69c2ba
+      size: 21868
+    - path: src/info_retrieval/tables.py
+      hash: md5
+      md5: 9b5e0d6ecfdce1a6474d778cd8c1bb5c
+      size: 29382
+    params:
+      params.yaml:
+        pairs.bootstrap:
+          samples: 1000
+          seed: 20261211
+        pairs.failures: 30
+        pairs.retrievers.rrf_otel_600m:
+          kind: hybrid
+          of:
+          - bm25_stem
+          - otel_600m
+        pairs.rrf_k: 60
+        pairs.top: 100
+    outs:
+    - path: results/e2_pair_test/rrf_otel_600m__chunked/failures_sample.jsonl
+      hash: md5
+      md5: db5023e0e4cbfab3def37a833a10451a
+      size: 11001
+    - path: results/e2_pair_test/rrf_otel_600m__chunked/metrics.json
+      hash: md5
+      md5: 4cc9b7195aa7ee266446991eb0c38c1b
+      size: 466815
+    - path: results/e2_pair_test/rrf_otel_600m__chunked/rankings.npz
+      hash: md5
+      md5: 7173782ebc6541ed8936cb1d06061443
+      size: 1962327
+  gpu_hybrid@rrf_otel_600m__addressed_chunked:
+    cmd: ir pairs-run rrf_otel_600m__addressed_chunked
+    deps:
+    - path: data/nas_specs/corpus.jsonl
+      hash: md5
+      md5: e749c6607f7570af0c78173c27b4612a
+      size: 33730456
+    - path: results/e2_pair_test/bm25_stem__addressed_chunked/rankings.npz
+      hash: md5
+      md5: 8970e64fd3d01b25e5f605722c75f092
+      size: 1553833
+    - path: results/e2_pair_test/otel_600m__addressed_chunked/rankings.npz
+      hash: md5
+      md5: aaa78bb801de805dae7ca8ce44984043
+      size: 2386411
+    - path: results/e2_pair_test/pairs.json
+      hash: md5
+      md5: fa8d0fd943f02f7532ba392b2e59c0df
+      size: 5491
+    - path: results/e2_pair_test/queries.jsonl
+      hash: md5
+      md5: 49590cba3f83b35d66aff8849f99f705
+      size: 9962605
+    - path: results/e2_pair_test/spans.jsonl
+      hash: md5
+      md5: e9b48374b22f5fa9e2a257f8f1ef4d80
+      size: 1247971
+    - path: src/info_retrieval/census.py
+      hash: md5
+      md5: 650043c10a5fd489ff90cffc3164d3eb
+      size: 30252
+    - path: src/info_retrieval/layout.py
+      hash: md5
+      md5: e99def5d93c453b7431b12b8e79fb941
+      size: 1404
+    - path: src/info_retrieval/pairtest.py
+      hash: md5
+      md5: 7753fd9e939339d1a2fa5230368f206a
+      size: 50609
+    - path: src/info_retrieval/specdoc.py
+      hash: md5
+      md5: e6931f0cd3df30c8097e4ff2fa69c2ba
+      size: 21868
+    - path: src/info_retrieval/tables.py
+      hash: md5
+      md5: 9b5e0d6ecfdce1a6474d778cd8c1bb5c
+      size: 29382
+    params:
+      params.yaml:
+        pairs.bootstrap:
+          samples: 1000
+          seed: 20261211
+        pairs.failures: 30
+        pairs.retrievers.rrf_otel_600m:
+          kind: hybrid
+          of:
+          - bm25_stem
+          - otel_600m
+        pairs.rrf_k: 60
+        pairs.top: 100
+    outs:
+    - path: 
+        results/e2_pair_test/rrf_otel_600m__addressed_chunked/failures_sample.jsonl
+      hash: md5
+      md5: bae1db9b5a41291a4e1b72bf61c91b5e
+      size: 10866
+    - path: results/e2_pair_test/rrf_otel_600m__addressed_chunked/metrics.json
+      hash: md5
+      md5: c17a64c5fa0819ed8576c7bacbc05792
+      size: 467008
+    - path: results/e2_pair_test/rrf_otel_600m__addressed_chunked/rankings.npz
+      hash: md5
+      md5: e19c9e039f4efff335d7bb9a50b35c59
+      size: 2142676
