@@ -28,11 +28,14 @@ ir status
 
 ## Independent rerun
 
-The Experiments workflow runs `dvc repro` on a clean GitHub runner for every pull request that
-touches the pipeline, then commits `dvc.lock` and `results/` to the branch as `github-actions[bot]`.
-A result committed that way was produced from the lockfile alone, not on a developer machine.
+`dvc repro` runs on the owner's PC through a queue (`gpu/queue/pipeline.yaml`, pushed as
+`gpu-run/pipeline/<id>`; `docs/GPU_RUNNER.md`): the self-hosted runner checks out the pushed
+commit, runs it and commits `dvc.lock` and `results/` to that branch as `github-actions[bot]`;
+the owner merges the pull request. Each run's `provenance.json` names the runner and the
+workflow run. The Experiments workflow does the same on a clean hosted runner, but only when
+started by hand.
 
-The runner is fresh but it does not recompute everything: the workflow runs `dvc pull` from the
+Neither run recomputes everything: the workflow runs `dvc pull` from the
 bucket before `dvc repro`. A stage whose dependencies and parameters still match `dvc.lock` is
 checked out from the bucket and skipped. To force a full recomputation, run `dvc repro --force`
 locally or change the stage's inputs.

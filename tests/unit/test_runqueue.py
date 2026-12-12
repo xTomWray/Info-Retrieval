@@ -369,3 +369,69 @@ def test_pull_request_is_opened_once(monkeypatch: pytest.MonkeyPatch) -> None:
     env = {"GITHUB_REPOSITORY": "o/r"}
     assert runqueue.pull_request(env, "gpu-run/q/1", "q", "2 of 2 ran") == "pull request #7 opened"
     assert runqueue.pull_request(env, "gpu-run/q/1", "q", "x") == "pull request #7 is open"
+
+
+def test_cpu_queues_and_thread_caps(tmp_path: Path) -> None:
+    listed = ["fetch@a", "census", "gpu_embed@m", "gpu_pairs@m__plain", "pairs_followup@x", "pairs"]
+    assert runqueue.cpu_stages(listed) == ["fetch@a", "census", "pairs"]
+    caps = runqueue.thread_caps(6)
+    assert caps["OMP_NUM_THREADS"] == "6" and caps["RAYON_NUM_THREADS"] == "6"
+    assert caps["TOKENIZERS_PARALLELISM"] == "false"
+    settings, configs = runqueue.load(Path("gpu/queue/pipeline.yaml"))
+    assert settings["cpu"] is True and settings["threads"] == 6
+    assert configs[0].stage == "*" and not configs[0].single_item
+    queue = tmp_path / "q.yaml"
+    queue.write_text("configurations: [{id: f, stage: 'pairs_followup@x', single_item: true}]\n")
+    assert runqueue.load(queue)[1][0].single_item
+    assert runqueue.DEFAULTS["cpu"] is False
+
+
+def test_provenance_records_the_runner(monkeypatch: pytest.MonkeyPatch) -> None:
+    from info_retrieval import provenance
+
+    monkeypatch.delenv("GITHUB_ACTIONS", raising=False)
+    assert provenance._runner() == {"name": "local"}
+    monkeypatch.setenv("GITHUB_ACTIONS", "true")
+    monkeypatch.setenv("RUNNER_NAME", "gpu")
+    monkeypatch.setenv("GITHUB_RUN_ID", "42")
+    found = provenance._runner()
+    assert found["name"] == "gpu" and found["run"] == "42"
+
+
+def test_each_branch_has_its_own_record() -> None:
+    assert runqueue.record_path("e2_rerank", "gpu-run/e2_rerank/40e6f26").as_posix() == (
+        "gpu/runs/e2_rerank/40e6f26.json"
+    )
+    assert runqueue.record_path("q", "gpu-run/q/a/b").as_posix() == "gpu/runs/q/a__b.json"
+    assert runqueue.record_path("q").as_posix() == "gpu/runs/q/local.json"
+
+
+def test_relock_takes_mains_lock_and_drops_the_shared_record(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    import subprocess
+
+    def git(*args: str) -> None:
+        subprocess.run(["git", *args], cwd=tmp_path, check=True, capture_output=True)
+
+    monkeypatch.chdir(tmp_path)
+    git("init", "-q", "-b", "main")
+    git("config", "user.email", "t@t")
+    git("config", "user.name", "t")
+    (tmp_path / "gpu").mkdir()
+    (tmp_path / "dvc.lock").write_text("stages:\n  a: 1\n")
+    (tmp_path / "gpu/last_run.json").write_text("{}\n")
+    git("add", "-A")
+    git("commit", "-q", "-m", "base")
+    git("checkout", "-q", "-b", "gpu-run/q/1")
+    (tmp_path / "dvc.lock").write_text("stages:\n  a: 2\n")
+    (tmp_path / "gpu/last_run.json").write_text('{"x": 1}\n')
+    git("commit", "-qam", "branch")
+    git("checkout", "-q", "main")
+    (tmp_path / "dvc.lock").write_text("stages:\n  a: 3\n")
+    git("rm", "-q", "gpu/last_run.json")
+    git("commit", "-qam", "main")
+    git("checkout", "-q", "gpu-run/q/1")
+    assert runqueue.relock("main") == []
+    assert (tmp_path / "dvc.lock").read_text() == "stages:\n  a: 3\n"
+    assert not (tmp_path / "gpu/last_run.json").exists()

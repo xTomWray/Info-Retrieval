@@ -1,8 +1,10 @@
 name: CI
 
+# The only workflow that runs on GitHub's machines for every pull request into main: lint,
+# format check, type check, unit tests, and the dense check when the dense path changed.
+# Pipeline runs happen on the owner's PC through GPU-runner queues (docs/GPU_RUNNER.md).
+# One job, so a pull request bills one runner; uv's download cache is kept between runs.
 on:
-  push:
-    branches: [main]
   pull_request:
     branches: [main]
 
@@ -13,27 +15,7 @@ concurrency:
 
 jobs:
   check:
-    name: Lint, type-check, tests
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v6
-      - uses: actions/setup-python@v6
-        with:
-          python-version: "3.12"
-      - run: pip install uv && uv sync --locked --extra dev
-      - run: uv run ruff check --no-fix .
-      - run: uv run ruff format --check .
-      - run: uv run mypy src/
-      - run: uv run pytest tests/ --tb=short --cov=src --cov-report=term-missing --cov-fail-under=80 -q
-
-  # The dense code path of the E2 pair test on a hosted CPU runner (formerly dense-check.yml):
-  # the gpu dependency group, every pinned model loaded with its prompts, and 300 units of
-  # nas_specs through the real ranking and measures. Not a result: it writes nothing under
-  # results/. It runs its steps only when dense.py, pairtest.py, pyproject.toml, uv.lock or
-  # this file changed; otherwise the job passes at once, so CI as a whole still reports on
-  # every pull request.
-  dense:
-    name: Dense check (when the dense path changed)
+    name: Lint, type-check, tests (and the dense check when its path changed)
     runs-on: ubuntu-latest
     timeout-minutes: 45
     env:
@@ -42,32 +24,38 @@ jobs:
       - uses: actions/checkout@v6
         with:
           fetch-depth: 0
-      - id: scope
-        env:
-          EVENT: ${{ github.event_name }}
-          PR_BASE: ${{ github.event.pull_request.base.sha }}
-          PR_HEAD: ${{ github.event.pull_request.head.sha }}
-          BEFORE: ${{ github.event.before }}
-          AFTER: ${{ github.sha }}
-        run: |
-          paths='^(src/info_retrieval/(dense|pairtest)\.py|pyproject\.toml|uv\.lock|\.github/workflows/ci\.yml)$'
-          if [ "$EVENT" = pull_request ]; then range="$PR_BASE...$PR_HEAD"; else range="$BEFORE..$AFTER"; fi
-          if git diff --name-only "$range" | grep -qE "$paths"; then
-            echo "run=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "run=false" >> "$GITHUB_OUTPUT"
-            echo "The dense path did not change; nothing to check."
-          fi
       - uses: actions/setup-python@v6
-        if: steps.scope.outputs.run == 'true'
         with:
           python-version: "3.12"
-      - if: steps.scope.outputs.run == 'true'
-        run: pip install uv && uv sync --locked --group gpu
-      - name: Pull nas_specs from the bucket
-        if: steps.scope.outputs.run == 'true'
+      - uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+          cache-dependency-glob: uv.lock
+      - run: uv sync --locked --extra dev
+      - run: uv run ruff check --no-fix .
+      - run: uv run ruff format --check .
+      - run: uv run mypy src/
+      - run: uv run pytest tests/ --tb=short --cov=src --cov-report=term-missing --cov-fail-under=80 -q
+      # The dense code path of the E2 pair test on CPU (the gpu dependency group, every pinned
+      # model loaded with its prompts, 300 units of nas_specs through the real ranking and
+      # measures; writes nothing under results/), only when dense.py, pairtest.py,
+      # pyproject.toml, uv.lock or this file changed.
+      - id: scope
+        env:
+          PR_BASE: ${{ github.event.pull_request.base.sha }}
+          PR_HEAD: ${{ github.event.pull_request.head.sha }}
         run: |
+          paths='^(src/info_retrieval/(dense|pairtest)\.py|pyproject\.toml|uv\.lock|\.github/workflows/ci\.yml)$'
+          if git diff --name-only "$PR_BASE...$PR_HEAD" | grep -qE "$paths"; then
+            echo "dense=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "dense=false" >> "$GITHUB_OUTPUT"
+            echo "The dense path did not change; no dense check."
+          fi
+      - name: Dense check
+        if: steps.scope.outputs.dense == 'true'
+        run: |
+          uv sync --locked --extra dev --group gpu
           uv run dvc remote modify --local hf password "Bearer $HF_TOKEN"
           uv run dvc pull fetch@nas_specs
-      - if: steps.scope.outputs.run == 'true'
-        run: uv run ir pairs-check bge_small
+          uv run ir pairs-check bge_small
