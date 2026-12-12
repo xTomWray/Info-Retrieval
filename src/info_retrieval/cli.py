@@ -150,7 +150,14 @@ def cmd_queue(name: str | None, dry_run: bool | None, hosted: bool, branch: str 
     def write(records: list[dict[str, Any]]) -> None:
         layout.write_json(runqueue.LAST_RUN, {**meta, "configurations": records})
 
-    fx = runqueue.Effects(name, hosted, settings["gpu_idle"], write)
+    # A CPU queue (cpu: true) skips the GPU idle check, as on a hosted runner.
+    fx = runqueue.Effects(
+        name,
+        hosted or bool(settings["cpu"]),
+        settings["gpu_idle"],
+        write,
+        threads=settings["threads"],
+    )
     hooks = runqueue.Hooks(
         flag=fx.flag,
         now=fx.now,

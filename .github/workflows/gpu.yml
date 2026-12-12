@@ -9,7 +9,7 @@ run-name: >-
 # stops cleanly when the flag gpu/ENABLED on the branch gpu-control is not `true` (soft stop),
 # outside the queue's time window, or when the GPU is busy. Owner's guide: docs/GPU_RUNNER.md.
 # `runner: hosted` runs the same loop on ubuntu-latest without the GPU check. A pull request
-# that touches gpu/** always runs on ubuntu-latest, as a dry run unless its queue file says
+# that touches gpu/queue/** always runs on ubuntu-latest, as a dry run unless its queue file says
 # `dry_run: false`. Two ways reach the GPU runner, both needing push access to this repository:
 # a push of a branch gpu-run/<queue>/<id> (how agents start a queue), and a manual run, which
 # first creates such a branch. Results are committed to that branch only and reach main
@@ -33,7 +33,7 @@ on:
         options: [gpu, hosted]
         default: gpu
   pull_request:
-    paths: ["gpu/**"]
+    paths: ["gpu/queue/**"]
 
 permissions:
   contents: write       # commit results to the gpu-run branch; read the flag on gpu-control

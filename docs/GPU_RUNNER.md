@@ -142,8 +142,8 @@ Only if the runner should pick up jobs without an open window. Steps 2-4 above f
   for a pull request opened by hand. A pull request opened by the workflow's token starts its
   checks in an approval-required state: approve them on the pull request.
 - **No loops:** the job's own commits and branch pushes use the workflow's token, and GitHub
-  starts no workflow run for those (except dispatches, which only the GPU switch makes). CI,
-  Experiments and Model do not run on `gpu-run/**` pushes; they run on the pull request.
+  starts no workflow run for those (except dispatches, which only the GPU switch makes). CI
+  and Model do not run on `gpu-run/**` pushes; CI runs on the pull request.
 
 **Queue a grid.** Register the experiment as usual (`experiments/<id>.yaml`). Write
 `gpu/queue/<name>.yaml`:
@@ -210,6 +210,37 @@ One GPU queue job runs at a time (`concurrency: gpu`, never cancelling the runni
 to 100 more wait). Each configuration is committed on its own, so a stop loses at most the one
 in progress. A job may run at most 23 hours (`timeout-minutes`: the workflow's token lasts 24
 hours, and the last push needs it); split longer queues.
+
+## Pipeline runs and CPU queues
+
+`dvc repro` runs on the owner's PC through a queue; results arrive by pull request. Hosted
+GitHub runners only lint and test pull requests (`ci.yml`); `experiments.yml` runs only when
+started by hand.
+
+- **The whole pipeline:** `git push origin HEAD:gpu-run/pipeline/<id>` runs
+  `gpu/queue/pipeline.yaml`: one configuration, stage `*`, which is `dvc repro` of every stage
+  not named `gpu_*` (and not `pairs_followup@*`, which read GPU outputs).
+- **A CPU queue** sets `cpu: true` (no GPU idle check; `gpu_idle` is not read) and `threads`
+  (default 6 of the 9900KS's 8 cores): every `dvc repro` gets `OMP_NUM_THREADS`,
+  `MKL_NUM_THREADS`, `OPENBLAS_NUM_THREADS`, `NUMEXPR_NUM_THREADS`, `NUMBA_NUM_THREADS`,
+  `RAYON_NUM_THREADS` set to it and `TOKENIZERS_PARALLELISM=false`. Configurations run one at
+  a time, so the machine is never oversubscribed; WSL has about 15 GB of memory. A
+  configuration's `stage` may name several targets separated by spaces; `single_item: true`
+  runs just those stages without their upstream ones.
+- **The flag and the switch apply as for GPU queues.**
+
+## Audit trail
+
+Every result on main can be traced to the run that made it:
+
+- the `gpu-run/<queue>/<id>` branch keeps one commit per configuration, made by
+  `github-actions[bot]` and naming the queue and configuration, with `dvc.lock` and `results/`;
+- `gpu/last_run.json` on that branch records the workflow run id, every configuration's outcome
+  and the GPU reading;
+- `dvc.lock` records the hash of every stage's code, parameters and outputs;
+- each run's `provenance.json` records `runner` (the runner's name, OS, workflow, run id and
+  branch; `local` outside Actions), next to the commit and package versions;
+- the pull request from the branch shows all of it, and is merged by the owner.
 
 ## When a GPU job crashes
 

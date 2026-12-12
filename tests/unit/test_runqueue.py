@@ -369,3 +369,30 @@ def test_pull_request_is_opened_once(monkeypatch: pytest.MonkeyPatch) -> None:
     env = {"GITHUB_REPOSITORY": "o/r"}
     assert runqueue.pull_request(env, "gpu-run/q/1", "q", "2 of 2 ran") == "pull request #7 opened"
     assert runqueue.pull_request(env, "gpu-run/q/1", "q", "x") == "pull request #7 is open"
+
+
+def test_cpu_queues_and_thread_caps(tmp_path: Path) -> None:
+    listed = ["fetch@a", "census", "gpu_embed@m", "gpu_pairs@m__plain", "pairs_followup@x", "pairs"]
+    assert runqueue.cpu_stages(listed) == ["fetch@a", "census", "pairs"]
+    caps = runqueue.thread_caps(6)
+    assert caps["OMP_NUM_THREADS"] == "6" and caps["RAYON_NUM_THREADS"] == "6"
+    assert caps["TOKENIZERS_PARALLELISM"] == "false"
+    settings, configs = runqueue.load(Path("gpu/queue/pipeline.yaml"))
+    assert settings["cpu"] is True and settings["threads"] == 6
+    assert configs[0].stage == "*" and not configs[0].single_item
+    queue = tmp_path / "q.yaml"
+    queue.write_text("configurations: [{id: f, stage: 'pairs_followup@x', single_item: true}]\n")
+    assert runqueue.load(queue)[1][0].single_item
+    assert runqueue.DEFAULTS["cpu"] is False
+
+
+def test_provenance_records_the_runner(monkeypatch: pytest.MonkeyPatch) -> None:
+    from info_retrieval import provenance
+
+    monkeypatch.delenv("GITHUB_ACTIONS", raising=False)
+    assert provenance._runner() == {"name": "local"}
+    monkeypatch.setenv("GITHUB_ACTIONS", "true")
+    monkeypatch.setenv("RUNNER_NAME", "gpu")
+    monkeypatch.setenv("GITHUB_RUN_ID", "42")
+    found = provenance._runner()
+    assert found["name"] == "gpu" and found["run"] == "42"

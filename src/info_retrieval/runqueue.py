@@ -38,6 +38,8 @@ DEFAULTS: dict[str, Any] = {
     "window": "always",
     "gpu_idle": {"max_util": 15, "min_free_mb": 4000},
     "on_failure": "stop",
+    "cpu": False,  # true: CPU stages only, no GPU idle check
+    "threads": 6,  # cap for BLAS / OpenMP / tokenizer thread pools (8 cores on the owner's PC)
     "dry_run": True,  # used only when the trigger does not say (a pull request)
     "pause": 0,  # seconds to wait before each configuration after the first
 }
@@ -47,8 +49,9 @@ STOPS = {"stopped-by-flag", "outside-window", "gpu-busy"}
 @dataclass
 class Config:
     id: str
-    stage: str
+    stage: str  # a DVC target, several separated by spaces, or "*": every stage not gpu_*
     set: dict[str, Any] = field(default_factory=dict)
+    single_item: bool = False  # dvc repro --single-item: this stage only, not its upstream
 
 
 def load(path: Path) -> tuple[dict[str, Any], list[Config]]:
@@ -56,7 +59,8 @@ def load(path: Path) -> tuple[dict[str, Any], list[Config]]:
     raw: dict[str, Any] = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
     settings = {**DEFAULTS, **{k: v for k, v in raw.items() if k != "configurations"}}
     configs = [
-        Config(c["id"], c["stage"], c.get("set") or {}) for c in raw.get("configurations") or []
+        Config(c["id"], c["stage"], c.get("set") or {}, bool(c.get("single_item")))
+        for c in raw.get("configurations") or []
     ]
     if len({c.id for c in configs}) != len(configs):
         raise SystemExit(f"{path}: configuration ids must be unique")
@@ -74,6 +78,19 @@ def in_window(now: datetime, window: Any) -> bool:
 
 
 SMI_QUERY = "--query-gpu=utilization.gpu,memory.used,memory.free"
+
+
+def cpu_stages(listed: list[str]) -> list[str]:
+    """``*`` in a queue: every stage except those needing the GPU (gpu_*) and those that read
+    GPU outputs alone (pairs_followup@*, run them with single_item)."""
+    return [s for s in listed if not s.startswith(("gpu_", "pairs_followup@"))]
+
+
+def thread_caps(threads: int) -> dict[str, str]:
+    """Environment that keeps one stage's thread pools within ``threads`` cores."""
+    names = ("OMP", "MKL", "OPENBLAS", "NUMEXPR", "NUMBA", "RAYON")
+    caps = {f"{n}_NUM_THREADS": str(threads) for n in names}
+    return caps | {"TOKENIZERS_PARALLELISM": "false"}
 
 
 def gpu_idle(samples: list[str], limits: dict[str, Any]) -> tuple[bool, dict[str, Any]]:
@@ -208,6 +225,7 @@ class Effects:
     hosted: bool
     limits: dict[str, Any]
     summary: Callable[[list[dict[str, Any]]], None]
+    threads: int = 6
     env: dict[str, str] = field(default_factory=lambda: dict(os.environ))
     offset: timedelta | None = None
 
@@ -275,12 +293,21 @@ class Effects:
             print(f"clock: this machine is {behind} s behind GitHub (negative: ahead)")
         return datetime.now(UTC) + self.offset
 
+    def targets(self, config: Config) -> list[str]:
+        if config.stage != "*":
+            return config.stage.split()
+        listed = subprocess.run(
+            ["dvc", "stage", "list", "--name-only"], capture_output=True, text=True, check=False
+        ).stdout.split()
+        return cpu_stages(listed)
+
     def prepare(self, config: Config) -> bool:
         if config.set:
             text = PARAMS.read_text(encoding="utf-8")
             PARAMS.write_text(set_params(text, config.set), encoding="utf-8")
+        deps = [] if config.single_item else ["--with-deps"]
         found = subprocess.run(
-            ["dvc", "status", "--json", "--with-deps", config.stage],
+            ["dvc", "status", "--json", *deps, *self.targets(config)],
             capture_output=True,
             text=True,
             check=False,
@@ -293,9 +320,13 @@ class Effects:
             # they cannot be pulled; that is not an error.
             print(f"pulling the inputs of {config.stage} from the bucket", flush=True)
             subprocess.run(
-                ["dvc", "pull", "--allow-missing", "--with-deps", config.stage], check=False
+                ["dvc", "pull", "--allow-missing", "--with-deps", *self.targets(config)],
+                check=False,
             )
-        return subprocess.run(["dvc", "repro", config.stage], check=False).returncode == 0
+        single = ["--single-item"] if config.single_item else []
+        command = ["dvc", "repro", *single, *self.targets(config)]
+        env = {**self.env, **thread_caps(self.threads)}
+        return subprocess.run(command, env=env, check=False).returncode == 0
 
     def commit(self, config: Config, records: list[dict[str, Any]]) -> bool:
         records[-1].update(status="ran", finished=_stamp(self.now()))
