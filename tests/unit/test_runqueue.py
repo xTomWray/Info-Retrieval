@@ -274,3 +274,92 @@ def test_a_crash_is_recorded_and_retried_with_one_thread(monkeypatch: pytest.Mon
     table = runqueue.diagnostics_markdown(checks)
     assert "| lock | **segfault** | crashed (-11) | crashed |" in table
     assert "| broken | **install** | failed" in table
+
+
+def test_branch_names() -> None:
+    assert runqueue.branch_queue("gpu-run/e2_dense_long/a1b2") == "e2_dense_long"
+    assert runqueue.branch_queue("gpu-run/smoke/run-48808734680") == "smoke"
+    assert runqueue.branch_queue("gpu-run/smoke/x/y") == "smoke"
+    for bad in ("main", "gpu-run/smoke", "gpu-run//x", "gpu-run/smo ke/x", "gpu-run/smoke/"):
+        with pytest.raises(ValueError):
+            runqueue.branch_queue(bad)
+
+
+def test_pending_state() -> None:
+    done = {"queue": "q", "dry_run": False, "configurations": [{"status": "ran"}]}
+    assert not runqueue.pending("q", done)
+    assert not runqueue.pending("q", {**done, "configurations": [{"status": "skipped-done"}]})
+    for status in ("stopped-by-flag", "gpu-busy", "outside-window", "failed", "not-started"):
+        assert runqueue.pending(
+            "q", {**done, "configurations": [{"status": "ran"}, {"status": status}]}
+        )
+    assert runqueue.pending("q", None)  # never ran on this branch
+    assert runqueue.pending("q", {**done, "queue": "other"})  # main's record of another queue
+    assert runqueue.pending("q", {**done, "dry_run": True})
+    assert runqueue.pending("diagnose", {"queue": "diagnose", "configurations": []})
+    assert not runqueue.pending("diagnose", {"queue": "diagnose", "diagnostics": {}})
+
+
+def test_resume_starts_only_pending_idle_branches(monkeypatch: pytest.MonkeyPatch) -> None:
+    import base64
+    import json
+
+    def record(queue: str, status: str) -> dict[str, Any]:
+        found = {"queue": queue, "configurations": [{"status": status}]}
+        return {"content": base64.b64encode(json.dumps(found).encode()).decode()}
+
+    files = {
+        "gpu-run/a/1": record("a", "stopped-by-flag"),
+        "gpu-run/b/1": record("b", "ran"),
+        "gpu-run/c/1": record("c", "gpu-busy"),
+    }
+    calls: list[tuple[str, str]] = []
+
+    def api(_env: Any, method: str, path: str, body: Any = None) -> tuple[int, Any]:
+        calls.append((method, path))
+        if path.startswith("/repos/o/r/branches"):
+            names = [
+                "main",
+                "gpu-run/a/1",
+                "gpu-run/b/1",
+                "gpu-run/c/1",
+                "gpu-run/d/1",
+                "gpu-run/bad",
+            ]
+            return 200, [{"name": n} for n in names]
+        if "/contents/" in path:
+            ref = path.split("ref=")[1].replace("%2F", "/")
+            return (200, files[ref]) if ref in files else (404, None)
+        if "/actions/runs" in path:
+            busy = "gpu-run%2Fc%2F1" in path and "status=queued" in path
+            return 200, {"total_count": 1 if busy else 0}
+        assert method == "POST" and body["inputs"]["dry_run"] == "false"
+        return 204, None
+
+    monkeypatch.setattr(runqueue, "_api", api)
+    found = {r["branch"]: r["action"] for r in runqueue.resume({"GITHUB_REPOSITORY": "o/r"})}
+    assert found["gpu-run/a/1"] == "started"
+    assert found["gpu-run/b/1"] == "finished"
+    assert found["gpu-run/c/1"] == "already waiting or running"
+    assert found["gpu-run/d/1"] == "started"  # no record yet: never ran
+    assert found["gpu-run/bad"].startswith("skipped")
+    posts = [p for m, p in calls if m == "POST"]
+    assert posts == ["/repos/o/r/actions/workflows/gpu.yml/dispatches"] * 2
+
+
+def test_pull_request_is_opened_once(monkeypatch: pytest.MonkeyPatch) -> None:
+    open_prs: list[dict[str, Any]] = []
+
+    def api(_env: Any, method: str, path: str, body: Any = None) -> tuple[int, Any]:
+        if method == "GET" and "/pulls?" in path:
+            return 200, open_prs
+        if method == "GET":
+            return 200, {"default_branch": "main"}
+        assert body["base"] == "main" and body["head"] == "gpu-run/q/1"
+        open_prs.append({"number": 7})
+        return 201, {"number": 7}
+
+    monkeypatch.setattr(runqueue, "_api", api)
+    env = {"GITHUB_REPOSITORY": "o/r"}
+    assert runqueue.pull_request(env, "gpu-run/q/1", "q", "2 of 2 ran") == "pull request #7 opened"
+    assert runqueue.pull_request(env, "gpu-run/q/1", "q", "x") == "pull request #7 is open"

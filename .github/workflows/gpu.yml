@@ -1,7 +1,8 @@
 name: GPU queue
 run-name: >-
-  GPU queue ${{ github.event_name == 'workflow_dispatch' && inputs.queue || 'pull request' }}
-  on ${{ inputs.runner == 'gpu' && 'gpu' || 'hosted' }}${{ inputs.dry_run && ' (dry run)' || '' }}
+  GPU queue ${{ github.event_name == 'push' && github.ref_name
+  || github.event_name == 'workflow_dispatch' && inputs.queue || 'pull request' }}
+  on ${{ (github.event_name == 'push' || inputs.runner == 'gpu') && 'gpu' || 'hosted' }}${{ inputs.dry_run && ' (dry run)' || '' }}
 
 # Runs the configurations of gpu/queue/<name>.yaml in order on the self-hosted GPU runner
 # (labels self-hosted, linux, gpu), one commit of params.yaml + dvc.lock + results each, and
@@ -9,8 +10,13 @@ run-name: >-
 # outside the queue's time window, or when the GPU is busy. Owner's guide: docs/GPU_RUNNER.md.
 # `runner: hosted` runs the same loop on ubuntu-latest without the GPU check. A pull request
 # that touches gpu/** always runs on ubuntu-latest, as a dry run unless its queue file says
-# `dry_run: false`; only a manual run (write access) can reach the GPU runner.
+# `dry_run: false`. Two ways reach the GPU runner, both needing push access to this repository:
+# a push of a branch gpu-run/<queue>/<id> (how agents start a queue), and a manual run, which
+# first creates such a branch. Results are committed to that branch only and reach main
+# through a pull request the job opens. The workflow that runs is the one in the pushed commit.
 on:
+  push:
+    branches: ["gpu-run/**"]
   workflow_dispatch:
     inputs:
       queue:
@@ -30,11 +36,12 @@ on:
     paths: ["gpu/**"]
 
 permissions:
-  contents: write  # commit results; read the flag on gpu-control
+  contents: write       # commit results to the gpu-run branch; read the flag on gpu-control
+  pull-requests: write  # open the pull request from the gpu-run branch to main
 
 jobs:
   queue:
-    runs-on: ${{ inputs.runner == 'gpu' && fromJSON('["self-hosted", "linux", "gpu"]') || 'ubuntu-latest' }}
+    runs-on: ${{ (github.event_name == 'push' || inputs.runner == 'gpu') && fromJSON('["self-hosted", "linux", "gpu"]') || 'ubuntu-latest' }}
     # One GPU job at a time; a newer run waits instead of cancelling the running one, and up
     # to 100 runs can wait (queue: max) instead of each new one replacing the waiting one.
     concurrency:
@@ -42,9 +49,9 @@ jobs:
       cancel-in-progress: false
       queue: max
     # GITHUB_TOKEN lasts 24 hours, so a job longer than that could not push its last commit.
-    timeout-minutes: ${{ inputs.runner == 'gpu' && 1380 || 60 }}
+    timeout-minutes: ${{ (github.event_name == 'push' || inputs.runner == 'gpu') && 1380 || 60 }}
     env:
-      RUNNER_KIND: ${{ inputs.runner == 'gpu' && 'gpu' || 'hosted' }}
+      RUNNER_KIND: ${{ (github.event_name == 'push' || inputs.runner == 'gpu') && 'gpu' || 'hosted' }}
       # A crash in native code (e.g. a CUDA library) prints the Python stack of every thread.
       PYTHONFAULTHANDLER: "1"
       GITHUB_TOKEN: ${{ github.token }}
@@ -58,6 +65,24 @@ jobs:
       - run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+      # Results go to a gpu-run/<queue>/<id> branch, never to main: a push of such a branch
+      # runs on it; a manual run on any other branch first creates one (this push uses the
+      # workflow's token, so it starts no further run).
+      - name: Queue branch
+        if: github.event_name != 'pull_request'
+        env:
+          REF: ${{ github.ref_name }}
+          QUEUE: ${{ inputs.queue }}
+          RUN_ID: ${{ github.run_id }}
+        run: |
+          case "$REF" in
+            gpu-run/*) branch="$REF" ;;
+            *) branch="gpu-run/$QUEUE/run-$RUN_ID"
+               git switch -c "$branch"
+               git push -q -u origin "$branch" ;;
+          esac
+          echo "GPU_BRANCH=$branch" >> "$GITHUB_ENV"
+          echo "Results of this run go to $branch" >> "$GITHUB_STEP_SUMMARY"
       - name: GPU
         if: env.RUNNER_KIND == 'gpu'
         run: nvidia-smi
@@ -90,8 +115,9 @@ jobs:
               | xargs -r -n1 basename | sed 's/\.yaml$//')
             flags=""
           else
-            names="$QUEUE"
             flags=$([ "$DRY_RUN" = true ] && echo --dry-run || echo --no-dry-run)
+            [ "$RUNNER_KIND" = gpu ] || flags="$flags --hosted"
+            exec uv run ir queue --branch "$GPU_BRANCH" $flags
           fi
           [ "$RUNNER_KIND" = gpu ] || flags="$flags --hosted"
           [ -n "$names" ] || echo "No queue file changed; nothing to run."

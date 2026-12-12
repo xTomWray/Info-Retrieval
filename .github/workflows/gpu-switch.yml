@@ -5,6 +5,7 @@ name: GPU switch
 # if it does not exist. The queue reads the file before each configuration: off lets the
 # configuration in progress finish and commit, then nothing further starts.
 # The default is off, so running it without choosing (e.g. from GitHub Mobile) stops the queue.
+# Set to on, it also starts the GPU queue again on every gpu-run branch that has work left.
 on:
   workflow_dispatch:
     inputs:
@@ -15,7 +16,8 @@ on:
         default: "off"
 
 permissions:
-  contents: write
+  contents: write  # write the flag
+  actions: write   # start the GPU queue again on pending gpu-run branches
 
 jobs:
   switch:
@@ -41,3 +43,20 @@ jobs:
           fi
           echo "gpu/ENABLED on gpu-control: $(gh api "repos/$REPO/contents/gpu/ENABLED?ref=gpu-control" \
             -H 'Accept: application/vnd.github.raw')" | tee -a "$GITHUB_STEP_SUMMARY"
+      # Switched on: start the GPU queue again on every gpu-run/<queue>/<id> branch whose
+      # queue is not finished (its gpu/last_run.json) and that has no run waiting or running.
+      # A dispatch made with the workflow's token does start a run (GitHub's documented
+      # exception to the rule that its events start none).
+      - uses: actions/checkout@v6
+        if: inputs.state == 'on'
+      - uses: actions/setup-python@v6
+        if: inputs.state == 'on'
+        with:
+          python-version: "3.12"
+      - name: Start pending queues
+        if: inputs.state == 'on'
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          pip install uv && uv sync --locked
+          uv run ir gpu-resume | tee -a "$GITHUB_STEP_SUMMARY"
