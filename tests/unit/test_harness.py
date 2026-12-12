@@ -5,7 +5,7 @@ from pathlib import Path
 
 import pytest
 
-from info_retrieval import cli, collection, hashing
+from info_retrieval import checks, cli, collection, hashing, layout
 
 TOY = Path(__file__).parents[1] / "fixtures" / "toy"
 
@@ -784,16 +784,16 @@ def test_table_sample_types() -> None:
         base |= {"header_rows": 1, "parser": "docx"}
         return {**base, "cells": [cell], **fields}
 
-    assert cli._table_type(record(parent="p")) == "nested"
-    assert cli._table_type(record(layout="bits")) == "bit_layout"
-    assert cli._table_type(record(title="Timers of 5GMM")) == "timer"
-    assert cli._table_type(record(title="EMM cause")) == "cause_values"
+    assert checks._table_type(record(parent="p")) == "nested"
+    assert checks._table_type(record(layout="bits")) == "bit_layout"
+    assert checks._table_type(record(title="Timers of 5GMM")) == "timer"
+    assert checks._table_type(record(title="EMM cause")) == "cause_values"
     iei = [{"header": True, "colspan": 1, "text": "IEI"}]
-    assert cli._table_type(record(cells=iei, n_rows=12)) == "message_content"
+    assert checks._table_type(record(cells=iei, n_rows=12)) == "message_content"
     wide = [{"header": True, "colspan": 2, "text": "Bits"}]
-    assert cli._table_type(record(cells=wide)) == "merged_header"
-    assert cli._table_type(record(kind="uncaptioned")) == "uncaptioned"
-    assert cli._table_type(record()) == "other"
+    assert checks._table_type(record(cells=wide)) == "merged_header"
+    assert checks._table_type(record(kind="uncaptioned")) == "uncaptioned"
+    assert checks._table_type(record()) == "other"
 
     def headerless(styles: list[str], n_cols: int = 3, rows: int = 2) -> dict[str, object]:
         cells = [
@@ -802,21 +802,22 @@ def test_table_sample_types() -> None:
         ]
         return {"n_rows": rows, "n_cols": n_cols, "cells": cells}
 
-    assert cli._header_miss(headerless(["TAL"], rows=1)) == "single row"
-    assert cli._header_miss(headerless(["TH", "TAL"])) == "caption row (TH) inside the table"
-    assert cli._header_miss(headerless(["TAL", "TAH"])) == "TAH only below the first row"
+    assert checks._header_miss(headerless(["TAL"], rows=1)) == "single row"
+    assert checks._header_miss(headerless(["TH", "TAL"])) == "caption row (TH) inside the table"
+    assert checks._header_miss(headerless(["TAL", "TAH"])) == "TAH only below the first row"
     assert (
-        cli._header_miss(headerless(["TAC", "TAC"])) == "first row in TAC (header styled as data)"
+        checks._header_miss(headerless(["TAC", "TAC"]))
+        == "first row in TAC (header styled as data)"
     )
     assert (
-        cli._header_miss(headerless(["TAL", "TAL"], n_cols=2))
+        checks._header_miss(headerless(["TAL", "TAL"], n_cols=2))
         == "two columns, no header style (key-value)"
     )
-    assert cli._header_miss(headerless(["TAL", "TAL"])) == "first row in TAL (no header style)"
-    assert cli._header_miss(headerless(["Normal", "TAL"])) == "other: Normal"
-    assert cli._header_miss(headerless(["", "TAL"])) == "other: no style"
+    assert checks._header_miss(headerless(["TAL", "TAL"])) == "first row in TAL (no header style)"
+    assert checks._header_miss(headerless(["Normal", "TAL"])) == "other: Normal"
+    assert checks._header_miss(headerless(["", "TAL"])) == "other: no style"
     nested = {"header_rows": 0, "parser": "docx", "parent": None, **headerless(["TAC", "TAL"])}
-    assert cli._table_type(nested) == "no header: first row in TAC (header styled as data)"
+    assert checks._table_type(nested) == "no header: first row in TAC (header styled as data)"
 
 
 def test_table_check_and_fidelity_end_to_end(
@@ -989,7 +990,7 @@ def test_toc_check_heading_forms_and_fetch_guards(
     monkeypatch.chdir(tmp_path)
     (tmp_path / "params.yaml").write_text(json.dumps({"sources": {"nas": nas}, "runs": {}}))
     _fetch_locked("nas")
-    clauses = {c["clause"]: c for c in cli._jsonl(tmp_path / "data/nas/corpus.jsonl")}
+    clauses = {c["clause"]: c for c in layout.read_jsonl(tmp_path / "data/nas/corpus.jsonl")}
     assert clauses["5"]["title"] == "Procedures" and "Kept moved" in clauses["5.1"]["text"]
     cli.main(["check-toc", "nas"])
     report = json.loads((tmp_path / "results/sources/nas_toc_check.json").read_text())

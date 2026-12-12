@@ -1,0 +1,398 @@
+"""Checks of the pipeline's own parses (experiments/p0_*, p1_*, p3_*, p4_*): our .docx parse
+against the GSMA/3GPP mirror (check_parse), table records (check_tables, with the independent
+fidelity check), and clauses against each document's own table of contents (check_toc)."""
+
+import hashlib
+import io
+import json
+import re
+import zipfile
+from collections import Counter
+from pathlib import Path
+from typing import Any
+
+import yaml
+
+from info_retrieval import layout, specdoc, tables
+
+
+def _by_document(path: Path) -> dict[str, list[dict[str, Any]]]:
+    documents: dict[str, list[dict[str, Any]]] = {}
+    with path.open(encoding="utf-8") as handle:
+        for line in handle:
+            row = json.loads(line)
+            documents.setdefault(f"{row['spec']}@{row['version']}", []).append(row)
+    return documents
+
+
+def check_parse(name: str) -> None:
+    """Compare the clauses of source ``name`` with our .docx parse of the same spec@version."""
+    check = yaml.safe_load(layout.PARAMS.read_text(encoding="utf-8"))["sources"][name]["check"]
+    theirs = _by_document(Path("data") / name / "corpus.jsonl")
+    ours = {
+        key: docx
+        for key, rows in _by_document(Path("data") / check["against"] / "corpus.jsonl").items()
+        if (docx := [row for row in rows if row["parser"] == "docx"])
+    }
+    band = (check["ratio_band"][0], check["ratio_band"][1])
+    report: dict[str, Any] = {"against": check["against"], "rule": check, "documents": {}}
+    report["not_compared"] = {
+        key: f"no docx parse in {check['against']}" if key in theirs else f"not in {name}"
+        for key in sorted(set(theirs) ^ set(ours))
+    }
+    pairs = []
+    for key in sorted(set(theirs) & set(ours)):
+        result = specdoc.compare(ours[key], theirs[key], band)
+        result["passes"] = (
+            result["matched_share_of_theirs"] >= check["min_matched_share"]
+            and result["matched_share_of_ours"] >= check["min_matched_share"]
+            and result["length_ratio"]["within_share"] >= check["min_within_band_share"]
+        )
+        report["documents"][key] = result
+        mine = {row["clause"]: row for row in ours[key]}
+        pairs += [(mine[row["clause"]], row) for row in theirs[key] if row["clause"] in mine]
+        print(
+            f"{key}: matched {result['matched']} of {result['numbered']['ours']} ours /"
+            f" {result['numbered']['theirs']} theirs, within band"
+            f" {result['length_ratio']['within_share']:.4f}, passes {result['passes']}"
+        )
+    layout.write_json(layout.RESULTS / "sources" / f"{name}_parse_check.json", report)
+    rows = specdoc.sample(pairs, check["sample_size"], check["sample_chars"])
+    with (layout.RESULTS / "sources" / f"{name}_parse_sample.jsonl").open(
+        "w", encoding="utf-8"
+    ) as out:
+        out.writelines(json.dumps(row, ensure_ascii=False, sort_keys=True) + "\n" for row in rows)
+
+
+def _header_miss(record: dict[str, Any]) -> str:
+    """Why a table has no header row, from its cells' paragraph styles (a fixed rule)."""
+
+    def styles(rows: set[int]) -> set[str]:
+        return {
+            p.get("style", "")
+            for c in record["cells"]
+            if c["row"] in rows
+            for p in c["paragraphs"]
+            if p.get("text", "").strip()
+        }
+
+    first, later = styles({1}), styles(set(range(2, record["n_rows"] + 1)))
+    if record["n_rows"] < 2:
+        return "single row"
+    if "TH" in first:
+        return "caption row (TH) inside the table"
+    if "TAH" in later:
+        return "TAH only below the first row"
+    if first and first <= {"TAC"}:
+        return "first row in TAC (header styled as data)"
+    if record["n_cols"] == 2:
+        return "two columns, no header style (key-value)"
+    if first and first <= {"TAL"}:
+        return "first row in TAL (no header style)"
+    return (
+        "other: " + ",".join(sorted(x or "no style" for x in first)) if first else "first row empty"
+    )
+
+
+def _fidelity(folder: Path, records: list[dict[str, Any]]) -> dict[str, Any]:
+    """experiments/p3_table_fidelity.yaml: every table of every .docx-parsed document read
+    from the XML and compared with its stored record (inventory, round trip, HTML round trip),
+    and the reasons tables have no header row."""
+    summaries = json.loads((folder / "source.json").read_text(encoding="utf-8"))["documents"]
+    report: dict[str, Any] = {"documents": {}}
+    for summary in summaries:
+        key = f"{summary['spec']}@{summary['version']}"
+        mine = [
+            r for r in records if f"{r['spec']}@{r['version']}" == key and r["parser"] == "docx"
+        ]
+        if not mine:
+            continue
+        file = mine[0]["source"]["file"]
+        archive = folder / "raw" / summary["origin"].rsplit("/", 1)[1]
+        raw = (
+            zipfile.ZipFile(archive).read(file)
+            if archive.suffix == ".zip"
+            else (folder / "raw" / "mirror" / file).read_bytes()
+        )
+        by_index = {r["locator"]["table_index"]: r for r in mine}
+        children = {r["_id"]: r for r in mine if r["parent"]}
+        source_total: Counter[str] = Counter()
+        stored_total: Counter[str] = Counter()
+        failing: dict[str, list[str]] = {}
+        exact = html = 0
+        elements = specdoc.table_elements(io.BytesIO(raw))
+        for i, tbl in enumerate(elements):
+            record = by_index.get(i)
+            if record is None:
+                failing.setdefault("not stored", []).append(f"table_index {i}")
+                continue
+            seen, kept = tables.source_inventory(tbl), tables.stored_inventory(record)
+            source_total.update(seen)
+            stored_total.update(kept)
+            problems = tables.round_trip(tbl, record)
+            exact += not problems
+            problems += [
+                item
+                for item in tables.INVENTORY
+                if item not in tables.NOT_STORED and seen[item] != kept[item]
+            ]
+            nested = [c for c in children.values() if c["parent"] == record["_id"]]
+            inner = sum(len(c["tc"].findall(f"{tables.W}tbl")) for c in tables._cells(tbl)[0])
+            if inner != len(nested):
+                problems.append("nesting")
+            back = tables.from_html(tables.to_html(record, children))
+            expected = [record] + [children[r["_id"]] for r in back[1:] if r["_id"] in children]
+            same = back == expected
+            html += same
+            problems += [] if same else ["html"]
+            for problem in problems:
+                failing.setdefault(problem, []).append(record["_id"])
+        report["documents"][key] = {
+            "tables": len(elements),
+            "round_trip_exact": round(exact / max(len(elements), 1), 4),
+            "html_exact": round(html / max(len(elements), 1), 4),
+            "passes": not failing,
+            "mismatches": {k: layout.capped(v, 200) for k, v in sorted(failing.items())},
+            "inventory": {
+                item: {"source": source_total[item], "stored": stored_total[item]}
+                for item in tables.INVENTORY
+            },
+            "not_stored": sorted(tables.NOT_STORED),
+        }
+        print(f"{key}: {len(elements)} tables, round trip {exact}, html {html}")
+    missing: dict[str, list[str]] = {}
+    docx = [r for r in records if r["parser"] == "docx"]
+    for record in sorted(docx, key=lambda r: r["_id"]):
+        if not record["header_rows"]:
+            missing.setdefault(_header_miss(record), []).append(record["_id"])
+    report["header_missing"] = {
+        "tables": len(docx),
+        "without_header": sum(len(v) for v in missing.values()),
+        "categories": {k: {"total": len(v), "first": v[:2]} for k, v in sorted(missing.items())},
+    }
+    return report
+
+
+def _table_type(record: dict[str, Any]) -> str:
+    """Sample stratum of a table record (a fixed, mechanical rule on its structure and title)."""
+    if not record["header_rows"] and record["parser"] == "docx" and not record["parent"]:
+        return "no header: " + _header_miss(record)
+    title = record["title"].lower()
+    heads = " ".join(c["text"] for c in record["cells"] if c["header"])
+    if record["parent"]:
+        return "nested"
+    if record["layout"] == "bits":
+        return "bit_layout"
+    if "timer" in title:
+        return "timer"
+    if "cause" in title:
+        return "cause_values"
+    if "IEI" in heads and record["n_rows"] >= 10:
+        return "message_content"
+    if any(c["header"] and c["colspan"] > 1 for c in record["cells"]):
+        return "merged_header"
+    return "uncaptioned" if record["kind"] == "uncaptioned" else "other"
+
+
+def check_tables(name: str) -> None:
+    """Caption binding, label uniqueness, reference resolution and table shape per document,
+    with table counts against the mirror by clause, and a stratified sample by eye."""
+    config = yaml.safe_load(layout.PARAMS.read_text(encoding="utf-8"))["sources"][name][
+        "table_check"
+    ]
+    data = Path("data")
+    records = layout.read_jsonl(data / name / "tables.jsonl")
+    clauses = layout.read_jsonl(data / name / "corpus.jsonl")
+    mirror = (
+        layout.read_jsonl(data / config["mirror"] / "tables.jsonl") if config.get("mirror") else []
+    )
+    summaries = json.loads((data / name / "source.json").read_text(encoding="utf-8"))["documents"]
+    report: dict[str, Any] = {"rule": config["rule"], "documents": {}}
+    for summary in summaries:
+        key = f"{summary['spec']}@{summary['version']}"
+        mine = [r for r in records if f"{r['spec']}@{r['version']}" == key]
+        top = [r for r in mine if r["parent"] is None]
+        labels = Counter(r["label"] for r in mine if r["kind"] == "table")
+        known = set(labels)
+        refs = [
+            (m.group(1), c["_id"], " ".join(c["text"][m.start() : m.end() + 50].split()))
+            for c in clauses
+            if f"{c['spec']}@{c['version']}" == key
+            for m in tables.reference_matches(c["text"])
+        ]
+        in_clause: dict[str, list[str]] = {}
+        for r in top:
+            in_clause.setdefault(r["clause"], []).append(f"{r['kind']}:{r['label']}")
+        dangling = sorted(
+            {
+                f"{label} in {clause}: {context} | tables in clause: {in_clause.get(clause, [])}"
+                for label, clause, context in refs
+                if label not in known
+            }
+        )
+        resolved = sum(1 for label, _, _ in refs if label in known)
+        share = round(resolved / len(refs), 4) if refs else 1.0
+        # Correction C3: a reference also resolves leniently when its clause owns exactly one
+        # Table (the specification mislabels that caption); a caption bound to nothing is a
+        # binding failure only if its clause holds an uncaptioned table.
+        owned = Counter(r["clause"] for r in top if r["kind"] == "table")
+        lenient = sum(1 for label, c, _ in refs if label in known or owned[c] == 1)
+        lenient_share = round(lenient / len(refs), 4) if refs else 1.0
+        loose = {r["clause"] for r in top if r["kind"] == "uncaptioned"}
+        failures = [u for u in summary.get("unbound_table_captions", []) if u["clause"] in loose]
+        unbound = summary.get("unbound_table_captions", [])
+        duplicates = sorted(label for label, n in labels.items() if n > 1)
+        result: dict[str, Any] = {
+            "tables_by_kind": dict(sorted(Counter(r["kind"] for r in mine).items())),
+            "top_level": len(top),
+            "bound_captions": sum(1 for r in top if r["kind"] in {"table", "figure"}),
+            "unbound_table_captions": layout.capped(unbound),
+            "uncaptioned": layout.capped(
+                [
+                    {"_id": r["_id"], "clause": r["clause"]}
+                    for r in top
+                    if r["kind"] == "uncaptioned"
+                ]
+            ),
+            "duplicate_table_labels": layout.capped(duplicates),
+            "references": {
+                "total": len(refs),
+                "resolved": resolved,
+                "share": share,
+                "lenient_share": lenient_share,
+            },
+            "binding_failures": layout.capped(failures),
+            "dangling_references": layout.capped(dangling),
+            "spans": {
+                "colspan_cells": sum(1 for r in mine for c in r["cells"] if c["colspan"] > 1),
+                "rowspan_cells": sum(1 for r in mine for c in r["cells"] if c["rowspan"] > 1),
+                "nested_tables": sum(1 for r in mine if r["parent"]),
+                "bit_layouts": sum(1 for r in mine if r["layout"] == "bits"),
+                "header_rows_found": sum(1 for r in mine if r["header_rows"]),
+            },
+            "passes": {
+                "captions_bound": not unbound,
+                "labels_unique": not duplicates,
+                "references_resolve": share >= config["rule"]["min_reference_share"],
+            },
+        }
+        theirs = [r for r in mirror if f"{r['spec']}@{r['version']}" == key]
+        if theirs:
+            ours_by = Counter(r["clause"] for r in top)
+            theirs_by = Counter(r["clause"] for r in theirs)
+            differ = [
+                {"clause": c, "ours": ours_by[c], "mirror": theirs_by[c]}
+                for c in sorted(set(ours_by) | set(theirs_by), key=specdoc._clause_key)
+                if ours_by[c] != theirs_by[c]
+            ]
+            result["mirror"] = {
+                "ours_top_level": len(top),
+                "mirror_tables": len(theirs),
+                "mirror_continuations": sum(1 for r in theirs if r["continuation"]),
+                "mirror_by_kind": dict(sorted(Counter(r["kind"] for r in theirs).items())),
+                "clauses_that_differ": layout.capped(differ),
+            }
+        report["documents"][key] = result
+        print(f"{key}: {len(top)} tables, passes {result['passes']}")
+    layout.write_json(layout.RESULTS / "sources" / f"{name}_table_check.json", report)
+    layout.write_json(
+        layout.RESULTS / "sources" / f"{name}_table_fidelity.json", _fidelity(data / name, records)
+    )
+    picks: dict[str, list[dict[str, Any]]] = {}
+    for record in sorted(records, key=lambda r: hashlib.sha256(r["_id"].encode()).hexdigest()):
+        group = picks.setdefault(_table_type(record), [])
+        if (
+            len(group) < config["sample"]["per_type"]
+            or record["_id"] in config["sample"]["include"]
+        ):
+            group.append(record)
+    sample = config["sample"]
+    children = {r["_id"]: r for r in records if r["parent"]}
+    rows = []
+    for kind, group in sorted(picks.items()):
+        for record in group:
+            row = {
+                "_id": record["_id"],
+                "type": kind,
+                "caption": f"{record['kind']} {record['label'] or ''}: {record['title']}".strip(),
+                "size": f"{record['n_rows']} x {record['n_cols']}",
+                "cells": [c for c in record["cells"] if c["row"] <= sample["rows"]],
+                "rendered": tables.render(record)[: sample["chars"]],
+                "html": re.sub(r" data-record='[^']*'", "", tables.to_html(record, children))[
+                    : sample.get("html_chars", 1500)
+                ],
+            }
+            rows.append(row)
+    with (layout.RESULTS / "sources" / f"{name}_table_sample.jsonl").open(
+        "w", encoding="utf-8"
+    ) as out:
+        out.writelines(json.dumps(row, ensure_ascii=False, sort_keys=True) + "\n" for row in rows)
+
+
+def _toc_key(number: str) -> int:
+    return len(number.split("."))
+
+
+def check_toc(name: str) -> None:
+    """experiments/p4_hardening.yaml: our clauses against each document's own table of
+    contents, both ways, down to the depth the contents reach."""
+    data = Path("data") / name
+    clauses = layout.read_jsonl(data / "corpus.jsonl")
+    entries = layout.read_jsonl(data / "toc.jsonl")
+    report: dict[str, Any] = {"documents": {}}
+    for key in sorted({f"{e['spec']}@{e['version']}" for e in entries}):
+        contents: dict[str, str] = {}
+        for e in (e for e in entries if f"{e['spec']}@{e['version']}" == key):
+            n, k = e["number"], 2
+            while n in contents:  # a repeated number gets ~2, like clause numbers
+                n, k = f"{e['number']}~{k}", k + 1
+            contents[n] = e["title"]
+        mine = [c for c in clauses if f"{c['spec']}@{c['version']}" == key]
+        ours = {c["clause"]: c["title"] for c in mine}
+        style = {c["clause"]: c["locator"].get("style", "") for c in mine}
+        numbered = [n for n in contents if specdoc.NUMBERED.match(n.split("~")[0])]
+        depth = max((_toc_key(n.split("~")[0]) for n in numbered), default=0)
+        scope = {n for n in ours if _toc_key(n.split("~")[0]) <= depth}
+        deeper = len(ours) - len(scope)
+        missing = sorted(set(contents) - set(ours), key=specdoc._clause_key)
+        titles = sorted(
+            (
+                n
+                for n in set(contents) & set(ours)
+                if specdoc._norm(contents[n]) != specdoc._norm(ours[n])
+            ),
+            key=specdoc._clause_key,
+        )
+        absent = sorted(scope - set(contents), key=specdoc._clause_key)
+        exceptions = {
+            "toc entry without clause": [f"{key}#{n}: {contents[n]}" for n in missing],
+            "title differs": [
+                f"{key}#{n}: toc {contents[n]!r} / clause {ours[n]!r}" for n in titles
+            ],
+            "clause not in toc": [f"{key}#{n}: {ours[n]}" for n in absent if style[n] != "H6"],
+            # 3GPP's H6 style has no outline level, so a contents field built from outline
+            # levels leaves such headings out by construction.
+            "clause not in toc, style H6": [
+                f"{key}#{n}: {ours[n]}" for n in absent if style[n] == "H6"
+            ],
+        }
+        matched = len(set(contents) & set(ours)) - len(titles)
+        report["documents"][key] = {
+            "toc_entries": len(contents),
+            "toc_depth": depth,
+            "toc_levels": sorted(
+                {e["level"] for e in entries if f"{e['spec']}@{e['version']}" == key}
+            ),
+            "clauses": len(ours),
+            "clauses_in_scope": len(scope),
+            "clauses_deeper_than_toc": deeper,
+            "toc_matched": matched,
+            "clauses_matched": len(scope & set(contents)) - sum(1 for n in titles if n in scope),
+            "exceptions": {k: layout.capped(v, 100) for k, v in exceptions.items()},
+            "passes": not any(exceptions.values()),
+        }
+        print(
+            f"{key}: {len(contents)} toc entries, depth {depth}, exceptions "
+            f"{ {k: len(v) for k, v in exceptions.items()} }"
+        )
+    layout.write_json(layout.RESULTS / "sources" / f"{name}_toc_check.json", report)

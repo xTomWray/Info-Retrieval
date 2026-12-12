@@ -7,12 +7,29 @@ name: Model
 # - validates the model with two independent tools, exports and stamps it;
 # - draws every declared view with PrettyView and fails if docs/model/views/ differs;
 # - renders every view with both tools for comparison.
-# It runs for every pull request into `prettyview` and every push to it, and for pull requests
-# and pushes to main only when they touch PrettyView's paths (decided by the `scope` job).
+# It runs only for pull requests and pushes that touch PrettyView's paths (GitHub's path filter
+# below, so research pull requests do not show it at all), and on demand. GitHub combines
+# `branches` and `paths` with AND, so a pull request into or push to `prettyview` that touches
+# none of these paths does not run it either: run it by hand then (Actions > Model > Run
+# workflow). The `scope` job still decides, for the runs that do start.
 on:
   pull_request:
+    paths:
+      - "prettyview/**"
+      - "docs/model/**"
+      - "tests/unit/test_prettyview.py"
+      - "tests/unit/test_model_config.py"
+      - "tests/fixtures/prettyview/**"
+      - ".github/workflows/model.yml"
   push:
     branches: [main, prettyview]
+    paths:
+      - "prettyview/**"
+      - "docs/model/**"
+      - "tests/unit/test_prettyview.py"
+      - "tests/unit/test_model_config.py"
+      - "tests/fixtures/prettyview/**"
+      - ".github/workflows/model.yml"
   workflow_dispatch:
 
 permissions:
