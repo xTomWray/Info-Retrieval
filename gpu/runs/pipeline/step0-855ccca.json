@@ -1,0 +1,19 @@
+{
+  "branch": "gpu-run/pipeline/step0-855ccca",
+  "clock_offset_s": 116,
+  "configurations": [
+    {
+      "finished": "2026-12-12T12:28:09+00:00",
+      "id": "cpu_pipeline",
+      "stage": "*",
+      "started": "2026-12-12T12:26:18+00:00",
+      "status": "skipped-done"
+    }
+  ],
+  "dry_run": false,
+  "finished": "2026-12-12T12:28:09+00:00",
+  "queue": "pipeline",
+  "run_id": "48967953939",
+  "runner": "gpu",
+  "started": "2026-12-12T12:26:18+00:00"
+}

@@ -4,7 +4,7 @@
 # is_available, a tensor op, fp16, cudnn, transformers, sentence-transformers, the model named
 # below on CUDA in fp16 (and, in the project environment, on CPU, CUDA fp32 and through
 # dense.load + dense.encode as ir pairs-embed does). Status, exit code and output per check go
-# to gpu/last_run.json and the job summary; a crashed check is retried with one thread.
+# to the run's record (gpu/runs/diagnose/<id>.json) and the job summary; a crashed check is retried with one thread.
 # The candidates repeat the CUDA checks in their own virtual environments; the project's lock
 # is not changed by this queue. Actions > GPU queue > queue diagnose, runner gpu.
 window: always

@@ -1,0 +1,13 @@
+# E3b resolver (experiments/e3b_resolver.yaml): CPU only. First E3's stage again (resolver.py
+# changed: E3's resolver renamed resolve_e3, unchanged; its metrics must come out identical),
+# then E3b on the dev split. Started by pushing gpu-run/e3b_resolver/<id>.
+window: always
+cpu: true
+threads: 6
+gpu_idle: {max_util: 100, min_free_mb: 0}
+on_failure: stop
+dry_run: true           # for runs started by a pull request
+pause: 0
+configurations:
+  - {id: e3_rerun, stage: resolve}
+  - {id: e3b_dev, stage: resolve_b}

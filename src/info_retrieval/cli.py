@@ -22,6 +22,7 @@ from info_retrieval import (
     hashing,
     layout,
     pairtest,
+    resolver,
     runqueue,
     sources,
 )
@@ -54,6 +55,9 @@ def status_rows() -> list[tuple[str, str, str, str]]:
     for run_id in ids:
         spec = layout.load_spec(run_id)
         metrics_path = layout.RESULTS / run_id / "metrics.json"
+        if run_id in (resolver.RESOLVER_ID, resolver.RESOLVER_B_ID) and metrics_path.exists():
+            rows.extend(_resolver_rows(run_id, str(spec.get("status", "unregistered"))))
+            continue
         if run_id == pairtest.PAIRS_ID and (layout.RESULTS / run_id / "pairs.json").exists():
             rows.extend(_pair_rows(str(spec.get("status", "unregistered")), stale))
             continue
@@ -92,6 +96,21 @@ def _pair_rows(status: str, stale: set[str] | None) -> list[tuple[str, str, str,
         rows.append(
             (f"{pairtest.PAIRS_ID} {h}", status, "derived", text or "needs runs not committed yet")
         )
+    return rows
+
+
+def _resolver_rows(run_id: str, status: str) -> list[tuple[str, str, str, str]]:
+    """E3 / E3b: the headline at the primary k, then the expectations as far as they can be
+    read."""
+    path = layout.RESULTS / run_id / "metrics.json"
+    metrics = json.loads(path.read_text(encoding="utf-8"))
+    line = resolver.headline_b if run_id == resolver.RESOLVER_B_ID else resolver.headline
+    rows = [(run_id, status, "run", line(metrics))]
+    for name, by in metrics["expectations"].items():
+        text = "  ".join(
+            f"{part}: {v['reading']} {v['value']} {v['ci']}" for part, v in sorted(by.items())
+        )
+        rows.append((f"{run_id} {name}", status, "derived", text))
     return rows
 
 
@@ -147,10 +166,21 @@ def cmd_queue(name: str | None, dry_run: bool | None, hosted: bool, branch: str 
         "run_id": os.environ.get("GITHUB_RUN_ID", "local"),
     }
 
-    def write(records: list[dict[str, Any]]) -> None:
-        layout.write_json(runqueue.LAST_RUN, {**meta, "configurations": records})
+    record_file = runqueue.record_path(name, branch or os.environ.get("GPU_BRANCH"))
+    meta["branch"] = branch or os.environ.get("GPU_BRANCH")
 
-    fx = runqueue.Effects(name, hosted, settings["gpu_idle"], write)
+    def write(records: list[dict[str, Any]]) -> None:
+        layout.write_json(record_file, {**meta, "configurations": records})
+
+    # A CPU queue (cpu: true) skips the GPU idle check, as on a hosted runner.
+    fx = runqueue.Effects(
+        name,
+        hosted or bool(settings["cpu"]),
+        settings["gpu_idle"],
+        write,
+        threads=settings["threads"],
+        record=record_file,
+    )
     hooks = runqueue.Hooks(
         flag=fx.flag,
         now=fx.now,
@@ -178,7 +208,7 @@ def cmd_queue(name: str | None, dry_run: bool | None, hosted: bool, branch: str 
     meta["finished"] = fx.now().isoformat(timespec="seconds")
     write(records)
     if not dry:
-        subprocess.run(["git", "add", str(runqueue.LAST_RUN)], check=False)
+        subprocess.run(["git", "add", str(record_file)], check=False)
         message = f"gpu queue {name}: summary of run {meta['run_id']} [skip ci]"
         if subprocess.run(["git", "diff", "--cached", "--quiet"], check=False).returncode:
             subprocess.run(["git", "commit", "-q", "-m", message], check=False)
@@ -237,6 +267,8 @@ COMMANDS = {
     "pairs-spans": pairtest.pairs_spans,
     "pairs-followup": pairtest.pairs_followup,
     "pairs-check": pairtest.pairs_check,
+    "resolve": resolver.resolve_stage,
+    "resolve-b": resolver.resolve_b_stage,
     "manifest": hashing.manifest_stage,
     "retrieve": bm25.retrieve_stage,
     "evaluate": evaluate.evaluate_stage,
@@ -250,6 +282,9 @@ def parser() -> argparse.ArgumentParser:
     for name in COMMANDS:
         sub.add_parser(name).add_argument("run_id")
     sub.add_parser("status")
+    sub.add_parser(
+        "relock", help="merge origin/main into this gpu-run branch, taking main's dvc.lock"
+    )
     sub.add_parser("gpu-resume", help="start every pending gpu-run branch (GPU switch on)")
     queue = sub.add_parser("queue", help="run gpu/queue/<name>.yaml (docs/GPU_RUNNER.md)")
     queue.add_argument("name", nargs="?")
@@ -265,6 +300,11 @@ def main(argv: list[str] | None = None) -> None:
         cmd_status()
     elif args.command == "queue":
         cmd_queue(args.name, args.dry_run, args.hosted, args.branch)
+    elif args.command == "relock":
+        left = runqueue.relock()
+        if left:
+            raise SystemExit(f"ir relock: resolve these by hand, then commit: {' '.join(left)}")
+        print("ir relock: merged; push the branch and its queue re-records the branch's stages")
     elif args.command == "gpu-resume":
         cmd_gpu_resume()
     else:

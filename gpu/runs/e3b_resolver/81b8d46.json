@@ -1,0 +1,26 @@
+{
+  "branch": "gpu-run/e3b_resolver/81b8d46",
+  "clock_offset_s": 117,
+  "configurations": [
+    {
+      "finished": "2026-12-12T16:07:49+00:00",
+      "id": "e3_rerun",
+      "stage": "resolve",
+      "started": "2026-12-12T16:07:46+00:00",
+      "status": "skipped-done"
+    },
+    {
+      "finished": "2026-12-12T16:07:52+00:00",
+      "id": "e3b_dev",
+      "stage": "resolve_b",
+      "started": "2026-12-12T16:07:49+00:00",
+      "status": "skipped-done"
+    }
+  ],
+  "dry_run": false,
+  "finished": "2026-12-12T16:07:52+00:00",
+  "queue": "e3b_resolver",
+  "run_id": "48995582685",
+  "runner": "gpu",
+  "started": "2026-12-12T16:07:46+00:00"
+}
