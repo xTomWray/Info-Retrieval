@@ -8,8 +8,8 @@ stages:
       cmd: ir fetch ${key}
       deps:
         - sources.lock.json
-        - src/info_retrieval/cli.py
         - src/info_retrieval/hashing.py
+        - src/info_retrieval/layout.py
         - src/info_retrieval/sources.py
         - src/info_retrieval/specdoc.py
         - src/info_retrieval/tables.py
@@ -26,7 +26,8 @@ stages:
     deps:
       - data/gsma_3gpp/corpus.jsonl
       - data/nas_specs/corpus.jsonl
-      - src/info_retrieval/cli.py
+      - src/info_retrieval/checks.py
+      - src/info_retrieval/layout.py
       - src/info_retrieval/specdoc.py
       - src/info_retrieval/tables.py
     params:
@@ -43,9 +44,10 @@ stages:
     deps:
       - data/nas_specs
       - data/gsma_3gpp/tables.jsonl
-      - src/info_retrieval/tables.py
+      - src/info_retrieval/checks.py
+      - src/info_retrieval/layout.py
       - src/info_retrieval/specdoc.py
-      - src/info_retrieval/cli.py
+      - src/info_retrieval/tables.py
     params:
       - sources.nas_specs.table_check
     outs:
@@ -62,7 +64,8 @@ stages:
     deps:
       - data/nas_specs/toc.jsonl
       - data/nas_specs/corpus.jsonl
-      - src/info_retrieval/cli.py
+      - src/info_retrieval/checks.py
+      - src/info_retrieval/layout.py
       - src/info_retrieval/specdoc.py
       - src/info_retrieval/tables.py
     outs:
@@ -76,7 +79,7 @@ stages:
       - data/nas_specs/corpus.jsonl
       - data/nas_specs/tables.jsonl
       - src/info_retrieval/census.py
-      - src/info_retrieval/cli.py
+      - src/info_retrieval/layout.py
       - src/info_retrieval/specdoc.py
       - src/info_retrieval/tables.py
     params:
@@ -97,8 +100,8 @@ stages:
       cmd: ir manifest ${key}
       deps:
         - ${item.data}
-        - src/info_retrieval/cli.py
         - src/info_retrieval/hashing.py
+        - src/info_retrieval/layout.py
       outs:
         - results/${key}/manifest.json:
             cache: false
@@ -112,9 +115,9 @@ stages:
         - ${item.data}
         - results/${key}/manifest.json
         - src/info_retrieval/bm25.py
-        - src/info_retrieval/cli.py
         - src/info_retrieval/collection.py
         - src/info_retrieval/hashing.py
+        - src/info_retrieval/layout.py
         - src/info_retrieval/provenance.py
       params:
         - runs.${key}.data
@@ -134,9 +137,9 @@ stages:
         - results/${key}/run.trec
         # every qrels*.tsv in the collection is scored as one split
         - ${item.data}
-        - src/info_retrieval/evaluate.py
         - src/info_retrieval/collection.py
-        - src/info_retrieval/cli.py
+        - src/info_retrieval/evaluate.py
+        - src/info_retrieval/layout.py
       params:
         - runs.${key}.measures
       outs:
@@ -153,7 +156,7 @@ stages:
       - data/nas_specs/corpus.jsonl
       - results/e1_collision_census/minimal_pairs.jsonl
       - src/info_retrieval/census.py
-      - src/info_retrieval/cli.py
+      - src/info_retrieval/layout.py
       - src/info_retrieval/pairtest.py
       - src/info_retrieval/specdoc.py
       - src/info_retrieval/tables.py
@@ -178,7 +181,7 @@ stages:
         - results/e2_pair_test/queries.jsonl
         - results/e2_pair_test/pairs.json
         - src/info_retrieval/census.py
-        - src/info_retrieval/cli.py
+        - src/info_retrieval/layout.py
         - src/info_retrieval/pairtest.py
         - src/info_retrieval/specdoc.py
         - src/info_retrieval/tables.py
@@ -202,8 +205,8 @@ stages:
         - data/nas_specs/corpus.jsonl
         - results/e2_pair_test/queries.jsonl
         - src/info_retrieval/census.py
-        - src/info_retrieval/cli.py
         - src/info_retrieval/dense.py
+        - src/info_retrieval/layout.py
         - src/info_retrieval/pairtest.py
         - src/info_retrieval/specdoc.py
         - src/info_retrieval/tables.py
@@ -224,7 +227,7 @@ stages:
         - results/e2_pair_test/pairs.json
         - results/e2_pair_test/embeddings/${item.retriever}
         - src/info_retrieval/census.py
-        - src/info_retrieval/cli.py
+        - src/info_retrieval/layout.py
         - src/info_retrieval/pairtest.py
         - src/info_retrieval/specdoc.py
         - src/info_retrieval/tables.py
@@ -250,7 +253,7 @@ stages:
         - results/e2_pair_test/${item.bm25}/rankings.npz
         - results/e2_pair_test/${item.dense}/rankings.npz
         - src/info_retrieval/census.py
-        - src/info_retrieval/cli.py
+        - src/info_retrieval/layout.py
         - src/info_retrieval/pairtest.py
         - src/info_retrieval/specdoc.py
         - src/info_retrieval/tables.py

@@ -1,8 +1,13 @@
 """BM25 retrieval with bm25s. The variant and parameters are part of the record."""
 
+import json
+from pathlib import Path
+
 import bm25s
 import Stemmer
+import yaml
 
+from info_retrieval import collection, hashing, layout, provenance
 from info_retrieval.collection import Run
 
 TIE_MARGIN = 100
@@ -53,3 +58,38 @@ def retrieve(
             raise ValueError(f"query {qid}: more than {TIE_MARGIN} documents tie at rank {k}")
         run[qid] = dict(ranked[:k])
     return run
+
+
+def retrieve_stage(run_id: str) -> None:
+    params = layout.load_run_params(run_id)
+    data = Path(params["data"])
+    stored = json.loads((layout.RESULTS / run_id / "manifest.json").read_text(encoding="utf-8"))
+    if problems := hashing.verify_manifest(data, stored):
+        raise SystemExit(f"{run_id}: {data} differs from its manifest: {problems[:5]}")
+    corpus = collection.read_jsonl_texts(data / "corpus.jsonl", params["fields"])
+    queries = collection.read_jsonl_texts(data / "queries.jsonl", ["text"])
+    run = retrieve(corpus, queries, k=params["k"], **params["bm25"])
+    out = layout.RESULTS / run_id
+    collection.write_run(run, out / "run.trec", tag=run_id)
+    record = provenance.collect(
+        experiment=run_id,
+        goal=str(layout.load_spec(run_id).get("hypothesis", "")),
+        method={
+            "retrieval": {
+                "name": "bm25s",
+                "k": params["k"],
+                "fields": params["fields"],
+                **params["bm25"],
+            }
+        },
+        data={
+            "collection": data.as_posix(),
+            "source": json.loads((data / "source.json").read_text(encoding="utf-8"))
+            if (data / "source.json").exists()
+            else "committed fixture",
+            "manifest sha256": hashing.sha256_json(hashing.build_manifest(data)),
+            "params sha256": hashing.sha256_json(params),
+        },
+    )
+    (out / "metadata.yaml").write_text(yaml.safe_dump(record, sort_keys=False), encoding="utf-8")
+    print(f"{run_id}: {len(queries)} queries over {len(corpus)} documents -> {out / 'run.trec'}")

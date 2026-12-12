@@ -8,16 +8,19 @@ text); ``rank`` scores every query against every unit (BM25, dense or a fusion o
 
 import difflib
 import hashlib
+import json
 import zlib
 from collections import Counter, defaultdict
 from collections.abc import Callable, Iterable
+from pathlib import Path
 from typing import Any
 
 import bm25s
 import numpy as np
 import Stemmer
+import yaml
 
-from info_retrieval import census
+from info_retrieval import census, layout
 
 Unit = dict[str, Any]
 Query = dict[str, Any]
@@ -676,3 +679,161 @@ def hypotheses(found: dict[str, dict[str, Any]]) -> dict[str, Any]:
             lo, hi = interval(diff)
             out["H3"][retriever] = {"ci": [lo, hi], "reading": reading(lo, hi, False, 0.10)}
     return out
+
+
+PAIRS_ID = "e2_pair_test"
+
+
+def pairs_config() -> dict[str, Any]:
+    config: dict[str, Any] = yaml.safe_load(layout.PARAMS.read_text(encoding="utf-8"))["pairs"]
+    return config
+
+
+def pair_units(config: dict[str, Any]) -> list[Unit]:
+    data = Path("data") / config["source"]
+    return corpus(layout.read_jsonl(data / "corpus.jsonl"), config["min_tokens"])
+
+
+def pairs_build(run_id: str) -> None:
+    """experiments/e2_pair_test.yaml: E1's pairs -> queries (DVC cache) and their counts."""
+    config = pairs_config()
+    units = pair_units(config)
+    rows = layout.read_jsonl(Path(config["pairs"]))
+    queries, summary = build(units, rows, config)
+    out = layout.RESULTS / run_id
+    layout.write_json(out / "pairs.json", summary)
+    with (out / "queries.jsonl").open("w", encoding="utf-8") as handle:
+        handle.writelines(json.dumps(q, sort_keys=True) + "\n" for q in queries)
+    kept = {t: v["pairs_with_queries"] for t, v in summary["tiers"].items()}
+    print(f"{run_id}: {len(units)} units, pairs with queries {kept}, {len(queries)} queries")
+
+
+def pairs_embed(model: str) -> None:
+    """Embeddings of both unit variants and of every query, for one dense model (GPU)."""
+    from info_retrieval import dense
+
+    config = pairs_config()
+    spec = config["retrievers"][model]
+    units = pair_units(config)
+    queries = layout.read_jsonl(layout.RESULTS / PAIRS_ID / "queries.jsonl")
+    loaded, record = dense.load(spec)
+    out = layout.RESULTS / PAIRS_ID / "embeddings" / model
+    out.mkdir(parents=True, exist_ok=True)
+    record["encoded"] = {}
+    inputs = {
+        "plain": (texts(units, "plain"), spec["document_prompt"]),
+        "addressed": (texts(units, "addressed"), spec["document_prompt"]),
+        "queries": ([q["text"] for q in queries], spec["query_prompt"]),
+    }
+    for name, (inputs_text, prompt) in inputs.items():
+        found, truncated, seconds = dense.encode(loaded, inputs_text, prompt, spec["batch"])
+        np.save(out / f"{name}.npy", found)
+        record["encoded"][name] = {
+            "n": len(inputs_text),
+            "truncated": truncated,
+            "seconds": seconds,
+        }
+    layout.write_json(out.with_suffix(".json"), record)
+    print(f"{model}: {record['encoded']}")
+
+
+def pairs_run(name: str) -> None:
+    """Rank every query of the pair test with one configuration and measure it."""
+    config = pairs_config()
+    run = (config["runs"] | config["gpu_runs"] | config["hybrid_runs"])[name]
+    spec = config["retrievers"][run["retriever"]]
+    units = pair_units(config)
+    summary = json.loads((layout.RESULTS / PAIRS_ID / "pairs.json").read_text(encoding="utf-8"))
+    ids = "\n".join(u["id"] for u in units)
+    if hashlib.sha256(ids.encode()).hexdigest() != summary["units_sha256"]:
+        raise SystemExit(f"{name}: the units differ from those the queries were built on")
+    queries = layout.read_jsonl(layout.RESULTS / PAIRS_ID / "queries.jsonl")
+    a = np.array([q["a"] for q in queries])
+    b = np.array([q["b"] for q in queries])
+    top = config["top"]
+    if spec["kind"] == "bm25":
+        scores = bm25_scores(texts(units, run["units"]), [q["text"] for q in queries], spec)
+    elif spec["kind"] == "dense":
+        folder = layout.RESULTS / PAIRS_ID / "embeddings" / run["retriever"]
+        scores = matrix_scores(
+            np.load(folder / "queries.npy"), np.load(folder / f"{run['units']}.npy")
+        )
+    else:
+        parts = [
+            dict(np.load(layout.RESULTS / PAIRS_ID / f"{r}__{run['units']}" / "rankings.npz"))
+            for r in spec["of"]
+        ]
+        scores = fuse(parts, len(units), config["rrf_k"], top)
+    ranked = rank(scores, len(queries), a, b, top)
+    out = layout.RESULTS / PAIRS_ID / name
+    out.mkdir(parents=True, exist_ok=True)
+    np.savez_compressed(
+        out / "rankings.npz",
+        top=ranked["top"],
+        a_rank=ranked["a_rank"],
+        b_rank=ranked["b_rank"],
+        a_score=ranked["a_score"],
+        b_score=ranked["b_score"],
+    )
+    rows = outcomes(queries, ranked, top)
+    metrics = {
+        "experiment": PAIRS_ID,
+        "configuration": name,
+        "config": {**spec, "units": run["units"]},
+        "units": len(units),
+        "queries": len(queries),
+        "results": measure(queries, rows, config),
+    }
+    layout.write_json(out / "metrics.json", metrics)
+    sample = failures(queries, rows, units, config["failures"], config["primary_window"])
+    with (out / "failures_sample.jsonl").open("w", encoding="utf-8") as handle:
+        handle.writelines(json.dumps(f, sort_keys=True) + "\n" for f in sample)
+    print(f"{name}: {headline(metrics, config['primary_window'])}")
+
+
+def pairs_check(model: str) -> None:
+    """Exercise the dense path on CPU: 300 units, a small model, the real measures. Prints the
+    current commit of every dense model in params.yaml. Writes nothing under results/."""
+    from info_retrieval import dense
+
+    config = pairs_config()
+    for key, spec in config["retrievers"].items():
+        if spec["kind"] == "dense":
+            print(f"{key}: {spec['model']} head {dense.resolve(spec['model'])}")
+            loaded, record = dense.load(spec, device="cpu")
+            probe = ["The UE shall start timer T3510.", "The UE shall not start timer T3510."]
+            asked, _, _ = dense.encode(loaded, probe[:1], spec["query_prompt"], 2)
+            docs, _, _ = dense.encode(loaded, probe, spec["document_prompt"], 2)
+            print(
+                f"{key}: loads at {record['revision'][:7]} with {record['versions']},"
+                f" {record['dimension']} dims, query-document scores {(asked @ docs.T).round(4)}"
+            )
+            del loaded
+    spec = dict(config["retrievers"][model])
+    spec["revision"] = spec["revision"] or dense.resolve(spec["model"])
+    units = pair_units(config)
+    queries, _ = build(units, layout.read_jsonl(Path(config["pairs"])), config)
+    chosen = [q for q in queries if q["type"] == "content" and q["W"] == config["primary_window"]]
+    chosen = chosen[:100]
+    members = sorted({q["a"] for q in chosen} | {q["b"] for q in chosen})
+    filler = [i for i in range(0, len(units), max(len(units) // 300, 1)) if i not in members]
+    keep = sorted(members + filler[: max(300 - len(members), 0)])
+    where = {old: new for new, old in enumerate(keep)}
+    sample = [units[i] for i in keep]
+    small = [{**q, "qid": n, "a": where[q["a"]], "b": where[q["b"]]} for n, q in enumerate(chosen)]
+    loaded, record = dense.load(spec, device="cpu")
+    docs, cut, seconds = dense.encode(loaded, texts(sample, "plain"), "", spec["batch"])
+    asked, _, _ = dense.encode(loaded, [q["text"] for q in small], spec["query_prompt"], 16)
+    ranked = rank(
+        matrix_scores(asked, docs),
+        len(small),
+        np.array([q["a"] for q in small]),
+        np.array([q["b"] for q in small]),
+        config["top"],
+    )
+    rows = outcomes(small, ranked, config["top"])
+    found = Counter(r["outcome"] for r in rows)
+    print(
+        f"check {model} ({record['dimension']} dims, {record['device']}, {seconds} s,"
+        f" {cut} of {len(sample)} units truncated): {len(small)} queries {dict(found)}"
+    )
