@@ -7,45 +7,45 @@
     "A1": {
       "dev": {
         "ci": [
-          0.65,
-          0.7537
+          0.6204,
+          0.7296
         ],
         "n": 540,
         "reading": "refuted",
-        "value": 0.7019
+        "value": 0.6759
       }
     },
     "A2": {
       "dev": {
         "ci": [
-          0.0369,
-          0.0804
+          0.2099,
+          0.299
         ],
         "n": 407,
         "reading": "refuted",
-        "value": 0.059
+        "value": 0.2531
       }
     },
     "A3": {
       "dev": {
         "ci": [
-          0.1111,
-          0.2031
+          0.3372,
+          0.4559
         ],
         "n": 261,
         "reading": "refuted",
-        "value": 0.1533
+        "value": 0.3985
       }
     },
     "A4_false_ambiguity": {
       "dev": {
         "ci": [
-          0.1687,
-          0.2455
+          0.2085,
+          0.2881
         ],
         "n": 729,
         "reading": "refuted",
-        "value": 0.2058
+        "value": 0.2469
       }
     },
     "A4_harm": {
@@ -96,27 +96,41 @@
                 0.6955
               ],
               "false_ambiguity": [
-                0.07,
-                0.144
+                0.0905,
+                0.177
               ],
               "harm": [
                 0.0,
                 0.0
               ]
             },
-            "false_ambiguity": 0.1029,
+            "false_ambiguity": 0.1317,
             "harm": 0.0,
             "lost": 0.0,
             "n": 243,
             "pairs": 243,
             "rules": {
               "address": 12,
-              "ambiguous": 25,
-              "diff": 8,
+              "ambiguous": 32,
+              "diff": 1,
               "unique": 198
             },
-            "unresolved": 0.1029,
-            "wrong": 0.2634
+            "top1_gold": {
+              "base_chosen": 1.0,
+              "chosen": 1.0,
+              "false_ambiguity": 0.0,
+              "harm": 0.0,
+              "lost": 0.0,
+              "n": 154,
+              "pairs": 154,
+              "rules": {
+                "unique": 154
+              },
+              "unresolved": 0.0,
+              "wrong": 0.0
+            },
+            "unresolved": 0.1317,
+            "wrong": 0.2346
           },
           "ambiguous": {
             "base_chosen": 0.4239,
@@ -131,26 +145,40 @@
                 0.4856
               ],
               "false_ambiguity": [
-                0.2016,
-                0.3086
+                0.2593,
+                0.3786
               ],
               "harm": [
                 0.0,
                 0.0
               ]
             },
-            "false_ambiguity": 0.2551,
+            "false_ambiguity": 0.3169,
             "harm": 0.0,
             "lost": 0.0,
             "n": 243,
             "pairs": 243,
             "rules": {
-              "ambiguous": 62,
-              "diff": 18,
+              "ambiguous": 77,
+              "diff": 3,
               "unique": 163
             },
-            "unresolved": 0.2551,
-            "wrong": 0.321
+            "top1_gold": {
+              "base_chosen": 1.0,
+              "chosen": 1.0,
+              "false_ambiguity": 0.0,
+              "harm": 0.0,
+              "lost": 0.0,
+              "n": 103,
+              "pairs": 103,
+              "rules": {
+                "unique": 103
+              },
+              "unresolved": 0.0,
+              "wrong": 0.0
+            },
+            "unresolved": 0.3169,
+            "wrong": 0.2593
           },
           "content": {
             "base_chosen": 0.4074,
@@ -165,26 +193,40 @@
                 0.4691
               ],
               "false_ambiguity": [
-                0.1974,
-                0.3004
+                0.2222,
+                0.3374
               ],
               "harm": [
                 0.0,
                 0.0
               ]
             },
-            "false_ambiguity": 0.2469,
+            "false_ambiguity": 0.2798,
             "harm": 0.0,
             "lost": 0.0,
             "n": 243,
             "pairs": 243,
             "rules": {
-              "ambiguous": 60,
-              "diff": 14,
+              "ambiguous": 68,
+              "diff": 6,
               "unique": 169
             },
-            "unresolved": 0.2469,
-            "wrong": 0.3457
+            "top1_gold": {
+              "base_chosen": 1.0,
+              "chosen": 1.0,
+              "false_ambiguity": 0.0,
+              "harm": 0.0,
+              "lost": 0.0,
+              "n": 99,
+              "pairs": 99,
+              "rules": {
+                "unique": 99
+              },
+              "unresolved": 0.0,
+              "wrong": 0.0
+            },
+            "unresolved": 0.2798,
+            "wrong": 0.3128
           },
           "pooled": {
             "base_chosen": 0.4883,
@@ -199,27 +241,41 @@
                 0.5364
               ],
               "false_ambiguity": [
-                0.166,
-                0.2401
+                0.2044,
+                0.2826
               ],
               "harm": [
                 0.0,
                 0.0
               ]
             },
-            "false_ambiguity": 0.2016,
+            "false_ambiguity": 0.2428,
             "harm": 0.0,
             "lost": 0.0,
             "n": 729,
             "pairs": 243,
             "rules": {
               "address": 12,
-              "ambiguous": 147,
-              "diff": 40,
+              "ambiguous": 177,
+              "diff": 10,
               "unique": 530
             },
-            "unresolved": 0.2016,
-            "wrong": 0.31
+            "top1_gold": {
+              "base_chosen": 1.0,
+              "chosen": 1.0,
+              "false_ambiguity": 0.0,
+              "harm": 0.0,
+              "lost": 0.0,
+              "n": 356,
+              "pairs": 183,
+              "rules": {
+                "unique": 356
+              },
+              "unresolved": 0.0,
+              "wrong": 0.0
+            },
+            "unresolved": 0.2428,
+            "wrong": 0.2689
           }
         }
       },
@@ -230,758 +286,979 @@
               "identifier": {
                 "base_chosen": 0.25,
                 "chosen": 0.0,
-                "gold_among": 0.9375,
+                "gold_among": 1.0,
+                "gold_in_family": 1.0,
                 "n": 16,
                 "pairs": 8,
                 "rules": {
                   "ambiguous": 16
                 },
+                "side_correct": 0.625,
                 "unresolved": 1.0,
                 "wrong": 0.0
               },
               "modal": {
                 "base_chosen": 0.1935,
-                "chosen": 0.2903,
-                "gold_among": 0.5161,
+                "chosen": 0.0968,
+                "gold_among": 0.9032,
+                "gold_in_family": 1.0,
                 "n": 31,
                 "pairs": 16,
                 "rules": {
                   "address": 3,
-                  "ambiguous": 19,
-                  "diff": 9
+                  "ambiguous": 28
                 },
-                "unresolved": 0.6129,
-                "wrong": 0.0968
+                "side_correct": 0.4194,
+                "unresolved": 0.9032,
+                "wrong": 0.0
               },
               "number": {
                 "base_chosen": 0.1739,
-                "chosen": 0.1304,
-                "gold_among": 0.3043,
+                "chosen": 0.0,
+                "gold_among": 0.6522,
+                "gold_in_family": 0.6522,
                 "n": 23,
                 "pairs": 14,
                 "rules": {
-                  "ambiguous": 7,
-                  "diff": 10,
+                  "ambiguous": 17,
                   "unique": 6
                 },
-                "unresolved": 0.3043,
-                "wrong": 0.5652
+                "side_correct": 0.2174,
+                "unresolved": 0.7391,
+                "wrong": 0.2609
               }
             },
             "by_stratum": {
               "RELEASE_moved_sibling": {
                 "base_chosen": 0.1765,
-                "chosen": 0.1765,
-                "gold_among": 0.3529,
+                "chosen": 0.0588,
+                "gold_among": 0.7647,
+                "gold_in_family": 0.8235,
                 "n": 34,
                 "pairs": 17,
                 "rules": {
                   "address": 2,
-                  "ambiguous": 16,
-                  "diff": 12,
+                  "ambiguous": 28,
                   "unique": 4
                 },
-                "unresolved": 0.4706,
-                "wrong": 0.3529
+                "side_correct": 0.2353,
+                "unresolved": 0.8235,
+                "wrong": 0.1176
               },
               "SCOPE": {
                 "base_chosen": 0.2941,
-                "chosen": 0.3529,
-                "gold_among": 0.4118,
+                "chosen": 0.0588,
+                "gold_among": 0.8235,
+                "gold_in_family": 0.8824,
                 "n": 17,
                 "pairs": 9,
                 "rules": {
                   "address": 1,
-                  "ambiguous": 7,
-                  "diff": 7,
+                  "ambiguous": 14,
                   "unique": 2
                 },
-                "unresolved": 0.4118,
-                "wrong": 0.2353
+                "side_correct": 0.1765,
+                "unresolved": 0.8235,
+                "wrong": 0.1176
               },
               "SPEC": {
                 "base_chosen": 0.1579,
                 "chosen": 0.0,
                 "gold_among": 1.0,
+                "gold_in_family": 1.0,
                 "n": 19,
                 "pairs": 12,
                 "rules": {
                   "ambiguous": 19
                 },
+                "side_correct": 0.8947,
                 "unresolved": 1.0,
                 "wrong": 0.0
               }
             },
+            "gold_in_family": {
+              "base_chosen": 0.2258,
+              "chosen": 0.0484,
+              "gold_among": 0.9516,
+              "gold_in_family": 1.0,
+              "n": 62,
+              "pairs": 35,
+              "rules": {
+                "address": 3,
+                "ambiguous": 59
+              },
+              "side_correct": 0.4516,
+              "unresolved": 0.9516,
+              "wrong": 0.0
+            },
             "gold_in_top": {
               "base_chosen": 0.2,
-              "chosen": 0.1714,
+              "chosen": 0.0429,
               "ci": {
                 "base_chosen": [
                   0.1127,
                   0.3088
                 ],
                 "chosen": [
-                  0.0857,
-                  0.2754
+                  0.0,
+                  0.0972
+                ],
+                "side_correct": [
+                  0.2571,
+                  0.5652
                 ]
               },
-              "gold_among": 0.5429,
+              "gold_among": 0.8429,
+              "gold_in_family": 0.8857,
               "n": 70,
               "pairs": 38,
               "rules": {
                 "address": 3,
-                "ambiguous": 42,
-                "diff": 19,
+                "ambiguous": 61,
                 "unique": 6
               },
-              "unresolved": 0.6,
-              "wrong": 0.2286
+              "side_correct": 0.4,
+              "unresolved": 0.8714,
+              "wrong": 0.0857
             },
             "overall": {
               "base_chosen": 0.1842,
-              "chosen": 0.1579,
+              "chosen": 0.0395,
               "ci": {
                 "base_chosen": [
                   0.1053,
                   0.2766
                 ],
                 "chosen": [
-                  0.0789,
-                  0.25
+                  0.0,
+                  0.0921
+                ],
+                "side_correct": [
+                  0.2368,
+                  0.5132
                 ]
               },
-              "gold_among": 0.5,
+              "gold_among": 0.7763,
+              "gold_in_family": 0.8158,
               "n": 76,
               "pairs": 38,
               "rules": {
                 "address": 3,
-                "ambiguous": 47,
-                "diff": 20,
+                "ambiguous": 66,
+                "diff": 1,
                 "unique": 6
               },
-              "unresolved": 0.6184,
-              "wrong": 0.2237
+              "side_correct": 0.3684,
+              "unresolved": 0.8684,
+              "wrong": 0.0921
             }
           },
           "address_primary": {
             "by_class": {
               "identifier": {
                 "base_chosen": 0.875,
-                "chosen": 0.8438,
-                "gold_among": 0.0625,
+                "chosen": 0.7812,
+                "gold_among": 0.1875,
+                "gold_in_family": 0.9688,
                 "n": 32,
                 "pairs": 16,
                 "rules": {
                   "address": 25,
-                  "ambiguous": 2,
-                  "diff": 4,
+                  "ambiguous": 6,
                   "unique": 1
                 },
-                "unresolved": 0.0625,
-                "wrong": 0.0938
+                "side_correct": 0.7812,
+                "unresolved": 0.1875,
+                "wrong": 0.0312
               },
               "modal": {
                 "base_chosen": 0.6482,
-                "chosen": 0.7789,
-                "gold_among": 0.0427,
+                "chosen": 0.7663,
+                "gold_among": 0.0653,
+                "gold_in_family": 0.8317,
                 "n": 398,
                 "pairs": 203,
                 "rules": {
                   "address": 334,
-                  "ambiguous": 22,
-                  "diff": 13,
+                  "ambiguous": 33,
+                  "diff": 2,
                   "unique": 29
                 },
-                "unresolved": 0.0553,
-                "wrong": 0.1658
+                "side_correct": 0.7714,
+                "unresolved": 0.0829,
+                "wrong": 0.1508
               },
               "number": {
                 "base_chosen": 0.4651,
-                "chosen": 0.5,
-                "gold_among": 0.0814,
+                "chosen": 0.407,
+                "gold_among": 0.2093,
+                "gold_in_family": 0.6163,
                 "n": 86,
                 "pairs": 44,
                 "rules": {
                   "address": 57,
-                  "ambiguous": 8,
-                  "diff": 13,
+                  "ambiguous": 19,
+                  "diff": 2,
                   "unique": 8
                 },
-                "unresolved": 0.093,
-                "wrong": 0.407
+                "side_correct": 0.407,
+                "unresolved": 0.2209,
+                "wrong": 0.3721
               }
             },
             "by_stratum": {
               "RELEASE_aligned": {
                 "base_chosen": 0.6503,
-                "chosen": 0.784,
-                "gold_among": 0.0,
+                "chosen": 0.7751,
+                "gold_among": 0.0134,
+                "gold_in_family": 0.7884,
                 "n": 449,
                 "pairs": 229,
                 "rules": {
                   "address": 399,
-                  "ambiguous": 4,
-                  "diff": 10,
+                  "ambiguous": 12,
+                  "diff": 2,
                   "unique": 36
                 },
-                "unresolved": 0.0089,
-                "wrong": 0.2071
+                "side_correct": 0.7751,
+                "unresolved": 0.0267,
+                "wrong": 0.1982
               },
               "RELEASE_moved_sibling": {
                 "base_chosen": 0.4412,
-                "chosen": 0.2647,
-                "gold_among": 0.5294,
+                "chosen": 0.0882,
+                "gold_among": 0.8529,
+                "gold_in_family": 0.9412,
                 "n": 34,
                 "pairs": 17,
                 "rules": {
                   "address": 2,
-                  "ambiguous": 19,
-                  "diff": 13
+                  "ambiguous": 30,
+                  "diff": 2
                 },
-                "unresolved": 0.5588,
-                "wrong": 0.1765
+                "side_correct": 0.0882,
+                "unresolved": 0.8824,
+                "wrong": 0.0294
               },
               "SCOPE": {
                 "base_chosen": 0.2941,
-                "chosen": 0.3529,
-                "gold_among": 0.4118,
+                "chosen": 0.0588,
+                "gold_among": 0.8235,
+                "gold_in_family": 0.8824,
                 "n": 17,
                 "pairs": 9,
                 "rules": {
                   "address": 1,
-                  "ambiguous": 7,
-                  "diff": 7,
+                  "ambiguous": 14,
                   "unique": 2
                 },
-                "unresolved": 0.4118,
-                "wrong": 0.2353
+                "side_correct": 0.1765,
+                "unresolved": 0.8235,
+                "wrong": 0.1176
               },
               "SPEC": {
                 "base_chosen": 0.875,
                 "chosen": 0.8125,
                 "gold_among": 0.0625,
+                "gold_in_family": 0.875,
                 "n": 16,
                 "pairs": 8,
                 "rules": {
                   "address": 14,
                   "ambiguous": 2
                 },
+                "side_correct": 0.8125,
                 "unresolved": 0.125,
                 "wrong": 0.0625
               }
             },
+            "gold_in_family": {
+              "base_chosen": 0.7855,
+              "chosen": 0.8795,
+              "gold_among": 0.1205,
+              "gold_in_family": 1.0,
+              "n": 415,
+              "pairs": 219,
+              "rules": {
+                "address": 360,
+                "ambiguous": 50,
+                "diff": 2,
+                "unique": 3
+              },
+              "side_correct": 0.8843,
+              "unresolved": 0.1205,
+              "wrong": 0.0
+            },
             "gold_in_top": {
               "base_chosen": 0.6318,
-              "chosen": 0.7364,
+              "chosen": 0.7074,
               "ci": {
                 "base_chosen": [
                   0.5871,
                   0.6763
                 ],
                 "chosen": [
-                  0.6913,
-                  0.7819
+                  0.6564,
+                  0.7558
+                ],
+                "side_correct": [
+                  0.6621,
+                  0.7612
                 ]
               },
-              "gold_among": 0.0504,
+              "gold_among": 0.0969,
+              "gold_in_family": 0.8043,
               "n": 516,
               "pairs": 263,
               "rules": {
                 "address": 416,
-                "ambiguous": 32,
-                "diff": 30,
+                "ambiguous": 58,
+                "diff": 4,
                 "unique": 38
               },
-              "unresolved": 0.062,
-              "wrong": 0.2016
+              "side_correct": 0.7112,
+              "unresolved": 0.1124,
+              "wrong": 0.1802
             },
             "overall": {
               "base_chosen": 0.5993,
-              "chosen": 0.6985,
+              "chosen": 0.671,
               "ci": {
                 "base_chosen": [
                   0.5533,
                   0.6489
                 ],
                 "chosen": [
-                  0.6471,
-                  0.7482
+                  0.6176,
+                  0.7261
+                ],
+                "side_correct": [
+                  0.6213,
+                  0.7298
                 ]
               },
-              "gold_among": 0.0478,
+              "gold_among": 0.0919,
+              "gold_in_family": 0.7629,
               "n": 544,
               "pairs": 272,
               "rules": {
                 "address": 436,
-                "ambiguous": 35,
-                "diff": 31,
+                "ambiguous": 62,
+                "diff": 4,
                 "unique": 42
               },
-              "unresolved": 0.0643,
-              "wrong": 0.2371
+              "side_correct": 0.6746,
+              "unresolved": 0.114,
+              "wrong": 0.2151
             }
           },
           "address_release": {
             "by_class": {
               "identifier": {
                 "base_chosen": 0.85,
-                "chosen": 0.8,
-                "gold_among": 0.1,
+                "chosen": 0.7,
+                "gold_among": 0.3,
+                "gold_in_family": 1.0,
                 "n": 20,
                 "pairs": 10,
                 "rules": {
                   "address": 14,
-                  "ambiguous": 2,
-                  "diff": 4
+                  "ambiguous": 6
                 },
-                "unresolved": 0.1,
-                "wrong": 0.1
+                "side_correct": 0.7,
+                "unresolved": 0.3,
+                "wrong": 0.0
               },
               "modal": {
                 "base_chosen": 0.5252,
-                "chosen": 0.6154,
-                "gold_among": 0.2016,
+                "chosen": 0.5995,
+                "gold_among": 0.2175,
+                "gold_in_family": 0.8223,
                 "n": 377,
                 "pairs": 194,
                 "rules": {
                   "address": 242,
-                  "ambiguous": 83,
-                  "diff": 18,
+                  "ambiguous": 92,
+                  "diff": 9,
                   "unique": 34
                 },
-                "unresolved": 0.2202,
-                "wrong": 0.1645
+                "side_correct": 0.6605,
+                "unresolved": 0.244,
+                "wrong": 0.1565
               },
               "number": {
                 "base_chosen": 0.3194,
-                "chosen": 0.3333,
-                "gold_among": 0.1667,
+                "chosen": 0.2778,
+                "gold_among": 0.2778,
+                "gold_in_family": 0.5556,
                 "n": 72,
                 "pairs": 38,
                 "rules": {
                   "address": 39,
-                  "ambiguous": 16,
-                  "diff": 8,
+                  "ambiguous": 24,
                   "unique": 9
                 },
-                "unresolved": 0.2222,
-                "wrong": 0.4444
+                "side_correct": 0.3056,
+                "unresolved": 0.3333,
+                "wrong": 0.3889
               }
             },
             "by_stratum": {
               "RELEASE_aligned": {
                 "base_chosen": 0.5195,
-                "chosen": 0.6133,
-                "gold_among": 0.1762,
+                "chosen": 0.595,
+                "gold_among": 0.1945,
+                "gold_in_family": 0.7941,
                 "n": 437,
                 "pairs": 226,
                 "rules": {
                   "address": 290,
-                  "ambiguous": 87,
-                  "diff": 21,
+                  "ambiguous": 99,
+                  "diff": 9,
                   "unique": 39
                 },
-                "unresolved": 0.1991,
-                "wrong": 0.1876
+                "side_correct": 0.6522,
+                "unresolved": 0.2265,
+                "wrong": 0.1785
               },
               "RELEASE_moved_sibling": {
                 "base_chosen": 0.3438,
-                "chosen": 0.125,
-                "gold_among": 0.4062,
+                "chosen": 0.0,
+                "gold_among": 0.7188,
+                "gold_in_family": 0.7188,
                 "n": 32,
                 "pairs": 16,
                 "rules": {
                   "address": 5,
-                  "ambiguous": 14,
-                  "diff": 9,
+                  "ambiguous": 23,
                   "unique": 4
                 },
-                "unresolved": 0.4375,
-                "wrong": 0.4375
+                "side_correct": 0.0,
+                "unresolved": 0.7188,
+                "wrong": 0.2812
               }
+            },
+            "gold_in_family": {
+              "base_chosen": 0.6432,
+              "chosen": 0.7027,
+              "gold_among": 0.2919,
+              "gold_in_family": 1.0,
+              "n": 370,
+              "pairs": 194,
+              "rules": {
+                "address": 255,
+                "ambiguous": 108,
+                "diff": 6,
+                "unique": 1
+              },
+              "side_correct": 0.7703,
+              "unresolved": 0.2919,
+              "wrong": 0.0054
             },
             "gold_in_top": {
               "base_chosen": 0.5075,
-              "chosen": 0.58,
+              "chosen": 0.5544,
               "ci": {
                 "base_chosen": [
                   0.464,
                   0.5506
                 ],
                 "chosen": [
-                  0.5333,
-                  0.6319
+                  0.5065,
+                  0.603
+                ],
+                "side_correct": [
+                  0.556,
+                  0.6589
                 ]
               },
-              "gold_among": 0.1919,
+              "gold_among": 0.2303,
+              "gold_in_family": 0.7889,
               "n": 469,
               "pairs": 242,
               "rules": {
                 "address": 295,
-                "ambiguous": 101,
-                "diff": 30,
+                "ambiguous": 122,
+                "diff": 9,
                 "unique": 43
               },
-              "unresolved": 0.2154,
-              "wrong": 0.2047
+              "side_correct": 0.6077,
+              "unresolved": 0.2601,
+              "wrong": 0.1855
             },
             "overall": {
               "base_chosen": 0.4779,
-              "chosen": 0.5462,
+              "chosen": 0.5221,
               "ci": {
                 "base_chosen": [
                   0.4317,
                   0.5181
                 ],
                 "chosen": [
-                  0.496,
-                  0.5944
+                  0.4738,
+                  0.5703
+                ],
+                "side_correct": [
+                  0.5201,
+                  0.6245
                 ]
               },
-              "gold_among": 0.1807,
+              "gold_among": 0.2169,
+              "gold_in_family": 0.743,
               "n": 498,
               "pairs": 249,
               "rules": {
                 "address": 301,
-                "ambiguous": 117,
-                "diff": 30,
+                "ambiguous": 138,
+                "diff": 9,
                 "unique": 50
               },
-              "unresolved": 0.2349,
-              "wrong": 0.2189
+              "side_correct": 0.5723,
+              "unresolved": 0.2771,
+              "wrong": 0.2008
             }
           },
           "address_version": {
             "by_class": {
               "identifier": {
                 "base_chosen": 0.9,
-                "chosen": 0.9,
-                "gold_among": 0.0,
+                "chosen": 0.8333,
+                "gold_among": 0.1333,
+                "gold_in_family": 0.9667,
                 "n": 30,
                 "pairs": 15,
                 "rules": {
                   "address": 25,
-                  "diff": 4,
+                  "ambiguous": 4,
                   "unique": 1
                 },
-                "unresolved": 0.0,
-                "wrong": 0.1
+                "side_correct": 0.8333,
+                "unresolved": 0.1333,
+                "wrong": 0.0333
               },
               "modal": {
                 "base_chosen": 0.6589,
-                "chosen": 0.7907,
-                "gold_among": 0.031,
+                "chosen": 0.7855,
+                "gold_among": 0.0413,
+                "gold_in_family": 0.8269,
                 "n": 387,
                 "pairs": 197,
                 "rules": {
                   "address": 333,
-                  "ambiguous": 17,
-                  "diff": 8,
+                  "ambiguous": 23,
+                  "diff": 2,
                   "unique": 29
                 },
-                "unresolved": 0.0439,
-                "wrong": 0.1654
+                "side_correct": 0.7855,
+                "unresolved": 0.0594,
+                "wrong": 0.155
               },
               "number": {
                 "base_chosen": 0.4756,
-                "chosen": 0.5,
-                "gold_among": 0.0854,
+                "chosen": 0.4268,
+                "gold_among": 0.1951,
+                "gold_in_family": 0.622,
                 "n": 82,
                 "pairs": 42,
                 "rules": {
                   "address": 57,
-                  "ambiguous": 8,
-                  "diff": 11,
+                  "ambiguous": 17,
+                  "diff": 2,
                   "unique": 6
                 },
-                "unresolved": 0.0976,
-                "wrong": 0.4024
+                "side_correct": 0.4268,
+                "unresolved": 0.2073,
+                "wrong": 0.3659
               }
             },
             "by_stratum": {
               "RELEASE_aligned": {
                 "base_chosen": 0.6503,
-                "chosen": 0.784,
-                "gold_among": 0.0,
+                "chosen": 0.7751,
+                "gold_among": 0.0134,
+                "gold_in_family": 0.7884,
                 "n": 449,
                 "pairs": 229,
                 "rules": {
                   "address": 399,
-                  "ambiguous": 4,
-                  "diff": 10,
+                  "ambiguous": 12,
+                  "diff": 2,
                   "unique": 36
                 },
-                "unresolved": 0.0089,
-                "wrong": 0.2071
+                "side_correct": 0.7751,
+                "unresolved": 0.0267,
+                "wrong": 0.1982
               },
               "RELEASE_moved_sibling": {
                 "base_chosen": 0.4412,
-                "chosen": 0.2647,
-                "gold_among": 0.5294,
+                "chosen": 0.0882,
+                "gold_among": 0.8529,
+                "gold_in_family": 0.9412,
                 "n": 34,
                 "pairs": 17,
                 "rules": {
                   "address": 2,
-                  "ambiguous": 19,
-                  "diff": 13
+                  "ambiguous": 30,
+                  "diff": 2
                 },
-                "unresolved": 0.5588,
-                "wrong": 0.1765
+                "side_correct": 0.0882,
+                "unresolved": 0.8824,
+                "wrong": 0.0294
               },
               "SPEC": {
                 "base_chosen": 0.875,
                 "chosen": 0.8125,
                 "gold_among": 0.0625,
+                "gold_in_family": 0.875,
                 "n": 16,
                 "pairs": 8,
                 "rules": {
                   "address": 14,
                   "ambiguous": 2
                 },
+                "side_correct": 0.8125,
                 "unresolved": 0.125,
                 "wrong": 0.0625
               }
             },
+            "gold_in_family": {
+              "base_chosen": 0.8025,
+              "chosen": 0.91,
+              "gold_among": 0.09,
+              "gold_in_family": 1.0,
+              "n": 400,
+              "pairs": 211,
+              "rules": {
+                "address": 359,
+                "ambiguous": 36,
+                "diff": 2,
+                "unique": 3
+              },
+              "side_correct": 0.91,
+              "unresolved": 0.09,
+              "wrong": 0.0
+            },
             "gold_in_top": {
               "base_chosen": 0.6433,
-              "chosen": 0.7495,
+              "chosen": 0.7295,
               "ci": {
                 "base_chosen": [
                   0.5964,
                   0.6871
                 ],
                 "chosen": [
-                  0.6968,
-                  0.7948
+                  0.672,
+                  0.7782
+                ],
+                "side_correct": [
+                  0.672,
+                  0.7782
                 ]
               },
-              "gold_among": 0.0381,
+              "gold_among": 0.0721,
+              "gold_in_family": 0.8016,
               "n": 499,
               "pairs": 254,
               "rules": {
                 "address": 415,
-                "ambiguous": 25,
-                "diff": 23,
+                "ambiguous": 44,
+                "diff": 4,
                 "unique": 36
               },
-              "unresolved": 0.0501,
-              "wrong": 0.2004
+              "side_correct": 0.7295,
+              "unresolved": 0.0882,
+              "wrong": 0.1824
             },
             "overall": {
               "base_chosen": 0.6103,
-              "chosen": 0.711,
+              "chosen": 0.692,
               "ci": {
                 "base_chosen": [
                   0.5646,
                   0.654
                 ],
                 "chosen": [
-                  0.6596,
-                  0.7662
+                  0.6407,
+                  0.7452
+                ],
+                "side_correct": [
+                  0.6407,
+                  0.7452
                 ]
               },
-              "gold_among": 0.0361,
+              "gold_among": 0.0684,
+              "gold_in_family": 0.7605,
               "n": 526,
               "pairs": 263,
               "rules": {
                 "address": 435,
-                "ambiguous": 27,
-                "diff": 24,
+                "ambiguous": 47,
+                "diff": 4,
                 "unique": 40
               },
-              "unresolved": 0.0513,
-              "wrong": 0.2376
+              "side_correct": 0.692,
+              "unresolved": 0.0894,
+              "wrong": 0.2186
             }
           },
           "ambiguous": {
             "both_in_top": {
               "ci": {
                 "flagged_both": [
-                  0.1181,
-                  0.2152
+                  0.3671,
+                  0.4979
+                ],
+                "flagged_sides": [
+                  0.3671,
+                  0.4979
                 ]
               },
-              "flagged_both": 0.1646,
-              "flagged_partial": 0.4979,
+              "family_has_both": 0.789,
+              "flagged_both": 0.4304,
+              "flagged_partial": 0.2489,
+              "flagged_sides": 0.4304,
               "n": 237,
               "none": 0.0,
               "pairs": 237,
               "rules": {
-                "ambiguous": 157,
-                "diff": 55,
+                "ambiguous": 161,
+                "diff": 51,
                 "unique": 25
               },
-              "single_member": 0.1055,
-              "single_other": 0.2321
+              "single_member": 0.2068,
+              "single_other": 0.1139
+            },
+            "family_has_both": {
+              "family_has_both": 1.0,
+              "flagged_both": 0.5455,
+              "flagged_partial": 0.1925,
+              "flagged_sides": 0.5455,
+              "n": 187,
+              "none": 0.0,
+              "pairs": 187,
+              "rules": {
+                "ambiguous": 138,
+                "diff": 49
+              },
+              "single_member": 0.262,
+              "single_other": 0.0
             },
             "overall": {
               "ci": {
                 "flagged_both": [
-                  0.1028,
-                  0.1838
+                  0.3162,
+                  0.4265
+                ],
+                "flagged_sides": [
+                  0.3235,
+                  0.4301
                 ]
               },
-              "flagged_both": 0.1434,
-              "flagged_partial": 0.5294,
+              "family_has_both": 0.6875,
+              "flagged_both": 0.375,
+              "flagged_partial": 0.3346,
+              "flagged_sides": 0.3787,
               "n": 272,
               "none": 0.0,
               "pairs": 272,
               "rules": {
-                "ambiguous": 183,
-                "diff": 61,
+                "ambiguous": 193,
+                "diff": 51,
                 "unique": 28
               },
-              "single_member": 0.1029,
-              "single_other": 0.2243
+              "single_member": 0.1838,
+              "single_other": 0.1066
             }
           },
           "content": {
             "by_class": {
               "identifier": {
                 "base_chosen": 0.3438,
-                "chosen": 0.0312,
-                "gold_among": 0.5625,
+                "chosen": 0.3438,
+                "gold_among": 0.6562,
+                "gold_in_family": 1.0,
                 "n": 32,
                 "pairs": 16,
                 "rules": {
                   "ambiguous": 21,
                   "diff": 11
                 },
+                "side_correct": 0.7188,
                 "unresolved": 0.6562,
-                "wrong": 0.3125
+                "wrong": 0.0
               },
               "modal": {
                 "base_chosen": 0.3456,
-                "chosen": 0.0625,
-                "gold_among": 0.3419,
+                "chosen": 0.2757,
+                "gold_among": 0.4779,
+                "gold_in_family": 0.7537,
                 "n": 272,
                 "pairs": 178,
                 "rules": {
-                  "ambiguous": 181,
-                  "diff": 58,
+                  "ambiguous": 163,
+                  "diff": 76,
                   "unique": 33
                 },
-                "unresolved": 0.6654,
-                "wrong": 0.2721
+                "side_correct": 0.3897,
+                "unresolved": 0.5993,
+                "wrong": 0.125
               },
               "number": {
                 "base_chosen": 0.275,
-                "chosen": 0.125,
-                "gold_among": 0.3375,
+                "chosen": 0.2125,
+                "gold_among": 0.4625,
+                "gold_in_family": 0.675,
                 "n": 80,
                 "pairs": 42,
                 "rules": {
-                  "ambiguous": 47,
-                  "diff": 27,
+                  "ambiguous": 57,
+                  "diff": 17,
                   "unique": 6
                 },
-                "unresolved": 0.5875,
-                "wrong": 0.2875
+                "side_correct": 0.3875,
+                "unresolved": 0.7125,
+                "wrong": 0.075
               }
             },
             "by_stratum": {
               "RELEASE_aligned": {
                 "base_chosen": 0.3625,
-                "chosen": 0.0813,
-                "gold_among": 0.3281,
+                "chosen": 0.3125,
+                "gold_among": 0.45,
+                "gold_in_family": 0.7625,
                 "n": 320,
                 "pairs": 201,
                 "rules": {
-                  "ambiguous": 200,
-                  "diff": 84,
+                  "ambiguous": 183,
+                  "diff": 101,
                   "unique": 36
                 },
-                "unresolved": 0.625,
-                "wrong": 0.2938
+                "side_correct": 0.4125,
+                "unresolved": 0.5719,
+                "wrong": 0.1156
               },
               "RELEASE_moved_sibling": {
                 "base_chosen": 0.125,
                 "chosen": 0.0312,
-                "gold_among": 0.2812,
+                "gold_among": 0.5312,
+                "gold_in_family": 0.5625,
                 "n": 32,
                 "pairs": 16,
                 "rules": {
-                  "ambiguous": 22,
-                  "diff": 8,
+                  "ambiguous": 29,
+                  "diff": 1,
                   "unique": 2
                 },
-                "unresolved": 0.6875,
-                "wrong": 0.2812
+                "side_correct": 0.1875,
+                "unresolved": 0.9062,
+                "wrong": 0.0625
               },
               "SCOPE": {
                 "base_chosen": 0.2308,
-                "chosen": 0.0769,
-                "gold_among": 0.3846,
+                "chosen": 0.1538,
+                "gold_among": 0.6154,
+                "gold_in_family": 0.7692,
                 "n": 13,
                 "pairs": 7,
                 "rules": {
-                  "ambiguous": 8,
-                  "diff": 4,
+                  "ambiguous": 10,
+                  "diff": 2,
                   "unique": 1
                 },
-                "unresolved": 0.6154,
-                "wrong": 0.3077
+                "side_correct": 0.3077,
+                "unresolved": 0.7692,
+                "wrong": 0.0769
               },
               "SPEC": {
                 "base_chosen": 0.2105,
                 "chosen": 0.0,
                 "gold_among": 1.0,
+                "gold_in_family": 1.0,
                 "n": 19,
                 "pairs": 12,
                 "rules": {
                   "ambiguous": 19
                 },
+                "side_correct": 0.9474,
                 "unresolved": 1.0,
                 "wrong": 0.0
               }
             },
+            "gold_in_family": {
+              "base_chosen": 0.4364,
+              "chosen": 0.354,
+              "gold_among": 0.646,
+              "gold_in_family": 1.0,
+              "n": 291,
+              "pairs": 197,
+              "rules": {
+                "ambiguous": 188,
+                "diff": 99,
+                "unique": 4
+              },
+              "side_correct": 0.5498,
+              "unresolved": 0.646,
+              "wrong": 0.0
+            },
             "gold_in_top": {
               "base_chosen": 0.3307,
-              "chosen": 0.0729,
+              "chosen": 0.2682,
               "ci": {
                 "base_chosen": [
                   0.2827,
                   0.3773
                 ],
                 "chosen": [
-                  0.0485,
-                  0.0982
+                  0.2222,
+                  0.3117
+                ],
+                "side_correct": [
+                  0.3606,
+                  0.4723
                 ]
               },
-              "gold_among": 0.3594,
+              "gold_among": 0.4896,
+              "gold_in_family": 0.7578,
               "n": 384,
               "pairs": 236,
               "rules": {
-                "ambiguous": 249,
-                "diff": 96,
+                "ambiguous": 241,
+                "diff": 104,
                 "unique": 39
               },
-              "unresolved": 0.6484,
-              "wrong": 0.2786
+              "side_correct": 0.4167,
+              "unresolved": 0.6276,
+              "wrong": 0.1042
             },
             "overall": {
               "base_chosen": 0.2995,
-              "chosen": 0.066,
+              "chosen": 0.2429,
               "ci": {
                 "base_chosen": [
                   0.2543,
                   0.3491
                 ],
                 "chosen": [
-                  0.0437,
-                  0.0887
+                  0.2005,
+                  0.2891
+                ],
+                "side_correct": [
+                  0.3265,
+                  0.4309
                 ]
               },
-              "gold_among": 0.3255,
+              "gold_among": 0.4434,
+              "gold_in_family": 0.6863,
               "n": 424,
               "pairs": 251,
               "rules": {
-                "ambiguous": 283,
-                "diff": 97,
+                "ambiguous": 276,
+                "diff": 104,
                 "unique": 44
               },
-              "unresolved": 0.6675,
-              "wrong": 0.2665
+              "side_correct": 0.3774,
+              "unresolved": 0.6509,
+              "wrong": 0.1061
             }
           }
         }
@@ -1003,27 +1280,41 @@
                 0.6955
               ],
               "false_ambiguity": [
-                0.07,
-                0.144
+                0.0905,
+                0.177
               ],
               "harm": [
                 0.0,
                 0.0
               ]
             },
-            "false_ambiguity": 0.1029,
+            "false_ambiguity": 0.1317,
             "harm": 0.0,
             "lost": 0.0,
             "n": 243,
             "pairs": 243,
             "rules": {
               "address": 12,
-              "ambiguous": 25,
-              "diff": 8,
+              "ambiguous": 32,
+              "diff": 1,
               "unique": 198
             },
-            "unresolved": 0.1029,
-            "wrong": 0.2634
+            "top1_gold": {
+              "base_chosen": 1.0,
+              "chosen": 1.0,
+              "false_ambiguity": 0.0,
+              "harm": 0.0,
+              "lost": 0.0,
+              "n": 154,
+              "pairs": 154,
+              "rules": {
+                "unique": 154
+              },
+              "unresolved": 0.0,
+              "wrong": 0.0
+            },
+            "unresolved": 0.1317,
+            "wrong": 0.2346
           },
           "ambiguous": {
             "base_chosen": 0.4239,
@@ -1038,26 +1329,40 @@
                 0.4856
               ],
               "false_ambiguity": [
-                0.2016,
-                0.3086
+                0.2593,
+                0.3786
               ],
               "harm": [
                 0.0,
                 0.0
               ]
             },
-            "false_ambiguity": 0.2551,
+            "false_ambiguity": 0.3169,
             "harm": 0.0,
             "lost": 0.0,
             "n": 243,
             "pairs": 243,
             "rules": {
-              "ambiguous": 62,
-              "diff": 18,
+              "ambiguous": 77,
+              "diff": 3,
               "unique": 163
             },
-            "unresolved": 0.2551,
-            "wrong": 0.321
+            "top1_gold": {
+              "base_chosen": 1.0,
+              "chosen": 1.0,
+              "false_ambiguity": 0.0,
+              "harm": 0.0,
+              "lost": 0.0,
+              "n": 103,
+              "pairs": 103,
+              "rules": {
+                "unique": 103
+              },
+              "unresolved": 0.0,
+              "wrong": 0.0
+            },
+            "unresolved": 0.3169,
+            "wrong": 0.2593
           },
           "content": {
             "base_chosen": 0.4074,
@@ -1072,26 +1377,40 @@
                 0.4691
               ],
               "false_ambiguity": [
-                0.2058,
-                0.3169
+                0.2346,
+                0.3499
               ],
               "harm": [
                 0.0,
                 0.0
               ]
             },
-            "false_ambiguity": 0.2593,
+            "false_ambiguity": 0.2922,
             "harm": 0.0,
             "lost": 0.0,
             "n": 243,
             "pairs": 243,
             "rules": {
-              "ambiguous": 63,
-              "diff": 14,
+              "ambiguous": 71,
+              "diff": 6,
               "unique": 166
             },
-            "unresolved": 0.2593,
-            "wrong": 0.3333
+            "top1_gold": {
+              "base_chosen": 1.0,
+              "chosen": 1.0,
+              "false_ambiguity": 0.0,
+              "harm": 0.0,
+              "lost": 0.0,
+              "n": 99,
+              "pairs": 99,
+              "rules": {
+                "unique": 99
+              },
+              "unresolved": 0.0,
+              "wrong": 0.0
+            },
+            "unresolved": 0.2922,
+            "wrong": 0.3004
           },
           "pooled": {
             "base_chosen": 0.4883,
@@ -1106,27 +1425,41 @@
                 0.5364
               ],
               "false_ambiguity": [
-                0.1687,
-                0.2455
+                0.2085,
+                0.2881
               ],
               "harm": [
                 0.0,
                 0.0
               ]
             },
-            "false_ambiguity": 0.2058,
+            "false_ambiguity": 0.2469,
             "harm": 0.0,
             "lost": 0.0,
             "n": 729,
             "pairs": 243,
             "rules": {
               "address": 12,
-              "ambiguous": 150,
-              "diff": 40,
+              "ambiguous": 180,
+              "diff": 10,
               "unique": 527
             },
-            "unresolved": 0.2058,
-            "wrong": 0.3059
+            "top1_gold": {
+              "base_chosen": 1.0,
+              "chosen": 1.0,
+              "false_ambiguity": 0.0,
+              "harm": 0.0,
+              "lost": 0.0,
+              "n": 356,
+              "pairs": 183,
+              "rules": {
+                "unique": 356
+              },
+              "unresolved": 0.0,
+              "wrong": 0.0
+            },
+            "unresolved": 0.2469,
+            "wrong": 0.2647
           }
         }
       },
@@ -1137,759 +1470,982 @@
               "identifier": {
                 "base_chosen": 0.25,
                 "chosen": 0.0,
-                "gold_among": 0.9375,
+                "gold_among": 1.0,
+                "gold_in_family": 1.0,
                 "n": 16,
                 "pairs": 8,
                 "rules": {
                   "ambiguous": 16
                 },
+                "side_correct": 0.625,
                 "unresolved": 1.0,
                 "wrong": 0.0
               },
               "modal": {
                 "base_chosen": 0.1875,
-                "chosen": 0.1875,
-                "gold_among": 0.625,
+                "chosen": 0.0938,
+                "gold_among": 0.9062,
+                "gold_in_family": 1.0,
                 "n": 32,
                 "pairs": 16,
                 "rules": {
                   "address": 3,
-                  "ambiguous": 23,
-                  "diff": 6
+                  "ambiguous": 29
                 },
-                "unresolved": 0.7188,
-                "wrong": 0.0938
+                "side_correct": 0.4375,
+                "unresolved": 0.9062,
+                "wrong": 0.0
               },
               "number": {
                 "base_chosen": 0.16,
-                "chosen": 0.12,
-                "gold_among": 0.28,
+                "chosen": 0.0,
+                "gold_among": 0.6,
+                "gold_in_family": 0.6,
                 "n": 25,
                 "pairs": 14,
                 "rules": {
-                  "ambiguous": 10,
-                  "diff": 9,
+                  "ambiguous": 18,
+                  "diff": 1,
                   "unique": 6
                 },
-                "unresolved": 0.4,
-                "wrong": 0.48
+                "side_correct": 0.2,
+                "unresolved": 0.72,
+                "wrong": 0.28
               }
             },
             "by_stratum": {
               "RELEASE_moved_sibling": {
                 "base_chosen": 0.1765,
-                "chosen": 0.1176,
-                "gold_among": 0.4118,
+                "chosen": 0.0588,
+                "gold_among": 0.7647,
+                "gold_in_family": 0.8235,
                 "n": 34,
                 "pairs": 17,
                 "rules": {
                   "address": 2,
-                  "ambiguous": 20,
-                  "diff": 8,
+                  "ambiguous": 28,
                   "unique": 4
                 },
-                "unresolved": 0.5882,
-                "wrong": 0.2941
+                "side_correct": 0.2353,
+                "unresolved": 0.8235,
+                "wrong": 0.1176
               },
               "SCOPE": {
                 "base_chosen": 0.2778,
-                "chosen": 0.2778,
-                "gold_among": 0.5,
+                "chosen": 0.0556,
+                "gold_among": 0.8333,
+                "gold_in_family": 0.8889,
                 "n": 18,
                 "pairs": 9,
                 "rules": {
                   "address": 1,
-                  "ambiguous": 9,
-                  "diff": 6,
+                  "ambiguous": 15,
                   "unique": 2
                 },
-                "unresolved": 0.5,
-                "wrong": 0.2222
+                "side_correct": 0.2222,
+                "unresolved": 0.8333,
+                "wrong": 0.1111
               },
               "SPEC": {
                 "base_chosen": 0.1429,
                 "chosen": 0.0,
                 "gold_among": 0.9048,
+                "gold_in_family": 0.9048,
                 "n": 21,
                 "pairs": 12,
                 "rules": {
                   "ambiguous": 20,
                   "diff": 1
                 },
+                "side_correct": 0.8095,
                 "unresolved": 0.9524,
                 "wrong": 0.0476
               }
             },
+            "gold_in_family": {
+              "base_chosen": 0.2222,
+              "chosen": 0.0476,
+              "gold_among": 0.9524,
+              "gold_in_family": 1.0,
+              "n": 63,
+              "pairs": 35,
+              "rules": {
+                "address": 3,
+                "ambiguous": 60
+              },
+              "side_correct": 0.4603,
+              "unresolved": 0.9524,
+              "wrong": 0.0
+            },
             "gold_in_top": {
               "base_chosen": 0.1918,
-              "chosen": 0.1233,
+              "chosen": 0.0411,
               "ci": {
                 "base_chosen": [
                   0.1067,
                   0.2958
                 ],
                 "chosen": [
-                  0.0422,
-                  0.2143
+                  0.0,
+                  0.0933
+                ],
+                "side_correct": [
+                  0.2533,
+                  0.5493
                 ]
               },
-              "gold_among": 0.5753,
+              "gold_among": 0.8219,
+              "gold_in_family": 0.863,
               "n": 73,
               "pairs": 38,
               "rules": {
                 "address": 3,
-                "ambiguous": 49,
-                "diff": 15,
+                "ambiguous": 63,
+                "diff": 1,
                 "unique": 6
               },
-              "unresolved": 0.6712,
-              "wrong": 0.2055
+              "side_correct": 0.3973,
+              "unresolved": 0.863,
+              "wrong": 0.0959
             },
             "overall": {
               "base_chosen": 0.1842,
-              "chosen": 0.1184,
+              "chosen": 0.0395,
               "ci": {
                 "base_chosen": [
                   0.1053,
                   0.2766
                 ],
                 "chosen": [
-                  0.0395,
-                  0.2105
+                  0.0,
+                  0.0921
+                ],
+                "side_correct": [
+                  0.25,
+                  0.5263
                 ]
               },
-              "gold_among": 0.5526,
+              "gold_among": 0.7895,
+              "gold_in_family": 0.8289,
               "n": 76,
               "pairs": 38,
               "rules": {
                 "address": 3,
-                "ambiguous": 52,
-                "diff": 15,
+                "ambiguous": 66,
+                "diff": 1,
                 "unique": 6
               },
-              "unresolved": 0.6842,
-              "wrong": 0.1974
+              "side_correct": 0.3816,
+              "unresolved": 0.8684,
+              "wrong": 0.0921
             }
           },
           "address_primary": {
             "by_class": {
               "identifier": {
                 "base_chosen": 0.875,
-                "chosen": 0.8438,
-                "gold_among": 0.0625,
+                "chosen": 0.7812,
+                "gold_among": 0.1875,
+                "gold_in_family": 0.9688,
                 "n": 32,
                 "pairs": 16,
                 "rules": {
                   "address": 25,
-                  "ambiguous": 2,
-                  "diff": 4,
+                  "ambiguous": 6,
                   "unique": 1
                 },
-                "unresolved": 0.0625,
-                "wrong": 0.0938
+                "side_correct": 0.7812,
+                "unresolved": 0.1875,
+                "wrong": 0.0312
               },
               "modal": {
                 "base_chosen": 0.6262,
-                "chosen": 0.7524,
-                "gold_among": 0.0461,
+                "chosen": 0.7427,
+                "gold_among": 0.0655,
+                "gold_in_family": 0.8083,
                 "n": 412,
                 "pairs": 206,
                 "rules": {
                   "address": 350,
-                  "ambiguous": 24,
-                  "diff": 12,
+                  "ambiguous": 34,
+                  "diff": 2,
                   "unique": 26
                 },
-                "unresolved": 0.0583,
-                "wrong": 0.1893
+                "side_correct": 0.75,
+                "unresolved": 0.0825,
+                "wrong": 0.1748
               },
               "number": {
                 "base_chosen": 0.4167,
-                "chosen": 0.4375,
-                "gold_among": 0.0729,
+                "chosen": 0.3542,
+                "gold_among": 0.1979,
+                "gold_in_family": 0.5521,
                 "n": 96,
                 "pairs": 48,
                 "rules": {
                   "address": 66,
-                  "ambiguous": 8,
-                  "diff": 14,
+                  "ambiguous": 20,
+                  "diff": 2,
                   "unique": 8
                 },
-                "unresolved": 0.0833,
-                "wrong": 0.4792
+                "side_correct": 0.3542,
+                "unresolved": 0.2083,
+                "wrong": 0.4375
               }
             },
             "by_stratum": {
               "RELEASE_aligned": {
                 "base_chosen": 0.6293,
-                "chosen": 0.7608,
-                "gold_among": 0.0,
+                "chosen": 0.7522,
+                "gold_among": 0.0129,
+                "gold_in_family": 0.7651,
                 "n": 464,
                 "pairs": 232,
                 "rules": {
                   "address": 417,
-                  "ambiguous": 4,
-                  "diff": 10,
+                  "ambiguous": 12,
+                  "diff": 2,
                   "unique": 33
                 },
-                "unresolved": 0.0086,
-                "wrong": 0.2306
+                "side_correct": 0.7522,
+                "unresolved": 0.0259,
+                "wrong": 0.222
               },
               "RELEASE_moved_sibling": {
                 "base_chosen": 0.4412,
-                "chosen": 0.2353,
-                "gold_among": 0.5294,
+                "chosen": 0.0588,
+                "gold_among": 0.8824,
+                "gold_in_family": 0.9412,
                 "n": 34,
                 "pairs": 17,
                 "rules": {
                   "address": 1,
-                  "ambiguous": 19,
-                  "diff": 14
+                  "ambiguous": 31,
+                  "diff": 2
                 },
-                "unresolved": 0.5588,
-                "wrong": 0.2059
+                "side_correct": 0.0588,
+                "unresolved": 0.9118,
+                "wrong": 0.0294
               },
               "SCOPE": {
                 "base_chosen": 0.2778,
-                "chosen": 0.2778,
-                "gold_among": 0.5,
+                "chosen": 0.0556,
+                "gold_among": 0.8333,
+                "gold_in_family": 0.8889,
                 "n": 18,
                 "pairs": 9,
                 "rules": {
                   "address": 1,
-                  "ambiguous": 9,
-                  "diff": 6,
+                  "ambiguous": 15,
                   "unique": 2
                 },
-                "unresolved": 0.5,
-                "wrong": 0.2222
+                "side_correct": 0.2222,
+                "unresolved": 0.8333,
+                "wrong": 0.1111
               },
               "SPEC": {
                 "base_chosen": 0.5833,
                 "chosen": 0.5417,
                 "gold_among": 0.0417,
+                "gold_in_family": 0.5833,
                 "n": 24,
                 "pairs": 12,
                 "rules": {
                   "address": 22,
                   "ambiguous": 2
                 },
+                "side_correct": 0.5417,
                 "unresolved": 0.0833,
                 "wrong": 0.375
               }
             },
+            "gold_in_family": {
+              "base_chosen": 0.7818,
+              "chosen": 0.8753,
+              "gold_among": 0.1247,
+              "gold_in_family": 1.0,
+              "n": 417,
+              "pairs": 219,
+              "rules": {
+                "address": 362,
+                "ambiguous": 52,
+                "diff": 2,
+                "unique": 1
+              },
+              "side_correct": 0.8825,
+              "unresolved": 0.1247,
+              "wrong": 0.0
+            },
             "gold_in_top": {
               "base_chosen": 0.6037,
-              "chosen": 0.7019,
+              "chosen": 0.6759,
               "ci": {
                 "base_chosen": [
                   0.5556,
                   0.65
                 ],
                 "chosen": [
-                  0.65,
-                  0.7537
+                  0.6204,
+                  0.7296
+                ],
+                "side_correct": [
+                  0.6278,
+                  0.7352
                 ]
               },
-              "gold_among": 0.0519,
+              "gold_among": 0.0963,
+              "gold_in_family": 0.7722,
               "n": 540,
               "pairs": 270,
               "rules": {
                 "address": 441,
-                "ambiguous": 34,
-                "diff": 30,
+                "ambiguous": 60,
+                "diff": 4,
                 "unique": 35
               },
-              "unresolved": 0.063,
-              "wrong": 0.2352
+              "side_correct": 0.6815,
+              "unresolved": 0.1111,
+              "wrong": 0.213
             },
             "overall": {
               "base_chosen": 0.5993,
-              "chosen": 0.6967,
+              "chosen": 0.671,
               "ci": {
                 "base_chosen": [
                   0.5533,
                   0.6489
                 ],
                 "chosen": [
-                  0.6452,
-                  0.7482
+                  0.6176,
+                  0.7243
+                ],
+                "side_correct": [
+                  0.6213,
+                  0.7298
                 ]
               },
-              "gold_among": 0.0515,
+              "gold_among": 0.0956,
+              "gold_in_family": 0.7665,
               "n": 544,
               "pairs": 272,
               "rules": {
                 "address": 443,
-                "ambiguous": 34,
-                "diff": 30,
+                "ambiguous": 60,
+                "diff": 4,
                 "unique": 37
               },
-              "unresolved": 0.0625,
-              "wrong": 0.2408
+              "side_correct": 0.6765,
+              "unresolved": 0.1103,
+              "wrong": 0.2188
             }
           },
           "address_release": {
             "by_class": {
               "identifier": {
                 "base_chosen": 0.85,
-                "chosen": 0.8,
-                "gold_among": 0.1,
+                "chosen": 0.7,
+                "gold_among": 0.3,
+                "gold_in_family": 1.0,
                 "n": 20,
                 "pairs": 10,
                 "rules": {
                   "address": 14,
-                  "ambiguous": 2,
-                  "diff": 4
+                  "ambiguous": 6
                 },
-                "unresolved": 0.1,
-                "wrong": 0.1
+                "side_correct": 0.7,
+                "unresolved": 0.3,
+                "wrong": 0.0
               },
               "modal": {
                 "base_chosen": 0.5064,
-                "chosen": 0.5934,
-                "gold_among": 0.1944,
+                "chosen": 0.578,
+                "gold_among": 0.2097,
+                "gold_in_family": 0.7928,
                 "n": 391,
                 "pairs": 197,
                 "rules": {
                   "address": 251,
-                  "ambiguous": 89,
-                  "diff": 18,
+                  "ambiguous": 98,
+                  "diff": 9,
                   "unique": 33
                 },
-                "unresolved": 0.2276,
-                "wrong": 0.179
+                "side_correct": 0.6368,
+                "unresolved": 0.2506,
+                "wrong": 0.1714
               },
               "number": {
                 "base_chosen": 0.2875,
-                "chosen": 0.3,
-                "gold_among": 0.15,
+                "chosen": 0.25,
+                "gold_among": 0.25,
+                "gold_in_family": 0.5,
                 "n": 80,
                 "pairs": 40,
                 "rules": {
                   "address": 39,
-                  "ambiguous": 23,
-                  "diff": 8,
+                  "ambiguous": 29,
+                  "diff": 2,
                   "unique": 10
                 },
-                "unresolved": 0.2875,
-                "wrong": 0.4125
+                "side_correct": 0.275,
+                "unresolved": 0.3625,
+                "wrong": 0.3875
               }
             },
             "by_stratum": {
               "RELEASE_aligned": {
                 "base_chosen": 0.4946,
-                "chosen": 0.5839,
-                "gold_among": 0.1678,
+                "chosen": 0.5664,
+                "gold_among": 0.1852,
+                "gold_in_family": 0.756,
                 "n": 459,
                 "pairs": 231,
                 "rules": {
                   "address": 299,
-                  "ambiguous": 100,
-                  "diff": 21,
+                  "ambiguous": 110,
+                  "diff": 11,
                   "unique": 39
                 },
-                "unresolved": 0.2179,
-                "wrong": 0.1983
+                "side_correct": 0.6209,
+                "unresolved": 0.2397,
+                "wrong": 0.1939
               },
               "RELEASE_moved_sibling": {
                 "base_chosen": 0.3438,
-                "chosen": 0.125,
-                "gold_among": 0.4062,
+                "chosen": 0.0,
+                "gold_among": 0.7188,
+                "gold_in_family": 0.7188,
                 "n": 32,
                 "pairs": 16,
                 "rules": {
                   "address": 5,
-                  "ambiguous": 14,
-                  "diff": 9,
+                  "ambiguous": 23,
                   "unique": 4
                 },
-                "unresolved": 0.4375,
-                "wrong": 0.4375
+                "side_correct": 0.0,
+                "unresolved": 0.7188,
+                "wrong": 0.2812
               }
+            },
+            "gold_in_family": {
+              "base_chosen": 0.6432,
+              "chosen": 0.7027,
+              "gold_among": 0.2919,
+              "gold_in_family": 1.0,
+              "n": 370,
+              "pairs": 194,
+              "rules": {
+                "address": 256,
+                "ambiguous": 108,
+                "diff": 6
+              },
+              "side_correct": 0.7703,
+              "unresolved": 0.2919,
+              "wrong": 0.0054
             },
             "gold_in_top": {
               "base_chosen": 0.4847,
-              "chosen": 0.554,
+              "chosen": 0.5295,
               "ci": {
                 "base_chosen": [
                   0.439,
                   0.5297
                 ],
                 "chosen": [
-                  0.506,
-                  0.6008
+                  0.4797,
+                  0.5784
+                ],
+                "side_correct": [
+                  0.5254,
+                  0.6314
                 ]
               },
-              "gold_among": 0.1833,
+              "gold_among": 0.22,
+              "gold_in_family": 0.7536,
               "n": 491,
               "pairs": 247,
               "rules": {
                 "address": 304,
-                "ambiguous": 114,
-                "diff": 30,
+                "ambiguous": 133,
+                "diff": 11,
                 "unique": 43
               },
-              "unresolved": 0.2322,
-              "wrong": 0.2138
+              "side_correct": 0.5804,
+              "unresolved": 0.2709,
+              "wrong": 0.1996
             },
             "overall": {
               "base_chosen": 0.4779,
-              "chosen": 0.5462,
+              "chosen": 0.5221,
               "ci": {
                 "base_chosen": [
                   0.4317,
                   0.5181
                 ],
                 "chosen": [
-                  0.496,
-                  0.5944
+                  0.4738,
+                  0.5703
+                ],
+                "side_correct": [
+                  0.5201,
+                  0.6245
                 ]
               },
-              "gold_among": 0.1807,
+              "gold_among": 0.2169,
+              "gold_in_family": 0.743,
               "n": 498,
               "pairs": 249,
               "rules": {
                 "address": 304,
-                "ambiguous": 119,
-                "diff": 30,
+                "ambiguous": 138,
+                "diff": 11,
                 "unique": 45
               },
-              "unresolved": 0.239,
-              "wrong": 0.2149
+              "side_correct": 0.5723,
+              "unresolved": 0.2771,
+              "wrong": 0.2008
             }
           },
           "address_version": {
             "by_class": {
               "identifier": {
                 "base_chosen": 0.9,
-                "chosen": 0.9,
-                "gold_among": 0.0,
+                "chosen": 0.8333,
+                "gold_among": 0.1333,
+                "gold_in_family": 0.9667,
                 "n": 30,
                 "pairs": 15,
                 "rules": {
                   "address": 25,
-                  "diff": 4,
+                  "ambiguous": 4,
                   "unique": 1
                 },
-                "unresolved": 0.0,
-                "wrong": 0.1
+                "side_correct": 0.8333,
+                "unresolved": 0.1333,
+                "wrong": 0.0333
               },
               "modal": {
                 "base_chosen": 0.6375,
-                "chosen": 0.7675,
-                "gold_among": 0.03,
+                "chosen": 0.7625,
+                "gold_among": 0.04,
+                "gold_in_family": 0.8025,
                 "n": 400,
                 "pairs": 200,
                 "rules": {
                   "address": 349,
-                  "ambiguous": 17,
-                  "diff": 8,
+                  "ambiguous": 23,
+                  "diff": 2,
                   "unique": 26
                 },
-                "unresolved": 0.0425,
-                "wrong": 0.19
+                "side_correct": 0.7625,
+                "unresolved": 0.0575,
+                "wrong": 0.18
               },
               "number": {
                 "base_chosen": 0.4239,
-                "chosen": 0.4348,
-                "gold_among": 0.0761,
+                "chosen": 0.3696,
+                "gold_among": 0.1848,
+                "gold_in_family": 0.5543,
                 "n": 92,
                 "pairs": 46,
                 "rules": {
                   "address": 66,
-                  "ambiguous": 8,
-                  "diff": 12,
+                  "ambiguous": 18,
+                  "diff": 2,
                   "unique": 6
                 },
-                "unresolved": 0.087,
-                "wrong": 0.4783
+                "side_correct": 0.3696,
+                "unresolved": 0.1957,
+                "wrong": 0.4348
               }
             },
             "by_stratum": {
               "RELEASE_aligned": {
                 "base_chosen": 0.6293,
-                "chosen": 0.7608,
-                "gold_among": 0.0,
+                "chosen": 0.7522,
+                "gold_among": 0.0129,
+                "gold_in_family": 0.7651,
                 "n": 464,
                 "pairs": 232,
                 "rules": {
                   "address": 417,
-                  "ambiguous": 4,
-                  "diff": 10,
+                  "ambiguous": 12,
+                  "diff": 2,
                   "unique": 33
                 },
-                "unresolved": 0.0086,
-                "wrong": 0.2306
+                "side_correct": 0.7522,
+                "unresolved": 0.0259,
+                "wrong": 0.222
               },
               "RELEASE_moved_sibling": {
                 "base_chosen": 0.4412,
-                "chosen": 0.2353,
-                "gold_among": 0.5294,
+                "chosen": 0.0588,
+                "gold_among": 0.8824,
+                "gold_in_family": 0.9412,
                 "n": 34,
                 "pairs": 17,
                 "rules": {
                   "address": 1,
-                  "ambiguous": 19,
-                  "diff": 14
+                  "ambiguous": 31,
+                  "diff": 2
                 },
-                "unresolved": 0.5588,
-                "wrong": 0.2059
+                "side_correct": 0.0588,
+                "unresolved": 0.9118,
+                "wrong": 0.0294
               },
               "SPEC": {
                 "base_chosen": 0.5833,
                 "chosen": 0.5417,
                 "gold_among": 0.0417,
+                "gold_in_family": 0.5833,
                 "n": 24,
                 "pairs": 12,
                 "rules": {
                   "address": 22,
                   "ambiguous": 2
                 },
+                "side_correct": 0.5417,
                 "unresolved": 0.0833,
                 "wrong": 0.375
               }
             },
+            "gold_in_family": {
+              "base_chosen": 0.8005,
+              "chosen": 0.9077,
+              "gold_among": 0.0923,
+              "gold_in_family": 1.0,
+              "n": 401,
+              "pairs": 211,
+              "rules": {
+                "address": 361,
+                "ambiguous": 37,
+                "diff": 2,
+                "unique": 1
+              },
+              "side_correct": 0.9077,
+              "unresolved": 0.0923,
+              "wrong": 0.0
+            },
             "gold_in_top": {
               "base_chosen": 0.6149,
-              "chosen": 0.7165,
+              "chosen": 0.6973,
               "ci": {
                 "base_chosen": [
                   0.5632,
                   0.6648
                 ],
                 "chosen": [
-                  0.6647,
-                  0.7682
+                  0.6437,
+                  0.751
+                ],
+                "side_correct": [
+                  0.6437,
+                  0.751
                 ]
               },
-              "gold_among": 0.0364,
+              "gold_among": 0.0709,
+              "gold_in_family": 0.7682,
               "n": 522,
               "pairs": 261,
               "rules": {
                 "address": 440,
-                "ambiguous": 25,
-                "diff": 24,
+                "ambiguous": 45,
+                "diff": 4,
                 "unique": 33
               },
-              "unresolved": 0.0479,
-              "wrong": 0.2356
+              "side_correct": 0.6973,
+              "unresolved": 0.0862,
+              "wrong": 0.2165
             },
             "overall": {
               "base_chosen": 0.6103,
-              "chosen": 0.711,
+              "chosen": 0.692,
               "ci": {
                 "base_chosen": [
                   0.5646,
                   0.654
                 ],
                 "chosen": [
-                  0.6597,
-                  0.7643
+                  0.6387,
+                  0.7452
+                ],
+                "side_correct": [
+                  0.6387,
+                  0.7452
                 ]
               },
-              "gold_among": 0.0361,
+              "gold_among": 0.0703,
+              "gold_in_family": 0.7624,
               "n": 526,
               "pairs": 263,
               "rules": {
                 "address": 442,
-                "ambiguous": 25,
-                "diff": 24,
+                "ambiguous": 45,
+                "diff": 4,
                 "unique": 35
               },
-              "unresolved": 0.0475,
-              "wrong": 0.2414
+              "side_correct": 0.692,
+              "unresolved": 0.0856,
+              "wrong": 0.2224
             }
           },
           "ambiguous": {
             "both_in_top": {
               "ci": {
                 "flagged_both": [
-                  0.1111,
-                  0.2031
+                  0.3372,
+                  0.4559
+                ],
+                "flagged_sides": [
+                  0.3372,
+                  0.4559
                 ]
               },
-              "flagged_both": 0.1533,
-              "flagged_partial": 0.5249,
+              "family_has_both": 0.7433,
+              "flagged_both": 0.3985,
+              "flagged_partial": 0.2989,
+              "flagged_sides": 0.3985,
               "n": 261,
               "none": 0.0,
               "pairs": 261,
               "rules": {
-                "ambiguous": 177,
-                "diff": 57,
+                "ambiguous": 182,
+                "diff": 52,
                 "unique": 27
               },
-              "single_member": 0.0958,
-              "single_other": 0.2261
+              "single_member": 0.1916,
+              "single_other": 0.1111
+            },
+            "family_has_both": {
+              "family_has_both": 1.0,
+              "flagged_both": 0.5361,
+              "flagged_partial": 0.2062,
+              "flagged_sides": 0.5361,
+              "n": 194,
+              "none": 0.0,
+              "pairs": 194,
+              "rules": {
+                "ambiguous": 144,
+                "diff": 50
+              },
+              "single_member": 0.2577,
+              "single_other": 0.0
             },
             "overall": {
               "ci": {
                 "flagged_both": [
-                  0.1029,
-                  0.1875
+                  0.3235,
+                  0.4375
+                ],
+                "flagged_sides": [
+                  0.3235,
+                  0.4375
                 ]
               },
-              "flagged_both": 0.1471,
-              "flagged_partial": 0.5441,
+              "family_has_both": 0.7132,
+              "flagged_both": 0.3824,
+              "flagged_partial": 0.3272,
+              "flagged_sides": 0.3824,
               "n": 272,
               "none": 0.0,
               "pairs": 272,
               "rules": {
-                "ambiguous": 188,
-                "diff": 57,
+                "ambiguous": 193,
+                "diff": 52,
                 "unique": 27
               },
-              "single_member": 0.0919,
-              "single_other": 0.2169
+              "single_member": 0.1838,
+              "single_other": 0.1066
             }
           },
           "content": {
             "by_class": {
               "identifier": {
                 "base_chosen": 0.3438,
-                "chosen": 0.0312,
-                "gold_among": 0.5625,
+                "chosen": 0.3438,
+                "gold_among": 0.6562,
+                "gold_in_family": 1.0,
                 "n": 32,
                 "pairs": 16,
                 "rules": {
                   "ambiguous": 21,
                   "diff": 11
                 },
+                "side_correct": 0.7188,
                 "unresolved": 0.6562,
-                "wrong": 0.3125
+                "wrong": 0.0
               },
               "modal": {
                 "base_chosen": 0.3298,
-                "chosen": 0.0456,
-                "gold_among": 0.3263,
+                "chosen": 0.2632,
+                "gold_among": 0.4561,
+                "gold_in_family": 0.7193,
                 "n": 285,
                 "pairs": 183,
                 "rules": {
-                  "ambiguous": 195,
-                  "diff": 57,
+                  "ambiguous": 173,
+                  "diff": 79,
                   "unique": 33
                 },
-                "unresolved": 0.6842,
-                "wrong": 0.2702
+                "side_correct": 0.3719,
+                "unresolved": 0.607,
+                "wrong": 0.1298
               },
               "number": {
                 "base_chosen": 0.2444,
-                "chosen": 0.1111,
-                "gold_among": 0.3,
+                "chosen": 0.1889,
+                "gold_among": 0.4111,
+                "gold_in_family": 0.6,
                 "n": 90,
                 "pairs": 45,
                 "rules": {
-                  "ambiguous": 57,
-                  "diff": 27,
+                  "ambiguous": 67,
+                  "diff": 17,
                   "unique": 6
                 },
-                "unresolved": 0.6333,
-                "wrong": 0.2556
+                "side_correct": 0.3444,
+                "unresolved": 0.7444,
+                "wrong": 0.0667
               }
             },
             "by_stratum": {
               "RELEASE_aligned": {
                 "base_chosen": 0.3432,
-                "chosen": 0.0651,
-                "gold_among": 0.3107,
+                "chosen": 0.2959,
+                "gold_among": 0.426,
+                "gold_in_family": 0.7219,
                 "n": 338,
                 "pairs": 209,
                 "rules": {
-                  "ambiguous": 219,
-                  "diff": 83,
+                  "ambiguous": 198,
+                  "diff": 104,
                   "unique": 36
                 },
-                "unresolved": 0.6479,
-                "wrong": 0.287
+                "side_correct": 0.3905,
+                "unresolved": 0.5858,
+                "wrong": 0.1183
               },
               "RELEASE_moved_sibling": {
                 "base_chosen": 0.125,
                 "chosen": 0.0312,
-                "gold_among": 0.2812,
+                "gold_among": 0.5312,
+                "gold_in_family": 0.5625,
                 "n": 32,
                 "pairs": 16,
                 "rules": {
-                  "ambiguous": 22,
-                  "diff": 8,
+                  "ambiguous": 29,
+                  "diff": 1,
                   "unique": 2
                 },
-                "unresolved": 0.6875,
-                "wrong": 0.2812
+                "side_correct": 0.1875,
+                "unresolved": 0.9062,
+                "wrong": 0.0625
               },
               "SCOPE": {
                 "base_chosen": 0.2143,
-                "chosen": 0.0714,
-                "gold_among": 0.3571,
+                "chosen": 0.1429,
+                "gold_among": 0.5714,
+                "gold_in_family": 0.7143,
                 "n": 14,
                 "pairs": 7,
                 "rules": {
-                  "ambiguous": 9,
-                  "diff": 4,
+                  "ambiguous": 11,
+                  "diff": 2,
                   "unique": 1
                 },
-                "unresolved": 0.6429,
-                "wrong": 0.2857
+                "side_correct": 0.2857,
+                "unresolved": 0.7857,
+                "wrong": 0.0714
               },
               "SPEC": {
                 "base_chosen": 0.1739,
                 "chosen": 0.0,
                 "gold_among": 0.8261,
+                "gold_in_family": 0.8261,
                 "n": 23,
                 "pairs": 12,
                 "rules": {
                   "ambiguous": 23
                 },
+                "side_correct": 0.7826,
                 "unresolved": 1.0,
                 "wrong": 0.0
               }
             },
+            "gold_in_family": {
+              "base_chosen": 0.4364,
+              "chosen": 0.354,
+              "gold_among": 0.646,
+              "gold_in_family": 1.0,
+              "n": 291,
+              "pairs": 197,
+              "rules": {
+                "ambiguous": 188,
+                "diff": 102,
+                "unique": 1
+              },
+              "side_correct": 0.5498,
+              "unresolved": 0.646,
+              "wrong": 0.0
+            },
             "gold_in_top": {
               "base_chosen": 0.312,
-              "chosen": 0.059,
+              "chosen": 0.2531,
               "ci": {
                 "base_chosen": [
                   0.268,
                   0.3588
                 ],
                 "chosen": [
-                  0.0369,
-                  0.0804
+                  0.2099,
+                  0.299
+                ],
+                "side_correct": [
+                  0.3423,
+                  0.4494
                 ]
               },
-              "gold_among": 0.3391,
+              "gold_among": 0.4619,
+              "gold_in_family": 0.715,
               "n": 407,
               "pairs": 244,
               "rules": {
-                "ambiguous": 273,
-                "diff": 95,
+                "ambiguous": 261,
+                "diff": 107,
                 "unique": 39
               },
-              "unresolved": 0.6708,
-              "wrong": 0.2703
+              "side_correct": 0.3931,
+              "unresolved": 0.6413,
+              "wrong": 0.1057
             },
             "overall": {
               "base_chosen": 0.2995,
-              "chosen": 0.0566,
+              "chosen": 0.2429,
               "ci": {
                 "base_chosen": [
                   0.2543,
                   0.3491
                 ],
                 "chosen": [
-                  0.0368,
-                  0.0789
+                  0.2005,
+                  0.2891
+                ],
+                "side_correct": [
+                  0.3265,
+                  0.4309
                 ]
               },
-              "gold_among": 0.3255,
+              "gold_among": 0.4434,
+              "gold_in_family": 0.6863,
               "n": 424,
               "pairs": 251,
               "rules": {
-                "ambiguous": 288,
-                "diff": 95,
+                "ambiguous": 276,
+                "diff": 107,
                 "unique": 41
               },
-              "unresolved": 0.6792,
-              "wrong": 0.2642
+              "side_correct": 0.3774,
+              "unresolved": 0.6509,
+              "wrong": 0.1061
             }
           }
         }
@@ -1911,27 +2467,41 @@
                 0.6955
               ],
               "false_ambiguity": [
-                0.07,
-                0.144
+                0.0947,
+                0.1811
               ],
               "harm": [
                 0.0,
                 0.0
               ]
             },
-            "false_ambiguity": 0.1029,
+            "false_ambiguity": 0.1358,
             "harm": 0.0,
             "lost": 0.0,
             "n": 243,
             "pairs": 243,
             "rules": {
               "address": 11,
-              "ambiguous": 25,
-              "diff": 9,
+              "ambiguous": 33,
+              "diff": 1,
               "unique": 198
             },
-            "unresolved": 0.1029,
-            "wrong": 0.2634
+            "top1_gold": {
+              "base_chosen": 1.0,
+              "chosen": 1.0,
+              "false_ambiguity": 0.0,
+              "harm": 0.0,
+              "lost": 0.0,
+              "n": 154,
+              "pairs": 154,
+              "rules": {
+                "unique": 154
+              },
+              "unresolved": 0.0,
+              "wrong": 0.0
+            },
+            "unresolved": 0.1358,
+            "wrong": 0.2305
           },
           "ambiguous": {
             "base_chosen": 0.4239,
@@ -1946,26 +2516,40 @@
                 0.4856
               ],
               "false_ambiguity": [
-                0.2016,
-                0.3086
+                0.2593,
+                0.3786
               ],
               "harm": [
                 0.0,
                 0.0
               ]
             },
-            "false_ambiguity": 0.2551,
+            "false_ambiguity": 0.3169,
             "harm": 0.0,
             "lost": 0.0,
             "n": 243,
             "pairs": 243,
             "rules": {
-              "ambiguous": 62,
-              "diff": 18,
+              "ambiguous": 77,
+              "diff": 3,
               "unique": 163
             },
-            "unresolved": 0.2551,
-            "wrong": 0.321
+            "top1_gold": {
+              "base_chosen": 1.0,
+              "chosen": 1.0,
+              "false_ambiguity": 0.0,
+              "harm": 0.0,
+              "lost": 0.0,
+              "n": 103,
+              "pairs": 103,
+              "rules": {
+                "unique": 103
+              },
+              "unresolved": 0.0,
+              "wrong": 0.0
+            },
+            "unresolved": 0.3169,
+            "wrong": 0.2593
           },
           "content": {
             "base_chosen": 0.4074,
@@ -1980,26 +2564,40 @@
                 0.4691
               ],
               "false_ambiguity": [
-                0.2058,
-                0.3169
+                0.2346,
+                0.3499
               ],
               "harm": [
                 0.0,
                 0.0
               ]
             },
-            "false_ambiguity": 0.2593,
+            "false_ambiguity": 0.2922,
             "harm": 0.0,
             "lost": 0.0,
             "n": 243,
             "pairs": 243,
             "rules": {
-              "ambiguous": 63,
-              "diff": 14,
+              "ambiguous": 71,
+              "diff": 6,
               "unique": 166
             },
-            "unresolved": 0.2593,
-            "wrong": 0.3333
+            "top1_gold": {
+              "base_chosen": 1.0,
+              "chosen": 1.0,
+              "false_ambiguity": 0.0,
+              "harm": 0.0,
+              "lost": 0.0,
+              "n": 99,
+              "pairs": 99,
+              "rules": {
+                "unique": 99
+              },
+              "unresolved": 0.0,
+              "wrong": 0.0
+            },
+            "unresolved": 0.2922,
+            "wrong": 0.3004
           },
           "pooled": {
             "base_chosen": 0.4883,
@@ -2014,27 +2612,41 @@
                 0.5364
               ],
               "false_ambiguity": [
-                0.1687,
-                0.2455
+                0.2085,
+                0.2894
               ],
               "harm": [
                 0.0,
                 0.0
               ]
             },
-            "false_ambiguity": 0.2058,
+            "false_ambiguity": 0.2483,
             "harm": 0.0,
             "lost": 0.0,
             "n": 729,
             "pairs": 243,
             "rules": {
               "address": 11,
-              "ambiguous": 150,
-              "diff": 41,
+              "ambiguous": 181,
+              "diff": 10,
               "unique": 527
             },
-            "unresolved": 0.2058,
-            "wrong": 0.3059
+            "top1_gold": {
+              "base_chosen": 1.0,
+              "chosen": 1.0,
+              "false_ambiguity": 0.0,
+              "harm": 0.0,
+              "lost": 0.0,
+              "n": 356,
+              "pairs": 183,
+              "rules": {
+                "unique": 356
+              },
+              "unresolved": 0.0,
+              "wrong": 0.0
+            },
+            "unresolved": 0.2483,
+            "wrong": 0.2634
           }
         }
       },
@@ -2045,759 +2657,979 @@
               "identifier": {
                 "base_chosen": 0.25,
                 "chosen": 0.0,
-                "gold_among": 0.9375,
+                "gold_among": 1.0,
+                "gold_in_family": 1.0,
                 "n": 16,
                 "pairs": 8,
                 "rules": {
                   "ambiguous": 16
                 },
+                "side_correct": 0.625,
                 "unresolved": 1.0,
                 "wrong": 0.0
               },
               "modal": {
                 "base_chosen": 0.1875,
-                "chosen": 0.1875,
-                "gold_among": 0.625,
+                "chosen": 0.0938,
+                "gold_among": 0.9062,
+                "gold_in_family": 1.0,
                 "n": 32,
                 "pairs": 16,
                 "rules": {
                   "address": 3,
-                  "ambiguous": 23,
-                  "diff": 6
+                  "ambiguous": 29
                 },
-                "unresolved": 0.7188,
-                "wrong": 0.0938
+                "side_correct": 0.4375,
+                "unresolved": 0.9062,
+                "wrong": 0.0
               },
               "number": {
                 "base_chosen": 0.1429,
-                "chosen": 0.1071,
-                "gold_among": 0.25,
+                "chosen": 0.0,
+                "gold_among": 0.5357,
+                "gold_in_family": 0.5357,
                 "n": 28,
                 "pairs": 14,
                 "rules": {
-                  "ambiguous": 13,
-                  "diff": 9,
+                  "ambiguous": 21,
+                  "diff": 1,
                   "unique": 6
                 },
-                "unresolved": 0.4643,
-                "wrong": 0.4286
+                "side_correct": 0.1786,
+                "unresolved": 0.75,
+                "wrong": 0.25
               }
             },
             "by_stratum": {
               "RELEASE_moved_sibling": {
                 "base_chosen": 0.1765,
-                "chosen": 0.1176,
-                "gold_among": 0.4118,
+                "chosen": 0.0588,
+                "gold_among": 0.7647,
+                "gold_in_family": 0.8235,
                 "n": 34,
                 "pairs": 17,
                 "rules": {
                   "address": 2,
-                  "ambiguous": 20,
-                  "diff": 8,
+                  "ambiguous": 28,
                   "unique": 4
                 },
-                "unresolved": 0.5882,
-                "wrong": 0.2941
+                "side_correct": 0.2353,
+                "unresolved": 0.8235,
+                "wrong": 0.1176
               },
               "SCOPE": {
                 "base_chosen": 0.2778,
-                "chosen": 0.2778,
-                "gold_among": 0.5,
+                "chosen": 0.0556,
+                "gold_among": 0.8333,
+                "gold_in_family": 0.8889,
                 "n": 18,
                 "pairs": 9,
                 "rules": {
                   "address": 1,
-                  "ambiguous": 9,
-                  "diff": 6,
+                  "ambiguous": 15,
                   "unique": 2
                 },
-                "unresolved": 0.5,
-                "wrong": 0.2222
+                "side_correct": 0.2222,
+                "unresolved": 0.8333,
+                "wrong": 0.1111
               },
               "SPEC": {
                 "base_chosen": 0.125,
                 "chosen": 0.0,
                 "gold_among": 0.7917,
+                "gold_in_family": 0.7917,
                 "n": 24,
                 "pairs": 12,
                 "rules": {
                   "ambiguous": 23,
                   "diff": 1
                 },
+                "side_correct": 0.7083,
                 "unresolved": 0.9583,
                 "wrong": 0.0417
               }
             },
+            "gold_in_family": {
+              "base_chosen": 0.2222,
+              "chosen": 0.0476,
+              "gold_among": 0.9524,
+              "gold_in_family": 1.0,
+              "n": 63,
+              "pairs": 35,
+              "rules": {
+                "address": 3,
+                "ambiguous": 60
+              },
+              "side_correct": 0.4603,
+              "unresolved": 0.9524,
+              "wrong": 0.0
+            },
             "gold_in_top": {
               "base_chosen": 0.1842,
-              "chosen": 0.1184,
+              "chosen": 0.0395,
               "ci": {
                 "base_chosen": [
                   0.1053,
                   0.2766
                 ],
                 "chosen": [
-                  0.0395,
-                  0.2105
+                  0.0,
+                  0.0921
+                ],
+                "side_correct": [
+                  0.25,
+                  0.5263
                 ]
               },
-              "gold_among": 0.5526,
+              "gold_among": 0.7895,
+              "gold_in_family": 0.8289,
               "n": 76,
               "pairs": 38,
               "rules": {
                 "address": 3,
-                "ambiguous": 52,
-                "diff": 15,
+                "ambiguous": 66,
+                "diff": 1,
                 "unique": 6
               },
-              "unresolved": 0.6842,
-              "wrong": 0.1974
+              "side_correct": 0.3816,
+              "unresolved": 0.8684,
+              "wrong": 0.0921
             },
             "overall": {
               "base_chosen": 0.1842,
-              "chosen": 0.1184,
+              "chosen": 0.0395,
               "ci": {
                 "base_chosen": [
                   0.1053,
                   0.2766
                 ],
                 "chosen": [
-                  0.0395,
-                  0.2105
+                  0.0,
+                  0.0921
+                ],
+                "side_correct": [
+                  0.25,
+                  0.5263
                 ]
               },
-              "gold_among": 0.5526,
+              "gold_among": 0.7895,
+              "gold_in_family": 0.8289,
               "n": 76,
               "pairs": 38,
               "rules": {
                 "address": 3,
-                "ambiguous": 52,
-                "diff": 15,
+                "ambiguous": 66,
+                "diff": 1,
                 "unique": 6
               },
-              "unresolved": 0.6842,
-              "wrong": 0.1974
+              "side_correct": 0.3816,
+              "unresolved": 0.8684,
+              "wrong": 0.0921
             }
           },
           "address_primary": {
             "by_class": {
               "identifier": {
                 "base_chosen": 0.875,
-                "chosen": 0.8438,
-                "gold_among": 0.0625,
+                "chosen": 0.7812,
+                "gold_among": 0.1875,
+                "gold_in_family": 0.9688,
                 "n": 32,
                 "pairs": 16,
                 "rules": {
                   "address": 25,
-                  "ambiguous": 2,
-                  "diff": 4,
+                  "ambiguous": 6,
                   "unique": 1
                 },
-                "unresolved": 0.0625,
-                "wrong": 0.0938
+                "side_correct": 0.7812,
+                "unresolved": 0.1875,
+                "wrong": 0.0312
               },
               "modal": {
                 "base_chosen": 0.6232,
-                "chosen": 0.7488,
-                "gold_among": 0.0459,
+                "chosen": 0.7391,
+                "gold_among": 0.0652,
+                "gold_in_family": 0.8043,
                 "n": 414,
                 "pairs": 208,
                 "rules": {
                   "address": 350,
-                  "ambiguous": 24,
-                  "diff": 12,
+                  "ambiguous": 34,
+                  "diff": 2,
                   "unique": 28
                 },
-                "unresolved": 0.058,
-                "wrong": 0.1932
+                "side_correct": 0.7464,
+                "unresolved": 0.0821,
+                "wrong": 0.1787
               },
               "number": {
                 "base_chosen": 0.4167,
-                "chosen": 0.4375,
-                "gold_among": 0.0729,
+                "chosen": 0.3542,
+                "gold_among": 0.1979,
+                "gold_in_family": 0.5521,
                 "n": 96,
                 "pairs": 48,
                 "rules": {
                   "address": 67,
-                  "ambiguous": 8,
-                  "diff": 14,
+                  "ambiguous": 20,
+                  "diff": 2,
                   "unique": 7
                 },
-                "unresolved": 0.0833,
-                "wrong": 0.4792
+                "side_correct": 0.3542,
+                "unresolved": 0.2083,
+                "wrong": 0.4375
               }
             },
             "by_stratum": {
               "RELEASE_aligned": {
                 "base_chosen": 0.6266,
-                "chosen": 0.7575,
-                "gold_among": 0.0,
+                "chosen": 0.7489,
+                "gold_among": 0.0129,
+                "gold_in_family": 0.7618,
                 "n": 466,
                 "pairs": 234,
                 "rules": {
                   "address": 418,
-                  "ambiguous": 4,
-                  "diff": 10,
+                  "ambiguous": 12,
+                  "diff": 2,
                   "unique": 34
                 },
-                "unresolved": 0.0086,
-                "wrong": 0.2339
+                "side_correct": 0.7489,
+                "unresolved": 0.0258,
+                "wrong": 0.2253
               },
               "RELEASE_moved_sibling": {
                 "base_chosen": 0.4412,
-                "chosen": 0.2353,
-                "gold_among": 0.5294,
+                "chosen": 0.0588,
+                "gold_among": 0.8824,
+                "gold_in_family": 0.9412,
                 "n": 34,
                 "pairs": 17,
                 "rules": {
                   "address": 1,
-                  "ambiguous": 19,
-                  "diff": 14
+                  "ambiguous": 31,
+                  "diff": 2
                 },
-                "unresolved": 0.5588,
-                "wrong": 0.2059
+                "side_correct": 0.0588,
+                "unresolved": 0.9118,
+                "wrong": 0.0294
               },
               "SCOPE": {
                 "base_chosen": 0.2778,
-                "chosen": 0.2778,
-                "gold_among": 0.5,
+                "chosen": 0.0556,
+                "gold_among": 0.8333,
+                "gold_in_family": 0.8889,
                 "n": 18,
                 "pairs": 9,
                 "rules": {
                   "address": 1,
-                  "ambiguous": 9,
-                  "diff": 6,
+                  "ambiguous": 15,
                   "unique": 2
                 },
-                "unresolved": 0.5,
-                "wrong": 0.2222
+                "side_correct": 0.2222,
+                "unresolved": 0.8333,
+                "wrong": 0.1111
               },
               "SPEC": {
                 "base_chosen": 0.5833,
                 "chosen": 0.5417,
                 "gold_among": 0.0417,
+                "gold_in_family": 0.5833,
                 "n": 24,
                 "pairs": 12,
                 "rules": {
                   "address": 22,
                   "ambiguous": 2
                 },
+                "side_correct": 0.5417,
                 "unresolved": 0.0833,
                 "wrong": 0.375
               }
             },
+            "gold_in_family": {
+              "base_chosen": 0.7818,
+              "chosen": 0.8753,
+              "gold_among": 0.1247,
+              "gold_in_family": 1.0,
+              "n": 417,
+              "pairs": 219,
+              "rules": {
+                "address": 363,
+                "ambiguous": 52,
+                "diff": 2
+              },
+              "side_correct": 0.8825,
+              "unresolved": 0.1247,
+              "wrong": 0.0
+            },
             "gold_in_top": {
               "base_chosen": 0.6015,
-              "chosen": 0.6993,
+              "chosen": 0.6734,
               "ci": {
                 "base_chosen": [
                   0.5553,
                   0.6513
                 ],
                 "chosen": [
-                  0.6464,
-                  0.7495
+                  0.6188,
+                  0.7273
+                ],
+                "side_correct": [
+                  0.6232,
+                  0.7338
                 ]
               },
-              "gold_among": 0.0517,
+              "gold_among": 0.0959,
+              "gold_in_family": 0.7694,
               "n": 542,
               "pairs": 272,
               "rules": {
                 "address": 442,
-                "ambiguous": 34,
-                "diff": 30,
+                "ambiguous": 60,
+                "diff": 4,
                 "unique": 36
               },
-              "unresolved": 0.0627,
-              "wrong": 0.238
+              "side_correct": 0.679,
+              "unresolved": 0.1107,
+              "wrong": 0.2159
             },
             "overall": {
               "base_chosen": 0.5993,
-              "chosen": 0.6967,
+              "chosen": 0.671,
               "ci": {
                 "base_chosen": [
                   0.5533,
                   0.6489
                 ],
                 "chosen": [
-                  0.6452,
-                  0.7482
+                  0.6176,
+                  0.7243
+                ],
+                "side_correct": [
+                  0.6213,
+                  0.7298
                 ]
               },
-              "gold_among": 0.0515,
+              "gold_among": 0.0956,
+              "gold_in_family": 0.7665,
               "n": 544,
               "pairs": 272,
               "rules": {
                 "address": 444,
-                "ambiguous": 34,
-                "diff": 30,
+                "ambiguous": 60,
+                "diff": 4,
                 "unique": 36
               },
-              "unresolved": 0.0625,
-              "wrong": 0.2408
+              "side_correct": 0.6765,
+              "unresolved": 0.1103,
+              "wrong": 0.2188
             }
           },
           "address_release": {
             "by_class": {
               "identifier": {
                 "base_chosen": 0.85,
-                "chosen": 0.8,
-                "gold_among": 0.1,
+                "chosen": 0.7,
+                "gold_among": 0.3,
+                "gold_in_family": 1.0,
                 "n": 20,
                 "pairs": 10,
                 "rules": {
                   "address": 14,
-                  "ambiguous": 2,
-                  "diff": 4
+                  "ambiguous": 6
                 },
-                "unresolved": 0.1,
-                "wrong": 0.1
+                "side_correct": 0.7,
+                "unresolved": 0.3,
+                "wrong": 0.0
               },
               "modal": {
                 "base_chosen": 0.5,
-                "chosen": 0.5859,
-                "gold_among": 0.1919,
+                "chosen": 0.5707,
+                "gold_among": 0.2071,
+                "gold_in_family": 0.7828,
                 "n": 396,
                 "pairs": 199,
                 "rules": {
                   "address": 251,
-                  "ambiguous": 92,
-                  "diff": 18,
+                  "ambiguous": 101,
+                  "diff": 9,
                   "unique": 35
                 },
-                "unresolved": 0.2323,
-                "wrong": 0.1818
+                "side_correct": 0.6288,
+                "unresolved": 0.2551,
+                "wrong": 0.1742
               },
               "number": {
                 "base_chosen": 0.2875,
-                "chosen": 0.3,
-                "gold_among": 0.15,
+                "chosen": 0.25,
+                "gold_among": 0.25,
+                "gold_in_family": 0.5,
                 "n": 80,
                 "pairs": 40,
                 "rules": {
                   "address": 39,
-                  "ambiguous": 23,
-                  "diff": 8,
+                  "ambiguous": 29,
+                  "diff": 2,
                   "unique": 10
                 },
-                "unresolved": 0.2875,
-                "wrong": 0.4125
+                "side_correct": 0.275,
+                "unresolved": 0.3625,
+                "wrong": 0.3875
               }
             },
             "by_stratum": {
               "RELEASE_aligned": {
                 "base_chosen": 0.4892,
-                "chosen": 0.5776,
-                "gold_among": 0.1659,
+                "chosen": 0.5603,
+                "gold_among": 0.1832,
+                "gold_in_family": 0.7478,
                 "n": 464,
                 "pairs": 233,
                 "rules": {
                   "address": 299,
-                  "ambiguous": 103,
-                  "diff": 21,
+                  "ambiguous": 113,
+                  "diff": 11,
                   "unique": 41
                 },
-                "unresolved": 0.222,
-                "wrong": 0.2004
+                "side_correct": 0.6142,
+                "unresolved": 0.2435,
+                "wrong": 0.1961
               },
               "RELEASE_moved_sibling": {
                 "base_chosen": 0.3438,
-                "chosen": 0.125,
-                "gold_among": 0.4062,
+                "chosen": 0.0,
+                "gold_among": 0.7188,
+                "gold_in_family": 0.7188,
                 "n": 32,
                 "pairs": 16,
                 "rules": {
                   "address": 5,
-                  "ambiguous": 14,
-                  "diff": 9,
+                  "ambiguous": 23,
                   "unique": 4
                 },
-                "unresolved": 0.4375,
-                "wrong": 0.4375
+                "side_correct": 0.0,
+                "unresolved": 0.7188,
+                "wrong": 0.2812
               }
+            },
+            "gold_in_family": {
+              "base_chosen": 0.6432,
+              "chosen": 0.7027,
+              "gold_among": 0.2919,
+              "gold_in_family": 1.0,
+              "n": 370,
+              "pairs": 194,
+              "rules": {
+                "address": 256,
+                "ambiguous": 108,
+                "diff": 6
+              },
+              "side_correct": 0.7703,
+              "unresolved": 0.2919,
+              "wrong": 0.0054
             },
             "gold_in_top": {
               "base_chosen": 0.4798,
-              "chosen": 0.5484,
+              "chosen": 0.5242,
               "ci": {
                 "base_chosen": [
                   0.4346,
                   0.5202
                 ],
                 "chosen": [
-                  0.498,
-                  0.596
+                  0.4747,
+                  0.5723
+                ],
+                "side_correct": [
+                  0.5222,
+                  0.6258
                 ]
               },
-              "gold_among": 0.1815,
+              "gold_among": 0.2177,
+              "gold_in_family": 0.746,
               "n": 496,
               "pairs": 249,
               "rules": {
                 "address": 304,
-                "ambiguous": 117,
-                "diff": 30,
+                "ambiguous": 136,
+                "diff": 11,
                 "unique": 45
               },
-              "unresolved": 0.2359,
-              "wrong": 0.2157
+              "side_correct": 0.5746,
+              "unresolved": 0.2742,
+              "wrong": 0.2016
             },
             "overall": {
               "base_chosen": 0.4779,
-              "chosen": 0.5462,
+              "chosen": 0.5221,
               "ci": {
                 "base_chosen": [
                   0.4317,
                   0.5181
                 ],
                 "chosen": [
-                  0.496,
-                  0.5944
+                  0.4738,
+                  0.5703
+                ],
+                "side_correct": [
+                  0.5201,
+                  0.6245
                 ]
               },
-              "gold_among": 0.1807,
+              "gold_among": 0.2169,
+              "gold_in_family": 0.743,
               "n": 498,
               "pairs": 249,
               "rules": {
                 "address": 304,
-                "ambiguous": 119,
-                "diff": 30,
+                "ambiguous": 138,
+                "diff": 11,
                 "unique": 45
               },
-              "unresolved": 0.239,
-              "wrong": 0.2149
+              "side_correct": 0.5723,
+              "unresolved": 0.2771,
+              "wrong": 0.2008
             }
           },
           "address_version": {
             "by_class": {
               "identifier": {
                 "base_chosen": 0.9,
-                "chosen": 0.9,
-                "gold_among": 0.0,
+                "chosen": 0.8333,
+                "gold_among": 0.1333,
+                "gold_in_family": 0.9667,
                 "n": 30,
                 "pairs": 15,
                 "rules": {
                   "address": 25,
-                  "diff": 4,
+                  "ambiguous": 4,
                   "unique": 1
                 },
-                "unresolved": 0.0,
-                "wrong": 0.1
+                "side_correct": 0.8333,
+                "unresolved": 0.1333,
+                "wrong": 0.0333
               },
               "modal": {
                 "base_chosen": 0.6343,
-                "chosen": 0.7637,
-                "gold_among": 0.0299,
+                "chosen": 0.7587,
+                "gold_among": 0.0398,
+                "gold_in_family": 0.7985,
                 "n": 402,
                 "pairs": 202,
                 "rules": {
                   "address": 349,
-                  "ambiguous": 17,
-                  "diff": 8,
+                  "ambiguous": 23,
+                  "diff": 2,
                   "unique": 28
                 },
-                "unresolved": 0.0423,
-                "wrong": 0.194
+                "side_correct": 0.7587,
+                "unresolved": 0.0572,
+                "wrong": 0.1841
               },
               "number": {
                 "base_chosen": 0.4239,
-                "chosen": 0.4348,
-                "gold_among": 0.0761,
+                "chosen": 0.3696,
+                "gold_among": 0.1848,
+                "gold_in_family": 0.5543,
                 "n": 92,
                 "pairs": 46,
                 "rules": {
                   "address": 67,
-                  "ambiguous": 8,
-                  "diff": 12,
+                  "ambiguous": 18,
+                  "diff": 2,
                   "unique": 5
                 },
-                "unresolved": 0.087,
-                "wrong": 0.4783
+                "side_correct": 0.3696,
+                "unresolved": 0.1957,
+                "wrong": 0.4348
               }
             },
             "by_stratum": {
               "RELEASE_aligned": {
                 "base_chosen": 0.6266,
-                "chosen": 0.7575,
-                "gold_among": 0.0,
+                "chosen": 0.7489,
+                "gold_among": 0.0129,
+                "gold_in_family": 0.7618,
                 "n": 466,
                 "pairs": 234,
                 "rules": {
                   "address": 418,
-                  "ambiguous": 4,
-                  "diff": 10,
+                  "ambiguous": 12,
+                  "diff": 2,
                   "unique": 34
                 },
-                "unresolved": 0.0086,
-                "wrong": 0.2339
+                "side_correct": 0.7489,
+                "unresolved": 0.0258,
+                "wrong": 0.2253
               },
               "RELEASE_moved_sibling": {
                 "base_chosen": 0.4412,
-                "chosen": 0.2353,
-                "gold_among": 0.5294,
+                "chosen": 0.0588,
+                "gold_among": 0.8824,
+                "gold_in_family": 0.9412,
                 "n": 34,
                 "pairs": 17,
                 "rules": {
                   "address": 1,
-                  "ambiguous": 19,
-                  "diff": 14
+                  "ambiguous": 31,
+                  "diff": 2
                 },
-                "unresolved": 0.5588,
-                "wrong": 0.2059
+                "side_correct": 0.0588,
+                "unresolved": 0.9118,
+                "wrong": 0.0294
               },
               "SPEC": {
                 "base_chosen": 0.5833,
                 "chosen": 0.5417,
                 "gold_among": 0.0417,
+                "gold_in_family": 0.5833,
                 "n": 24,
                 "pairs": 12,
                 "rules": {
                   "address": 22,
                   "ambiguous": 2
                 },
+                "side_correct": 0.5417,
                 "unresolved": 0.0833,
                 "wrong": 0.375
               }
             },
+            "gold_in_family": {
+              "base_chosen": 0.8005,
+              "chosen": 0.9077,
+              "gold_among": 0.0923,
+              "gold_in_family": 1.0,
+              "n": 401,
+              "pairs": 211,
+              "rules": {
+                "address": 362,
+                "ambiguous": 37,
+                "diff": 2
+              },
+              "side_correct": 0.9077,
+              "unresolved": 0.0923,
+              "wrong": 0.0
+            },
             "gold_in_top": {
               "base_chosen": 0.6126,
-              "chosen": 0.7137,
+              "chosen": 0.6947,
               "ci": {
                 "base_chosen": [
                   0.5679,
                   0.6584
                 ],
                 "chosen": [
-                  0.6616,
-                  0.7672
+                  0.6411,
+                  0.7481
+                ],
+                "side_correct": [
+                  0.6411,
+                  0.7481
                 ]
               },
-              "gold_among": 0.0363,
+              "gold_among": 0.0706,
+              "gold_in_family": 0.7653,
               "n": 524,
               "pairs": 263,
               "rules": {
                 "address": 441,
-                "ambiguous": 25,
-                "diff": 24,
+                "ambiguous": 45,
+                "diff": 4,
                 "unique": 34
               },
-              "unresolved": 0.0477,
-              "wrong": 0.2385
+              "side_correct": 0.6947,
+              "unresolved": 0.0859,
+              "wrong": 0.2195
             },
             "overall": {
               "base_chosen": 0.6103,
-              "chosen": 0.711,
+              "chosen": 0.692,
               "ci": {
                 "base_chosen": [
                   0.5646,
                   0.654
                 ],
                 "chosen": [
-                  0.6597,
-                  0.7643
+                  0.6387,
+                  0.7452
+                ],
+                "side_correct": [
+                  0.6387,
+                  0.7452
                 ]
               },
-              "gold_among": 0.0361,
+              "gold_among": 0.0703,
+              "gold_in_family": 0.7624,
               "n": 526,
               "pairs": 263,
               "rules": {
                 "address": 443,
-                "ambiguous": 25,
-                "diff": 24,
+                "ambiguous": 45,
+                "diff": 4,
                 "unique": 34
               },
-              "unresolved": 0.0475,
-              "wrong": 0.2414
+              "side_correct": 0.692,
+              "unresolved": 0.0856,
+              "wrong": 0.2224
             }
           },
           "ambiguous": {
             "both_in_top": {
               "ci": {
                 "flagged_both": [
-                  0.1074,
-                  0.1926
+                  0.3259,
+                  0.4444
+                ],
+                "flagged_sides": [
+                  0.3259,
+                  0.4444
                 ]
               },
-              "flagged_both": 0.1481,
-              "flagged_partial": 0.5407,
+              "family_has_both": 0.7185,
+              "flagged_both": 0.3852,
+              "flagged_partial": 0.3222,
+              "flagged_sides": 0.3852,
               "n": 270,
               "none": 0.0,
               "pairs": 270,
               "rules": {
-                "ambiguous": 186,
-                "diff": 57,
+                "ambiguous": 191,
+                "diff": 52,
                 "unique": 27
               },
-              "single_member": 0.0926,
-              "single_other": 0.2185
+              "single_member": 0.1852,
+              "single_other": 0.1074
+            },
+            "family_has_both": {
+              "family_has_both": 1.0,
+              "flagged_both": 0.5361,
+              "flagged_partial": 0.2062,
+              "flagged_sides": 0.5361,
+              "n": 194,
+              "none": 0.0,
+              "pairs": 194,
+              "rules": {
+                "ambiguous": 144,
+                "diff": 50
+              },
+              "single_member": 0.2577,
+              "single_other": 0.0
             },
             "overall": {
               "ci": {
                 "flagged_both": [
-                  0.1029,
-                  0.1875
+                  0.3235,
+                  0.4375
+                ],
+                "flagged_sides": [
+                  0.3235,
+                  0.4375
                 ]
               },
-              "flagged_both": 0.1471,
-              "flagged_partial": 0.5441,
+              "family_has_both": 0.7132,
+              "flagged_both": 0.3824,
+              "flagged_partial": 0.3272,
+              "flagged_sides": 0.3824,
               "n": 272,
               "none": 0.0,
               "pairs": 272,
               "rules": {
-                "ambiguous": 188,
-                "diff": 57,
+                "ambiguous": 193,
+                "diff": 52,
                 "unique": 27
               },
-              "single_member": 0.0919,
-              "single_other": 0.2169
+              "single_member": 0.1838,
+              "single_other": 0.1066
             }
           },
           "content": {
             "by_class": {
               "identifier": {
                 "base_chosen": 0.3438,
-                "chosen": 0.0312,
-                "gold_among": 0.5625,
+                "chosen": 0.3438,
+                "gold_among": 0.6562,
+                "gold_in_family": 1.0,
                 "n": 32,
                 "pairs": 16,
                 "rules": {
                   "ambiguous": 21,
                   "diff": 11
                 },
+                "side_correct": 0.7188,
                 "unresolved": 0.6562,
-                "wrong": 0.3125
+                "wrong": 0.0
               },
               "modal": {
                 "base_chosen": 0.3208,
-                "chosen": 0.041,
-                "gold_among": 0.3208,
+                "chosen": 0.256,
+                "gold_among": 0.4437,
+                "gold_in_family": 0.6997,
                 "n": 293,
                 "pairs": 187,
                 "rules": {
-                  "ambiguous": 202,
-                  "diff": 57,
+                  "ambiguous": 179,
+                  "diff": 80,
                   "unique": 34
                 },
-                "unresolved": 0.6894,
-                "wrong": 0.2696
+                "side_correct": 0.3618,
+                "unresolved": 0.6109,
+                "wrong": 0.1331
               },
               "number": {
                 "base_chosen": 0.2444,
-                "chosen": 0.1111,
-                "gold_among": 0.3,
+                "chosen": 0.1889,
+                "gold_among": 0.4111,
+                "gold_in_family": 0.6,
                 "n": 90,
                 "pairs": 45,
                 "rules": {
-                  "ambiguous": 57,
-                  "diff": 27,
+                  "ambiguous": 67,
+                  "diff": 17,
                   "unique": 6
                 },
-                "unresolved": 0.6333,
-                "wrong": 0.2556
+                "side_correct": 0.3444,
+                "unresolved": 0.7444,
+                "wrong": 0.0667
               }
             },
             "by_stratum": {
               "RELEASE_aligned": {
                 "base_chosen": 0.3353,
-                "chosen": 0.0607,
-                "gold_among": 0.3064,
+                "chosen": 0.289,
+                "gold_among": 0.4162,
+                "gold_in_family": 0.7052,
                 "n": 346,
                 "pairs": 213,
                 "rules": {
-                  "ambiguous": 226,
-                  "diff": 83,
+                  "ambiguous": 204,
+                  "diff": 105,
                   "unique": 37
                 },
-                "unresolved": 0.6532,
-                "wrong": 0.2861
+                "side_correct": 0.3815,
+                "unresolved": 0.5896,
+                "wrong": 0.1214
               },
               "RELEASE_moved_sibling": {
                 "base_chosen": 0.125,
                 "chosen": 0.0312,
-                "gold_among": 0.2812,
+                "gold_among": 0.5312,
+                "gold_in_family": 0.5625,
                 "n": 32,
                 "pairs": 16,
                 "rules": {
-                  "ambiguous": 22,
-                  "diff": 8,
+                  "ambiguous": 29,
+                  "diff": 1,
                   "unique": 2
                 },
-                "unresolved": 0.6875,
-                "wrong": 0.2812
+                "side_correct": 0.1875,
+                "unresolved": 0.9062,
+                "wrong": 0.0625
               },
               "SCOPE": {
                 "base_chosen": 0.2143,
-                "chosen": 0.0714,
-                "gold_among": 0.3571,
+                "chosen": 0.1429,
+                "gold_among": 0.5714,
+                "gold_in_family": 0.7143,
                 "n": 14,
                 "pairs": 7,
                 "rules": {
-                  "ambiguous": 9,
-                  "diff": 4,
+                  "ambiguous": 11,
+                  "diff": 2,
                   "unique": 1
                 },
-                "unresolved": 0.6429,
-                "wrong": 0.2857
+                "side_correct": 0.2857,
+                "unresolved": 0.7857,
+                "wrong": 0.0714
               },
               "SPEC": {
                 "base_chosen": 0.1739,
                 "chosen": 0.0,
                 "gold_among": 0.8261,
+                "gold_in_family": 0.8261,
                 "n": 23,
                 "pairs": 12,
                 "rules": {
                   "ambiguous": 23
                 },
+                "side_correct": 0.7826,
                 "unresolved": 1.0,
                 "wrong": 0.0
               }
             },
+            "gold_in_family": {
+              "base_chosen": 0.4364,
+              "chosen": 0.354,
+              "gold_among": 0.646,
+              "gold_in_family": 1.0,
+              "n": 291,
+              "pairs": 197,
+              "rules": {
+                "ambiguous": 188,
+                "diff": 103
+              },
+              "side_correct": 0.5498,
+              "unresolved": 0.646,
+              "wrong": 0.0
+            },
             "gold_in_top": {
               "base_chosen": 0.306,
-              "chosen": 0.0554,
+              "chosen": 0.2482,
               "ci": {
                 "base_chosen": [
                   0.2653,
                   0.3529
                 ],
                 "chosen": [
-                  0.036,
-                  0.079
+                  0.2081,
+                  0.2921
+                ],
+                "side_correct": [
+                  0.331,
+                  0.4426
                 ]
               },
-              "gold_among": 0.3349,
+              "gold_among": 0.453,
+              "gold_in_family": 0.7012,
               "n": 415,
               "pairs": 248,
               "rules": {
-                "ambiguous": 280,
-                "diff": 95,
+                "ambiguous": 267,
+                "diff": 108,
                 "unique": 40
               },
-              "unresolved": 0.6747,
-              "wrong": 0.2699
+              "side_correct": 0.3855,
+              "unresolved": 0.6434,
+              "wrong": 0.1084
             },
             "overall": {
               "base_chosen": 0.2995,
-              "chosen": 0.0542,
+              "chosen": 0.2429,
               "ci": {
                 "base_chosen": [
                   0.2543,
                   0.3491
                 ],
                 "chosen": [
-                  0.035,
-                  0.0758
+                  0.2005,
+                  0.2891
+                ],
+                "side_correct": [
+                  0.3265,
+                  0.4309
                 ]
               },
-              "gold_among": 0.3278,
+              "gold_among": 0.4434,
+              "gold_in_family": 0.6863,
               "n": 424,
               "pairs": 251,
               "rules": {
-                "ambiguous": 289,
-                "diff": 95,
+                "ambiguous": 276,
+                "diff": 108,
                 "unique": 40
               },
-              "unresolved": 0.6816,
-              "wrong": 0.2642
+              "side_correct": 0.3774,
+              "unresolved": 0.6509,
+              "wrong": 0.1061
             }
           }
         }
