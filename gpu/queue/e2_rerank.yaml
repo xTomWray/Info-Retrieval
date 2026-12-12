@@ -1,0 +1,12 @@
+# E2-rerank (experiments/e2_rerank.yaml): two cross-encoders over BM25's top 30 for E2's
+# primary W 24 queries and E3's control set (about 6,000 queries, about 460,000 query-window
+# pairs per reranker). Estimates on the RTX 3090 in fp16: 20-40 minutes per reranker.
+# Started by pushing gpu-run/e2_rerank/<id>.
+window: always
+gpu_idle: {max_util: 50, min_free_mb: 8000}
+on_failure: stop
+dry_run: true           # for runs started by a pull request
+pause: 0
+configurations:
+  - {id: bge_reranker_v2_m3, stage: gpu_rerank@bge_reranker_v2_m3}
+  - {id: qwen3_reranker_06b, stage: gpu_rerank@qwen3_reranker_06b}

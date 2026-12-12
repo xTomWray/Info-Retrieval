@@ -260,6 +260,46 @@ stages:
       - results/e3b_resolver/failures_sample.jsonl:
           cache: false
 
+  gpu_rerank:
+    foreach: ${rerank.models}
+    do:
+      cmd: ir pairs-rerank ${key}
+      deps:
+        - data/nas_specs/corpus.jsonl
+        - results/e2_pair_test/queries.jsonl
+        - results/e2_pair_test/pairs.json
+        - src/info_retrieval/census.py
+        - src/info_retrieval/dense.py
+        - src/info_retrieval/layout.py
+        - src/info_retrieval/pairtest.py
+        - src/info_retrieval/rerank.py
+        - src/info_retrieval/resolver.py
+        - src/info_retrieval/specdoc.py
+        - src/info_retrieval/tables.py
+      params:
+        - rerank.retrieval
+        - rerank.depth
+        - rerank.resolver_k
+        - rerank.near
+        - rerank.window
+        - rerank.control
+        - rerank.splits
+        - rerank.models.${key}
+        - census.perms
+        - census.bands
+        - census.seed
+        - pairs.min_tokens
+        - pairs.chunk
+        - pairs.bootstrap
+        - pairs.primary_window
+        - pairs.runs.bm25_nostem__addressed_chunked
+        - pairs.retrievers.bm25_nostem
+        - pairs.retrievers.bge_small
+      outs:
+        - results/e2_rerank/${key}/rankings.npz
+        - results/e2_rerank/${key}/metrics.json:
+            cache: false
+
   gpu_embed:
     foreach: ${pairs.embed}
     do:

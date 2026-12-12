@@ -22,6 +22,7 @@ from info_retrieval import (
     hashing,
     layout,
     pairtest,
+    rerank,
     resolver,
     runqueue,
     sources,
@@ -55,6 +56,10 @@ def status_rows() -> list[tuple[str, str, str, str]]:
     for run_id in ids:
         spec = layout.load_spec(run_id)
         metrics_path = layout.RESULTS / run_id / "metrics.json"
+        if run_id == rerank.RERANK_ID:
+            found = rerank.status_rows(str(spec.get("status", "unregistered")))
+            rows.extend(found or [(run_id, str(spec.get("status", "")), "not run", "")])
+            continue
         if run_id in (resolver.RESOLVER_ID, resolver.RESOLVER_B_ID) and metrics_path.exists():
             rows.extend(_resolver_rows(run_id, str(spec.get("status", "unregistered"))))
             continue
@@ -258,6 +263,7 @@ COMMANDS = {
     "pairs-check": pairtest.pairs_check,
     "resolve": resolver.resolve_stage,
     "resolve-b": resolver.resolve_b_stage,
+    "pairs-rerank": rerank.rerank_stage,
     "manifest": hashing.manifest_stage,
     "retrieve": bm25.retrieve_stage,
     "evaluate": evaluate.evaluate_stage,
