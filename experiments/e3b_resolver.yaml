@@ -1,0 +1,82 @@
+id: e3b_resolver
+title: Resolver, second form - families over all of the top k, content classes, constraints across families
+status: registered; no run yet
+hypothesis: >-
+  E3 was posed with two flaws: a single gold address where most clauses have word-for-word
+  copies in other versions, and a resolver that works on the top-1's family only, so every
+  retrieval miss became a resolver miss. Scoring by content class, and a resolver that applies
+  the query's constraints across every family of the top k and collapses consistent units by
+  content class, picks a correct answer far more often and reports ambiguity only where the
+  query really leaves more than one distinct text.
+decision_rule: >-
+  No single verdict. Four registered expectations, each read on the held-out split at k = 20,
+  primary tier, W = 24, as supported (the 95% bootstrap CI lies entirely on the stated side of
+  the threshold), refuted (entirely on the other side) or inconclusive (the CI contains the
+  threshold). A refuted expectation is a result, not a failure.
+  B1 - Q_address (primary cue), gold in the top k: address_correct >= 0.90 (version, release
+  and clause cues reported separately).
+  B2 - Q_content, the gold's content class in the top k: content_correct >= 0.85.
+  B3 - Q_ambiguous, both members' content classes in the top k: the answer contains both
+  members' content classes >= 0.80.
+  B4 - control queries (constructions pooled): false ambiguity <= 0.05 and harm <= 0.01 (each
+  read separately).
+# Registered before the first run of the resolve_b stage (follow-up of E3, entry e3b in
+# experiments/e3_resolver.yaml). Nothing here is changed after results are seen; corrections
+# are appended entries. No language model writes any label, query or judgement: queries are
+# E3's (mechanical windows of the specification text) and the resolver is a program.
+design:
+  same_as_e3: >-
+    Corpus, retrieval (BM25 bm25_nostem__addressed_chunked, re-run in the stage), k in
+    {10, 20, 50} with 20 primary, E2's primary W 24 queries, the control set and its three
+    constructions, splits, bootstrap: all exactly as experiments/e3_resolver.yaml.
+  content_class: >-
+    Two units are in one content class if their masked token sequences (E1's normalisation:
+    census.tokenize, REFERENCE tokens masked) are equal.
+  resolve: >-
+    resolver.resolve(query, candidates) -> decision (pure; the E3 resolver is kept as
+    resolve_e3 for E3's stage).
+    (1) Families: connected components of all top-k candidates under E1 similarity >= 0.90,
+    as in E3, but over every candidate, not the top-1's family only.
+    (2) Address constraints: the parser of E3 (same forms). A mention is quoted content, and
+    ignored, if the mention with up to two query tokens on each side occurs as a contiguous
+    token sequence (unmasked) in some candidate's text and at least one such neighbour exists;
+    E3 instead ignored a mention whose literal occurred anywhere in a family member, which
+    could drop a real clause cue that a body cites. Fields in the order spec, release, version,
+    clause; each keeps the candidates matching one of its values; a field matching no
+    candidate is ignored (recorded as unmatched). A clause cue thus selects by clause number
+    within the spec / release / version constraints the query states.
+    (3) Phrase constraints: within each family, for every two content classes (their best-
+    ranked members) the bigram evidence of E3's dev amendment; the query supports a class if
+    it holds some of its evidence and none of the other's; a class that loses to another
+    is inconsistent with the query. If any family has a class the query supports, only
+    families with such a class remain.
+    (4) The answer: the best-ranked candidate consistent with every constraint; within its
+    family, the consistent content classes. One class: single (chosen = that candidate; the
+    class's addresses listed). More than one: ambiguous, one entry per content class with its
+    addresses, in rank order, and the classified difference between the classes (E3's
+    classify on the classes' best-ranked members). No candidates: none. Distinct clauses in
+    different families never make an answer ambiguous.
+    Output: decision, chosen addresses, classes (each with its addresses), diff, constraints
+    (parsed, applied, unmatched, quoted, phrases).
+  scoring: >-
+    address_correct: single and the chosen unit is the gold (E3's measure). content_correct:
+    single and the chosen unit is in the gold's content class. cue_correct (Q_address): single,
+    content_correct, and the chosen unit agrees with the gold on the fields its cue states
+    (release; spec and version; spec and clause). For ambiguous answers: contains_gold_class
+    and the number of classes. Q_ambiguous: contains_both (ambiguous and both members' classes
+    among the answer's classes); single answers of either member's class or another reported.
+    Control: false ambiguity (decision ambiguous); harm (top-1 is the gold and the answer is a
+    single unit of another content class); lost (top-1 is the gold and the answer is not
+    content_correct). Baseline: the retriever's top-1, scored the same way. Upper bounds per
+    k: gold in the top k, gold's content class in the top k, both members' classes in the top
+    k. Per k, split, query type (address by cue), overall and conditional, per stratum and
+    diff class; 95% bootstrap CIs over pairs / clauses for the headline shares.
+  splits: >-
+    First run: dev only (params resolver_b.splits: [dev]). Held-out added once, by an
+    appended entry, after any dev change is recorded here.
+  outputs: >-
+    results/e3b_resolver/metrics.json; failures_sample.jsonl (addresses and classes only, no
+    specification text); decisions.jsonl in the DVC cache only.
+  limitations: >-
+    As E3. Masked equality treats texts differing only in REFERENCE tokens (clause or spec
+    numbers) as one class. Phrase constraints use verbatim bigrams, which E2's windows favour.

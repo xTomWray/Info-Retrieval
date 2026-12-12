@@ -201,3 +201,11 @@ outcome:
     pair; on this corpus a family is usually the pair plus its copies. Per stratum (address,
     held-out): RELEASE_aligned 0.845 (n 458), SPEC 0.600 (n 20), SCOPE 0.000 (n 11),
     RELEASE_moved 0.000-0.333 (n 20); the non-aligned strata are small.
+# Appended 2026-12-12 after the outcome, before any run of the follow-up. E3's results stay as
+# recorded.
+e3b: >-
+  Follow-up registered as experiments/e3b_resolver.yaml (stage resolve_b): content-class
+  scoring beside address scoring, and a resolver that builds families over all of the top k
+  and applies the query's constraints across them. To keep one product function, the E3
+  resolver is renamed resolve_e3 in resolver.py, unchanged; E3's stage is run again with the
+  follow-up so that dvc.lock records the renamed file, and its metrics must come out identical.
