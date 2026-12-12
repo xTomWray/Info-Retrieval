@@ -282,7 +282,8 @@
       "status": "ran"
     },
     {
-      "finished": "2026-12-12T06:16:31+00:00",
+      "commit": "97ac955",
+      "finished": "2026-12-12T06:16:34+00:00",
       "gpu": {
         "gpus": [
           {
@@ -299,6 +300,26 @@
       "id": "rrf_otel_600m_8k__plain",
       "stage": "gpu_hybrid@rrf_otel_600m_8k__plain",
       "started": "2026-12-12T06:15:53+00:00",
+      "status": "ran"
+    },
+    {
+      "finished": "2026-12-12T06:17:12+00:00",
+      "gpu": {
+        "gpus": [
+          {
+            "free_mb": 21804.0,
+            "used_mb": 2523.0,
+            "util": 26.0
+          }
+        ],
+        "limits": {
+          "max_util": 50,
+          "min_free_mb": 12000
+        }
+      },
+      "id": "rrf_otel_600m_8k__addressed",
+      "stage": "gpu_hybrid@rrf_otel_600m_8k__addressed",
+      "started": "2026-12-12T06:16:34+00:00",
       "status": "ran"
     }
   ],
