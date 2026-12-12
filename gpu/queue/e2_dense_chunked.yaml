@@ -28,3 +28,13 @@ configurations:
   - {id: rrf_qwen3_06b__addressed_chunked, stage: gpu_hybrid@rrf_qwen3_06b__addressed_chunked}
   - {id: rrf_otel_600m__chunked, stage: gpu_hybrid@rrf_otel_600m__chunked}
   - {id: rrf_otel_600m__addressed_chunked, stage: gpu_hybrid@rrf_otel_600m__addressed_chunked}
+  # Appended after run 48954231567: the chunked runs added files to each model's embeddings
+  # folder, so the 512-token plain / addressed rankings of E2 (#26) depend on a folder whose
+  # hash changed. Ranking them again from the same folder records the current hashes in
+  # dvc.lock (their numbers are compared with main's in the pull request).
+  - {id: bge_small__plain, stage: gpu_pairs@bge_small__plain}
+  - {id: bge_small__addressed, stage: gpu_pairs@bge_small__addressed}
+  - {id: qwen3_06b__plain, stage: gpu_pairs@qwen3_06b__plain}
+  - {id: qwen3_06b__addressed, stage: gpu_pairs@qwen3_06b__addressed}
+  - {id: otel_600m__plain, stage: gpu_pairs@otel_600m__plain}
+  - {id: otel_600m__addressed, stage: gpu_pairs@otel_600m__addressed}
