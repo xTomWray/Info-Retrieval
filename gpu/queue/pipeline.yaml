@@ -1,0 +1,13 @@
+# The whole CPU pipeline on the owner's PC: `dvc repro` of every stage not named gpu_* (stage
+# "*"), committed to the gpu-run branch and taken to main by pull request. Start it by pushing
+# gpu-run/pipeline/<id> (docs/GPU_RUNNER.md). Stages run one at a time; each is capped at
+# `threads` cores. pairs_followup@* read GPU outputs: list them with single_item when needed.
+window: always
+cpu: true               # no GPU idle check
+threads: 6              # of the 8 cores, leaving two for the desktop
+gpu_idle: {max_util: 100, min_free_mb: 0}
+on_failure: stop
+dry_run: true           # for runs started by a pull request
+pause: 0
+configurations:
+  - {id: cpu_pipeline, stage: "*"}

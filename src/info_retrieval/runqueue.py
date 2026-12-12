@@ -30,7 +30,20 @@ import yaml
 from ruamel.yaml import YAML
 
 QUEUES = Path("gpu/queue")
-LAST_RUN = Path("gpu/last_run.json")
+RUNS = Path("gpu/runs")  # one record per gpu-run branch: gpu/runs/<queue>/<id>.json
+LEGACY_RECORD = "gpu/last_run.json"  # the shared record of branches made before gpu/runs/
+
+
+def record_path(queue: str, branch: str | None = None) -> Path:
+    """Where a run of ``queue`` writes its record: ``gpu/runs/<queue>/<id>.json`` for branch
+    ``gpu-run/<queue>/<id>`` (slashes in the id become ``__``), ``local`` without a branch.
+    A resumed run on the same branch updates its own file; no two branches share one."""
+    ident = "local"
+    if branch:
+        ident = branch.removeprefix(BRANCH_PREFIX).split("/", 1)[1].replace("/", "__")
+    return RUNS / queue / f"{ident}.json"
+
+
 PARAMS = Path("params.yaml")
 FLAG = {"branch": "gpu-control", "path": "gpu/ENABLED"}
 DAYS = ["mon", "tue", "wed", "thu", "fri", "sat", "sun"]
@@ -38,6 +51,8 @@ DEFAULTS: dict[str, Any] = {
     "window": "always",
     "gpu_idle": {"max_util": 15, "min_free_mb": 4000},
     "on_failure": "stop",
+    "cpu": False,  # true: CPU stages only, no GPU idle check
+    "threads": 6,  # cap for BLAS / OpenMP / tokenizer thread pools (8 cores on the owner's PC)
     "dry_run": True,  # used only when the trigger does not say (a pull request)
     "pause": 0,  # seconds to wait before each configuration after the first
 }
@@ -47,8 +62,9 @@ STOPS = {"stopped-by-flag", "outside-window", "gpu-busy"}
 @dataclass
 class Config:
     id: str
-    stage: str
+    stage: str  # a DVC target, several separated by spaces, or "*": every stage not gpu_*
     set: dict[str, Any] = field(default_factory=dict)
+    single_item: bool = False  # dvc repro --single-item: this stage only, not its upstream
 
 
 def load(path: Path) -> tuple[dict[str, Any], list[Config]]:
@@ -56,7 +72,8 @@ def load(path: Path) -> tuple[dict[str, Any], list[Config]]:
     raw: dict[str, Any] = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
     settings = {**DEFAULTS, **{k: v for k, v in raw.items() if k != "configurations"}}
     configs = [
-        Config(c["id"], c["stage"], c.get("set") or {}) for c in raw.get("configurations") or []
+        Config(c["id"], c["stage"], c.get("set") or {}, bool(c.get("single_item")))
+        for c in raw.get("configurations") or []
     ]
     if len({c.id for c in configs}) != len(configs):
         raise SystemExit(f"{path}: configuration ids must be unique")
@@ -74,6 +91,19 @@ def in_window(now: datetime, window: Any) -> bool:
 
 
 SMI_QUERY = "--query-gpu=utilization.gpu,memory.used,memory.free"
+
+
+def cpu_stages(listed: list[str]) -> list[str]:
+    """``*`` in a queue: every stage except those needing the GPU (gpu_*) and those that read
+    GPU outputs alone (pairs_followup@*, run them with single_item)."""
+    return [s for s in listed if not s.startswith(("gpu_", "pairs_followup@"))]
+
+
+def thread_caps(threads: int) -> dict[str, str]:
+    """Environment that keeps one stage's thread pools within ``threads`` cores."""
+    names = ("OMP", "MKL", "OPENBLAS", "NUMEXPR", "NUMBA", "RAYON")
+    caps = {f"{n}_NUM_THREADS": str(threads) for n in names}
+    return caps | {"TOKENIZERS_PARALLELISM": "false"}
 
 
 def gpu_idle(samples: list[str], limits: dict[str, Any]) -> tuple[bool, dict[str, Any]]:
@@ -201,13 +231,16 @@ def _git(*args: str) -> subprocess.CompletedProcess[str]:
 @dataclass
 class Effects:
     """The real effects: flag from the ``gpu-control`` branch, ``nvidia-smi``, DVC, git, the
-    bucket. ``summary`` receives the records after each commit, so ``gpu/last_run.json`` goes
-    into the same commit as the configuration it describes."""
+    bucket. ``summary`` receives the records after each commit, so the run's record
+    (``record``, see ``record_path``) goes into the same commit as the configuration it
+    describes."""
 
     queue: str
     hosted: bool
     limits: dict[str, Any]
     summary: Callable[[list[dict[str, Any]]], None]
+    threads: int = 6
+    record: Path = Path("gpu/runs/local.json")
     env: dict[str, str] = field(default_factory=lambda: dict(os.environ))
     offset: timedelta | None = None
 
@@ -275,12 +308,21 @@ class Effects:
             print(f"clock: this machine is {behind} s behind GitHub (negative: ahead)")
         return datetime.now(UTC) + self.offset
 
+    def targets(self, config: Config) -> list[str]:
+        if config.stage != "*":
+            return config.stage.split()
+        listed = subprocess.run(
+            ["dvc", "stage", "list", "--name-only"], capture_output=True, text=True, check=False
+        ).stdout.split()
+        return cpu_stages(listed)
+
     def prepare(self, config: Config) -> bool:
         if config.set:
             text = PARAMS.read_text(encoding="utf-8")
             PARAMS.write_text(set_params(text, config.set), encoding="utf-8")
+        deps = [] if config.single_item else ["--with-deps"]
         found = subprocess.run(
-            ["dvc", "status", "--json", "--with-deps", config.stage],
+            ["dvc", "status", "--json", *deps, *self.targets(config)],
             capture_output=True,
             text=True,
             check=False,
@@ -293,14 +335,18 @@ class Effects:
             # they cannot be pulled; that is not an error.
             print(f"pulling the inputs of {config.stage} from the bucket", flush=True)
             subprocess.run(
-                ["dvc", "pull", "--allow-missing", "--with-deps", config.stage], check=False
+                ["dvc", "pull", "--allow-missing", "--with-deps", *self.targets(config)],
+                check=False,
             )
-        return subprocess.run(["dvc", "repro", config.stage], check=False).returncode == 0
+        single = ["--single-item"] if config.single_item else []
+        command = ["dvc", "repro", *single, *self.targets(config)]
+        env = {**self.env, **thread_caps(self.threads)}
+        return subprocess.run(command, env=env, check=False).returncode == 0
 
     def commit(self, config: Config, records: list[dict[str, Any]]) -> bool:
         records[-1].update(status="ran", finished=_stamp(self.now()))
         self.summary(records)
-        _git("add", "params.yaml", "dvc.lock", "results", str(LAST_RUN))
+        _git("add", "params.yaml", "dvc.lock", "results", str(self.record))
         run_id = self.env.get("GITHUB_RUN_ID", "local")
         message = f"data: gpu queue {self.queue}: {config.id} (run {run_id}) [skip ci]"
         staged = _git("diff", "--cached", "--quiet").returncode != 0
@@ -480,11 +526,12 @@ def resume(env: dict[str, str], workflow: str = "gpu.yml") -> list[dict[str, Any
             record["action"] = f"continued on {later[0]}"
             continue
         quoted = urllib.parse.quote(branch, safe="")
-        status, last = _api(env, "GET", f"/repos/{repo}/contents/{LAST_RUN}?ref={quoted}")
-        if status == 200 and isinstance(last, dict) and "content" in last:
-            last = json.loads(base64.b64decode(last["content"]))
-        else:
-            last = None
+        last = None
+        for path in (record_path(queue, branch).as_posix(), LEGACY_RECORD):
+            status, found = _api(env, "GET", f"/repos/{repo}/contents/{path}?ref={quoted}")
+            if status == 200 and isinstance(found, dict) and "content" in found:
+                last = json.loads(base64.b64decode(found["content"]))
+                break
         if not pending(queue, last):
             record["action"] = "finished"
             continue
@@ -538,3 +585,26 @@ def pull_request(env: dict[str, str], branch: str, queue: str, summary: str) -> 
         " General > Workflow permissions > Allow GitHub Actions to create and approve pull"
         f" requests, or open one from {branch} by hand"
     )
+
+
+def relock(base: str = "origin/main") -> list[str]:
+    """Bring ``base`` into the current gpu-run branch by an ordinary merge, taking ``base``'s
+    dvc.lock and dropping the legacy shared record. Returns the paths still in conflict (the
+    merge is committed only when there are none). Pushing the result re-records the branch's
+    stages: their entries are missing from the lock, so the queue runs them again. A lock that
+    merges without conflict is kept as merged."""
+    _git("fetch", "-q", "origin")
+    _git("merge", "--no-ff", "--no-commit", base)
+    if _git("rev-parse", "-q", "--verify", "MERGE_HEAD").returncode:
+        return []  # already up to date, nothing merged
+    conflicted = _git("diff", "--name-only", "--diff-filter=U").stdout.split()
+    if "dvc.lock" in conflicted:
+        _git("checkout", base, "--", "dvc.lock")
+        _git("add", "dvc.lock")
+    if Path(LEGACY_RECORD).exists() or LEGACY_RECORD in conflicted:
+        _git("rm", "-q", "--cached", "--ignore-unmatch", LEGACY_RECORD)
+        Path(LEGACY_RECORD).unlink(missing_ok=True)
+    left = _git("diff", "--name-only", "--diff-filter=U").stdout.split()
+    if not left:
+        _git("commit", "-q", "--no-edit")
+    return left

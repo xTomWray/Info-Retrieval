@@ -1,6 +1,6 @@
 id: e3b_resolver
 title: Resolver, second form - families over all of the top k, content classes, constraints across families
-status: registered; no run yet
+status: run (dev twice, held-out once); B1-B3 and B4 false ambiguity refuted, B4 harm supported
 hypothesis: >-
   E3 was posed with two flaws: a single gold address where most clauses have word-for-word
   copies in other versions, and a resolver that works on the top-1's family only, so every
@@ -115,3 +115,40 @@ run_dev_2: >-
   harm of the first dev run is gone. No defect found; the held-out split is added now
   (params resolver_b.splits: [dev, held_out]) and run once on the owner's PC. E3's stage, run
   again in both queue runs, gave a byte-identical metrics.json each time.
+# Appended 2026-12-12 after the held-out run (owner's PC, run 48964569915, results at
+# 25fe2bd). Rules unchanged; numbers from results/e3b_resolver/metrics.json at that commit.
+outcome:
+  held_out_k20: >-
+    Held-out, k = 20; 95% CIs over pairs / clauses. Upper bounds: gold in the top 20 0.975
+    (Q_address primary), 0.956 (Q_content); gold's class 0.977 / 0.961; both members' classes
+    0.931 (Q_ambiguous). Q_address primary, gold in the top k (n 509): address_correct 0.825
+    [0.785, 0.867] (top-1 0.672 [0.630, 0.718]), content_correct 0.825, unresolved 0.041.
+    By cue: version 0.839 (top-1 0.679), release address 0.667 / content 0.684 (top-1 0.573),
+    clause address 0.184 / cue_correct 0.571 (n 49; top-1 0.224 / 0.592). Q_content, gold's
+    class in the top k (n 374): content_correct 0.465 [0.416, 0.514] (top-1 0.401
+    [0.347, 0.452]), twin_excluded 0.709, unresolved 0.457. Q_ambiguous, both classes in the
+    top k (n 243): contains_both 0.486 [0.420, 0.547], a single answer of either member's class
+    0.255, of another unit 0.086. Control (660): false ambiguity 0.191 [0.158, 0.227], harm
+    0.000 [0, 0], lost 0.000; content_correct 0.558 against the top-1's 0.489; among queries
+    whose top-1 is the gold (n 323) false ambiguity 0.000. k = 10 and 50 change each cell by a
+    few points (k = 10: address 0.857, content 0.479).
+  expectations: >-
+    B1 (address_correct >= 0.90) refuted: 0.825 [0.785, 0.867]. B2 (content_correct >= 0.85)
+    refuted: 0.465 [0.416, 0.514]. B3 (contains_both >= 0.80) refuted: 0.486 [0.420, 0.547].
+    B4 false ambiguity (<= 0.05) refuted: 0.191 [0.158, 0.227]; B4 harm (<= 0.01) supported:
+    0.000. Dev agreed in direction on every one.
+  reading: >-
+    Against E3 the second form gains on every held-out cell (address 0.788 -> 0.825; content,
+    scored by class, 0.465 against E3's 0.417 side_correct; ambiguous 0.481 -> 0.486; control
+    false ambiguity 0.267 -> 0.191) and keeps harm at zero. It beats the top-1 by 15 points on
+    address and 6 on content. What remains: (1) a Q_content window rarely tells the gold's
+    class from all the other versions of the clause: the twin is excluded in 71% of cases, but
+    other versions that differ outside the window remain, so the answer is ambiguous (0.457);
+    that is the honest answer to such a query, and it is what B2 counts as a miss. (2) Address
+    errors are still a different clause in the right version ranked first; no constraint in
+    the query separates it. (3) E2's shared windows join the shared tokens around a deletion,
+    so a window across a missing "not" reads like the side without it, and the resolver picks
+    that side (Q_ambiguous single answers 0.255). (4) A clause cue names no version, so it
+    selects the clause in every version (cue_correct 0.571 where address_correct is 0.184).
+    Per stratum (address): RELEASE_aligned 0.869 (n 458), SPEC 0.600 (n 20), SCOPE 0.182
+    (n 11), RELEASE_moved 0.143-1.000 (n 20).
