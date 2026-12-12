@@ -1,0 +1,111 @@
+id: e3_resolver
+title: Collision-aware resolver - after retrieval, pick the right member of a near-identical family or say it is ambiguous
+status: registered; no run yet
+hypothesis: >-
+  A deterministic step after retrieval that groups the retrieved clauses into near-identical
+  families and resolves each family by the query's address, else by the tokens on which the
+  members differ, else reports the family as ambiguous with the kind of difference, picks the
+  right member far more often than the retriever's top-1, flags truly ambiguous queries, and
+  does almost no harm to queries whose clause has no near-identical partner.
+decision_rule: >-
+  No single verdict. Four registered expectations, each read on the held-out split at k = 20,
+  primary tier, W = 24, as supported (the 95% bootstrap CI lies entirely on the stated side of
+  the threshold), refuted (entirely on the other side) or inconclusive (the CI contains the
+  threshold). A refuted expectation is a result, not a failure.
+  A1 - Q_address (primary cue), gold in the top k: gold chosen >= 0.95.
+  A2 - Q_content, gold in the top k: gold chosen >= 0.85 (the retriever's top-1 on the same
+  queries reported beside it).
+  A3 - Q_ambiguous, both members in the top k: decision ambiguous with both members among its
+  addresses >= 0.80.
+  A4 - control queries (every construction pooled): false-ambiguity rate <= 0.05 and harm
+  rate <= 0.01 (both must hold; each read separately).
+# Registered before the first run of the resolve stage. Nothing here is changed after results
+# are seen; corrections are appended entries. No language model writes any label, query or
+# judgement in this experiment: the E2 queries are cut mechanically from the specification
+# text, the control queries likewise, and the resolver is a deterministic program.
+design:
+  retrieval: >-
+    BM25 exactly as E2's configuration bm25_nostem__addressed_chunked (bm25s lucene, k1 0.9,
+    b 0.75, stopwords en, no stemmer; addressed_chunked windows of at most 512 bge-small
+    tokens with 64 overlapping and the address line in each; a clause scores its best window),
+    over E2's 6,987 in-scope clause units of nas_specs. The resolver sees the top k units,
+    k in {10, 20, 50}, primary 20. Retrieval is re-run inside this stage (same code as E2) so
+    that the control queries are ranked the same way.
+  families: >-
+    At query time, the retrieved units are grouped into connected components of the graph whose
+    edges are pairs with E1's similarity (census.compare: difflib ratio of the masked token
+    sequences, REFERENCE tokens masked) >= 0.90 (E1's `near`), on any axis. Computed on the
+    fly for the retrieved units (with a cache across queries), not read from a precomputed
+    index, so no sample check of an index is needed. The family considered is the one holding
+    the top-1 unit.
+  resolve: >-
+    resolver.resolve(query, candidates) -> decision, in order.
+    (i) Address parser (deterministic regular expressions; resolver.PATTERNS). Fields and the
+    forms recognised: spec - "TS 24.501", "TR 24.501", "3GPP TS 24.501", "TS24.501", bare
+    "24.501"; release - "Release 17", "release 17", "Rel-17", "Rel 17", "Rel.17", "Rel17",
+    "R17"; version - "version 17.6.0", "V17.6.0", "v17.6.0", bare "17.6.0"; clause -
+    "clause 5.5.1.2.4", "subclause 5.5.1", "section 5.5.1", "sec. 5.5.1", "§5.5.1", annex
+    clauses "clause A.2". E2's cue forms ("Release <n>", "TS <spec> version <version>",
+    "TS <spec> clause <number>") are among them. A mention whose literal text occurs in the
+    text of any member of the family is treated as quoted content and ignored (bodies cite
+    "3GPP TS 24.301" and clause numbers). Fields are applied in the order spec, release,
+    version, clause; a field whose values match no member is ignored; otherwise the family is
+    narrowed to the members that match. If at least one field narrowed it to one member: single
+    (rule address).
+    (ii) Diff tokens: for every two remaining members, their difflib opcodes on the unmasked
+    token sequences give each member's side of the difference (the tokens of the non-equal
+    opcodes, as a set, minus the tokens on the other side). The query (census.tokenize, lower
+    case, not stemmed, no stopwords removed) supports a member if it holds a token of that
+    member's side and none of the other's; a member supported against loses. Members that lose
+    to no other survive. One survivor: single (rule diff).
+    (iii) Otherwise: ambiguous, with the survivors' addresses and a classified difference:
+    identical_text (the unmasked token sequences are equal), else the first of NUMBER, MODAL,
+    IDENTIFIER, REFERENCE, OTHER present among the differing tokens (E1's classes), and the
+    address fields (spec, release, version, clause) on which the survivors differ.
+    A family of one member, with no address narrowing: single (rule unique). No candidates:
+    none.
+  queries: >-
+    E2's primary tier at W = 24 (results/e2_pair_test/queries.jsonl, built in E2, unchanged):
+    Q_content, Q_address by cue (release, version, clause; primary = version, or clause for
+    SCOPE) and Q_ambiguous. Splits as E2 (by group).
+  control: >-
+    Clause units with no near-identical partner in E1's sense: not a member of any pair that
+    E1's candidate generation (census.candidates, same perms, bands and seed; counted axes)
+    and scoring (masked, >= 0.90, identical texts included) finds among E2's units. Of those
+    with at least 24 tokens, the 600 with the smallest sha256(address); split dev / held_out
+    by the first hex digit of sha256(address) as E2. Three constructions, each with the clause
+    as gold: content - 24 consecutive tokens starting at token (int(sha256("c|" + address),
+    16) mod (n - 23)); ambiguous - 24 tokens starting at (int(sha256("s|" + address), 16) mod
+    (n - 23)); address - "TS <spec> version <version> " followed by the ambiguous window
+    (as E2's version cue). A control clause may still have a near-identical unit on an axis
+    E1 does not count (other spec and release); such queries stay in the set.
+  measures: >-
+    Per k, split, query type (address by cue), overall and conditional on the gold in the top
+    k: shares of gold chosen (single, the gold), wrong (single, another unit) and unresolved
+    (ambiguous or none); for ambiguous decisions, whether the gold is among the addresses. The
+    same for the retriever's top-1 (baseline: chosen or wrong). Per stratum and diff class
+    (conditional). Q_ambiguous: flagged with both members, flagged without both, a single
+    pick of a member, a single pick of another unit, none; overall and with both members in
+    the top k. Control, per construction and pooled: false-ambiguity rate (decision
+    ambiguous), harm rate (the retriever's top-1 is the gold and the decision is a single other
+    unit), lost rate (top-1 is the gold and the decision is not the gold), gold chosen. Counts
+    of decisions by rule. 95% bootstrap CIs (1000 resamples, seed 20261211, pairtest.bootstrap)
+    over pairs (E2) or clauses (control) for the headline shares.
+  splits: >-
+    Anything chosen after seeing results is chosen on dev. The first run measures dev only
+    (params `resolver.splits: [dev]`); held-out is added in a later run, once, by an appended
+    entry, with whatever was changed on dev recorded there first.
+  outputs: >-
+    results/e3_resolver/metrics.json; failures_sample.jsonl (up to 30 of each failure kind at
+    k = 20: addresses of gold and twin, query type, decision, rule, addresses decided, diff
+    class; no specification text); decisions.jsonl (every decision with its addresses and
+    differing tokens) in the DVC cache only.
+  limitations: >-
+    Queries are E2's mechanical windows: Q_content is verbatim gold text, so the diff-token
+    rule is favoured on it by construction; it measures whether the resolver uses the
+    distinguishing token when the query carries it, not realistic question answering. When
+    the gold's side of the difference is empty (a "not" that only the twin has), the content
+    query carries no token of either side and the resolver can at best say ambiguous. The
+    family is the top-1's family: if retrieval ranks an unrelated clause first, the resolver
+    does not look further. Address mentions quoted in the members' own text are ignored,
+    which can drop a real cue that the body also quotes. Nine documents of two specifications.
