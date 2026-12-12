@@ -1,0 +1,11 @@
+# E3c (experiments/e3c_resolver.yaml): CPU only. Dev first, with E3b's resolver unchanged.
+# Started by pushing gpu-run/e3c_resolver/<id>.
+window: always
+cpu: true
+threads: 6
+gpu_idle: {max_util: 100, min_free_mb: 0}
+on_failure: stop
+dry_run: true           # for runs started by a pull request
+pause: 0
+configurations:
+  - {id: e3c, stage: resolve_c}

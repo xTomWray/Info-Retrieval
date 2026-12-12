@@ -71,3 +71,10 @@ design:
     C(q) is defined by verbatim containment of a 24-token window and by the cue's fields; it
     is the set of units the query is literally true of, not the set a reader would accept.
     Masked containment ignores REFERENCE tokens. Nine documents of two specifications.
+# Appended 2026-12-12 before any run (a correction to consistent_set, made while writing the
+# code, not after any result).
+correction_containment: >-
+  Containment is tested on unmasked token sequences (the window verbatim), not masked ones:
+  masking depends on the token before a number (E1 marks "5.5.1" after "clause" as a
+  REFERENCE), which a window cut at its first token does not see, so a masked window could
+  fail to match its own source. Content classes are still the masked sequences.

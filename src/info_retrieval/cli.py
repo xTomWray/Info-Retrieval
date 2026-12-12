@@ -18,6 +18,7 @@ from info_retrieval import (
     bm25,
     census,
     checks,
+    consistent,
     evaluate,
     hashing,
     layout,
@@ -55,6 +56,9 @@ def status_rows() -> list[tuple[str, str, str, str]]:
     for run_id in ids:
         spec = layout.load_spec(run_id)
         metrics_path = layout.RESULTS / run_id / "metrics.json"
+        if run_id == consistent.RESOLVER_C_ID and metrics_path.exists():
+            rows.extend(_resolver_rows(run_id, str(spec.get("status", "unregistered"))))
+            continue
         if run_id in (resolver.RESOLVER_ID, resolver.RESOLVER_B_ID) and metrics_path.exists():
             rows.extend(_resolver_rows(run_id, str(spec.get("status", "unregistered"))))
             continue
@@ -104,7 +108,10 @@ def _resolver_rows(run_id: str, status: str) -> list[tuple[str, str, str, str]]:
     read."""
     path = layout.RESULTS / run_id / "metrics.json"
     metrics = json.loads(path.read_text(encoding="utf-8"))
-    line = resolver.headline_b if run_id == resolver.RESOLVER_B_ID else resolver.headline
+    line = {
+        resolver.RESOLVER_B_ID: resolver.headline_b,
+        consistent.RESOLVER_C_ID: consistent.headline,
+    }.get(run_id, resolver.headline)
     rows = [(run_id, status, "run", line(metrics))]
     for name, by in metrics["expectations"].items():
         text = "  ".join(
@@ -269,6 +276,7 @@ COMMANDS = {
     "pairs-check": pairtest.pairs_check,
     "resolve": resolver.resolve_stage,
     "resolve-b": resolver.resolve_b_stage,
+    "resolve-c": consistent.resolve_c_stage,
     "manifest": hashing.manifest_stage,
     "retrieve": bm25.retrieve_stage,
     "evaluate": evaluate.evaluate_stage,
