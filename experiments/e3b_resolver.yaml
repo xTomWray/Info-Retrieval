@@ -106,3 +106,12 @@ dev_amendment:
     twin_excluded (Q_content and Q_address): the answer's classes include the gold's class and
     not the twin's - the query's difference was used even when other classes remain. Reported
     beside the registered measures; not used by B1-B4.
+# Appended 2026-12-12 after the second dev run (owner's PC, run 48962910771, results at
+# 41b8ea9) and BEFORE the held-out run. Nothing changes.
+run_dev_2: >-
+  Dev, k = 20: B1 address_correct 0.730 [0.680, 0.780] (top-1 0.604); B2 content_correct
+  0.423 [0.372, 0.473] (top-1 0.403), twin_excluded 0.676; B3 contains_both 0.387
+  [0.330, 0.444]; B4 false ambiguity 0.165 [0.136, 0.198], harm 0.000 [0.000, 0.000]. The
+  harm of the first dev run is gone. No defect found; the held-out split is added now
+  (params resolver_b.splits: [dev, held_out]) and run once on the owner's PC. E3's stage, run
+  again in both queue runs, gave a byte-identical metrics.json each time.
