@@ -1,53 +1,30 @@
 {
-  "clock_offset_s": 117,
+  "clock_offset_s": 116,
   "configurations": [
     {
-      "commit": "2e2c651",
-      "finished": "2026-12-12T10:30:09+00:00",
+      "finished": "2026-12-12T14:07:08+00:00",
       "gpu": {
         "gpus": [
           {
-            "free_mb": 21808.0,
-            "used_mb": 2519.0,
+            "free_mb": 21792.0,
+            "used_mb": 2535.0,
             "util": 3.0
           }
         ],
         "limits": {
-          "max_util": 100,
-          "min_free_mb": 0
+          "max_util": 50,
+          "min_free_mb": 8000
         }
       },
-      "id": "e3_rerun",
-      "stage": "resolve",
-      "started": "2026-12-12T10:24:04+00:00",
-      "status": "ran"
-    },
-    {
-      "commit": "41b8ea9",
-      "finished": "2026-12-12T10:36:58+00:00",
-      "gpu": {
-        "gpus": [
-          {
-            "free_mb": 21808.0,
-            "used_mb": 2519.0,
-            "util": 3.0
-          }
-        ],
-        "limits": {
-          "max_util": 100,
-          "min_free_mb": 0
-        }
-      },
-      "id": "e3b_dev",
-      "stage": "resolve_b",
-      "started": "2026-12-12T10:30:09+00:00",
+      "id": "bge_reranker_v2_m3",
+      "stage": "gpu_rerank@bge_reranker_v2_m3",
+      "started": "2026-12-12T12:34:38+00:00",
       "status": "ran"
     }
   ],
   "dry_run": false,
-  "finished": "2026-12-12T10:36:58+00:00",
-  "queue": "e3b_resolver",
-  "run_id": "48962910771",
+  "queue": "e2_rerank",
+  "run_id": "48974127997",
   "runner": "gpu",
-  "started": "2026-12-12T10:24:04+00:00"
+  "started": "2026-12-12T12:34:38+00:00"
 }
