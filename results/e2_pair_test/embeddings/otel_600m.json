@@ -6,17 +6,27 @@
   "encoded": {
     "addressed": {
       "n": 6987,
-      "seconds": 75.8,
+      "seconds": 66.0,
       "truncated": 2270
+    },
+    "addressed_chunked": {
+      "n": 19405,
+      "seconds": 235.3,
+      "truncated": 0
+    },
+    "chunked": {
+      "n": 18128,
+      "seconds": 212.3,
+      "truncated": 0
     },
     "plain": {
       "n": 6987,
-      "seconds": 71.8,
+      "seconds": 62.9,
       "truncated": 2145
     },
     "queries": {
       "n": 22216,
-      "seconds": 71.6,
+      "seconds": 63.1,
       "truncated": 0
     }
   },
