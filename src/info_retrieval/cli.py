@@ -147,11 +147,11 @@ def cmd_queue(name: str | None, dry_run: bool | None, hosted: bool, branch: str 
         "run_id": os.environ.get("GITHUB_RUN_ID", "local"),
     }
 
-    record = runqueue.record_path(name, branch or os.environ.get("GPU_BRANCH"))
+    record_file = runqueue.record_path(name, branch or os.environ.get("GPU_BRANCH"))
     meta["branch"] = branch or os.environ.get("GPU_BRANCH")
 
     def write(records: list[dict[str, Any]]) -> None:
-        layout.write_json(record, {**meta, "configurations": records})
+        layout.write_json(record_file, {**meta, "configurations": records})
 
     # A CPU queue (cpu: true) skips the GPU idle check, as on a hosted runner.
     fx = runqueue.Effects(
@@ -160,7 +160,7 @@ def cmd_queue(name: str | None, dry_run: bool | None, hosted: bool, branch: str 
         settings["gpu_idle"],
         write,
         threads=settings["threads"],
-        record=record,
+        record=record_file,
     )
     hooks = runqueue.Hooks(
         flag=fx.flag,
@@ -189,7 +189,7 @@ def cmd_queue(name: str | None, dry_run: bool | None, hosted: bool, branch: str 
     meta["finished"] = fx.now().isoformat(timespec="seconds")
     write(records)
     if not dry:
-        subprocess.run(["git", "add", str(record)], check=False)
+        subprocess.run(["git", "add", str(record_file)], check=False)
         message = f"gpu queue {name}: summary of run {meta['run_id']} [skip ci]"
         if subprocess.run(["git", "diff", "--cached", "--quiet"], check=False).returncode:
             subprocess.run(["git", "commit", "-q", "-m", message], check=False)
