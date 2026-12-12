@@ -1,0 +1,73 @@
+id: e3c_resolver
+title: Resolver scored against the consistent set - every unit the query is true of, by content class
+status: registered; no run yet
+hypothesis: >-
+  E3 and E3b scored queries that do not determine one unit against one gold address. Scored
+  against the set of all units consistent with the query (its window verbatim, its address
+  constraints), collapsed by content class, E3b's resolver returns exactly that set of
+  classes for most queries whose classes are all retrieved, and flags ambiguity only where the
+  set really has more than one class.
+decision_rule: >-
+  No single verdict. Expectations read on the held-out split at k = 20, primary tier, W = 24,
+  as supported (the 95% bootstrap CI lies entirely on the stated side of the threshold),
+  refuted (entirely on the other side) or inconclusive (the CI contains the threshold), on
+  queries whose consistent set's classes are all in the top k.
+  C1 - exact-set correctness >= 0.80 on Q_address (primary cue) and >= 0.75 on Q_content and
+  on Q_ambiguous (each read separately; Q_ambiguous on contiguous windows, see design).
+  C2 - class recall >= 0.90 (Q_address primary, Q_content, Q_ambiguous; each separately).
+  C3 - control: false ambiguity <= 0.05 and harm <= 0.01 (each separately).
+  This is the last formulation of E3: whatever C1-C3 read, the E3 line of experiments stops
+  here; no E3d.
+# Registered before the first run of the resolve_c stage. Nothing here is changed after
+# results are seen; corrections are appended entries. No language model writes any label,
+# query, gold set or judgement: the consistent set is computed mechanically from the
+# specification text and the query's construction.
+design:
+  same_as_e3: >-
+    Units, retrieval (BM25 bm25_nostem__addressed_chunked, re-run in the stage), k in
+    {10, 20, 50} with 20 primary, E2's primary W 24 queries (Q_content, Q_address by cue,
+    Q_ambiguous), E3's control set and constructions, splits and bootstrap as
+    experiments/e3_resolver.yaml; content classes as experiments/e3b_resolver.yaml (equal
+    masked token sequences).
+  consistent_set: >-
+    C(q), per query, from its construction. The window: Q_content and Q_ambiguous - the query
+    text; Q_address - the query text after its cue (the cue is E2's cue string of the gold for
+    the query's cue form). C(q) = every in-scope unit whose masked token sequence contains the
+    window's masked token sequence contiguously, and, for Q_address, whose address satisfies
+    the cue: release cue - same release; version cue - same spec and version; clause cue -
+    same spec and clause number (in any version). Control queries: the same rules (content and
+    ambiguous constructions as windows, address construction with its version cue). Collapsed
+    into content classes. A query whose C(q) is empty (its window is not contiguous in any
+    unit) is counted and left out of the measures.
+  contiguous_windows: >-
+    E2's Q_ambiguous window (and Q_address's shared window) is the W shared tokens nearest the
+    difference, which need not be contiguous in either member: across a deletion it reads like
+    the side without the token. A window is marked contiguous when its masked sequence occurs
+    contiguously in both members of its pair. The registered E2 queries are not changed;
+    measures are reported on all queries and on contiguous ones, and C1 / C2 for Q_ambiguous
+    are read on contiguous windows (a non-contiguous window's C(q) usually lacks one member).
+  scoring: >-
+    D = the content classes of the decision (single: the chosen unit's class; ambiguous: the
+    classes it lists; none: empty). Exact-set correct: Q_content / Q_ambiguous / control
+    content and ambiguous constructions - D equals the classes of C(q) (a single answer is
+    correct when C(q) has one class and the chosen unit is in it); Q_address and the control
+    address construction - D equals the classes of C(q) and, for a single answer, the chosen
+    unit is in C(q). Class precision |D & C| / |D|, class recall |D & C| / |C| (over classes),
+    over-inclusion (a class outside C(q) shown), under-inclusion (a class of C(q) missing),
+    and the share of queries with |classes of C(q)| = 1, 2, 3+. Control: false ambiguity =
+    the decision is ambiguous while C(q) has one class; harm = the retriever's top-1 is in
+    C(q) with C(q) one class, and the decision is a single unit outside it. Baseline: the
+    top-1, correct only when C(q) has one class and the top-1 is in C(q). Ceiling per k: all
+    classes of C(q) have a unit in the top k (the condition for C1 and C2). Per k, split,
+    query type, cue, stratum and diff class; 95% bootstrap CIs over pairs / clauses.
+  resolver: >-
+    First E3b's resolver unchanged (resolver.resolve), scored under C(q), on dev. Then at most
+    one dev iteration of the resolver, recorded here before it runs, and the held-out split
+    once with the final resolver (the unchanged E3b form reported beside it in that same run).
+  outputs: >-
+    results/e3c_resolver/metrics.json; failures_sample.jsonl (addresses, classes and set
+    sizes only, no specification text); decisions.jsonl in the DVC cache only.
+  limitations: >-
+    C(q) is defined by verbatim containment of a 24-token window and by the cue's fields; it
+    is the set of units the query is literally true of, not the set a reader would accept.
+    Masked containment ignores REFERENCE tokens. Nine documents of two specifications.
