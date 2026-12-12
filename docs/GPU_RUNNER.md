@@ -120,6 +120,9 @@ Only if the runner should pick up jobs without an open window. Steps 2-4 above f
   runner, live. Each configuration's results are committed to that branch, never to main, and
   at the end the job opens a pull request from the branch to main (or finds the open one); the
   owner merges it. The run waits for the runner if `./run.sh` is not running (up to 24 hours).
+- **The pushed tip must not say `[skip ci]`:** GitHub starts no push workflow for such a commit,
+  and the queue's own commits say it. To run a stopped `gpu-run` branch again by push, add a
+  commit (for example a note in the queue file) and push that; or switch the GPU switch on.
 - **The flag is still read before every configuration.** Off: the configuration in progress
   finishes and is committed, the rest are `stopped-by-flag` and stay pending.
 - **Switching on resumes everything pending:** Actions > **GPU switch** > `on` writes the flag
