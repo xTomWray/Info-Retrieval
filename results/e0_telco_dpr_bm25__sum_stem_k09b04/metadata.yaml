@@ -1,6 +1,6 @@
 tag: e0_telco_dpr_bm25__sum_stem_k09b04
 platform:
-  operating system: Linux-7.0.0-1020-azure-x86_64-with-glibc2.43
+  operating system: Linux-7.0.0-1018-aws-x86_64-with-glibc2.43
   python: 3.12.16
   libraries:
     info-retrieval: 0.1.0
@@ -14,7 +14,7 @@ research goal:
   experiment: e0_telco_dpr_bm25__sum_stem_k09b04
   description: This harness reproduces the BM25 retrieval numbers reported for Telco-DPR.
 implementation:
-  commit: 00c7700f7775b799b56ed024692f7f08afbcadc8
+  commit: ba5bb0629d4b97b2150b05d09b6989f9ba62d0ad
   uncommitted code changes: false
 method:
   retrieval:
